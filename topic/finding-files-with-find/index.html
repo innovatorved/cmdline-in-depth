@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" data-product="cmdline" data-theme="light" class="no-shell">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Finding Files with find: Tests &amp; Actions — Command Line In Depth</title>
+  <meta name="description" content="Finding Files with find: Tests &amp; Actions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f7f5">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Finding Files with find: Tests &amp; Actions — Command Line In Depth">
+  <meta property="og:description" content="Finding Files with find: Tests &amp; Actions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/finding-files-with-find/">
+  <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/finding-files-with-find.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Finding Files with find: Tests &amp; Actions — Command Line In Depth">
+  <meta name="twitter:description" content="Finding Files with find: Tests &amp; Actions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/finding-files-with-find.png">
+  
+  <!-- Canonical -->
+  <link rel="canonical" href="https://cmdline-in-depth.vedgupta.in/topic/finding-files-with-find/">
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
+  <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
+  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
+  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
+  <link rel="stylesheet" href="css/components.css?v=8e039acb8f">
+  <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
+  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+
+  <!-- Core scripts: head initializer & asset manifest -->
+  <script src="js/init.js?v=1a622dcea2"></script>
+  <script src="js/manifest.js?v=9a539cc794"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Finding Files with find: Tests & Actions",
+  "description": "Finding Files with find: Tests & Actions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "image": "https://cmdline-in-depth.vedgupta.in/assets/og/finding-files-with-find.png",
+  "url": "https://cmdline-in-depth.vedgupta.in/topic/finding-files-with-find/",
+  "author": {
+    "@type": "Person",
+    "name": "Ved Gupta",
+    "url": "https://vedgupta.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Command Line In Depth",
+    "url": "https://cmdline-in-depth.vedgupta.in"
+  }
+}
+  </script>
+</head>
+<body>
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <a href="/" class="topbar__brand" data-nav="home">
+      <span class="topbar__brand-icon">$_</span>
+      <span class="topbar__brand-text">CLI</span>
+      <span class="topbar__track-badge">In Depth</span>
+    </a>
+
+    <div class="topbar__search">
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Search 180 topics &amp; labs…</span>
+        <span class="topbar__search-kbd">⌘K</span>
+      </button>
+    </div>
+
+    <div class="topbar__actions">
+      <nav class="topbar__nav" aria-label="Primary">
+        <a href="/roadmap/" class="topbar__nav-link" data-nav="roadmap">Roadmap</a>
+        <a href="/challenges/" class="topbar__nav-link" data-nav="challenges">Challenges</a>
+        <a href="/sandbox/" class="topbar__nav-link" data-nav="sandbox">Terminal</a>
+        <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
+      </nav>
+
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+          <circle class="track" cx="10" cy="10" r="8"/>
+          <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
+        </svg>
+        <span id="progress-text">0%</span>
+      </a>
+
+      <a href="https://github.com/innovatorved/cmdline-in-depth" target="_blank" rel="noopener noreferrer" class="topbar__btn topbar__btn--github" id="github-repo-btn" aria-label="GitHub Repository" title="GitHub Repository" data-repo-placement="topbar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+
+      <button class="topbar__btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Curriculum">
+    <div class="sidebar__tabs">
+      <div role="tablist" aria-label="Sidebar sections" style="display:flex;align-items:center;">
+        <button class="sidebar__tab active" data-tab="curriculum" role="tab" aria-selected="true">Curriculum</button>
+      </div>
+      <button type="button" class="sidebar__collapse-panel-btn" id="sidebar-collapse-btn" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+    </div>
+    <div class="sidebar__content" id="sidebar-content">
+<div style="padding:4px 16px 4px;font-size:11px;font-weight:600;color:var(--fg-faint);text-transform:uppercase;letter-spacing:0.05em;">Foundations: Terminal, Filesystem &amp; Text</div><div class="module-group" data-module="m01">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">1</span>
+          <span class="module-group__title">Terminal, Shell &amp; Kernel</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="what-happens-when-you-type-a-command" href="/topic/what-happens-when-you-type-a-command/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">What Happens When You Type a Command</span>
+        </a><a class="unit-item" data-slug="terminals-ttys-and-ptys" href="/topic/terminals-ttys-and-ptys/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Terminals, TTYs &amp; Pseudo-Terminals</span>
+        </a><a class="unit-item" data-slug="shell-read-parse-execute-loop" href="/topic/shell-read-parse-execute-loop/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">The Shell&#39;s Read, Parse &amp; Execute Loop</span>
+        </a><a class="unit-item" data-slug="builtins-programs-aliases-functions" href="/topic/builtins-programs-aliases-functions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Builtins, Programs, Aliases &amp; Functions</span>
+        </a><a class="unit-item" data-slug="arguments-options-and-conventions" href="/topic/arguments-options-and-conventions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Arguments, Options &amp; Utility Conventions</span>
+        </a><a class="unit-item" data-slug="reading-man-pages-and-help" href="/topic/reading-man-pages-and-help/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Reading man Pages, --help &amp; info</span>
+        </a><a class="unit-item" data-slug="system-calls-the-kernel-boundary" href="/topic/system-calls-the-kernel-boundary/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Calls: Crossing into the Kernel</span>
+        </a><a class="unit-item" data-slug="exit-status-basics" href="/topic/exit-status-basics/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Exit Status: How Programs Report Success</span>
+        </a><a class="unit-item" data-slug="case-linux-kernel-in-the-browser" href="/topic/case-linux-kernel-in-the-browser/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: A Real Linux Kernel in Your Browser</span>
+        </a><a class="unit-item" data-slug="build-command-explainer" href="/topic/build-command-explainer/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Command Explainer Script</span>
+        </a></div></div><div class="module-group" data-module="m02">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">2</span>
+          <span class="module-group__title">Filesystem Navigation &amp; Inodes</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="filesystem-hierarchy" href="/topic/filesystem-hierarchy/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">The Filesystem Hierarchy: /, /etc, /usr, /var &amp; /proc</span>
+        </a><a class="unit-item" data-slug="absolute-relative-and-dot-paths" href="/topic/absolute-relative-and-dot-paths/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Absolute, Relative &amp; Dot Paths</span>
+        </a><a class="unit-item" data-slug="cd-pwd-and-the-working-directory" href="/topic/cd-pwd-and-the-working-directory/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">cd, pwd &amp; the Working Directory</span>
+        </a><a class="unit-item" data-slug="listing-files-with-ls" href="/topic/listing-files-with-ls/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Listing Files with ls: The Flags That Matter</span>
+        </a><a class="unit-item" data-slug="inodes-and-directory-entries" href="/topic/inodes-and-directory-entries/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Inodes &amp; Directory Entries</span>
+        </a><a class="unit-item" data-slug="hard-links-and-symlinks" href="/topic/hard-links-and-symlinks/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Hard Links vs Symbolic Links</span>
+        </a><a class="unit-item" data-slug="stat-timestamps-and-metadata" href="/topic/stat-timestamps-and-metadata/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">stat, Timestamps &amp; File Metadata</span>
+        </a><a class="unit-item" data-slug="file-types-devices-fifos-sockets" href="/topic/file-types-devices-fifos-sockets/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">File Types: Regular, Directory, Device, FIFO &amp; Socket</span>
+        </a><a class="unit-item" data-slug="case-how-ls-reads-a-directory" href="/topic/case-how-ls-reads-a-directory/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How ls Reads a Directory</span>
+        </a><a class="unit-item" data-slug="build-tree-clone" href="/topic/build-tree-clone/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A tree Clone in Bash</span>
+        </a></div></div><div class="module-group" data-module="m03">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">3</span>
+          <span class="module-group__title">Viewing Files &amp; Text</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="cat-tac-and-concatenation" href="/topic/cat-tac-and-concatenation/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">cat, tac &amp; Concatenation</span>
+        </a><a class="unit-item" data-slug="head-tail-and-follow" href="/topic/head-tail-and-follow/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">head, tail &amp; tail -f</span>
+        </a><a class="unit-item" data-slug="paging-with-less" href="/topic/paging-with-less/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Paging with less: Search, Marks &amp; Follow Mode</span>
+        </a><a class="unit-item" data-slug="counting-with-wc" href="/topic/counting-with-wc/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Counting Lines, Words &amp; Bytes with wc</span>
+        </a><a class="unit-item" data-slug="encodings-utf8-and-line-endings" href="/topic/encodings-utf8-and-line-endings/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Text Encodings, UTF-8 &amp; Line Endings</span>
+        </a><a class="unit-item" data-slug="inspecting-files-file-od-hexdump" href="/topic/inspecting-files-file-od-hexdump/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Inspecting Unknown Files: file, od &amp; hexdump</span>
+        </a><a class="unit-item" data-slug="comparing-files-diff-cmp-comm" href="/topic/comparing-files-diff-cmp-comm/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Comparing Files: diff, cmp &amp; comm</span>
+        </a><a class="unit-item" data-slug="editing-with-nano-and-vim" href="/topic/editing-with-nano-and-vim/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Editing Files: nano and vim Survival Basics</span>
+        </a><a class="unit-item" data-slug="case-how-less-opens-huge-files" href="/topic/case-how-less-opens-huge-files/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How less Opens a Huge File Instantly</span>
+        </a><a class="unit-item" data-slug="build-wc-clone" href="/topic/build-wc-clone/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A wc Clone in Bash</span>
+        </a></div></div><div style="padding:8px 16px 4px;font-size:11px;font-weight:600;color:var(--fg-faint);text-transform:uppercase;letter-spacing:0.05em;">Files &amp; Data</div><div class="module-group" data-module="m04">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">4</span>
+          <span class="module-group__title">File Manipulation, Globbing &amp; find</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="creating-files-and-directories" href="/topic/creating-files-and-directories/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Creating Files &amp; Directories: touch &amp; mkdir -p</span>
+        </a><a class="unit-item" data-slug="copy-move-and-rename" href="/topic/copy-move-and-rename/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Copying, Moving &amp; Renaming: cp &amp; mv</span>
+        </a><a class="unit-item" data-slug="deleting-safely-with-rm" href="/topic/deleting-safely-with-rm/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Deleting Safely: rm, rmdir &amp; Why There&#39;s No Undo</span>
+        </a><a class="unit-item" data-slug="glob-patterns-and-brace-expansion" href="/topic/glob-patterns-and-brace-expansion/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Glob Patterns &amp; Brace Expansion</span>
+        </a><a class="unit-item" data-slug="extended-globs-dotglob-nullglob" href="/topic/extended-globs-dotglob-nullglob/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Extended Globs, dotglob &amp; nullglob</span>
+        </a><a class="unit-item active" data-slug="finding-files-with-find" href="/topic/finding-files-with-find/">
+          <span class="unit-item__status unit-item__status--active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg></span>
+          <span class="unit-item__title">Finding Files with find: Tests &amp; Actions</span>
+        </a><a class="unit-item" data-slug="find-exec-and-xargs" href="/topic/find-exec-and-xargs/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">find -exec, xargs &amp; Null-Delimited Pipelines</span>
+        </a><a class="unit-item" data-slug="locating-commands-and-files" href="/topic/locating-commands-and-files/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Locating Commands &amp; Files: command -v, type &amp; which</span>
+        </a><a class="unit-item" data-slug="case-why-mv-is-atomic" href="/topic/case-why-mv-is-atomic/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: Why mv Within a Filesystem Is Atomic</span>
+        </a><a class="unit-item" data-slug="build-duplicate-file-finder" href="/topic/build-duplicate-file-finder/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Duplicate File Finder</span>
+        </a></div></div><div class="module-group" data-module="m05">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">5</span>
+          <span class="module-group__title">Users, Permissions &amp; sudo</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="users-groups-uids-gids" href="/topic/users-groups-uids-gids/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Users, Groups, UIDs &amp; GIDs</span>
+        </a><a class="unit-item" data-slug="reading-permission-bits" href="/topic/reading-permission-bits/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Reading Permission Bits</span>
+        </a><a class="unit-item" data-slug="chmod-symbolic-and-octal" href="/topic/chmod-symbolic-and-octal/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">chmod: Symbolic and Octal Modes</span>
+        </a><a class="unit-item" data-slug="chown-and-chgrp" href="/topic/chown-and-chgrp/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Ownership: chown &amp; chgrp</span>
+        </a><a class="unit-item" data-slug="umask-and-default-permissions" href="/topic/umask-and-default-permissions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">umask &amp; Default Permissions</span>
+        </a><a class="unit-item" data-slug="directory-permissions" href="/topic/directory-permissions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Directory Permissions: What x Means on a Folder</span>
+        </a><a class="unit-item" data-slug="setuid-setgid-sticky-bit" href="/topic/setuid-setgid-sticky-bit/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">setuid, setgid &amp; the Sticky Bit</span>
+        </a><a class="unit-item" data-slug="sudo-su-and-root" href="/topic/sudo-su-and-root/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">sudo, su &amp; Working as Root Safely</span>
+        </a><a class="unit-item" data-slug="case-how-the-kernel-checks-permissions" href="/topic/case-how-the-kernel-checks-permissions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How the Kernel Checks Permissions</span>
+        </a><a class="unit-item" data-slug="build-permission-auditor" href="/topic/build-permission-auditor/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A World-Writable File Auditor</span>
+        </a></div></div><div class="module-group" data-module="m06">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">6</span>
+          <span class="module-group__title">Text Processing: grep, sed &amp; awk</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="regular-expressions-bre-ere" href="/topic/regular-expressions-bre-ere/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Regular Expressions: BRE vs ERE</span>
+        </a><a class="unit-item" data-slug="searching-with-grep" href="/topic/searching-with-grep/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Searching with grep</span>
+        </a><a class="unit-item" data-slug="columns-cut-paste-column" href="/topic/columns-cut-paste-column/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Columns: cut, paste &amp; column</span>
+        </a><a class="unit-item" data-slug="sort-and-uniq" href="/topic/sort-and-uniq/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">sort &amp; uniq: Counting and Ranking</span>
+        </a><a class="unit-item" data-slug="tr-and-character-classes" href="/topic/tr-and-character-classes/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">tr &amp; Character Classes</span>
+        </a><a class="unit-item" data-slug="stream-editing-with-sed" href="/topic/stream-editing-with-sed/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Stream Editing with sed</span>
+        </a><a class="unit-item" data-slug="awk-fields-patterns-actions" href="/topic/awk-fields-patterns-actions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">awk: Fields, Patterns &amp; Actions</span>
+        </a><a class="unit-item" data-slug="awk-aggregation-and-reports" href="/topic/awk-aggregation-and-reports/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">awk Aggregation &amp; Reports</span>
+        </a><a class="unit-item" data-slug="case-why-grep-is-fast" href="/topic/case-why-grep-is-fast/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: Why GNU grep Is Fast</span>
+        </a><a class="unit-item" data-slug="build-log-analysis-pipeline" href="/topic/build-log-analysis-pipeline/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: An Access-Log Analysis Pipeline</span>
+        </a></div></div><div style="padding:8px 16px 4px;font-size:11px;font-weight:600;color:var(--fg-faint);text-transform:uppercase;letter-spacing:0.05em;">Shell Mechanics</div><div class="module-group" data-module="m07">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">7</span>
+          <span class="module-group__title">Streams, Redirection &amp; Pipes</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="stdin-stdout-stderr" href="/topic/stdin-stdout-stderr/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">stdin, stdout &amp; stderr</span>
+        </a><a class="unit-item" data-slug="output-redirection" href="/topic/output-redirection/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Output Redirection: &gt;, &gt;&gt; &amp; noclobber</span>
+        </a><a class="unit-item" data-slug="input-redirection-and-here-docs" href="/topic/input-redirection-and-here-docs/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Input Redirection, Here-Docs &amp; Here-Strings</span>
+        </a><a class="unit-item" data-slug="redirecting-stderr" href="/topic/redirecting-stderr/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters</span>
+        </a><a class="unit-item" data-slug="pipes-and-pipelines" href="/topic/pipes-and-pipelines/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Pipes &amp; Pipelines</span>
+        </a><a class="unit-item" data-slug="tee-and-splitting-output" href="/topic/tee-and-splitting-output/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">tee &amp; Splitting Output</span>
+        </a><a class="unit-item" data-slug="process-substitution" href="/topic/process-substitution/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Process Substitution</span>
+        </a><a class="unit-item" data-slug="named-pipes-fifos" href="/topic/named-pipes-fifos/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Named Pipes (FIFOs)</span>
+        </a><a class="unit-item" data-slug="case-file-descriptors-and-dup2" href="/topic/case-file-descriptors-and-dup2/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: File Descriptors &amp; dup2</span>
+        </a><a class="unit-item" data-slug="build-timestamping-logger" href="/topic/build-timestamping-logger/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Timestamping Logger</span>
+        </a></div></div><div class="module-group" data-module="m08">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">8</span>
+          <span class="module-group__title">Expansion, Quoting &amp; Word Splitting</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="order-of-shell-expansions" href="/topic/order-of-shell-expansions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">The Order of Shell Expansions</span>
+        </a><a class="unit-item" data-slug="variable-and-parameter-expansion" href="/topic/variable-and-parameter-expansion/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Variable &amp; Parameter Expansion</span>
+        </a><a class="unit-item" data-slug="command-substitution" href="/topic/command-substitution/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Command Substitution</span>
+        </a><a class="unit-item" data-slug="arithmetic-expansion" href="/topic/arithmetic-expansion/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Arithmetic Expansion</span>
+        </a><a class="unit-item" data-slug="word-splitting-and-ifs" href="/topic/word-splitting-and-ifs/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Word Splitting &amp; IFS</span>
+        </a><a class="unit-item" data-slug="single-double-and-ansi-c-quotes" href="/topic/single-double-and-ansi-c-quotes/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Single, Double &amp; $&#39;...&#39; Quotes</span>
+        </a><a class="unit-item" data-slug="filenames-with-spaces-and-dashes" href="/topic/filenames-with-spaces-and-dashes/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Filenames with Spaces, Newlines &amp; Dashes</span>
+        </a><a class="unit-item" data-slug="escaping-and-backslashes" href="/topic/escaping-and-backslashes/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Escaping &amp; Backslashes</span>
+        </a><a class="unit-item" data-slug="case-how-bash-parses-a-line" href="/topic/case-how-bash-parses-a-line/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How bash Parses One Command Line</span>
+        </a><a class="unit-item" data-slug="build-safe-batch-renamer" href="/topic/build-safe-batch-renamer/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Safe Batch File Renamer</span>
+        </a></div></div><div class="module-group" data-module="m09">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">9</span>
+          <span class="module-group__title">Environment, PATH &amp; Dotfiles</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="shell-vs-environment-variables" href="/topic/shell-vs-environment-variables/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Shell Variables vs Environment Variables</span>
+        </a><a class="unit-item" data-slug="export-and-inheritance" href="/topic/export-and-inheritance/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">export &amp; How Children Inherit the Environment</span>
+        </a><a class="unit-item" data-slug="how-path-lookup-works" href="/topic/how-path-lookup-works/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">How PATH Lookup Works</span>
+        </a><a class="unit-item" data-slug="login-and-interactive-shells" href="/topic/login-and-interactive-shells/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Login, Interactive &amp; Non-Interactive Shells</span>
+        </a><a class="unit-item" data-slug="startup-files-bashrc-profile" href="/topic/startup-files-bashrc-profile/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Startup Files: .bash_profile, .bashrc &amp; .profile</span>
+        </a><a class="unit-item" data-slug="aliases-vs-functions" href="/topic/aliases-vs-functions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Aliases vs Functions</span>
+        </a><a class="unit-item" data-slug="customising-the-prompt-ps1" href="/topic/customising-the-prompt-ps1/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Customising the Prompt with PS1</span>
+        </a><a class="unit-item" data-slug="locale-lang-and-lc-all" href="/topic/locale-lang-and-lc-all/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Locale, LANG &amp; LC_ALL</span>
+        </a><a class="unit-item" data-slug="case-execve-and-the-environment" href="/topic/case-execve-and-the-environment/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: execve and the Environment Block</span>
+        </a><a class="unit-item" data-slug="build-dotfiles-installer" href="/topic/build-dotfiles-installer/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Dotfiles Installer with Backups</span>
+        </a></div></div><div style="padding:8px 16px 4px;font-size:11px;font-weight:600;color:var(--fg-faint);text-transform:uppercase;letter-spacing:0.05em;">Processes &amp; System</div><div class="module-group" data-module="m10">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">10</span>
+          <span class="module-group__title">Processes, Signals &amp; Job Control</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="what-is-a-process" href="/topic/what-is-a-process/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">What Is a Process: PID, PPID &amp; State</span>
+        </a><a class="unit-item" data-slug="listing-processes-ps-top-proc" href="/topic/listing-processes-ps-top-proc/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Listing Processes: ps, top &amp; /proc</span>
+        </a><a class="unit-item" data-slug="fork-exec-and-wait" href="/topic/fork-exec-and-wait/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">fork, exec &amp; wait</span>
+        </a><a class="unit-item" data-slug="signals-and-kill" href="/topic/signals-and-kill/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Signals &amp; kill</span>
+        </a><a class="unit-item" data-slug="foreground-and-background-jobs" href="/topic/foreground-and-background-jobs/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Foreground, Background &amp; Job Control</span>
+        </a><a class="unit-item" data-slug="nohup-disown-and-sighup" href="/topic/nohup-disown-and-sighup/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">nohup, disown &amp; SIGHUP</span>
+        </a><a class="unit-item" data-slug="zombies-and-orphans" href="/topic/zombies-and-orphans/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Zombies &amp; Orphans</span>
+        </a><a class="unit-item" data-slug="resource-limits-and-ulimit" href="/topic/resource-limits-and-ulimit/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Resource Limits &amp; ulimit</span>
+        </a><a class="unit-item" data-slug="case-how-ctrl-c-reaches-a-process" href="/topic/case-how-ctrl-c-reaches-a-process/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How Ctrl+C Reaches a Process</span>
+        </a><a class="unit-item" data-slug="build-process-supervisor" href="/topic/build-process-supervisor/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Process Supervisor That Restarts on Crash</span>
+        </a></div></div><div class="module-group" data-module="m11">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">11</span>
+          <span class="module-group__title">Packages, Services &amp; Scheduled Jobs</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="package-managers-apk-and-apt" href="/topic/package-managers-apk-and-apt/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Package Managers: apk and apt</span>
+        </a><a class="unit-item" data-slug="installing-from-source" href="/topic/installing-from-source/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Installing from Source: configure, make &amp; install</span>
+        </a><a class="unit-item" data-slug="shared-libraries-and-ldd" href="/topic/shared-libraries-and-ldd/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Shared Libraries &amp; ldd</span>
+        </a><a class="unit-item" data-slug="init-systems-and-services" href="/topic/init-systems-and-services/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Init Systems &amp; Services</span>
+        </a><a class="unit-item" data-slug="system-logs-and-dmesg" href="/topic/system-logs-and-dmesg/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Logs &amp; dmesg</span>
+        </a><a class="unit-item" data-slug="scheduling-with-cron" href="/topic/scheduling-with-cron/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Scheduling with cron</span>
+        </a><a class="unit-item" data-slug="crontab-syntax-and-pitfalls" href="/topic/crontab-syntax-and-pitfalls/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">crontab Syntax &amp; Pitfalls</span>
+        </a><a class="unit-item" data-slug="one-off-and-delayed-jobs" href="/topic/one-off-and-delayed-jobs/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">One-Off and Delayed Jobs</span>
+        </a><a class="unit-item" data-slug="case-how-the-dynamic-linker-loads" href="/topic/case-how-the-dynamic-linker-loads/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How the Dynamic Linker Loads a Program</span>
+        </a><a class="unit-item" data-slug="build-backup-rotator" href="/topic/build-backup-rotator/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Scheduled Backup Rotator</span>
+        </a></div></div><div class="module-group" data-module="m12">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">12</span>
+          <span class="module-group__title">Disks, Mounts &amp; Archives</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="block-devices-and-partitions" href="/topic/block-devices-and-partitions/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Block Devices &amp; Partitions</span>
+        </a><a class="unit-item" data-slug="filesystems-and-mount" href="/topic/filesystems-and-mount/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Filesystems &amp; mount</span>
+        </a><a class="unit-item" data-slug="disk-usage-df-du" href="/topic/disk-usage-df-du/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Disk Usage: df &amp; du</span>
+        </a><a class="unit-item" data-slug="tmpfs-and-overlayfs" href="/topic/tmpfs-and-overlayfs/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">tmpfs &amp; overlayfs</span>
+        </a><a class="unit-item" data-slug="archiving-with-tar" href="/topic/archiving-with-tar/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Archiving with tar</span>
+        </a><a class="unit-item" data-slug="compression-gzip-and-xz" href="/topic/compression-gzip-and-xz/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Compression: gzip &amp; xz</span>
+        </a><a class="unit-item" data-slug="copying-trees-cp-a" href="/topic/copying-trees-cp-a/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Copying Trees: cp -a &amp; Preserving Metadata</span>
+        </a><a class="unit-item" data-slug="checksums-and-integrity" href="/topic/checksums-and-integrity/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Checksums &amp; Integrity: sha256sum</span>
+        </a><a class="unit-item" data-slug="case-the-overlay-root-of-this-machine" href="/topic/case-the-overlay-root-of-this-machine/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: The Overlay Root of This Course&#39;s Machine</span>
+        </a><a class="unit-item" data-slug="build-incremental-backup" href="/topic/build-incremental-backup/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: An Incremental Backup with tar</span>
+        </a></div></div><div style="padding:8px 16px 4px;font-size:11px;font-weight:600;color:var(--fg-faint);text-transform:uppercase;letter-spacing:0.05em;">Bash Scripting</div><div class="module-group" data-module="m13">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">13</span>
+          <span class="module-group__title">Scripting Basics &amp; Exit Codes</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="first-script-and-shebang" href="/topic/first-script-and-shebang/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Your First Script &amp; the Shebang</span>
+        </a><a class="unit-item" data-slug="positional-parameters" href="/topic/positional-parameters/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Positional Parameters: $1, $@ &amp; shift</span>
+        </a><a class="unit-item" data-slug="test-brackets-and-double-brackets" href="/topic/test-brackets-and-double-brackets/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">test, [ ] and [[ ]]</span>
+        </a><a class="unit-item" data-slug="if-elif-and-case" href="/topic/if-elif-and-case/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">if, elif &amp; case</span>
+        </a><a class="unit-item" data-slug="loops-for-while-until" href="/topic/loops-for-while-until/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Loops: for, while &amp; until</span>
+        </a><a class="unit-item" data-slug="reading-input-with-read" href="/topic/reading-input-with-read/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Reading Input with read</span>
+        </a><a class="unit-item" data-slug="exit-codes-and-logical-operators" href="/topic/exit-codes-and-logical-operators/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Exit Codes, &amp;&amp; and ||</span>
+        </a><a class="unit-item" data-slug="option-parsing-with-getopts" href="/topic/option-parsing-with-getopts/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Option Parsing with getopts</span>
+        </a><a class="unit-item" data-slug="case-how-the-kernel-runs-a-script" href="/topic/case-how-the-kernel-runs-a-script/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: How the Kernel Runs a #! Script</span>
+        </a><a class="unit-item" data-slug="build-cli-todo-app" href="/topic/build-cli-todo-app/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Command-Line Todo App</span>
+        </a></div></div><div class="module-group" data-module="m14">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">14</span>
+          <span class="module-group__title">Functions, Arrays &amp; Parameter Expansion</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="defining-functions-and-return-values" href="/topic/defining-functions-and-return-values/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Defining Functions &amp; Return Values</span>
+        </a><a class="unit-item" data-slug="local-variables-and-scope" href="/topic/local-variables-and-scope/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">local Variables &amp; Scope</span>
+        </a><a class="unit-item" data-slug="indexed-arrays" href="/topic/indexed-arrays/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Indexed Arrays</span>
+        </a><a class="unit-item" data-slug="associative-arrays" href="/topic/associative-arrays/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Associative Arrays</span>
+        </a><a class="unit-item" data-slug="defaults-and-alternates" href="/topic/defaults-and-alternates/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Defaults &amp; Alternates: ${var:-x} and ${var:?}</span>
+        </a><a class="unit-item" data-slug="trimming-and-substitution" href="/topic/trimming-and-substitution/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Trimming &amp; Substitution with Parameter Expansion</span>
+        </a><a class="unit-item" data-slug="length-substrings-and-case" href="/topic/length-substrings-and-case/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Length, Substrings &amp; Case Conversion</span>
+        </a><a class="unit-item" data-slug="formatted-output-with-printf" href="/topic/formatted-output-with-printf/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Formatted Output with printf</span>
+        </a><a class="unit-item" data-slug="case-subshells-and-vanishing-variables" href="/topic/case-subshells-and-vanishing-variables/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: Subshells &amp; Why Variables Vanish</span>
+        </a><a class="unit-item" data-slug="build-ini-config-parser" href="/topic/build-ini-config-parser/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: An INI Config File Parser</span>
+        </a></div></div><div class="module-group" data-module="m15">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">15</span>
+          <span class="module-group__title">Robust Scripts, Traps &amp; Debugging</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="errexit-nounset-pipefail" href="/topic/errexit-nounset-pipefail/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">set -e, -u &amp; -o pipefail</span>
+        </a><a class="unit-item" data-slug="when-set-e-does-not-exit" href="/topic/when-set-e-does-not-exit/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">When set -e Doesn&#39;t Exit</span>
+        </a><a class="unit-item" data-slug="trap-and-cleanup" href="/topic/trap-and-cleanup/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">trap &amp; Cleanup on Exit</span>
+        </a><a class="unit-item" data-slug="temporary-files-with-mktemp" href="/topic/temporary-files-with-mktemp/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Temporary Files with mktemp</span>
+        </a><a class="unit-item" data-slug="debugging-with-xtrace" href="/topic/debugging-with-xtrace/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Debugging with set -x and PS4</span>
+        </a><a class="unit-item" data-slug="linting-with-shellcheck" href="/topic/linting-with-shellcheck/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Linting Scripts with ShellCheck</span>
+        </a><a class="unit-item" data-slug="locking-with-flock" href="/topic/locking-with-flock/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Locking with flock</span>
+        </a><a class="unit-item" data-slug="portable-sh-vs-bash" href="/topic/portable-sh-vs-bash/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Portable sh vs bash</span>
+        </a><a class="unit-item" data-slug="case-signal-delivery-to-a-script" href="/topic/case-signal-delivery-to-a-script/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: Signal Delivery to a Running Script</span>
+        </a><a class="unit-item" data-slug="build-safe-deploy-script" href="/topic/build-safe-deploy-script/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Safe Deploy Script with Rollback</span>
+        </a></div></div><div style="padding:8px 16px 4px;font-size:11px;font-weight:600;color:var(--fg-faint);text-transform:uppercase;letter-spacing:0.05em;">Advanced &amp; Internals</div><div class="module-group" data-module="m16">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">16</span>
+          <span class="module-group__title">Networking Tools</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="ip-addresses-and-interfaces" href="/topic/ip-addresses-and-interfaces/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">IP Addresses &amp; Interfaces</span>
+        </a><a class="unit-item" data-slug="routes-and-dns-resolution" href="/topic/routes-and-dns-resolution/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Routes &amp; DNS Resolution</span>
+        </a><a class="unit-item" data-slug="sockets-and-ports-with-ss" href="/topic/sockets-and-ports-with-ss/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Sockets &amp; Ports with ss</span>
+        </a><a class="unit-item" data-slug="http-from-the-shell-with-curl" href="/topic/http-from-the-shell-with-curl/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">HTTP from the Shell with curl</span>
+        </a><a class="unit-item" data-slug="raw-tcp-with-netcat" href="/topic/raw-tcp-with-netcat/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Raw TCP with nc</span>
+        </a><a class="unit-item" data-slug="ssh-keys-and-config" href="/topic/ssh-keys-and-config/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">SSH Keys &amp; ~/.ssh/config</span>
+        </a><a class="unit-item" data-slug="copying-over-ssh" href="/topic/copying-over-ssh/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Copying Over SSH: scp &amp; rsync</span>
+        </a><a class="unit-item" data-slug="packet-filtering-basics" href="/topic/packet-filtering-basics/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Packet Filtering Basics</span>
+        </a><a class="unit-item" data-slug="case-the-socket-api-on-loopback" href="/topic/case-the-socket-api-on-loopback/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: The Socket API on Loopback</span>
+        </a><a class="unit-item" data-slug="build-port-health-checker" href="/topic/build-port-health-checker/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Port Health Checker</span>
+        </a></div></div><div class="module-group" data-module="m17">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">17</span>
+          <span class="module-group__title">Syscalls, Namespaces &amp; cgroups</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="tracing-syscalls-with-strace" href="/topic/tracing-syscalls-with-strace/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Tracing System Calls with strace</span>
+        </a><a class="unit-item" data-slug="the-proc-filesystem" href="/topic/the-proc-filesystem/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">The /proc Filesystem</span>
+        </a><a class="unit-item" data-slug="open-files-and-the-fd-table" href="/topic/open-files-and-the-fd-table/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Open Files &amp; the FD Table</span>
+        </a><a class="unit-item" data-slug="memory-maps-and-vmas" href="/topic/memory-maps-and-vmas/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Memory Maps: /proc/PID/maps</span>
+        </a><a class="unit-item" data-slug="namespaces-overview" href="/topic/namespaces-overview/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Namespaces: PID, Mount, UTS &amp; Net</span>
+        </a><a class="unit-item" data-slug="unshare-and-nsenter" href="/topic/unshare-and-nsenter/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">unshare &amp; nsenter</span>
+        </a><a class="unit-item" data-slug="cgroups-v2-basics" href="/topic/cgroups-v2-basics/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">cgroups v2 Basics</span>
+        </a><a class="unit-item" data-slug="chroot-and-pivot-root" href="/topic/chroot-and-pivot-root/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">chroot &amp; pivot_root</span>
+        </a><a class="unit-item" data-slug="case-what-a-container-really-is" href="/topic/case-what-a-container-really-is/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: What a Container Really Is</span>
+        </a><a class="unit-item" data-slug="build-mini-container" href="/topic/build-mini-container/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A Mini Container with unshare and chroot</span>
+        </a></div></div><div class="module-group" data-module="m18">
+        <div class="module-group__header">
+          <span class="module-group__chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="module-group__number">18</span>
+          <span class="module-group__title">Performance, Debugging &amp; Power Tools</span>
+          <div class="module-group__progress"><div class="module-group__progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="module-group__units"><a class="unit-item" data-slug="measuring-with-time" href="/topic/measuring-with-time/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Measuring with time</span>
+        </a><a class="unit-item" data-slug="cpu-and-memory-pressure" href="/topic/cpu-and-memory-pressure/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">CPU &amp; Memory Pressure: top, free &amp; vmstat</span>
+        </a><a class="unit-item" data-slug="tmux-sessions-windows-panes" href="/topic/tmux-sessions-windows-panes/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">tmux: Sessions, Windows &amp; Panes</span>
+        </a><a class="unit-item" data-slug="vim-motions-operators-text-objects" href="/topic/vim-motions-operators-text-objects/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">vim: Motions, Operators &amp; Text Objects</span>
+        </a><a class="unit-item" data-slug="git-from-the-command-line" href="/topic/git-from-the-command-line/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">git from the Command Line</span>
+        </a><a class="unit-item" data-slug="processing-json-with-jq" href="/topic/processing-json-with-jq/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Processing JSON with jq</span>
+        </a><a class="unit-item" data-slug="history-and-readline" href="/topic/history-and-readline/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">History &amp; Readline Shortcuts</span>
+        </a><a class="unit-item" data-slug="building-your-own-toolkit" href="/topic/building-your-own-toolkit/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Building Your Own Toolkit</span>
+        </a><a class="unit-item" data-slug="case-profiling-a-slow-pipeline" href="/topic/case-profiling-a-slow-pipeline/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">System Deep-Dive: Profiling a Slow Pipeline</span>
+        </a><a class="unit-item" data-slug="build-system-health-report" href="/topic/build-system-health-report/">
+          <span class="unit-item__status unit-item__status--pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="unit-item__title">Build: A System Health Report Script</span>
+        </a></div></div>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main" id="main-content" tabindex="-1">
+    <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    </button>
+    <div class="main__content" id="reader" data-prerendered="finding-files-with-find" data-draft>
+
+      <div class="ds-lesson-shell ds-lesson-shell--with-toc">
+        <div class="ds-lesson-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/" data-nav="home">Home</a>
+        <span class="breadcrumbs__sep"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        <a href="#" data-nav="module" data-module="m04">File Manipulation, Globbing & find</a>
+        <span class="breadcrumbs__sep"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        <span class="breadcrumbs__current">Finding Files with find: Tests & Actions</span>
+      </nav>
+
+      <div class="lesson-header ds-lesson-hero">
+        <div class="lesson-header__badge">
+          <span class="lesson-header__kind lesson-header__kind--lesson">lesson</span>
+           <span class="tag">files</span> <span class="tag">globbing</span> <span class="tag">find</span>
+        </div>
+        <h1 class="lesson-header__title">Finding Files with find: Tests & Actions</h1>
+        
+        <div class="lesson-header__meta">
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 4: File Manipulation, Globbing & find</span>
+          <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
+        </div>
+        <div class="lesson-header__actions ds-lesson-hero__toolbar" style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <button class="completion-toggle" data-action="toggle-complete" data-slug="finding-files-with-find">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg> Mark Complete
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" data-action="open-topic-codelab" data-slug="finding-files-with-find" data-mode="guided" title="Launch C++20 Coding Lab">
+            ▶ Run C++20 Lab
+          </button>
+          <a href="#cheatsheet/m04" class="btn btn--secondary btn--sm" title="View printable cheat sheet for this module">
+            Cheat Sheet
+          </a>
+          <button type="button" class="ds-share-btn" data-action="share-page" data-share-url="https://cmdline-in-depth.vedgupta.in/topic/finding-files-with-find/" data-share-title="Finding Files with find: Tests &amp; Actions — Command Line In Depth" title="Share link to this lesson">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span class="ds-share-btn__label">Share</span>
+          </button>
+        </div>
+      </div>
+      <nav class="topic-quick-jump" aria-label="Jump to section">
+        <div class="topic-quick-jump__bar">
+          <div class="topic-quick-jump__pills">
+            <span class="topic-quick-jump__label">Jump to:</span>
+            <a class="topic-quick-jump__pill topic-quick-jump__pill--primary" href="#guided-coding-practice-finding-files-with-find" data-action="quick-jump" data-target="guided-coding-practice-finding-files-with-find">
+              <span>C++20 coding lab</span>
+            </a>
+            
+            
+            
+          </div>
+          
+        </div>
+        
+      </nav>
+    <article class="prose">
+      <div class="callout callout--note">
+        <div class="callout__title">Content Loading</div>
+        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 4: File Manipulation, Globbing & find.</p>
+      </div></article>
+        <div class="further-reading">
+          <h2 class="further-reading__title">Primary Sources</h2>
+          <div class="further-reading__list">
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.gnu.org/software</a><a class="further-reading__link" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.gnu.org/software</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.gnu.org/software</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> man7.org/linux</a>
+          </div>
+        </div>
+      <div class="lesson-feedback" id="lesson-feedback-finding-files-with-find">
+        <div class="lesson-feedback__content">
+          <div class="lesson-feedback__meta">
+            <span class="lesson-feedback__title">Was this lesson helpful?</span>
+            <span class="lesson-feedback__sub">Spot an issue or have a suggestion? Let us know on GitHub.</span>
+          </div>
+          <div class="lesson-feedback__actions">
+            <button type="button" class="btn btn--sm btn--outline lesson-feedback__btn" data-action="feedback-vote" data-slug="finding-files-with-find" data-vote="yes">
+              Helpful
+            </button>
+            <button type="button" class="btn btn--sm btn--outline lesson-feedback__btn" data-action="feedback-vote" data-slug="finding-files-with-find" data-vote="no">
+              Needs work
+            </button>
+            <a href="https://github.com/innovatorved/cmdline-in-depth/issues/new?title=%5BFeedback%5D%20Finding%20Files%20with%20find%3A%20Tests%20%26%20Actions&labels=feedback,curriculum&body=%23%23%23%20Topic%3A%20Finding%20Files%20with%20find%3A%20Tests%20%26%20Actions%0A**URL%3A**%20https%3A%2F%2Fcmdline-in-depth.vedgupta.in%2Ftopic%2Ffinding-files-with-find%2F%0A%0A%23%23%23%20Feedback%20%2F%20Correction%3A%0A" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline lesson-feedback__btn" title="Open an issue on GitHub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Report an issue
+            </a>
+          </div>
+        </div>
+      </div><div class="lesson-nav"><a class="lesson-nav__link" href="/topic/extended-globs-dotglob-nullglob/" data-nav="topic" data-slug="extended-globs-dotglob-nullglob">
+        <span class="lesson-nav__label">← Previous</span>
+        <span class="lesson-nav__title">Extended Globs, dotglob & nullglob</span>
+      </a><a class="lesson-nav__link lesson-nav__link--next" href="/topic/find-exec-and-xargs/" data-nav="topic" data-slug="find-exec-and-xargs">
+        <span class="lesson-nav__label">Next →</span>
+        <span class="lesson-nav__title">find -exec, xargs & Null-Delimited Pipelines</span>
+      </a></div></div>
+        
+      <aside class="ds-toc" aria-label="On this page">
+        <div class="ds-toc__heading">On this page</div>
+        <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#guided-coding-practice-finding-files-with-find">3-Step C++20 Lab</a>
+            </li>
+          
+        </ul>
+        <div class="ds-toc__progress-card">
+          <div class="ds-toc__progress-row">
+            <span>Module 4</span>
+            <span>0/10 done</span>
+          </div>
+          <div class="ds-toc__progress-bar" aria-hidden="true">
+            <div class="ds-toc__progress-fill" style="width:0%"></div>
+          </div>
+          <button type="button" class="ds-share-btn" style="width:100%;justify-content:center;margin-top:4px;" data-action="share-page" data-share-url="https://cmdline-in-depth.vedgupta.in/topic/finding-files-with-find/" data-share-title="Finding Files with find: Tests &amp; Actions — Command Line In Depth">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span class="ds-share-btn__label">Copy lesson link</span>
+          </button>
+        </div>
+      </aside>
+      </div>
+    </div>
+    <footer class="ds-footer" aria-label="Site">
+      <div class="ds-footer__inner">
+        <div class="ds-footer__family">
+          <span class="ds-footer__label">In Depth Learning Family</span>
+          <a href="https://cmdline-in-depth.vedgupta.in/" class="ds-footer__product is-current">Command Line In Depth</a>
+          <a href="https://sql-in-depth.vedgupta.in/" class="ds-footer__product" target="_blank" rel="noopener">SQL In Depth</a>
+          <a href="https://system-design-in-depth.vedgupta.in/" class="ds-footer__product" target="_blank" rel="noopener">System Design In Depth</a>
+        </div>
+        <div class="ds-footer__links">
+          <a href="/sandbox/" data-nav="sandbox">Terminal</a>
+          <a href="/roadmap/" data-nav="roadmap">Roadmap</a>
+          <a href="/challenges/" data-nav="challenges">Challenges</a>
+          <a href="/glossary/" data-nav="glossary">Glossary</a>
+          <a href="/projects/">Projects</a>
+          <a href="https://github.com/innovatorved/cmdline-in-depth" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="ds-footer__meta">
+          <span>Free &amp; open-source first-principles algorithms &amp; data structures textbook by <a href="https://vedgupta.in" target="_blank" rel="noopener">Ved Gupta</a>. Code MIT · Prose CC-BY-4.0.</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="ds-toast" id="ds-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-label="Search topics" aria-modal="true">
+    <div class="search-modal__backdrop" id="search-backdrop"></div>
+    <div class="search-modal__dialog">
+      <div class="search-modal__input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="search-modal__results" id="search-results"></div>
+      <div class="search-modal__footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagram Lightbox Modal -->
+  <div class="diagram-lightbox" id="diagram-lightbox" role="dialog" aria-label="Architecture diagram viewer" aria-modal="true">
+    <div class="diagram-lightbox__backdrop" id="diagram-lightbox-backdrop"></div>
+    <div class="diagram-lightbox__dialog">
+      <div class="diagram-lightbox__header">
+        <div class="diagram-lightbox__title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+          <span>Diagram</span>
+        </div>
+        <div class="diagram-lightbox__actions">
+          <button class="diagram-lightbox__btn" id="diagram-zoom-out" title="Zoom Out" aria-label="Zoom out">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button class="diagram-lightbox__btn diagram-lightbox__btn--text" id="diagram-zoom-reset" title="Reset Zoom" aria-label="Reset zoom">
+            <span id="diagram-zoom-level">100%</span>
+          </button>
+          <button class="diagram-lightbox__btn" id="diagram-zoom-in" title="Zoom In" aria-label="Zoom in">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="diagram-lightbox__divider"></div>
+          <button class="diagram-lightbox__btn diagram-lightbox__close" id="diagram-lightbox-close" title="Close (Esc)" aria-label="Close dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="diagram-lightbox__body" id="diagram-lightbox-body">
+        <div class="diagram-lightbox__stage" id="diagram-lightbox-stage"></div>
+      </div>
+      <div class="diagram-lightbox__footer">
+        <span>Click and drag to pan • Scroll to zoom • Press <kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Scripts -->
+  <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
+  <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
+  <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+
+  <!-- App Scripts -->
+  <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
+  <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
+  <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=c6a9b09d24"></script>
+  <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
+  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
+  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=df2276ff5f"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  
+  <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/sandbox.js?v=b33bc2f39d"></script>
+  <script type="text/plain" data-defer src="js/topic-codelab.js?v=77a2ed5fc7"></script>
+  
+  <script type="text/plain" data-defer src="js/app.js?v=9bfd4c6a0b"></script>
+
+  <!-- App bootstrap & deferred script loader -->
+  <script src="js/bootstrap.js?v=af1ebcef2c"></script>
+</body>
+</html>

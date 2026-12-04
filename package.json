@@ -7,14 +7,27 @@
   "license": "MIT AND CC-BY-4.0",
   "author": "Ved Gupta",
   "scripts": {
+    "gen:curriculum": "node tools/gen-curriculum.js && node tools/gen-roadmap.js && node tools/gen-sources.js",
     "build": "node tools/build.js",
+    "og": "node tools/generate-og.js",
     "validate": "node tools/validate.js",
-    "test": "node tools/validate.js",
+    "check:rendered": "node tools/check-rendered.js",
+    "test": "node tools/validate.js && node tools/check-rendered.js",
+    "stamp": "node tools/stamp-assets.js",
+    "stamp:check": "node tools/stamp-assets.js --check",
+    "prerender": "node tools/generate-static.js",
     "serve": "python3 -m http.server 8000"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/innovatorved/cmdline-in-depth.git"
   },
-  "keywords": ["linux", "bash", "command-line", "shell", "unkernel", "code-lab"]
+  "keywords": [
+    "linux",
+    "bash",
+    "command-line",
+    "shell",
+    "unkernel",
+    "code-lab"
+  ]
 }
