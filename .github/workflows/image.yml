@@ -1,0 +1,115 @@
+name: Build Linux image
+
+# Builds image/cmdline.erofs, the course's teaching image: unkernel's Alpine
+# recipe (at the commit the pinned npm SDK was built from) plus bash, the GNU
+# tools, vim, tmux, git and strace. It boots on the npm package's prebuilt
+# kernel bundle, so no kernel build is needed. The image is published as a
+# GitHub release asset; the site deploy copies it into /linux/.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - image/**
+      - .github/workflows/image.yml
+
+permissions:
+  contents: write
+
+env:
+  UNKERNEL_VERSION: 0.3.0-261202-b033dc7
+  UNKERNEL_COMMIT: b033dc7b5026b31c3eb8491ccb36559e5f2fc306
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install host tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            e2fsprogs cmake ninja-build meson pkg-config patch m4 flex bison autoconf automake libtool
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.16.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Check out unkernel at the pinned commit
+        run: |
+          git clone --filter=blob:none https://github.com/pithings/unkernel.git unkernel
+          git -C unkernel checkout --quiet "$UNKERNEL_COMMIT"
+
+      - name: Prebuilt kernel bundle from npm
+        run: |
+          mkdir -p base pkg
+          npm pack "unkernel@$UNKERNEL_VERSION" --silent
+          tar -xzf "unkernel-$UNKERNEL_VERSION.tgz" -C pkg
+          cp pkg/package/dist/unkernel.wasm base/unkernel.wasm
+          sha256sum base/unkernel.wasm
+
+      - name: Fetch packages
+        run: image/fetch-apks.sh unkernel apks
+
+      - name: Derive the cmdline distro
+        run: image/make-distro.sh unkernel apks
+
+      - name: Build cmdline.erofs
+        working-directory: unkernel
+        env:
+          KW_BASE_OUT: ${{ github.workspace }}/base
+          KW_DISTRO_FORMATS: erofs
+        run: guest/build.sh distro cmdline
+
+      - name: Boot test
+        run: |
+          img=unkernel/vendor/build/distro/cmdline.erofs
+          ls -l "$img"
+          node unkernel/guest/tools/vm-run.ts base/unkernel.wasm "$img" --timeout 600 '
+            set -e
+            bash --version | head -1
+            readlink -f "$(command -v ls)"
+            ls --version | head -1
+            grep --version | head -1
+            awk --version | head -1
+            git --version
+            vim --version | head -1
+            tmux -V
+            strace -V | head -1
+            jq --version
+            getent passwd user'
+
+      - name: Size limit (Cloudflare Pages allows 25 MiB per file)
+        run: |
+          size=$(stat -c %s unkernel/vendor/build/distro/cmdline.erofs)
+          echo "cmdline.erofs: $size bytes ($((size / 1048576)) MiB)"
+          [ "$size" -lt 26214400 ] || { echo "::error::cmdline.erofs is over 25 MiB"; exit 1; }
+
+      - name: Collect
+        run: |
+          mkdir -p out
+          cp unkernel/vendor/build/distro/cmdline.erofs out/
+          (cd out && sha256sum cmdline.erofs > cmdline.erofs.sha256)
+          ls apks | sort > out/packages.txt
+          cat out/cmdline.erofs.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cmdline-image
+          path: out/
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="image-$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
+          gh release create "$tag" out/cmdline.erofs out/cmdline.erofs.sha256 out/packages.txt \
+            --title "Linux image $tag" \
+            --notes "cmdline.erofs for unkernel $UNKERNEL_VERSION (Alpine base plus image/packages.txt). Packages are listed in packages.txt."
