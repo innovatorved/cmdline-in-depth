@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Builtins, Programs, Aliases &amp; Functions — Command Line In Depth</title>
-  <meta name="description" content="Builtins, Programs, Aliases &amp; Functions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="When you type a word at the prompt, bash has to decide what it means, and there are several candidates: a keyword, an alias, a function, a builtin, or a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Builtins, Programs, Aliases &amp; Functions — Command Line In Depth">
-  <meta property="og:description" content="Builtins, Programs, Aliases &amp; Functions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="When you type a word at the prompt, bash has to decide what it means, and there are several candidates: a keyword, an alias, a function, a builtin, or a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/builtins-programs-aliases-functions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/builtins-programs-aliases-functions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Builtins, Programs, Aliases &amp; Functions — Command Line In Depth">
-  <meta name="twitter:description" content="Builtins, Programs, Aliases &amp; Functions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="When you type a word at the prompt, bash has to decide what it means, and there are several candidates: a keyword, an alias, a function, a builtin, or a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/builtins-programs-aliases-functions.png">
   
   <!-- Canonical -->
@@ -30,27 +30,26 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Builtins, Programs, Aliases & Functions",
-  "description": "Builtins, Programs, Aliases & Functions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "When you type a word at the prompt, bash has to decide what it means, and there are several candidates: a keyword, an alias, a function, a builtin, or a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/builtins-programs-aliases-functions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/builtins-programs-aliases-functions/",
   "author": {
@@ -802,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="builtins-programs-aliases-functions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="builtins-programs-aliases-functions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -822,7 +821,7 @@
         <h1 class="lesson-header__title">Builtins, Programs, Aliases & Functions</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 1: Terminal, Shell & Kernel</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -842,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When you type a word at the prompt, bash has to decide what it means, and there are several candidates: a keyword, an alias, a function, a builtin, or a program file on disk. The answer depends on a fixed lookup order. Knowing that order lets you predict which <code>cd</code> or <code>echo</code> actually runs, and it explains why some commands must live inside the shell itself.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,21 +854,372 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-builtins-programs-aliases-functions" data-action="quick-jump" data-target="check-slider-builtins-programs-aliases-functions">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-builtins-programs-aliases-functions" data-action="quick-jump" data-target="topic-takeaways-builtins-programs-aliases-functions">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Five kinds of name</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Why cd, export, and read are builtins</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Asking bash what a name is</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Bypassing functions and aliases</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Aliases and functions with the same name</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: check the lookup order</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 1: Terminal, Shell & Kernel.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Five kinds of name</h2><p>A command name can refer to one of five things. A <em>reserved word</em> is a keyword such as <code>if</code>, <code>for</code>, or <code>{</code>, and it is recognized only in command position. An <em>alias</em> is a short name for a piece of text that the shell substitutes before parsing, in interactive shells. A <em>shell function</em> is a named group of commands defined inside the shell. A <em>builtin</em> is a command that is implemented inside the shell itself, such as <code>cd</code>, <code>export</code>, or <code>printf</code>. A <em>program</em> is an executable file found through <code>$PATH</code>, such as <code>/bin/ls</code>.</p><p>When a plain word is not a keyword, bash checks these in order. First it checks for an alias, which is expanded when the line is read in an interactive shell. Next it checks for a function with that name. Then it checks for a builtin. If none of those match, it searches the directories listed in <code>$PATH</code> from left to right and runs the first executable file it finds. Bash remembers those lookups in a hash table, so repeated runs do not search the path again. The <code>hash</code> builtin shows the table, and <code>hash -r</code> clears it.</p><h2 id="topic-sec-2">Why cd, export, and read are builtins</h2><p>A program started by bash runs in a child process. A child receives a copy of the parent environment, but it cannot change the parent state. The working directory, the shell variables, and the exported environment all belong to the shell process. If <code>cd</code> were an external program, it would change the directory of a child and then exit, and your prompt would not move. The same is true of <code>export</code> and <code>read</code>. They must act on the shell that runs them, so bash implements them as builtins.</p><p>You can see the child-process rule with a short experiment. The first command runs a new bash that changes its own directory. The second command runs in your shell and prints the directory that your shell still has.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;cd /tmp&#039;</span>
+pwd</code></pre></div><p>The <code>pwd</code> output is still <code>/workspace</code>, the directory you were in before. The child shell moved to <code>/tmp</code> and then exited, taking its change with it. A builtin avoids this, because it runs inside your shell and changes the state directly.</p><h2 id="topic-sec-3">Asking bash what a name is</h2><p>The <code>type</code> builtin tells you what bash will run for a name. It prints the kind of name and, for a program, its path. The <code>-a</code> option lists every match in lookup order, and <code>-t</code> prints a single word that is easy to test in a script. The output for <code>type</code> is the most reliable answer to the question "what runs when I type this", so prefer it over <code>which</code>, which is an external program that only searches <code>$PATH</code> and cannot see aliases, functions, or builtins.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">type printf
+type time
+type [
+type <span class="tok-op">-</span>a <span class="tok-kw">echo</span></code></pre></div><p>The first command reports that <code>printf</code> is a shell builtin, and <code>time</code> is a shell keyword. The bracket <code>[</code> is a builtin, while <code>[[</code> is a keyword with its own grammar. The last command prints two lines: <code>echo is a shell builtin</code>, followed by <code>echo is /bin/echo</code>. Bash prefers the builtin, and the program is still available if you call its full path.</p><p>The lab does not have man pages installed. For a builtin, use <code>help name</code>, for example <code>help cd</code>. For a program, use <code>--help</code>, and for system calls and the rest of the reference, use the online man pages at man7.org. This is a common situation on minimal containers, so it is worth getting used to.</p><div class="callout callout--note"><div class="callout__title">Note</div><p><code>type -t</code> prints one of <code>alias</code>, <code>keyword</code>, <code>function</code>, <code>builtin</code>, or <code>file</code>. The <code>command -v</code> form prints the path for a program, or the bare name for a builtin, keyword, alias, or function, and it is meant for use in <code>if</code> tests.</p></div><h2 id="topic-sec-4">Bypassing functions and aliases</h2><p>Sometimes you need the original command even though a function or alias has taken its name. The <code>command</code> builtin runs a name while skipping aliases and functions, and it finds builtins and programs. The <code>builtin</code> builtin runs only a shell builtin, and fails if there is none with that name. Putting a backslash in front of a word stops alias expansion for that word. Quoting is the simplest way to say "not the alias".</p><p>The next block defines a function named <code>echo</code>. After that, an ordinary <code>echo</code> runs the function, but <code>command echo</code> skips it and runs the builtin. The final <code>unset</code> removes the function again.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span>() { printf <span class="tok-str">&#039;function: %s\n&#039;</span> <span class="tok-str">&quot;$*&quot;</span><span class="tok-op">;</span> }
+<span class="tok-kw">echo</span> hi
+command <span class="tok-kw">echo</span> hi
+unset <span class="tok-op">-</span>f <span class="tok-kw">echo</span></code></pre></div><p>The first call prints <code>function: hi</code>, and the second prints <code>hi</code>. Bash does not check functions when you use <code>command</code>, so the builtin runs. This is the normal way to call a wrapper from inside the wrapper itself without recursing forever.</p><h2 id="topic-sec-5">Aliases and functions with the same name</h2><p>Because aliases are checked before functions, an alias wins when both exist with the same name. The example defines a function first and then an alias with the same name. Typing the name runs the alias, and the backslash form runs the function. Aliases are expanded only in interactive shells, so this behavior is most visible at the prompt, and scripts do not normally see your aliases.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">greet</span>() { <span class="tok-kw">echo</span> <span class="tok-kw">function</span><span class="tok-op">;</span> }
+<span class="tok-kw">alias</span> greet<span class="tok-op">=</span><span class="tok-str">&#039;echo alias&#039;</span>
+greet
+\greet
+unalias greet
+unset <span class="tok-op">-</span>f greet</code></pre></div><p>The first <code>greet</code> prints <code>alias</code>, because the alias text <code>echo alias</code> replaces the word before lookup. The backslash version prints <code>function</code>, because quoting prevented alias expansion and the function was found next. Removing both definitions returns the names to normal.</p><h2 id="topic-sec-6">Hands-on: check the lookup order</h2><p>Run the commands below, in order. Each one answers a question about the names you use, and together they show the lookup order from the first section of this unit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">type <span class="tok-op">-</span>a <span class="tok-kw">echo</span>
+type <span class="tok-op">-</span>t cd
+command <span class="tok-op">-</span>v printf
+command <span class="tok-op">-</span>v ls</code></pre></div><p>The <code>type -a echo</code> output lists the builtin before the program, which is the order bash uses. <code>type -t cd</code> prints <code>builtin</code>. The <code>command -v printf</code> line prints the bare name, because <code>printf</code> is a builtin, while <code>command -v ls</code> prints the path of the <code>ls</code> file found through <code>$PATH</code>.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-builtins-programs-aliases-functions" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Ask the shell what a name means</h2>
+            <p class="build-lab-card__desc">Classify names with type, find both versions of echo, and write a function of your own.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="builtins-programs-aliases-functions" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Two echos</div>
+                <div class="build-lab-step-card__concept"><code>echo</code> exists both inside bash and as a program on disk. List every match: ``<code>bash
+type -a echo &gt; echo.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>`type -a` reports every alias, function, builtin and file for a name, in lookup order.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="builtins-programs-aliases-functions" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">One word per kind</div>
+                <div class="build-lab-step-card__concept">Classify four names at once and save the result: ``<code>bash
+type -t cd ls [[ printf &gt; kinds.txt
+</code>`` Predict the four words before you look.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>`type -t` prints one of: alias, keyword, function, builtin, file.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="builtins-programs-aliases-functions" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a function</div>
+                <div class="build-lab-step-card__concept">Create <code>funcs.sh</code> that defines a function <code>greet</code> so that <code>greet world</code> prints exactly <code>hello, world</code>. Load it into your shell with <code>source funcs.sh</code>, then run <code>type greet</code>.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>`greet() { echo &quot;hello, $1&quot;; }` inside funcs.sh. `$1` is the first argument.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="builtins-programs-aliases-functions" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-builtins-programs-aliases-functions">
+      <section class="check-slider" data-slug="builtins-programs-aliases-functions" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: First check for a plain name" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Bypassing an alias with a backslash" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Printing only the kind" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: command skips functions" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-builtins-programs-aliases-functions-q1" data-type="mcq" data-slug="builtins-programs-aliases-functions" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">First check for a plain name</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In an interactive bash, which lookup is checked first for a plain word that is not a keyword?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-builtins-programs-aliases-functions-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q1" value="0" />
+            <span>Directories in PATH</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q1" value="1" />
+            <span>Builtins</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q1" value="2" />
+            <span>Shell functions</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q1" value="3" />
+            <span>Aliases</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="builtins-programs-aliases-functions-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-builtins-programs-aliases-functions-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Aliases are expanded when the line is read in an interactive shell, before function or builtin lookup. PATH search is the last step, after functions and builtins have been checked.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-builtins-programs-aliases-functions-q2" data-type="mcq" data-slug="builtins-programs-aliases-functions" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Bypassing an alias with a backslash</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run greet() { echo function; } and then alias greet=&#039;echo alias&#039;. What does \greet print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-builtins-programs-aliases-functions-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q2" value="0" />
+            <span>alias</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q2" value="1" />
+            <span>function</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q2" value="2" />
+            <span>An error, because the function was defined first</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q2" value="3" />
+            <span>greet</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="builtins-programs-aliases-functions-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-builtins-programs-aliases-functions-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A backslash prevents alias expansion for that word, so bash moves on to the function named greet. The plain greet would print alias, because the alias wins over the function.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-builtins-programs-aliases-functions-q3" data-type="mcq" data-slug="builtins-programs-aliases-functions" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Printing only the kind</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints exactly the single word builtin for echo, so that a script can test it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-builtins-programs-aliases-functions-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q3" value="0" />
+            <span>which echo</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q3" value="1" />
+            <span>type -a echo</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q3" value="2" />
+            <span>command -v echo</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q3" value="3" />
+            <span>type -t echo</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="builtins-programs-aliases-functions-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-builtins-programs-aliases-functions-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">type -t prints one word describing the kind of name, which is builtin for echo. type -a prints two lines, which are not suitable for a single test, and command -v prints the name echo rather than the word builtin.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-builtins-programs-aliases-functions-q4" data-type="mcq" data-slug="builtins-programs-aliases-functions" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">command skips functions</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You define echo() { printf &#039;function: %s\n&#039; &quot;$*&quot;; } and then run command echo hi. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-builtins-programs-aliases-functions-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q4" value="0" />
+            <span>hi</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q4" value="1" />
+            <span>function: hi</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q4" value="2" />
+            <span>An error, because command cannot run a function name</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-builtins-programs-aliases-functions-q4" value="3" />
+            <span>/bin/echo hi</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="builtins-programs-aliases-functions-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-builtins-programs-aliases-functions-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The command builtin skips aliases and functions and finds the echo builtin, which prints hi. The tempting answer function: hi would be right for a plain echo hi, and /bin/echo hi is not printed because the builtin is found first.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-builtins-programs-aliases-functions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Bash resolves a plain name by checking aliases, then functions, then builtins, then executable files found through PATH, with the hash table caching the path lookups.</div><div class="takeaways__item">cd, export, and read must be builtins because a child process cannot change the working directory or variables of its parent shell.</div><div class="takeaways__item">Use type, type -a, type -t, and command -v to learn what runs, prefer type over which, and use command, builtin, or a backslash to bypass functions and aliases.</div><div class="takeaways__item">In the lab there are no man pages, so use help for builtins, --help for programs, and man7.org for the full reference.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Command Search and Execution</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/man-pages.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> man-pages(7) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-builtins-programs-aliases-functions">
@@ -897,6 +1251,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Five kinds of name</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Why cd, export, and read are builtins</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Asking bash what a name is</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Bypassing functions and aliases</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Aliases and functions with the same name</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: check the lookup order</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-builtins-programs-aliases-functions">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-builtins-programs-aliases-functions">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-builtins-programs-aliases-functions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -999,9 +1393,9 @@
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -1010,9 +1404,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -1022,9 +1414,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

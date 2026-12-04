@@ -163,7 +163,10 @@ window.LinuxLab = (() => {
     return Object.prototype.hasOwnProperty.call(labs, slug) ? labs[slug] : null;
   }
 
-  function openTopic(slug, stepIndex) {
+  async function openTopic(slug, stepIndex) {
+    if (!window.GUIDED_LABS && window.loadScript) {
+      await window.loadScript('data/guided_labs.js').catch(() => {});
+    }
     const lab = topicLab(slug);
     const title = lab?.title || document.querySelector('.lesson-header__title, h1')?.textContent?.trim() || 'Linux Terminal';
     window.Analytics?.trackCodeLabOpen?.('topic-' + slug, lab ? 'guided' : 'sandbox', 'sh');

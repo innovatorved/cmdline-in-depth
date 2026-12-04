@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>What Happens When You Type a Command — Command Line In Depth</title>
-  <meta name="description" content="What Happens When You Type a Command: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="Typing ls and pressing Enter feels like one action, but it crosses several layers: the terminal emulator, a pseudo-terminal, the kernel, the shell, and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="What Happens When You Type a Command — Command Line In Depth">
-  <meta property="og:description" content="What Happens When You Type a Command: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="Typing ls and pressing Enter feels like one action, but it crosses several layers: the terminal emulator, a pseudo-terminal, the kernel, the shell, and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/what-happens-when-you-type-a-command/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/what-happens-when-you-type-a-command.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What Happens When You Type a Command — Command Line In Depth">
-  <meta name="twitter:description" content="What Happens When You Type a Command: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="Typing ls and pressing Enter feels like one action, but it crosses several layers: the terminal emulator, a pseudo-terminal, the kernel, the shell, and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/what-happens-when-you-type-a-command.png">
   
   <!-- Canonical -->
@@ -30,27 +30,26 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "What Happens When You Type a Command",
-  "description": "What Happens When You Type a Command: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "Typing ls and pressing Enter feels like one action, but it crosses several layers: the terminal emulator, a pseudo-terminal, the kernel, the shell, and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/what-happens-when-you-type-a-command.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/what-happens-when-you-type-a-command/",
   "author": {
@@ -802,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="what-happens-when-you-type-a-command" data-draft>
+    <div class="main__content" id="reader" data-prerendered="what-happens-when-you-type-a-command">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -822,7 +821,7 @@
         <h1 class="lesson-header__title">What Happens When You Type a Command</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 1: Terminal, Shell & Kernel</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -842,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Typing <code>ls</code> and pressing Enter feels like one action, but it crosses several layers: the terminal emulator, a pseudo-terminal, the kernel, the shell, and finally the program itself. Think of it as a relay. Each layer receives bytes, does one small job, and passes the bytes on. Once you know the relay, a hung program, a missing prompt, or a stray Ctrl-C becomes much easier to explain.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,21 +854,372 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-what-happens-when-you-type-a-command" data-action="quick-jump" data-target="check-slider-what-happens-when-you-type-a-command">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-what-happens-when-you-type-a-command" data-action="quick-jump" data-target="topic-takeaways-what-happens-when-you-type-a-command">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The trip in one picture</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>From keypress to the pty</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Bash reads and runs the line</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>The program makes system calls</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Output travels back</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Exit status and the next prompt</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: follow the stages</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 1: Terminal, Shell & Kernel.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The trip in one picture</h2><p>The diagram below follows one command from the moment a key goes down to the moment the next prompt appears. The arrows at the top are input; the arrows near the bottom are the output path back to your screen. Each box is a stage that the next lesson sections describe in more detail.</p><div class="mermaid">flowchart TB
+  key["Keypress in the window"] --&gt; emu["Terminal emulator"]
+  emu --&gt; master["pty master, held by the emulator"]
+  master --&gt; ldisc["Line discipline in the kernel"]
+  ldisc --&gt; slave["pty slave, fds 0 1 2 of bash"]
+  slave --&gt; bash["bash reads the line"]
+  bash --&gt; parse["Parse and expand the words"]
+  parse --&gt; fork["fork, then execve in the child"]
+  fork --&gt; prog["Program runs and makes system calls"]
+  prog --&gt; out["Output written to the slave"]
+  out --&gt; render["Emulator draws the text"]
+  bash --&gt; wait["bash waits and reads the exit status"]
+  wait --&gt; prompt["bash prints the next prompt"]</div><h2 id="topic-sec-2">From keypress to the pty</h2><p>When you press a key, the operating system delivers the keystroke to the window that has focus. The terminal emulator is an ordinary graphical program. It does not run your command. It holds the master end of a pseudo-terminal pair, and it writes the bytes that represent your keys into that master. Those bytes are not yet visible to bash.</p><p>Between the master and the slave sits the <em>line discipline</em>, a piece of kernel code that processes the byte stream. It can echo the characters back so you see them, let you edit the line with Backspace, and hold the input back until you press Enter. Only then does the kernel make the completed line readable on the slave end, which is the terminal device that the shell and its children use as their standard input.</p><h2 id="topic-sec-3">Bash reads and runs the line</h2><p>Bash has been sitting in a <code>read()</code> call on file descriptor 0, which is the slave end. When the line arrives, bash does not simply hand it to a program. It performs the shell operation described in the next unit: it breaks the text into words and operators, parses the structure, expands variables and globs, removes quotes, and sets up redirections. Only after that does it decide what to run.</p><p>For an external program such as <code>ls</code>, bash searches <code>$PATH</code> for a matching executable file. Then it calls <code>fork()</code>, which creates a child process that is a copy of bash. In the child, bash applies the redirections and calls <code>execve()</code> with the program path and its arguments. The <code>execve()</code> call replaces the child memory image with the new program. The process ID stays the same, which is why the program that runs is still "the child" of bash.</p><p>Bash does not exit or run the program itself. It is the parent, so it calls a wait function such as <code>waitpid()</code> and blocks until the child finishes. The reason for forking first is that the shell must survive. If bash called <code>execve()</code> directly, the shell would be replaced and the command would be the last thing that happened in that terminal.</p><h2 id="topic-sec-4">The program makes system calls</h2><p><code>ls</code> is a compiled C program. It cannot open a directory, read its entries, or write text to a terminal by itself. Each of those actions is a <em>system call</em>: a request from user code to the kernel, made through a controlled entry point. The kernel checks the request, performs the work, and returns a result or an error number. A single <code>ls</code> run makes a few dozen of these calls, including opening shared libraries, opening the directory, reading entries, and writing to file descriptor 1.</p><p>You can watch the boundary with <code>strace</code>, which records system calls made by a process. The filter below shows only the <code>execve</code> call, so the first line is the moment the child becomes <code>ls</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>execve ls <span class="tok-op">/</span>workspace</code></pre></div><p>The first line of output looks like <code>execve("/bin/ls", ["ls", "/workspace"], ...) = 0</code>. The exact path depends on where <code>ls</code> is installed, and <code>strace</code> writes its report to standard error, so it appears on the same terminal as the listing. The final line, <code>+++ exited with 0 +++</code>, tells you the program ended normally.</p><h2 id="topic-sec-5">Output travels back</h2><p>When <code>ls</code> writes a line to file descriptor 1, the bytes go into the slave. The line discipline applies output processing first. By default it converts each newline into a carriage return followed by a newline, which is why the cursor returns to the left margin. The bytes then appear on the master side, where the emulator reads them.</p><p>The emulator does not treat the bytes as a simple string. It interprets control sequences: colors, cursor moves, and line clears. It then draws the result in its window. This is also why a program that prints escape sequences to a file looks like noise when you <code>cat</code> that file in a plain terminal.</p><h2 id="topic-sec-6">Exit status and the next prompt</h2><p>When the child exits, the kernel records its exit status and wakes up bash. Bash stores the status in the special parameter <code>$?</code>, and the next prompt is simply more bytes that bash writes to the slave. The status uses a simple convention: 0 means success, 1 to 125 mean the program reported a failure, 126 means the file was found but not executable, 127 means the command was not found, and 128 plus N means the program was killed by signal N.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>nope<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>This prints an error from <code>ls</code> and then <code>status=2</code>, because <code>ls</code> reports an inaccessible path with exit status 2. The same pattern explains the exit status 130 you get after pressing Ctrl-C at a running command: 130 is 128 plus 2, and signal 2 is SIGINT.</p><h2 id="topic-sec-7">Hands-on: follow the stages</h2><p>Start by confirming where your shell lives. The first command prints the terminal device. The second prints the process ID of the shell. The third lists processes with their parent IDs, so you can see that <code>ps</code> is a child of bash.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tty
+<span class="tok-kw">echo</span> $$
+ps <span class="tok-op">-</span>o pid<span class="tok-op">,</span>ppid<span class="tok-op">,</span>tty<span class="tok-op">,</span>comm</code></pre></div><p>In the lab, <code>tty</code> prints <code>/dev/pts/0</code>. The PIDs you see will differ from run to run. In the <code>ps</code> output, the <code>PPID</code> column of the <code>ps</code> line matches the PID that <code>echo $$</code> printed, and the <code>TT</code> column shows <code>pts/0</code> for both processes.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>The lab has no man pages installed. Use <code>--help</code> for programs, <code>help</code> for shell builtins, and the online pages at man7.org for system calls and the rest of the reference material.</p></div><p>Finally, read the lines of a single command in order. Keypress, emulator, master, line discipline, slave, bash, fork, execve, system calls, output, exit status, prompt. Every later lesson in this module zooms into one of those boxes, and the rest of the course uses the same picture when something goes wrong.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-what-happens-when-you-type-a-command" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Trace one command from keypress to kernel</h2>
+            <p class="build-lab-card__desc">Find your terminal, your shell process, and the execve call that starts a program.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="what-happens-when-you-type-a-command" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Name your terminal</div>
+                <div class="build-lab-step-card__concept">Every interactive shell reads from a terminal device. Print yours and save it: ``<code>bash
+tty &gt; tty.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>`tty` prints the device connected to standard input, such as `/dev/pts/0`.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="what-happens-when-you-type-a-command" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the shell&#039;s process</div>
+                <div class="build-lab-step-card__concept"><code>$$</code> expands to the process ID of the shell itself. Save it: ``<code>bash
+echo $$ &gt; shell-pid.txt
+</code>`<code> Then run </code>ps -o pid,ppid,tty,comm<code> and notice that </code>ps` is a child of that PID.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Write only the number. `echo $$ &gt; shell-pid.txt` does exactly that.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="what-happens-when-you-type-a-command" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Catch the execve</div>
+                <div class="build-lab-step-card__concept">Running <code>ls</code> makes the kernel replace a process image with the <code>ls</code> program. Record the system call that does it: ``<code>bash
+strace -e trace=execve -o trace.txt ls
+</code>`<code> Open </code>trace.txt<code> and find the line that starts with </code>execve(`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>`-o trace.txt` sends strace&#039;s report to the file instead of the terminal.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="what-happens-when-you-type-a-command" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-what-happens-when-you-type-a-command">
+      <section class="check-slider" data-slug="what-happens-when-you-type-a-command" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Holder of the pty master" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Exit status after Ctrl-C" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: PPID of ps" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why bash forks before execve" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-what-happens-when-you-type-a-command-q1" data-type="mcq" data-slug="what-happens-when-you-type-a-command" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Holder of the pty master</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which component holds the master end of the pseudo-terminal while you type a command in a terminal window?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-happens-when-you-type-a-command-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q1" value="0" />
+            <span>bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q1" value="1" />
+            <span>The program being run, such as ls</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q1" value="2" />
+            <span>The terminal emulator</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q1" value="3" />
+            <span>The line discipline</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-happens-when-you-type-a-command-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-happens-when-you-type-a-command-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The terminal emulator opens /dev/ptmx and keeps the master side, while bash and its programs use the slave side. The line discipline is kernel code that sits between the two ends, not a process that holds either one.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-what-happens-when-you-type-a-command-q2" data-type="mcq" data-slug="what-happens-when-you-type-a-command" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Exit status after Ctrl-C</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run sleep 100 and press Ctrl-C. Then you run echo $?. What does it print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-happens-when-you-type-a-command-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q2" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q2" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q2" value="2" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q2" value="3" />
+            <span>130</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-happens-when-you-type-a-command-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-happens-when-you-type-a-command-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">SIGINT is signal 2, and bash reports a process killed by signal N as 128 plus N, which is 130. The value 2 is the signal number itself, and the value 1 would mean an ordinary failure, so neither is the status bash stores.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-what-happens-when-you-type-a-command-q3" data-type="mcq" data-slug="what-happens-when-you-type-a-command" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">PPID of ps</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run echo $$ and then ps -o pid,ppid,tty,comm in the same shell. What is the PPID of the ps line?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-happens-when-you-type-a-command-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q3" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q3" value="1" />
+            <span>The PID of ls, if you ran it earlier</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q3" value="2" />
+            <span>The PID that echo $$ printed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q3" value="3" />
+            <span>0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-happens-when-you-type-a-command-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-happens-when-you-type-a-command-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The ps program is a child of the shell that started it, so its parent process ID equals the shell PID that echo $$ printed. PID 1 is the init process, not the shell that launched ps.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-what-happens-when-you-type-a-command-q4" data-type="mcq" data-slug="what-happens-when-you-type-a-command" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why bash forks before execve</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does bash call fork() before calling execve() when it runs an external program?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-happens-when-you-type-a-command-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q4" value="0" />
+            <span>execve() cannot be called by a process that has a terminal</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q4" value="1" />
+            <span>So the shell keeps running and can wait for the command, while the child is replaced by the program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q4" value="2" />
+            <span>So the program gets a new PID that is unrelated to bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-happens-when-you-type-a-command-q4" value="3" />
+            <span>So the kernel can check the program for syntax errors first</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-happens-when-you-type-a-command-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-happens-when-you-type-a-command-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">execve() replaces the memory image of the calling process, so calling it in bash would end the shell. Forking first gives bash a child to replace, and bash then waits for it and reads its exit status. The tempting answer about a new PID is wrong because execve() keeps the PID.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-what-happens-when-you-type-a-command">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A typed command passes through the emulator, the pty master, the line discipline, the pty slave, bash, the kernel, and the program, and the output travels back the same way.</div><div class="takeaways__item">Bash runs an external program by calling fork, then execve in the child, and waiting for the child to exit.</div><div class="takeaways__item">The exit status in $? reports success or failure, and a value of 128 plus N means the program was killed by signal N.</div><div class="takeaways__item">The commands tty, echo $$, ps -o pid,ppid,tty,comm, and strace -e trace=execve let you observe each stage directly.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Operation</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-what-happens-when-you-type-a-command">
@@ -894,6 +1248,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The trip in one picture</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">From keypress to the pty</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Bash reads and runs the line</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">The program makes system calls</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Output travels back</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Exit status and the next prompt</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: follow the stages</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-what-happens-when-you-type-a-command">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-what-happens-when-you-type-a-command">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-what-happens-when-you-type-a-command">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -996,9 +1394,9 @@
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -1007,9 +1405,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -1019,9 +1415,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

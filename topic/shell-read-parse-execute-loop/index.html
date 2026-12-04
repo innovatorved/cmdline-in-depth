@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>The Shell&#39;s Read, Parse &amp; Execute Loop — Command Line In Depth</title>
-  <meta name="description" content="The Shell&#39;s Read, Parse &amp; Execute Loop: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A shell is a loop: read a line, work out what it means, run it, wait, and repeat. Most of the surprises in shell scripting come from the middle step.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Shell&#39;s Read, Parse &amp; Execute Loop — Command Line In Depth">
-  <meta property="og:description" content="The Shell&#39;s Read, Parse &amp; Execute Loop: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A shell is a loop: read a line, work out what it means, run it, wait, and repeat. Most of the surprises in shell scripting come from the middle step.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/shell-read-parse-execute-loop/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/shell-read-parse-execute-loop.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Shell&#39;s Read, Parse &amp; Execute Loop — Command Line In Depth">
-  <meta name="twitter:description" content="The Shell&#39;s Read, Parse &amp; Execute Loop: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A shell is a loop: read a line, work out what it means, run it, wait, and repeat. Most of the surprises in shell scripting come from the middle step.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/shell-read-parse-execute-loop.png">
   
   <!-- Canonical -->
@@ -30,27 +30,26 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "The Shell's Read, Parse & Execute Loop",
-  "description": "The Shell's Read, Parse & Execute Loop: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A shell is a loop: read a line, work out what it means, run it, wait, and repeat. Most of the surprises in shell scripting come from the middle step.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/shell-read-parse-execute-loop.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/shell-read-parse-execute-loop/",
   "author": {
@@ -802,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="shell-read-parse-execute-loop" data-draft>
+    <div class="main__content" id="reader" data-prerendered="shell-read-parse-execute-loop">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -822,7 +821,7 @@
         <h1 class="lesson-header__title">The Shell's Read, Parse & Execute Loop</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 1: Terminal, Shell & Kernel</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -842,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A shell is a loop: read a line, work out what it means, run it, wait, and repeat. Most of the surprises in shell scripting come from the middle step. Bash does not see your command as one string. It splits the text into words, expands some of them, removes quotes, and only then calls a program with a list of arguments. Once you can predict that sequence, quoting bugs stop being mysterious.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,21 +854,366 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-shell-read-parse-execute-loop" data-action="quick-jump" data-target="check-slider-shell-read-parse-execute-loop">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-shell-read-parse-execute-loop" data-action="quick-jump" data-target="topic-takeaways-shell-read-parse-execute-loop">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The loop</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Tokenizing: words and operators</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Parsing: from words to commands</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Expansions, in the order bash performs them</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Quoting changes the words</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: watch the expansion with set -x</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Execute and wait</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 1: Terminal, Shell & Kernel.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The loop</h2><p>An interactive bash prints a prompt, reads a line, and performs the shell operation on it. The same steps happen to commands read from a script file and to commands passed with <code>bash -c</code>. The bash manual describes the operation in its Shell Operation section, and this unit follows that order: read the input, break it into words and operators, parse the words into commands, perform expansions, perform redirections, execute, and wait for the command to finish.</p><p>The steps are easier to follow when you keep one example in mind. Take the line <code>printf '[%s]\n' $x</code> with <code>x</code> set to two words. The rest of this unit explains why that line prints two lines and what the quotes change.</p><h2 id="topic-sec-2">Tokenizing: words and operators</h2><p>Bash breaks the line into <em>tokens</em>. Some tokens are <em>words</em>, and others are <em>operators</em>. The operators are the control operators <code>|</code>, <code>||</code>, <code>&amp;</code>, <code>&amp;&amp;</code>, <code>;</code>, <code>;;</code>, <code>(</code>, and <code>)</code>, plus the redirection operators such as <code>&lt;</code>, <code>&gt;</code>, and <code>&gt;&gt;</code>. Whitespace and the operator characters separate words, unless a character is quoted.</p><p>Quoting controls this step. A backslash makes the next character literal. Single quotes keep everything between them literal, so no expansion and no backslash escape happens inside them. Double quotes also keep the words together, but they still allow <code>$</code> expansion, command substitution, and backslash escapes for a few characters. The quote characters themselves are removed later, in the quote removal step.</p><p>The effect of quoting on file names is the easiest place to see the difference. The first command creates one file whose name contains a space. The second creates two files, one named <code>a</code> and one named <code>b</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">touch <span class="tok-str">&#039;a b&#039;</span>
+touch a b
+ls</code></pre></div><p>The first <code>touch</code> call receives one argument, <code>a b</code>, because the single quotes kept the space inside the word. The second receives two arguments, because the unquoted space ended the first word. Bash makes this decision in the tokenizing step, before any program sees the arguments.</p><h2 id="topic-sec-3">Parsing: from words to commands</h2><p>After tokenizing, bash parses the tokens into a structure. A <em>simple command</em> is an optional list of variable assignments, followed by words and redirections. The first word is the command name, and the rest are its arguments. A <em>pipeline</em> joins commands with <code>|</code>. A <em>list</em> joins pipelines with <code>;</code>, <code>&amp;</code>, <code>&amp;&amp;</code>, or <code>||</code>. A <em>compound command</em> is a construct such as <code>if</code>, <code>for</code>, <code>while</code>, <code>case</code>, a subshell in parentheses, or a group in braces.</p><p>Reserved words such as <code>if</code>, <code>then</code>, <code>do</code>, and <code>done</code> are recognized only where a command name could appear, and only when they are not quoted. So <code>echo if</code> prints the word <code>if</code>, because <code>if</code> is an argument there, not a keyword. This rule is why shell keywords do not interfere with ordinary words in most of your commands.</p><h2 id="topic-sec-4">Expansions, in the order bash performs them</h2><p>Expansion is the step that causes most surprises. Bash performs these expansions on each word, in the following order:</p><ol><li><strong>Brace expansion</strong> creates several words from a pattern such as <code>{a,b}</code> or <code>{1..3}</code>. It is purely textual and happens first.</li><li><strong>Tilde expansion</strong> replaces <code>~</code> with the home directory, and <code>~user</code> with that user home.</li><li><strong>Parameter and variable expansion</strong> replaces <code>$name</code> with its value.</li><li><strong>Arithmetic expansion</strong> replaces <code>$((...))</code> with a number.</li><li><strong>Command substitution</strong> replaces <code>$(...)</code> with the output of a command.</li><li><strong>Word splitting</strong> breaks the results of the unquoted expansions into separate words wherever characters in <code>IFS</code> appear, by default spaces, tabs, and newlines.</li><li><strong>Pathname expansion</strong> matches words that contain <code>*</code>, <code>?</code>, or <code>[</code> against existing file names.</li><li><strong>Quote removal</strong> deletes the remaining quote characters, so that the program receives the text without them.</li></ol><p>Redirections come after expansion. Bash opens the files named in <code>&gt;</code> and similar operators, and it does so before the command runs. Only then does the command execute.</p><h2 id="topic-sec-5">Quoting changes the words</h2><p>Word splitting and pathname expansion apply only to unquoted results of expansion. That is why the value of <code>x</code> in the next example behaves differently depending on the quotes around <code>$x</code>. The variable holds two words separated by two spaces.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span><span class="tok-str">&quot;a  b&quot;</span>
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> $x
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$x&quot;</span></code></pre></div><p>The unquoted <code>$x</code> is split at the spaces, so <code>printf</code> receives two arguments, <code>a</code> and <code>b</code>, and it prints each one on its own line inside brackets. The quoted <code>"$x"</code> is one word, so <code>printf</code> prints <code>[a  b]</code> once. The format string is quoted with single quotes, so the <code>\n</code> is passed to <code>printf</code>, which interprets it as a newline.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>An unquoted variable is also subject to pathname expansion. If <code>x</code> is <code>*</code>, then <code>echo $x</code> lists the files in the current directory. Quote variables unless you want that behavior.</p></div><h2 id="topic-sec-6">Hands-on: watch the expansion with set -x</h2><p>The <code>set -x</code> option makes bash print each command after expansion, with a plus sign in front. This is the most direct way to see the words that a program actually receives. Run the block below and compare the trace with the output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span><span class="tok-str">&quot;a  b&quot;</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>x
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> $x
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$x&quot;</span>
+<span class="tok-kw">set</span> <span class="tok-op">+</span>x</code></pre></div><p>The trace for the unquoted call shows <code>+ printf '[%s]\n' a b</code>, which is the two-word list that <code>printf</code> received. The trace for the quoted call shows <code>+ printf '[%s]\n' 'a  b'</code>, with the value kept as one word. Bash adds the single quotes in the trace only to show you where word boundaries are. The program itself never sees them. The final <code>set +x</code> turns tracing off again.</p><h2 id="topic-sec-7">Execute and wait</h2><p>After the words and redirections are ready, bash executes the command. A builtin runs inside the shell process. An external program runs in a child process, as described in the first unit of this module. Bash then waits for the command to finish and stores its exit status in <code>$?</code>. The status is what makes <code>&amp;&amp;</code> and <code>||</code> work. In <code>false &amp;&amp; echo yes</code>, the <code>echo</code> never runs, because <code>false</code> reports 1.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">false<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span>
+true<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span></code></pre></div><p>The first line prints 1 and the second prints 0. Most programs use more than these two values, and a later lesson in this module covers the full range. Pipelines report the status of their last command in <code>$?</code>, and the array <code>PIPESTATUS</code> keeps the status of each stage.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-shell-read-parse-execute-loop" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Watch the shell split and expand</h2>
+            <p class="build-lab-card__desc">Use quoting, brace expansion and tilde expansion, and check exactly which words reach the program.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="shell-read-parse-execute-loop" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">One word with a space</div>
+                <div class="build-lab-step-card__concept">Create a single file whose name is <code>my notes.txt</code>, space included. Without quotes, the shell splits that into two words and creates two files.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>`touch &#039;my notes.txt&#039;` keeps the space inside one word.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shell-read-parse-execute-loop" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Brace expansion</div>
+                <div class="build-lab-step-card__concept">Create <code>day1.log</code> through <code>day5.log</code> with a single short command, letting the shell generate the names.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>`touch day{1..5}.log` expands to five words before `touch` runs.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shell-read-parse-execute-loop" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Expansion order</div>
+                <div class="build-lab-step-card__concept">Brace expansion happens before tilde expansion. Save what the shell turns <code>~/{a,b}</code> into: ``<code>bash
+echo ~/{a,b} &gt; expanded.txt
+</code>`<code> Run it again with </code>set -x<code> first to watch the expanded command, and </code>set +x` to stop.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Your home directory in the lab is `/workspace`.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shell-read-parse-execute-loop" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-shell-read-parse-execute-loop">
+      <section class="check-slider" data-slug="shell-read-parse-execute-loop" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: First step of the shell operation" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Unquoted variable with two spaces" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Files created by touch" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Glob from a variable value" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-shell-read-parse-execute-loop-q1" data-type="mcq" data-slug="shell-read-parse-execute-loop" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">First step of the shell operation</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the bash Shell Operation sequence, which step comes first for a line you type?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-read-parse-execute-loop-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q1" value="0" />
+            <span>Perform parameter expansion</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q1" value="1" />
+            <span>Perform redirections</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q1" value="2" />
+            <span>Read the input</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q1" value="3" />
+            <span>Execute the command</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-read-parse-execute-loop-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-read-parse-execute-loop-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash first reads the input, then breaks it into words and operators, and only then parses and expands it. Expansion and redirection come after tokenizing, and execution comes last.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shell-read-parse-execute-loop-q2" data-type="mcq" data-slug="shell-read-parse-execute-loop" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unquoted variable with two spaces</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After x=&quot;a  b&quot; (two spaces), what does printf &#039;[%s]\n&#039; $x print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-read-parse-execute-loop-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q2" value="0" />
+            <span>[a  b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q2" value="1" />
+            <span>[a b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q2" value="2" />
+            <span>The literal text [a]\n[b] on one line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q2" value="3" />
+            <span>Two lines: [a] and then [b]</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-read-parse-execute-loop-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-read-parse-execute-loop-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The unquoted $x is split on the spaces into the two words a and b, and printf reuses its format for each one, so the output is two bracketed lines. The quoted form would print [a  b] once, and the literal text option is wrong because printf interprets the \n escape as a newline.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shell-read-parse-execute-loop-q3" data-type="mcq" data-slug="shell-read-parse-execute-loop" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Files created by touch</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In an empty directory you run touch &#039;a b&#039; c. How many files does the command create, and what are their names?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-read-parse-execute-loop-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q3" value="0" />
+            <span>One file named a b c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q3" value="1" />
+            <span>Three files named a, b, and c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q3" value="2" />
+            <span>Two files named a b and c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q3" value="3" />
+            <span>Two files named a and b</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-read-parse-execute-loop-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-read-parse-execute-loop-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quotes keep a b as one word, so touch receives two arguments, a b and c, and creates two files. The option with three files is tempting because it splits the quoted name, but quoting prevents that split.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shell-read-parse-execute-loop-q4" data-type="mcq" data-slug="shell-read-parse-execute-loop" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Glob from a variable value</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In a directory that contains exactly the files a.txt and b.txt, you run x=&#039;*.txt&#039; and then echo $x. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-read-parse-execute-loop-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q4" value="0" />
+            <span>*.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q4" value="1" />
+            <span>a.txt b.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q4" value="2" />
+            <span>a.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-read-parse-execute-loop-q4" value="3" />
+            <span>An error, because the pattern is inside a variable</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-read-parse-execute-loop-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-read-parse-execute-loop-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The unquoted expansion of $x is subject to pathname expansion after parameter expansion, so the pattern matches both files. Quoting, as in echo &quot;$x&quot;, would print *.txt literally, which is the tempting wrong answer.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-shell-read-parse-execute-loop">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Bash runs each line through tokenizing, parsing, expansion, quote removal, redirection, execution, and waiting, in that order.</div><div class="takeaways__item">Single quotes keep text literal, double quotes keep words together but allow $ expansion, and unquoted results are split on IFS and globbed.</div><div class="takeaways__item">Expansion order is brace, tilde, parameter, arithmetic, command substitution, word splitting, pathname expansion, and then quote removal.</div><div class="takeaways__item">The set -x option prints each command after expansion, which is the quickest way to confirm the words a program will receive.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Operation</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-shell-read-parse-execute-loop">
@@ -897,6 +1245,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The loop</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Tokenizing: words and operators</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Parsing: from words to commands</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Expansions, in the order bash performs them</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Quoting changes the words</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: watch the expansion with set -x</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Execute and wait</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-shell-read-parse-execute-loop">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-shell-read-parse-execute-loop">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-shell-read-parse-execute-loop">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -999,9 +1391,9 @@
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -1010,9 +1402,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -1022,9 +1412,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

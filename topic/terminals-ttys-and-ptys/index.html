@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Terminals, TTYs &amp; Pseudo-Terminals — Command Line In Depth</title>
-  <meta name="description" content="Terminals, TTYs &amp; Pseudo-Terminals: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A terminal is a device that turns keystrokes into bytes for a program and turns bytes from the program back into text on a screen.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Terminals, TTYs &amp; Pseudo-Terminals — Command Line In Depth">
-  <meta property="og:description" content="Terminals, TTYs &amp; Pseudo-Terminals: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A terminal is a device that turns keystrokes into bytes for a program and turns bytes from the program back into text on a screen.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/terminals-ttys-and-ptys/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/terminals-ttys-and-ptys.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terminals, TTYs &amp; Pseudo-Terminals — Command Line In Depth">
-  <meta name="twitter:description" content="Terminals, TTYs &amp; Pseudo-Terminals: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A terminal is a device that turns keystrokes into bytes for a program and turns bytes from the program back into text on a screen.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/terminals-ttys-and-ptys.png">
   
   <!-- Canonical -->
@@ -30,27 +30,26 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Terminals, TTYs & Pseudo-Terminals",
-  "description": "Terminals, TTYs & Pseudo-Terminals: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A terminal is a device that turns keystrokes into bytes for a program and turns bytes from the program back into text on a screen.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/terminals-ttys-and-ptys.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/terminals-ttys-and-ptys/",
   "author": {
@@ -802,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="terminals-ttys-and-ptys" data-draft>
+    <div class="main__content" id="reader" data-prerendered="terminals-ttys-and-ptys">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -822,7 +821,7 @@
         <h1 class="lesson-header__title">Terminals, TTYs & Pseudo-Terminals</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 1: Terminal, Shell & Kernel</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -842,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A terminal is a device that turns keystrokes into bytes for a program and turns bytes from the program back into text on a screen. Unix kept that model when the hardware changed from teletypes to windows, so a terminal window is really a pseudo-terminal: a pair of kernel devices that behave like a serial line. Knowing this explains why Ctrl-C works, why Backspace edits a line, and why some full-screen programs take over the keyboard.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,21 +854,357 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-terminals-ttys-and-ptys" data-action="quick-jump" data-target="check-slider-terminals-ttys-and-ptys">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-terminals-ttys-and-ptys" data-action="quick-jump" data-target="topic-takeaways-terminals-ttys-and-ptys">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>A short history of the terminal</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The pseudo-terminal pair</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The line discipline</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Control characters become signals</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Inspecting the settings with stty</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>TERM and terminfo</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: watch the cooked and raw modes</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 1: Terminal, Shell & Kernel.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A short history of the terminal</h2><p>The word <em>tty</em> is short for teletypewriter. Early Unix machines were reached through teletypes, which were keyboards and printers connected over serial lines. The terminal was a separate box at the end of a cable, and the computer only saw a stream of characters arriving on a device file. Hardware terminals such as the VT100 added escape sequences, special byte patterns that move the cursor or change colors, so a program could drive the screen.</p><p>Linux kept the same model in several forms. Serial lines appear as devices such as <code>/dev/ttyS0</code>. The virtual consoles that you reach with Ctrl-Alt-F1 through F6 are ttys implemented by the kernel. A terminal window on a desktop is one more variation, and it is the one most people use every day. The software layers are the same in all of them, which is why one set of rules explains them all.</p><h3>What a terminal emulator is</h3><p>A terminal emulator is a graphical program that imitates a hardware terminal. It draws a grid of characters, sends the bytes for your key presses to a device, and interprets the bytes it receives. When a program prints a color code or moves the cursor, the emulator changes its display model. The emulator is not the shell and it is not the kernel. It is the piece that stands in for the physical terminal.</p><p>Because the emulator is only a front end, you can swap one for another without changing the shell or your commands. tmux is a terminal emulator too, from the point of view of the programs inside it: it holds the master side of a pseudo-terminal for each pane and draws the panes itself.</p><h2 id="topic-sec-2">The pseudo-terminal pair</h2><p>A pseudo-terminal, or pty, is a pair of linked devices described in pty(7). The <em>master</em> side is held by the emulator, or by ssh or tmux. The <em>slave</em> side looks like a real terminal to any program that opens it. Whatever is written to the master comes out as input on the slave, and whatever a program writes to the slave comes out of the master. The emulator opens the master through <code>/dev/ptmx</code>, and the kernel creates a matching slave whose name appears under <code>/dev/pts/</code>.</p><p>Bash and the programs it starts use the slave for their standard input, output, and error. You can check this directly. The first command prints the terminal device of the current shell. The second lists the open file descriptors of the shell process.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tty
+ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>fd</code></pre></div><p>In the lab, <code>tty</code> prints <code>/dev/pts/0</code>, and the descriptor listing shows descriptors 0, 1, and 2 all pointing at that device. You will also see descriptor 255. Bash keeps a duplicate of the terminal there for its own use, so that it can still reach the terminal when it changes the standard descriptors for a command.</p><h2 id="topic-sec-3">The line discipline</h2><p>Between the master and the slave, the kernel runs a component called the line discipline. Every tty has one, and it is the reason terminals feel like they have built-in editing. A program chooses its mode with the <code>termios</code> interface, described in termios(3), and the most common mode is <em>canonical</em>, also called cooked mode.</p><p>In canonical mode, input is delivered one line at a time. Until you press Enter, the kernel keeps the characters in a buffer, lets you erase the last one with the erase character (usually Backspace, which is <code>^?</code>), and lets you discard the whole line with the kill character (<code>^U</code>). The echo flag copies each typed character back to the screen, so you can see what you type. This is why a program that reads one line gets the line already edited.</p><p>In <em>raw</em> mode, the line discipline delivers each byte as soon as it arrives. There is no editing and usually no echo. Full-screen programs such as vim and less switch to this kind of mode. They need to read single keys, such as the j key for moving down, and draw the screen themselves. When they exit, they restore the previous settings, which is why your shell prompt looks normal again afterward.</p><h2 id="topic-sec-4">Control characters become signals</h2><p>In canonical mode with signal generation turned on, three control characters are special. Ctrl-C sends SIGINT to the foreground process group, Ctrl-Z sends SIGTSTP, which usually suspends the job, and Ctrl-\ sends SIGQUIT. The kernel does this work, not the program, so it still works even if the program is busy and ignores its input.</p><p>Ctrl-D is different. It is not a signal at all. In canonical mode, the end-of-file character at the start of a line makes the next <code>read()</code> return zero bytes, and a read of zero bytes means end of file. That is why <code>cat</code> with no arguments exits when you press Ctrl-D on an empty line. If you type some text first and then press Ctrl-D, the kernel passes the partial line on without a newline, and you must press Ctrl-D again to reach end of file.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Raw mode turns off signal generation, so Ctrl-C arrives at the program as the byte 0x03. Vim receives it as an ordinary key press and decides for itself what to do, which is why Ctrl-C in vim cancels a pending command instead of killing the editor.</p></div><h2 id="topic-sec-5">Inspecting the settings with stty</h2><p>The <code>stty</code> utility reads and changes the settings of the terminal it runs on. With <code>-a</code> it prints all of them. The control characters appear as pairs such as <code>intr = ^C</code>, and flags appear by name, with a leading minus when they are off.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">stty <span class="tok-op">-</span>a</code></pre></div><p>In the lab, the output includes <code>intr = ^C</code>, <code>quit = ^\</code>, <code>erase = ^?</code>, <code>kill = ^U</code>, <code>eof = ^D</code>, and <code>susp = ^Z</code>. These are the same keys described above. The output is long, but the names are the ones to look for when you wonder what a key does.</p><h2 id="topic-sec-6">TERM and terminfo</h2><p>The emulator is one kind of terminal, and programs need to know which one. The <code>TERM</code> environment variable names the terminal type. In the lab it is <code>xterm-256color</code>. Programs look up that name in the terminfo database, which lists the escape sequences the terminal understands for clearing the screen, moving the cursor, and setting colors. If <code>TERM</code> names a terminal that the emulator does not match, full-screen programs draw garbage or refuse to start. You rarely need to change this, but it is the first thing to check when screen output looks wrong.</p><h2 id="topic-sec-7">Hands-on: watch the cooked and raw modes</h2><p>Run <code>cat</code> with no arguments. It reads from the terminal and copies each line to the output. Type a line and press Enter, then press Ctrl-D on an empty line. The program exits because the read returns zero bytes.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat</code></pre></div><p>Before you run it again, notice that you can edit the line with Backspace before you press Enter. That editing is done by the line discipline, not by <code>cat</code>. Then run <code>stty -a</code> again and find the <code>icanon</code> and <code>echo</code> flags. Both are on in the normal shell, which is why the editing and echo you just saw work.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-terminals-ttys-and-ptys" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Inspect your pseudo-terminal</h2>
+            <p class="build-lab-card__desc">Read the line discipline settings, see the file descriptors wired to the pty, and end input with Ctrl-D.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="terminals-ttys-and-ptys" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the line discipline settings</div>
+                <div class="build-lab-step-card__concept">The kernel&#039;s terminal line discipline decides which keys become signals. Save its settings: ``<code>bash
+stty -a &gt; stty.txt
+</code>`<code> Find the line that maps </code>intr<code> to </code>^C`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>`stty -a` prints every setting of the terminal on standard input.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="terminals-ttys-and-ptys" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">See the wiring</div>
+                <div class="build-lab-step-card__concept">Standard input, output and error of your shell all point at the pty. List them: ``<code>bash
+ls -l /proc/$$/fd &gt; fds.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>`/proc/$$/fd` holds one symlink per open file descriptor of the shell.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="terminals-ttys-and-ptys" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">End input with Ctrl-D</div>
+                <div class="build-lab-step-card__concept">Run <code>cat &gt; notes.txt</code>, type a line or two, then press **Ctrl-D** on an empty line. Ctrl-D is not a signal: the line discipline hands <code>cat</code> a zero-byte read, which <code>cat</code> treats as end of file.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>If the cursor sits after text, press Enter first, then Ctrl-D.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="terminals-ttys-and-ptys" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-terminals-ttys-and-ptys">
+      <section class="check-slider" data-slug="terminals-ttys-and-ptys" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Ctrl-D on an empty line" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Ctrl-C inside vim" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: What kill = ^U does" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the kernel holds the line" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-terminals-ttys-and-ptys-q1" data-type="mcq" data-slug="terminals-ttys-and-ptys" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ctrl-D on an empty line</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In canonical mode, what does Ctrl-D do when it is typed at the start of an empty line?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-terminals-ttys-and-ptys-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q1" value="0" />
+            <span>It sends SIGINT to the foreground process group</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q1" value="1" />
+            <span>It suspends the foreground job</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q1" value="2" />
+            <span>It makes the next read return zero bytes, which signals end of file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q1" value="3" />
+            <span>It sends SIGQUIT and writes a core file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="terminals-ttys-and-ptys-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-terminals-ttys-and-ptys-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Ctrl-D is the end-of-file character, and a read that gets zero bytes reports end of file, which is why cat exits. Ctrl-C is the one that sends SIGINT, so the first option describes the wrong key.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-terminals-ttys-and-ptys-q2" data-type="mcq" data-slug="terminals-ttys-and-ptys" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ctrl-C inside vim</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Pressing Ctrl-C does not exit vim, but it does exit a plain cat. What explains the difference?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-terminals-ttys-and-ptys-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q2" value="0" />
+            <span>vim runs in a separate kernel, so signals do not reach it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q2" value="1" />
+            <span>vim changes the terminal to raw mode, where ^C arrives as a byte instead of generating SIGINT</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q2" value="2" />
+            <span>cat ignores the terminal and vim does not</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q2" value="3" />
+            <span>vim has a built-in handler that writes the ^C to the screen only when the buffer is empty</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="terminals-ttys-and-ptys-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-terminals-ttys-and-ptys-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Full-screen programs such as vim switch the tty to raw mode, which turns off signal generation. The 0x03 byte then reaches vim as an ordinary key, and vim decides what it means. The tempting answer about a separate kernel is wrong, since vim runs under the same kernel as cat.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-terminals-ttys-and-ptys-q3" data-type="mcq" data-slug="terminals-ttys-and-ptys" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What kill = ^U does</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The output of stty -a includes kill = ^U. What does that character do when you type it at a shell prompt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-terminals-ttys-and-ptys-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q3" value="0" />
+            <span>It deletes one word to the left of the cursor</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q3" value="1" />
+            <span>It sends SIGKILL to the shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q3" value="2" />
+            <span>It sends the current line to the program and clears the screen</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q3" value="3" />
+            <span>It discards the whole line you are typing before Enter is pressed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="terminals-ttys-and-ptys-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-terminals-ttys-and-ptys-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kill character tells the line discipline to discard the entire pending line in canonical mode. It does not delete a word, and it does not send any signal, so SIGKILL is wrong as well.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-terminals-ttys-and-ptys-q4" data-type="mcq" data-slug="terminals-ttys-and-ptys" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the kernel holds the line</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the kernel provide a line discipline between the pty master and the slave, rather than leaving editing to each program?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-terminals-ttys-and-ptys-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q4" value="0" />
+            <span>So that every program can read its input faster</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q4" value="1" />
+            <span>So that the emulator does not need to be installed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q4" value="2" />
+            <span>So that one implementation of editing, echo, and signal keys works for every program on the tty, and programs can switch the behavior with termios</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-terminals-ttys-and-ptys-q4" value="3" />
+            <span>So that the slave device can be shared between two different shells at once</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="terminals-ttys-and-ptys-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-terminals-ttys-and-ptys-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The line discipline gives all programs the same editing, echo, and control-key behavior, and each program can change it through termios. Speed and installation are not the reason, and a single slave is not shared between shells.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-terminals-ttys-and-ptys">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A terminal window is a pseudo-terminal: the emulator holds the master side, and the shell and its programs use the slave side at /dev/pts/N.</div><div class="takeaways__item">The line discipline in the kernel provides canonical editing with Backspace and Ctrl-U, and echo, until a program switches the tty to raw mode.</div><div class="takeaways__item">Ctrl-C, Ctrl-Z, and Ctrl-\ become signals sent to the foreground process group, while Ctrl-D is the end-of-file character and is not a signal.</div><div class="takeaways__item">The stty -a command shows the active control characters and flags, and TERM with terminfo tells programs which escape sequences to use.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man4/tty.4.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> tty(4) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man3/termios.3.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> termios(3) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-terminals-ttys-and-ptys">
@@ -897,6 +1236,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">A short history of the terminal</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The pseudo-terminal pair</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The line discipline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Control characters become signals</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Inspecting the settings with stty</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">TERM and terminfo</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: watch the cooked and raw modes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-terminals-ttys-and-ptys">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-terminals-ttys-and-ptys">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-terminals-ttys-and-ptys">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -999,9 +1382,9 @@
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -1010,9 +1393,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -1022,9 +1403,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

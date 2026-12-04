@@ -682,7 +682,6 @@ window.App = (() => {
         }
         
         initMermaid();
-        renderMathOnPage(reader);
         setupLessonTocScrollSpy(reader);
         if (window.TopicCodeLab && typeof window.TopicCodeLab.init === 'function') {
           window.TopicCodeLab.init(reader);
@@ -745,7 +744,6 @@ window.App = (() => {
             reader.innerHTML = window.Renderer.renderBuild(currentSlug);
           }
           initMermaid();
-        renderMathOnPage(reader);
 
           const impls = window.IMPLEMENTATIONS_DATA;
           const build = impls?.[currentSlug];
@@ -1014,6 +1012,7 @@ window.App = (() => {
     if (window.loadScript) {
       if (!window.IMPLEMENTATIONS_DATA) tasks.push(window.loadScript('data/implementations_code.js').catch(() => {}));
       if (!window.CHALLENGES_DATA) tasks.push(window.loadScript('data/challenges.js').catch(() => {}));
+      if (!window.GUIDED_LABS) tasks.push(window.loadScript('data/guided_labs.js').catch(() => {}));
     }
     Promise.all(tasks).then(() => {
       // Re-render if the learner is still on a view that needs this module
@@ -1215,24 +1214,6 @@ window.App = (() => {
     try { localStorage.setItem('sd-theme', next); } catch {}
     if (window.Analytics?.trackThemeChange) {
       window.Analytics.trackThemeChange(next);
-    }
-  }
-
-  // ── KaTeX Math Formula Rendering ──────────────────────────
-  function renderMathOnPage(container = document.getElementById('reader')) {
-    if (!container) return;
-    if (typeof window.renderMathInElement === 'function') {
-      try {
-        window.renderMathInElement(container, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-      } catch (err) {
-        console.warn('[KaTeX client render error]:', err);
-      }
     }
   }
 

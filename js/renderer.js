@@ -455,42 +455,9 @@ window.Renderer = (() => {
     return result;
   }
 
+  // This course has no math, and `$` is everywhere in shell prose, so math typesetting is off.
   function renderMathInHtml(html) {
-    if (!html || typeof html !== 'string') return html;
-
-    const k = (typeof window !== 'undefined' && window.katex) || (typeof globalThis !== 'undefined' && globalThis.katex);
-
-    // Stash pre, code, svg, script, textarea blocks to protect them from math delimiters
-    const stash = [];
-    let safe = html.replace(/<(pre|code|svg|script|textarea)\b[\s\S]*?<\/\1>/gi, (m) => {
-      stash.push(m);
-      return '\x00PROTECTED_' + (stash.length - 1) + '\x00';
-    });
-
-    // 1. Block math $$...$$
-    safe = safe.replace(/\$\$([\s\S]+?)\$\$/g, (_, math) => {
-      const clean = math.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
-      if (k && typeof k.renderToString === 'function') {
-        try {
-          return k.renderToString(clean, { displayMode: true, throwOnError: false });
-        } catch (_) {}
-      }
-      return '<div class="katex-display-math" data-math="' + escapeHtml(clean) + '">$$' + escapeHtml(clean) + '$$</div>';
-    });
-
-    // 2. Inline math $...$
-    safe = safe.replace(/\$([^\$\n\r]+?)\$/g, (_, math) => {
-      const clean = math.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
-      if (k && typeof k.renderToString === 'function') {
-        try {
-          return k.renderToString(clean, { displayMode: false, throwOnError: false });
-        } catch (_) {}
-      }
-      return '<span class="katex-inline-math" data-math="' + escapeHtml(clean) + '">$' + escapeHtml(clean) + '$</span>';
-    });
-
-    // Restore protected blocks
-    return safe.replace(/\x00PROTECTED_(\d+)\x00/g, (_, i) => stash[Number(i)]);
+    return html;
   }
 
   function renderTopicCodeBlock(rawCode, lang) {

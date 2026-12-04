@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Arguments, Options &amp; Utility Conventions — Command Line In Depth</title>
-  <meta name="description" content="Arguments, Options &amp; Utility Conventions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A program receives its command line as a plain list of strings. The shell only splits your typed line into that list. Deciding what -l or --color=never means.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Arguments, Options &amp; Utility Conventions — Command Line In Depth">
-  <meta property="og:description" content="Arguments, Options &amp; Utility Conventions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A program receives its command line as a plain list of strings. The shell only splits your typed line into that list. Deciding what -l or --color=never means.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/arguments-options-and-conventions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/arguments-options-and-conventions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Arguments, Options &amp; Utility Conventions — Command Line In Depth">
-  <meta name="twitter:description" content="Arguments, Options &amp; Utility Conventions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A program receives its command line as a plain list of strings. The shell only splits your typed line into that list. Deciding what -l or --color=never means.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/arguments-options-and-conventions.png">
   
   <!-- Canonical -->
@@ -30,27 +30,26 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Arguments, Options & Utility Conventions",
-  "description": "Arguments, Options & Utility Conventions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A program receives its command line as a plain list of strings. The shell only splits your typed line into that list. Deciding what -l or --color=never means.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/arguments-options-and-conventions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/arguments-options-and-conventions/",
   "author": {
@@ -802,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="arguments-options-and-conventions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="arguments-options-and-conventions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -822,7 +821,7 @@
         <h1 class="lesson-header__title">Arguments, Options & Utility Conventions</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 1: Terminal, Shell & Kernel</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -842,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A program receives its command line as a plain list of strings. The shell only splits your typed line into that list. Deciding what <code>-l</code> or <code>--color=never</code> means is entirely the program's job, and most of the rules you know about flags are conventions that programs choose to follow.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,21 +854,375 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-arguments-options-and-conventions" data-action="quick-jump" data-target="check-slider-arguments-options-and-conventions">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-arguments-options-and-conventions" data-action="quick-jump" data-target="topic-takeaways-arguments-options-and-conventions">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What a program actually receives</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Who decides what an option means</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The POSIX conventions for short options</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Long options and the GNU style</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Ending option parsing with --</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Parsing options yourself: getopt and getopts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands on: see what a program receives</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 1: Terminal, Shell & Kernel.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What a program actually receives</h2><p>When you type <code>ls -la /workspace</code> and press Enter, the shell does not hand that line to <code>ls</code> as one string. It splits the line into words using whitespace and quoting rules, performs its expansions, and then asks the kernel to start the program with the <code>execve(2)</code> system call. That call takes the path of the program, an array of strings called the argument vector (<code>argv</code>), and an array of environment strings. The kernel copies these arrays into the new process unchanged. It never looks inside them.</p><p>For the command above, <code>argv</code> holds three entries: <code>ls</code>, <code>-la</code>, and <code>/workspace</code>. The option <code>-la</code> is one entry, not two. To the kernel it is just three characters, and only <code>ls</code> decides that they mean "long listing" and "show hidden files".</p><p>By convention, <code>argv[0]</code> is the name the program was started under, and the program may read it. The caller chooses that value, not the program. You can see this directly:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;argv[0] is $0&quot;&#039;</span> my<span class="tok-op">-</span>name</code></pre></div><p>The output is <code>argv[0] is my-name</code>. Nothing about <code>my-name</code> is a file or a command. It is simply the first element that bash placed in the argument vector for the script.</p><h2 id="topic-sec-2">Who decides what an option means</h2><p>Options are not a shell feature. Neither the shell nor the kernel knows that <code>-r</code> is special. The program parses <code>argv</code>, decides which entries are options, and reacts to them. This is why the same letter can mean different things in different tools: <code>-r</code> means recursive in <code>cp</code> and <code>grep</code>, but reverse order in <code>sort</code>. If you remember only one thing from this lesson, remember this. A flag is a request that a specific program understands, and you must read that program's documentation to know what it accepts.</p><p>The shell does affect what the program receives in one important way. Pathname expansion (globbing) happens before the program starts, so a pattern such as <code>*</code> is replaced by the matching file names. If a file in the directory happens to be named <code>-n</code>, the program gets <code>-n</code> as an ordinary argument and may treat it as an option. The section on ending option parsing with <code>--</code> shows how to handle that.</p><h2 id="topic-sec-3">The POSIX conventions for short options</h2><p>The POSIX standard describes how most command-line utilities should parse their arguments. The guidelines are in the Utility Conventions chapter, and they define the vocabulary you will see in every man page. The important rules are these:</p><ul><li>An <strong>option</strong> is a hyphen followed by a single letter or digit, such as <code>-a</code>.</li><li>Options that take no argument can be grouped after one hyphen. <code>-la</code> means the same as <code>-l -a</code>.</li><li>An option that takes an <strong>option-argument</strong> reads its value from the next word, or from the rest of the same word. Both <code>-n 2</code> and <code>-n2</code> are valid for <code>head</code>.</li><li>The <strong>operands</strong> are the remaining non-option arguments, usually file names or values.</li><li>The word <code>--</code> ends option processing. Everything after it is an operand, even if it starts with a hyphen.</li></ul><p>Try the option-argument forms:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">seq <span class="tok-num">5</span> <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">2</span>
+seq <span class="tok-num">5</span> <span class="tok-op">|</span> head <span class="tok-op">-</span>n2</code></pre></div><p>Both commands print <code>1</code> and <code>2</code>. The POSIX guidelines also say options should come before operands. GNU tools, which Linux systems use, relax that rule by default. They scan the whole argument list, so <code>ls /workspace -l</code> works. Scripts that must be portable should still put options first.</p><h2 id="topic-sec-4">Long options and the GNU style</h2><p>POSIX has only short options. GNU programs also accept <strong>long options</strong> with two hyphens and a word, such as <code>--all</code> or <code>--color=never</code>. Long options are much easier to read in scripts. The rules for arguments are:</p><ul><li>For a long option with a required argument, you can write the value after an equals sign (<code>--color=never</code>) or as the next word (<code>--color never</code>). The equals form is the one to use in scripts.</li><li>Some long options take an optional argument. For those, only the equals form works, because a following word could be a file name.</li><li>GNU <code>getopt_long</code> also accepts any unambiguous prefix of a long option name. <code>ls --almost</code> means <code>--almost-all</code>. Abbreviations are convenient at a prompt, but write the full name in scripts because a later release may add a longer option with the same prefix.</li></ul><h2 id="topic-sec-5">Ending option parsing with --</h2><p>Suppose a directory contains a file whose name starts with a hyphen. A name like <code>-weird</code> looks like a bundle of short options to any tool that scans <code>argv</code>. The <code>--</code> marker tells the program that no more options follow. Two common forms work the same way:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">touch <span class="tok-op">--</span> <span class="tok-op">-</span>weird
+ls <span class="tok-op">-</span>l <span class="tok-op">--</span> <span class="tok-op">-</span>weird
+rm <span class="tok-op">--</span> <span class="tok-op">-</span>weird</code></pre></div><p>Without the marker, <code>touch -weird</code> is parsed as the options <code>-w</code>, <code>-e</code>, and so on. GNU <code>touch</code> rejects the first letter it does not know, and you see an error similar to <code>touch: invalid option -- 'w'</code> followed by a hint to run <code>touch --help</code>. An alternative to <code>--</code> is to name the file with a path prefix, such as <code>./-weird</code>. The name no longer starts with a hyphen, so no tool can read it as an option.</p><h2 id="topic-sec-6">Parsing options yourself: getopt and getopts</h2><p>If you write a tool, you do not have to implement this from scratch. The C library provides <code>getopt(3)</code>, which scans <code>argv</code> for short options and returns one option at a time. GNU systems also provide <code>getopt_long</code> for long options. Bash has a builtin called <code>getopts</code> that does the same job for shell functions and scripts. Run <code>help getopts</code> in the lab to read its short description. A small example:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">f</span>() { <span class="tok-kw">local</span> OPTIND<span class="tok-op">=</span><span class="tok-num">1</span> o<span class="tok-op">;</span> <span class="tok-kw">while</span> getopts <span class="tok-str">&quot;ab:&quot;</span> o<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;opt=$o arg=${OPTARG-}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span><span class="tok-op">;</span> shift $((OPTIND<span class="tok-op">-</span><span class="tok-num">1</span>))<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;operands: $*&quot;</span><span class="tok-op">;</span> }
+f <span class="tok-op">-</span>a <span class="tok-op">-</span>b file1 x</code></pre></div><p>The output is three lines. <code>-a</code> takes no argument. <code>-b</code> takes one, and bash stores it in <code>OPTARG</code>. After the loop, <code>shift</code> removes the parsed options so that only operands remain. The <code>local OPTIND=1</code> line gives each call a fresh starting point, which matters when the function is called more than once.</p><h2 id="topic-sec-7">Hands on: see what a program receives</h2><p>A small function that prints each argument in brackets is the clearest way to see word boundaries. The <code>"$@"</code> form keeps every argument as one word, including arguments that contain spaces:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">show</span>() { printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$@&quot;</span><span class="tok-op">;</span> }
+show <span class="tok-op">-</span>la <span class="tok-str">&quot;two words&quot;</span> <span class="tok-op">--</span> <span class="tok-op">-</span>weird</code></pre></div><p>The output is:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">[<span class="tok-op">-</span>la]
+[two words]
+[<span class="tok-op">--</span>]
+[<span class="tok-op">-</span>weird]</code></pre></div><p>The function itself does not know about <code>--</code>. It receives the marker as an ordinary argument and passes it along. Only a program that parses options would treat it as a terminator. Now compare the two ways of writing a long listing:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>la <span class="tok-op">/</span>workspace
+ls <span class="tok-op">-</span>l <span class="tok-op">-</span>a <span class="tok-op">/</span>workspace</code></pre></div><p>Both commands print the same output, because the grouped form and the separated form produce the same options for <code>ls</code>. The shell does not care which form you use. Only <code>ls</code> decides what it means.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-arguments-options-and-conventions" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Control exactly what reaches argv</h2>
+            <p class="build-lab-card__desc">Remove a file that looks like an option, pass precise arguments, and use a GNU long option.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="arguments-options-and-conventions" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Remove the file named -n</div>
+                <div class="build-lab-step-card__concept">There is a file named <code>-n</code> in <code>/workspace</code>. Delete it, and only it. <code>rm -n</code> fails because <code>rm</code> reads <code>-n</code> as an option.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>`--` ends the options, so `rm -- -n` works. So does `rm ./-n`.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="arguments-options-and-conventions" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Exactly three arguments</div>
+                <div class="build-lab-step-card__concept"><code>./showargs</code> prints each argument it receives in brackets. Make it receive exactly these three arguments: <code>a b</code> (with the space), <code>-c</code>, and <code>d</code>. Save the output: ``<code>bash
+./showargs ... &gt; args.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Quote the first argument: `./showargs &#039;a b&#039; -c d &gt; args.txt`.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="arguments-options-and-conventions" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">A GNU long option</div>
+                <div class="build-lab-step-card__concept">List the files in <code>sizes/</code>, one name per line, largest first, using the long option <code>--sort</code>. Save it as <code>sorted.txt</code>. Check <code>ls --help</code> for the values <code>--sort</code> accepts.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>`ls -1 --sort=size sizes &gt; sorted.txt`</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="arguments-options-and-conventions" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-arguments-options-and-conventions">
+      <section class="check-slider" data-slug="arguments-options-and-conventions" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: What argv holds" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Removing a file named -weird" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Listing a file named -n" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Tracing the show function" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-arguments-options-and-conventions-q1" data-type="mcq" data-slug="arguments-options-and-conventions" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What argv holds</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">When you run ls -la /workspace at the prompt, what does the kernel receive as the program&#039;s argument vector?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arguments-options-and-conventions-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q1" value="0" />
+            <span>The single string &quot;ls -la /workspace&quot; exactly as you typed it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q1" value="1" />
+            <span>An array of strings &quot;ls&quot;, &quot;-la&quot;, and &quot;/workspace&quot;, produced by the shell after it splits and expands the line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q1" value="2" />
+            <span>A parsed structure in which the kernel has already separated the options from the operands</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q1" value="3" />
+            <span>Three separate processes, one for each word</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arguments-options-and-conventions-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arguments-options-and-conventions-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The shell splits the line into words and passes them to execve as an array, and the kernel does not interpret them. The tempting wrong answer is the single string, which is what the shell reads, not what the program receives.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-arguments-options-and-conventions-q2" data-type="mcq" data-slug="arguments-options-and-conventions" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Removing a file named -weird</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A directory contains a file named -weird. Which command removes that file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arguments-options-and-conventions-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q2" value="0" />
+            <span>rm -weird</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q2" value="1" />
+            <span>rm --weird</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q2" value="2" />
+            <span>rm -f -weird</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q2" value="3" />
+            <span>rm -- -weird</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arguments-options-and-conventions-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arguments-options-and-conventions-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -- marker ends option parsing, so -weird is treated as a file name. The other forms all make rm read w as an option letter or an unknown long option and fail before removing anything.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-arguments-options-and-conventions-q3" data-type="mcq" data-slug="arguments-options-and-conventions" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing a file named -n</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A directory contains a file named -n. Which command lists that file, rather than producing ls&#039;s long listing of the current directory?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arguments-options-and-conventions-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q3" value="0" />
+            <span>ls -- -n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q3" value="1" />
+            <span>ls -n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q3" value="2" />
+            <span>ls -- n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q3" value="3" />
+            <span>ls --name=-n</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arguments-options-and-conventions-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arguments-options-and-conventions-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Without --, ls -n reads -n as the option for numeric user and group IDs and lists the current directory. ls -- -n passes -n as an operand. The name without a hyphen, n, is a different file.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-arguments-options-and-conventions-q4" data-type="mcq" data-slug="arguments-options-and-conventions" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Tracing the show function</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Given show() { printf &#039;[%s]\n&#039; &quot;$@&quot;; } what does show -a &quot;x y&quot; -- -b print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arguments-options-and-conventions-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q4" value="0" />
+            <span>[-a] [x] [y] [-b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q4" value="1" />
+            <span>[a] [x y] [-b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q4" value="2" />
+            <span>[-a] [x y] [--] [-b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arguments-options-and-conventions-q4" value="3" />
+            <span>[-a] [x y] [-b]</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arguments-options-and-conventions-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arguments-options-and-conventions-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The function does not parse options, so every argument is passed through unchanged, including the -- marker and the quoted string with a space. The tempting wrong answer omits the -- because it assumes the marker is consumed, which only a program that parses options would do.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-arguments-options-and-conventions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The kernel passes a program its argument vector (argv) as an array of strings and does not interpret them; the program's own code decides what each option means.</div><div class="takeaways__item">POSIX short options are a hyphen and one letter, can be grouped (-la), take option-arguments as the next word or the rest of the same word, and end at --.</div><div class="takeaways__item">GNU long options use --name or --name=value; use the equals form in scripts and write full option names rather than abbreviations.</div><div class="takeaways__item">Use -- or a ./ prefix to pass a file whose name starts with a hyphen, such as touch -- -weird and rm -- -weird.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) man page</a>
+            <a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Utility Conventions (Base Definitions, Chapter 12)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language (Chapter 2)</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man3/getopt.3.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> getopt(3) manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-arguments-options-and-conventions">
@@ -897,6 +1254,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What a program actually receives</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Who decides what an option means</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The POSIX conventions for short options</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Long options and the GNU style</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Ending option parsing with --</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Parsing options yourself: getopt and getopts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands on: see what a program receives</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-arguments-options-and-conventions">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-arguments-options-and-conventions">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-arguments-options-and-conventions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -999,9 +1400,9 @@
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -1010,9 +1411,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -1022,9 +1421,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Calls: Crossing into the Kernel — Command Line In Depth</title>
-  <meta name="description" content="System Calls: Crossing into the Kernel: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A program cannot read your disk or send bytes to the terminal by itself. It has to ask the kernel, and every such request passes through one narrow door.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Calls: Crossing into the Kernel — Command Line In Depth">
-  <meta property="og:description" content="System Calls: Crossing into the Kernel: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A program cannot read your disk or send bytes to the terminal by itself. It has to ask the kernel, and every such request passes through one narrow door.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/system-calls-the-kernel-boundary/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/system-calls-the-kernel-boundary.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Calls: Crossing into the Kernel — Command Line In Depth">
-  <meta name="twitter:description" content="System Calls: Crossing into the Kernel: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A program cannot read your disk or send bytes to the terminal by itself. It has to ask the kernel, and every such request passes through one narrow door.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/system-calls-the-kernel-boundary.png">
   
   <!-- Canonical -->
@@ -30,27 +30,26 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Calls: Crossing into the Kernel",
-  "description": "System Calls: Crossing into the Kernel: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A program cannot read your disk or send bytes to the terminal by itself. It has to ask the kernel, and every such request passes through one narrow door.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/system-calls-the-kernel-boundary.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/system-calls-the-kernel-boundary/",
   "author": {
@@ -802,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="system-calls-the-kernel-boundary" data-draft>
+    <div class="main__content" id="reader" data-prerendered="system-calls-the-kernel-boundary">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -822,7 +821,7 @@
         <h1 class="lesson-header__title">System Calls: Crossing into the Kernel</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 1: Terminal, Shell & Kernel</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -842,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A program cannot read your disk or send bytes to the terminal by itself. It has to ask the kernel, and every such request passes through one narrow door called a system call. Almost everything a command does, from opening a file to starting another program, is a sequence of these requests.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,21 +854,368 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-system-calls-the-kernel-boundary" data-action="quick-jump" data-target="check-slider-system-calls-the-kernel-boundary">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-system-calls-the-kernel-boundary" data-action="quick-jump" data-target="topic-takeaways-system-calls-the-kernel-boundary">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Two worlds: user space and kernel space</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The trap: how a program asks for help</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>libc wrappers</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Common system calls</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>File descriptors: the handle</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>errno and error messages</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>strace: a window on the calls</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 1: Terminal, Shell & Kernel.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two worlds: user space and kernel space</h2><p>The CPU runs code in one of two modes. Kernel code runs in <strong>kernel space</strong> with full access to memory and hardware. Your programs, including the shell, <code>ls</code>, and <code>cat</code>, run in <strong>user space</strong> with restricted access. A user-space process can only touch its own memory. It cannot read another process's memory, write to a disk controller, or change the page tables that define what memory it can see.</p><p>This separation is what makes a multi-user system safe. If any program could touch hardware directly, one buggy or malicious program could corrupt the file system or read another user's data. The kernel is the only code that owns the hardware, and it decides what each process may do.</p><h2 id="topic-sec-2">The trap: how a program asks for help</h2><p>A user-space program asks the kernel for a service with a <strong>system call</strong>. The program puts a call number and its arguments into agreed registers, then executes a special instruction. On x86-64 that instruction is <code>syscall</code>. On aarch64, the architecture the lab's programs are built for, it is <code>svc</code>. The instruction traps: the CPU switches to kernel mode and jumps to the kernel's system call entry point. The kernel checks the arguments, performs the work, places a return value in a register, and switches back to user mode.</p><p>The diagram shows the path for a file open. The program calls an ordinary function, the function traps into the kernel, and the kernel reaches the hardware only when it needs to.</p><div class="mermaid">flowchart TB
+  app["Program in user space"] --> libc["libc wrapper such as openat"]
+  libc -->|"trap into kernel"| kern["Kernel in kernel space"]
+  kern --> hw["Disk, terminal, network"]</div><h2 id="topic-sec-3">libc wrappers</h2><p>Programs rarely write the trap by hand. The C library (glibc on most Linux distributions, musl on Alpine and in this lab) provides a normal function for each system call. When a C program calls <code>open()</code> or <code>read()</code>, it is calling a small wrapper that sets up the registers and traps. The wrapper also converts the kernel's error report into a return value, which you will see in the errno section below. Some library calls make fewer system calls than you might expect. <code>printf()</code> writes into a user-space buffer, and the <code>write</code> call happens later, when the buffer is flushed.</p><p>The section 2 man pages describe the system calls themselves, and the section 3 pages describe the library wrappers. On Linux, <code>syscalls(2)</code> lists the calls and their numbers for each architecture. That page is the reference to check when you see a name in strace output.</p><h2 id="topic-sec-4">Common system calls</h2><p>Most everyday commands use a small set of calls. The table lists the ones you will meet most often in traces:</p><table><thead><tr><th>System call</th><th>What it does</th></tr></thead><tbody><tr><td><code>openat</code></td><td>Opens a file relative to a directory and returns a file descriptor</td></tr><tr><td><code>read</code></td><td>Copies bytes from a file descriptor into a user-space buffer</td></tr><tr><td><code>write</code></td><td>Copies bytes from a buffer to a file descriptor</td></tr><tr><td><code>close</code></td><td>Releases a file descriptor</td></tr><tr><td><code>execve</code></td><td>Replaces the current program image with a new program</td></tr><tr><td><code>clone</code></td><td>Creates a new process or thread; the C library uses it to implement <code>fork()</code></td></tr><tr><td><code>wait4</code></td><td>Waits for a child process to change state and collects its status</td></tr><tr><td><code>exit_group</code></td><td>Terminates every thread in the process with a status code</td></tr><tr><td><code>mmap</code></td><td>Maps memory or files into the address space</td></tr><tr><td><code>getdents64</code></td><td>Reads directory entries, which is how <code>ls</code> lists a directory</td></tr></tbody></table><p>When you type <code>ls /workspace</code>, bash forks a child with <code>clone</code>. The child calls <code>execve</code> to become <code>ls</code>. <code>ls</code> then uses <code>openat</code> and <code>getdents64</code> to read the directory. Bash waits with <code>wait4</code>, and <code>ls</code> finishes with <code>exit_group</code>. That is a full command in about ten calls, and most of them are hidden from you.</p><h2 id="topic-sec-5">File descriptors: the handle</h2><p>When <code>openat</code> succeeds, it returns a small integer called a <strong>file descriptor</strong>. The integer is an index into a table that the kernel keeps for each process. The descriptor is only a handle. The real file is described by the kernel, and the program refers to it by number in later calls like <code>read(3, ...)</code>. By convention, every process starts with three descriptors open: 0 for standard input, 1 for standard output, and 2 for standard error.</p><p>You can see the descriptors of your own shell. In the lab, this lists them:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>fd</code></pre></div><p>Descriptors 0, 1, and 2 point at <code>/dev/pts/0</code>, the terminal. You will also see descriptor 255. Bash moves its own copy of the terminal to a high number so that it keeps it when a program redirects the standard descriptors. Redirection is just a change to this table. Writing <code>cmd &gt; out.txt</code> makes descriptor 1 refer to the file before <code>cmd</code> starts.</p><h2 id="topic-sec-6">errno and error messages</h2><p>When a system call fails, the kernel returns a negative error code, and the C wrapper stores a positive number in the thread-local variable <code>errno</code> and returns -1. Each number has a symbolic name that you can read in <code>errno(3)</code>. The errors you will see most are <code>ENOENT</code> (no such file or directory), <code>EACCES</code> (permission denied), and <code>EISDIR</code> (is a directory). Tools translate these names into the text you see:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">/</span>nope</code></pre></div><p>The message is <code>cat: /nope: No such file or directory</code>. That text is the description of <code>ENOENT</code>, produced by the program that got the failure from <code>openat</code>. The kernel itself does not print any text.</p><h2 id="topic-sec-7">strace: a window on the calls</h2><p><code>strace</code> runs a program and prints each system call it makes, with its arguments and return value. It is the best tool for seeing what a command really does. Start with a file you can read:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> hello <span class="tok-op">&gt;</span> hello<span class="tok-op">.</span>txt
+strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat<span class="tok-op">,</span>read<span class="tok-op">,</span>write cat hello<span class="tok-op">.</span>txt</code></pre></div><p>The <code>-e trace=</code> option limits output to the calls you name. A trimmed version of the output looks like this, with the file descriptor numbers and buffer sizes simplified:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-fn">openat</span>(AT_FDCWD<span class="tok-op">,</span> <span class="tok-str">&quot;hello.txt&quot;</span><span class="tok-op">,</span> O_RDONLY) <span class="tok-op">=</span> <span class="tok-num">3</span>
+<span class="tok-fn">read</span>(<span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">&quot;hello\n&quot;</span><span class="tok-op">,</span> <span class="tok-num">131072</span>) <span class="tok-op">=</span> <span class="tok-num">6</span>
+<span class="tok-fn">write</span>(<span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-str">&quot;hello\n&quot;</span><span class="tok-op">,</span> <span class="tok-num">6</span>) <span class="tok-op">=</span> <span class="tok-num">6</span>
+<span class="tok-fn">read</span>(<span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">&quot;&quot;</span><span class="tok-op">,</span> <span class="tok-num">131072</span>) <span class="tok-op">=</span> <span class="tok-num">0</span></code></pre></div><p>Read the lines in order. <code>openat</code> returned descriptor 3. <code>read</code> returned six bytes. <code>write</code> sent those bytes to descriptor 1, the terminal. The final <code>read</code> returned zero, which means end of file. The word <code>hello</code> inside the quotes is the data that was copied, while each line that starts with a call name is strace's report.</p><p>Two more options are worth knowing. <code>strace -c</code> counts calls and prints a summary table, with the time and error count for each call. <code>strace -f</code> follows child processes, which matters when the program forks. Without <code>-f</code>, you see the shell start a child but not what the child does. Strace writes its output to standard error, not standard output, so use <code>2&gt;&amp;1</code> if you want to pipe it into another command. The fuller reference is the strace(1) man page.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-system-calls-the-kernel-boundary" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Watch programs talk to the kernel</h2>
+            <p class="build-lab-card__desc">Trace the openat, read and write calls behind cat, count syscalls, and catch an ENOENT.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="system-calls-the-kernel-boundary" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Trace cat</div>
+                <div class="build-lab-step-card__concept">Trace every system call <code>cat</code> makes while printing <code>hello.txt</code>: ``<code>bash
+strace -o cat-trace.txt cat hello.txt
+</code>`<code> In </code>cat-trace.txt<code>, find the </code>openat<code> of hello.txt, the </code>read<code> of its bytes, and the </code>write(1, ...)` to your terminal.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>strace&#039;s own report goes to the file, while cat&#039;s output still reaches the terminal.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="system-calls-the-kernel-boundary" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Count the calls</div>
+                <div class="build-lab-step-card__concept">Let strace count instead of list. Summarize a recursive listing: ``<code>bash
+strace -c -o summary.txt ls -R /usr/share &gt; /dev/null
+</code>`` Which system call reads directory entries?</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>`-c` prints a table of calls, counts and errors when the program exits.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="system-calls-the-kernel-boundary" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Catch the error at the source</div>
+                <div class="build-lab-step-card__concept"><code>cat /nope</code> prints &quot;No such file or directory&quot;. Find where that message comes from: ``<code>bash
+strace -e trace=openat -o enoent.txt cat /nope
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The kernel returns -1 with errno ENOENT, and cat turns that into the message.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="system-calls-the-kernel-boundary" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-system-calls-the-kernel-boundary">
+      <section class="check-slider" data-slug="system-calls-the-kernel-boundary" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: What a libc wrapper does" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Identifying an error name" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Tracing only openat and read" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why strace -f matters" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-system-calls-the-kernel-boundary-q1" data-type="mcq" data-slug="system-calls-the-kernel-boundary" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What a libc wrapper does</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does a libc wrapper such as open() do when a C program calls it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-calls-the-kernel-boundary-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q1" value="0" />
+            <span>It writes directly to the disk controller registers</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q1" value="1" />
+            <span>It copies the whole file into a buffer in the kernel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q1" value="2" />
+            <span>It places the call number and arguments in registers and executes the trap instruction that enters the kernel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q1" value="3" />
+            <span>It asks the shell for permission to open the file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-calls-the-kernel-boundary-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-calls-the-kernel-boundary-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The wrapper sets up the registers the kernel expects and traps into kernel mode. Direct hardware access is the tempting wrong answer, and user programs are not allowed to do it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-system-calls-the-kernel-boundary-q2" data-type="mcq" data-slug="system-calls-the-kernel-boundary" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Identifying an error name</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A command prints cat: /nope: No such file or directory. Which errno name does this message describe?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-calls-the-kernel-boundary-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q2" value="0" />
+            <span>ENOENT</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q2" value="1" />
+            <span>EACCES</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q2" value="2" />
+            <span>EISDIR</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q2" value="3" />
+            <span>EBADF</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-calls-the-kernel-boundary-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-calls-the-kernel-boundary-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">ENOENT means no such file or directory. EACCES is permission denied, which is the usual wrong guess for a path error, and EISDIR is for a directory where a file was expected.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-system-calls-the-kernel-boundary-q3" data-type="mcq" data-slug="system-calls-the-kernel-boundary" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Tracing only openat and read</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command shows only the openat and read calls that cat makes when it reads notes.txt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-calls-the-kernel-boundary-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q3" value="0" />
+            <span>strace cat notes.txt | grep openat</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q3" value="1" />
+            <span>cat --trace=openat,read notes.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q3" value="2" />
+            <span>ltrace -e openat cat notes.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q3" value="3" />
+            <span>strace -e trace=openat,read cat notes.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-calls-the-kernel-boundary-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-calls-the-kernel-boundary-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">strace writes its report to stderr, so piping stdout into grep never sees the trace. The correct form names the calls with -e trace= and runs cat under strace. ltrace reports library calls, not system calls.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-system-calls-the-kernel-boundary-q4" data-type="mcq" data-slug="system-calls-the-kernel-boundary" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why strace -f matters</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run strace on a shell command that starts a child process. Why would you add -f?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-calls-the-kernel-boundary-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q4" value="0" />
+            <span>It sends the trace output into a file instead of the terminal</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q4" value="1" />
+            <span>It follows child processes created by fork or clone, so the child&#039;s execve and file calls are shown</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q4" value="2" />
+            <span>It shows the file descriptors of the parent only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-calls-the-kernel-boundary-q4" value="3" />
+            <span>It limits the trace to the first five system calls</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-calls-the-kernel-boundary-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-calls-the-kernel-boundary-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Without -f, strace traces only the process it started, so you see the fork happen but not what the child does. The file-output option is a separate flag, -o, and is the tempting wrong answer.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-system-calls-the-kernel-boundary">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">User programs run in user space and must ask the kernel, through a system call trap, for any access to files, processes, or hardware.</div><div class="takeaways__item">libc wrappers such as open() and read() set up the registers and trap; on aarch64 the file-open call is openat, not open.</div><div class="takeaways__item">File descriptors are integers that index the kernel's per-process table; 0, 1, and 2 are standard input, output, and error.</div><div class="takeaways__item">strace shows each call and its errno-style result; it writes to stderr, so use 2>&1 before piping, and -f follows child processes.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pty.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pty(7) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2): Linux system calls</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1): trace system calls and signals</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2): execute a program</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2): create a child process</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-system-calls-the-kernel-boundary">
@@ -897,6 +1247,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Two worlds: user space and kernel space</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The trap: how a program asks for help</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">libc wrappers</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Common system calls</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">File descriptors: the handle</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">errno and error messages</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">strace: a window on the calls</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-system-calls-the-kernel-boundary">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-system-calls-the-kernel-boundary">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-system-calls-the-kernel-boundary">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -999,9 +1393,9 @@
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -1010,9 +1404,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -1022,9 +1414,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

@@ -30,20 +30,19 @@
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Stylesheets: Shared Design System + Self-Hosted KaTeX + Product Styles -->
+  <!-- Stylesheets: Shared Design System + Product Styles -->
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
-  <link rel="stylesheet" href="css/vendor/katex/katex.min.css?v=83121916c0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=d0f6e5f575">
+  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=dafc1a76d1"></script>
+  <script src="js/manifest.js?v=590765d759"></script>
 
   <script type="application/ld+json">
 {
@@ -808,7 +807,7 @@
       <div class="lesson-header">
         <div class="lesson-header__badge">
           <span class="lesson-header__kind lesson-header__kind--lesson">Reference</span>
-          <span class="tag">0 Terms</span>
+          <span class="tag">48 Terms</span>
         </div>
         <h1 class="lesson-header__title">Command Line Glossary</h1>
         <p class="hero__subtitle" style="margin-top:0.5rem;">Rigorous mathematical, asymptotic, and mechanical definitions across all 18 modules.</p>
@@ -818,7 +817,391 @@
       </div>
 
       <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
-    </div>
+    
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Alias</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A short name that an interactive shell replaces with a piece of text before parsing the line. Aliases are checked before functions and builtins.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Alias expansion</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">Replacement of an alias name with its defined text while the shell reads a line. Bash enables it by default only in interactive shells.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">apropos</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.6</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A command, equivalent to man -k, that searches the one-line NAME descriptions of man pages for a keyword and lists the matching pages with their sections.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">argv</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The argument vector: the array of strings a program receives from execve, with argv[0] usually holding the name the program was started under. The kernel passes it unchanged.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Builtin</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A command implemented inside the shell itself, such as cd, export, or printf. It runs without starting a child process, so it can change the shell state.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Canonical mode</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The default tty mode in which input is delivered one edited line at a time, after Enter is pressed.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">command -v</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A way to ask the shell what it would run for a name. For external programs it prints the full path to the file.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">erofs</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A compressed, read-only filesystem designed for system images, such as the distro image mounted in the lab.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">errno</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The error code a failed system call leaves for the C library, with names such as ENOENT for a missing file and EACCES for permission denied. Tools turn these codes into the messages you read.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">execve</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A system call that replaces the memory image of the calling process with a new program while keeping its process ID.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Exit status</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The number a finished command reports through $?. Zero means success, 1 to 125 are failures, 127 means not found, and 128 plus N means the process was killed by signal N.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Expansion</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A step in which bash replaces a word with other text, such as a variable value, a command output, a brace list, or a glob match.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">File descriptor</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A small integer that a process uses as a handle to an open file, pipe, or terminal. It indexes the kernel&#039;s per-process table, and 0, 1, and 2 are standard input, output, and error.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">fork</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A system call that creates a child process as a copy of the caller. Bash uses it to start external programs without replacing itself.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">getopts</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A bash builtin that parses short options for shell functions and scripts, storing the current option in a variable and any option-argument in OPTARG.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Hash table</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The cache bash keeps of program paths it has already found through PATH. The hash builtin lists it, and hash -r clears it.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">HTTP Range request</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">An HTTP request with a Range header that asks for part of a resource. A server that supports it replies 206 Partial Content with only those bytes.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Info manual</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.6</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A longer GNU manual in the info format, read with info and navigated with keys such as n, p, u, and Enter. The coreutils manual is published in this format and online.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">JSPI (JavaScript Promise Integration)</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A browser feature that lets synchronous WebAssembly code pause and wait for asynchronous browser work, such as fetching disk blocks, then resume.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Kernel space</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The privileged mode and memory where kernel code runs with full access to hardware. User programs run in user space and must ask the kernel through system calls.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Line discipline</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The kernel component attached to a tty that handles editing, echo, and control-key signals between the master and the slave.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Long option</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A GNU-style option written with two hyphens and a word, such as --color=never. A required value can follow an equals sign or the next word; scripts should use the equals form.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Man section</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.6</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The numbered category of a man page, such as 1 for user commands, 2 for system calls, or 3 for library functions. The same name can appear in several sections, so the number selects which one you read.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Operand</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A non-option argument to a program, usually a file name or a value. The -- marker ends option parsing so that everything after it is an operand.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Option</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A word beginning with a hyphen that a program chooses to interpret as a request, such as -l or --all. Its meaning is defined by that program, not by the shell or kernel.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Overlay filesystem</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A filesystem that merges read-only lower layers with a writable upper layer, so changes go to the upper layer and the lower layers stay untouched.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Pathname expansion</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The step that matches words containing *, ?, or [ against existing file names, also called globbing.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">pipefail</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A bash option, enabled with set -o pipefail, that makes a pipeline&#039;s exit status the rightmost nonzero status of its commands instead of only the last command&#039;s status.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">PIPESTATUS</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A bash array that holds the exit status of each command in the most recent pipeline. It is overwritten by the next command, so it must be read immediately.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Pseudo-terminal (pty)</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A linked pair of kernel devices, a master and a slave, that lets a program act like a terminal. The slave appears as /dev/pts/N.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Quote removal</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The final expansion step, which deletes the quote characters so the program receives the text without them.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Raw mode</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A tty mode in which each byte is delivered immediately, without line editing or echo. Full-screen programs such as vim use it.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Reserved word</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A shell keyword such as if, then, or do. Bash recognizes it only in command position and only when it is not quoted.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Service worker</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A browser script that sits between a page and the network and can answer requests from its own cache.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Shebang</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The #! line at the top of a script. The kernel uses it to choose the interpreter that runs the file, such as /usr/bin/env bash.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Shell function</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A named group of commands defined inside the shell. It is checked after aliases and before builtins and programs.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Signal exit status</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The status 128 plus N that the shell reports for a process killed by signal N, such as 130 for Ctrl-C (SIGINT) and 143 for SIGTERM.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">strace</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A tool that prints the system calls a process makes, which lets you see a program talk to the kernel.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">SYNOPSIS</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.6</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The section of a man page that gives the command syntax in compact notation, where square brackets mark optional items, an ellipsis marks repetition, and a vertical bar separates alternatives.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">System call</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A controlled request from a program to the kernel, such as opening a file or writing to a descriptor.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Teletype (TTY)</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A keyboard and printer connected over a serial line, whose name survives in the Unix tty devices and the tty command.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Terminal emulator</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A graphical program that draws a grid of characters and sends your keys to a pseudo-terminal, standing in for a hardware terminal.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Terminfo</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A database of escape sequences for each terminal type, named by the TERM variable, that programs use to clear the screen and move the cursor.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">tmpfs</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A filesystem whose contents live in memory rather than on disk, so its data is lost when the memory is discarded.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Token</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A word or operator produced when bash breaks a line of input apart, with quoting controlling where the boundaries fall.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">type -t</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A bash builtin that prints one word for a name: alias, keyword, function, builtin, or file, and prints nothing when the name is not found.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">unkernel</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The Linux kernel source compiled to WebAssembly and run inside the lab&#039;s browser tab, with an unmodified Alpine userland on top.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Word splitting</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The step that breaks unquoted results of expansion into separate words at the characters in IFS, which are spaces, tabs, and newlines by default.</p>
+        </div>
+      </div>
     </div>
     <footer class="ds-footer" aria-label="Site">
       <div class="ds-footer__inner">
@@ -905,10 +1288,10 @@
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/implementations_code.js?v=6314d1ffc4"></script>
-  <script type="text/plain" data-defer src="data/guided_labs.js?v=2af77b3c86"></script>
-  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=1cdbd6cf73"></script>
+  <script type="text/plain" data-defer src="data/guided_labs.js?v=9c95da2aeb"></script>
+  <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4269725c89"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
@@ -917,9 +1300,7 @@
   <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
   <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/katex.min.js?v=f5a2b1a7d2"></script>
-  <script type="text/plain" data-defer src="js/vendor/katex/auto-render.min.js?v=82dca94048"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=3afd456d33"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
@@ -929,9 +1310,9 @@
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=ffb78e1992"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=2948d86ddc"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

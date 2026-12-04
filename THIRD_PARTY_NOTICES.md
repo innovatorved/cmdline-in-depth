@@ -15,11 +15,6 @@ This project bundles, serves, or interfaces with the following open-source softw
 - **License:** see the unkernel repository; the Linux kernel it contains is GPL-2.0 (below)
 - **Usage:** The Linux kernel compiled to WebAssembly that runs the lab machine in the browser. Fetched from npm at the pinned version; built from source commit `b033dc7b5026b31c3eb8491ccb36559e5f2fc306`.
 
-### KaTeX
-- **License:** MIT License
-- **Copyright:** (c) 2013–2026 Khan Academy and contributors
-- **Usage:** Client-side math typesetting (`css/vendor/katex/`, `js/vendor/katex/`).
-
 ### Geist & Geist Mono Fonts
 - **License:** SIL Open Font License 1.1
 - **Copyright:** (c) 2023 Vercel, Inc.
