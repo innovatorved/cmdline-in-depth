@@ -5544,3 +5544,55 @@ body.view-ecosystem .main__content {
 
 
 
+
+/* Linux terminal: overlay loading state and the /sandbox/ page */
+.build-lab-mount {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.linux-lab-loading,
+.sandbox-terminal__loading {
+  margin: auto;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.sandbox-terminal {
+  display: flex;
+  flex-direction: column;
+  height: min(78vh, 760px);
+  min-height: 420px;
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-elevated, var(--bg));
+}
+
+.sandbox-terminal > .codelab,
+.sandbox-terminal > .codelab-workbench {
+  flex: 1;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: none !important;
+}
+
+.sandbox-note {
+  margin-top: 0.75rem;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+}
+
+/* code-lab 0.8.0 renders the terminal's text actions ("Clear", "Reset machine")
+   with the fixed-width icon button class; let label-only buttons size to their text. */
+.codelab-drawer__term-actions .codelab-btn--icon:not(:has(svg)) {
+  width: auto;
+  min-width: 26px;
+  padding: 0 8px;
+  white-space: nowrap;
+}

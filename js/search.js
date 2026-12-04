@@ -63,7 +63,7 @@ window.Search = (() => {
       { slug: 'overview', title: 'Learner Dashboard, XP & Streak Hub', kind: 'dashboard', moduleTitle: 'Gamified Progress & Study Hub', tags: ['dashboard', 'xp', 'streak', 'progress'] },
       { slug: 'srs', title: 'Spaced Repetition (SRS) Flashcard Deck', kind: 'dashboard', moduleTitle: '500+ SM-2 Active Recall Flashcards', tags: ['srs', 'flashcards', 'spaced', 'repetition', 'review', 'dashboard'] },
       { slug: 'toolkit', title: 'Reference & Capacity Toolkit (Latency Numbers, Napkin Math & Trade-Off Matrix)', kind: 'dashboard', moduleTitle: 'Back-of-the-Envelope Calculator, 1ns=1s Latency Explorer & Staff Decision Matrix', tags: ['toolkit', 'latency', 'numbers', 'capacity', 'calculator', 'napkin', 'math', 'tradeoff', 'matrix', 'dashboard'] },
-      { slug: '', title: 'Architecture Whiteboard & Capacity Estimator Sandbox', kind: 'sandbox', moduleTitle: 'Interactive Topology Canvas & Back-of-Envelope Math', tags: ['sandbox', 'whiteboard', 'capacity', 'estimator', 'qps', 'excalidraw'] }
+      { slug: '', title: 'Linux Terminal Sandbox', kind: 'sandbox', moduleTitle: 'A real Linux machine in your browser', tags: ['sandbox', 'terminal', 'linux', 'bash', 'shell'] }
     ];
     for (const v of ecosystemViews) {
       index.push({
@@ -263,7 +263,6 @@ window.Search = (() => {
       const lazyData = [];
       if (!window.IMPLEMENTATIONS_DATA) lazyData.push('data/implementations_code.js');
       if (!window.CHALLENGES_DATA) lazyData.push('data/challenges.js');
-      if (!window.WHITEBOARD_DATA) lazyData.push('data/whiteboard-blueprints.js');
       if (!window.ROADMAP_DATA) lazyData.push('data/roadmap.js');
       if (lazyData.length > 0) {
         Promise.all(lazyData.map(s => window.loadScript(s).catch(() => null))).then(() => {

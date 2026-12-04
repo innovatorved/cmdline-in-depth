@@ -1,6 +1,6 @@
 /**
  * Topic Guided CodeLab Controller — Command Line In Depth
- * Connects topic guided lab cards to @innovatorved/code-lab@0.7.4 workbench.
+ * Connects topic guided lab cards to @innovatorved/code-lab@0.8.0 workbench.
  */
 (function () {
   'use strict';

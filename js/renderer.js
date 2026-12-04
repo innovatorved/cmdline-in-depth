@@ -495,7 +495,7 @@ window.Renderer = (() => {
 
   function renderTopicCodeBlock(rawCode, lang) {
     const cleanLang = (lang || 'cpp').toLowerCase();
-    const isRunnable = ['js', 'javascript', 'ts', 'typescript', 'cpp', 'c++', 'cc', 'cxx', 'c', 'hpp', 'py', 'python', 'node', 'sh', 'bash'].includes(cleanLang);
+    const isRunnable = ['sh', 'bash', 'shell', 'console'].includes(cleanLang);
     const displayLang = (cleanLang === 'cpp' || cleanLang === 'c++' || cleanLang === 'cc') ? 'C++20' : cleanLang.toUpperCase();
     const unescaped = unescapeHtml(rawCode).trim();
     const lineCount = unescaped ? unescaped.split('\n').length : 0;
@@ -504,7 +504,7 @@ window.Renderer = (() => {
     const initialExpanded = !isLong;
 
     const runBtn = isRunnable
-      ? `<button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="${escapeHtml(cleanLang)}" title="Execute this snippet in the in-browser CodeLab IDE"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in CodeLab</span></button>`
+      ? `<button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="${escapeHtml(cleanLang)}" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button>`
       : '';
 
     const copyBtn = `<button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button>`;
@@ -604,91 +604,69 @@ window.Renderer = (() => {
     `;
   }
 
-  function renderTopicCodeLabCard(slug, unit, mod, moduleContent) {
-    let fallbackCpp = '';
-    if (moduleContent?.content) {
-      const m = moduleContent.content.match(/<pre><code\s+class=["']language-cpp["']>([\s\S]*?)<\/code><\/pre>/);
-      if (m) fallbackCpp = m[1];
-    }
-    const lab = (window.TopicGuidedLabs && typeof window.TopicGuidedLabs.getLab === 'function')
-      ? window.TopicGuidedLabs.getLab(slug, fallbackCpp, unit?.title)
-      : null;
-    if (!lab) return '';
+  function sourceLabel(url) {
+    const man = /man7\.org\/linux\/man-pages\/man(\d)\/([^/]+)\.\d\.html$/.exec(url);
+    if (man) return `${man[2]}(${man[1]}) man page`;
+    const gnu = /gnu\.org\/software\/([a-z]+)\//.exec(url);
+    if (gnu) return `GNU ${gnu[1]} manual`;
+    if (url.includes('pubs.opengroup.org')) return url.includes('V3_chap02') ? 'POSIX: Shell Command Language' : 'POSIX: Utilities';
+    if (url.includes('docs.kernel.org')) return 'Linux kernel docs: ' + url.split('docs.kernel.org/')[1].replace(/\.html$/, '');
+    if (url.includes('refspecs.linuxfoundation.org/FHS')) return 'Filesystem Hierarchy Standard';
+    return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
 
-    const steps = Array.isArray(lab.steps) ? lab.steps : [];
-    const labTitle = lab.title || `${unit?.title || 'Interactive'} — Guided Algorithm Coding Practice`;
-    const labSummary = lab.summary || 'Hands-on algorithm implementation with step-by-step progressive hints and automated C++20 verification.';
-    const totalSteps = steps.length || 3;
-    const comp = lab.complexity || { time: 'O(N log N)', space: 'O(N)', pattern: mod?.title || 'Algorithmic Invariants' };
+  function renderTopicCodeLabCard(slug, unit) {
+    const labs = window.GUIDED_LABS || {};
+    const lab = Object.prototype.hasOwnProperty.call(labs, slug) ? labs[slug] : null;
+    if (!lab || !Array.isArray(lab.steps) || !lab.steps.length) return '';
+    const steps = lab.steps;
 
     return `
-      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-${escapeHtml(slug)}" aria-label="Guided Algorithm Coding Practice">
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-${escapeHtml(slug)}" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
             <div class="build-lab-card__eyebrow">
-              <span>Guided C++20 lab · 3 steps · runs in your browser</span>
-              <span class="build-lab-card__progress">${totalSteps} Guided Steps + Progressive Hints</span>
-              ${steps.length ? `
-                <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand guided coding steps">
-                  <span class="build-lab-card__collapse-text">Collapse Steps</span>
-                  <span class="build-lab-card__collapse-chevron">▲</span>
-                </button>
-              ` : ''}
+              <span>Terminal lab · ${steps.length} step${steps.length === 1 ? '' : 's'} · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
             </div>
-            <h2 class="build-lab-card__title">${escapeHtml(labTitle)}</h2>
-            <p class="build-lab-card__desc">${formatInlineCode(labSummary)}</p>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-              <span class="badge">Target time: <code>${escapeHtml(comp.time || 'O(N log N)')}</code></span>
-              <span class="badge">Auxiliary space: <code>${escapeHtml(comp.space || 'O(N)')}</code></span>
-              <span class="badge">Pattern: ${escapeHtml(comp.pattern || mod?.title || 'Core Invariants')}</span>
-            </div>
+            <h2 class="build-lab-card__title">${escapeHtml(lab.title || unit?.title || 'Terminal lab')}</h2>
+            ${lab.summary ? `<p class="build-lab-card__desc">${formatInlineCode(lab.summary)}</p>` : ''}
           </div>
           <div class="build-lab-card__cta-col">
             <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="${escapeHtml(slug)}" data-mode="guided">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              <span>Code Algorithm &amp; Run Tests</span>
-            </button>
-            <button type="button" class="btn btn--outline build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="${escapeHtml(slug)}" data-mode="solution">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>View Reference Solution</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
             </button>
           </div>
         </div>
-
-        ${steps.length ? `
-          <div class="build-lab-steps-grid">
-            ${steps.map((s, idx) => {
-              const defaultPhases = ['Phase 1 · State & Boundaries', 'Phase 2 · Core Transition', 'Phase 3 · Verification & Bounds'];
-              const phaseLabel = s.phase || defaultPhases[idx] || `Phase ${idx + 1} · Implementation`;
-              const stepTitle = (s.title || `Step ${idx + 1}`).replace(/^Step\s*\d+:\s*/i, '');
-              return `
-              <div class="build-lab-step-card">
-                <div class="build-lab-step-card__body">
-                  <div class="build-lab-step-card__header">
-                    <span class="build-lab-step-card__num">0${idx + 1}</span>
-                    <span class="build-lab-step-card__target">${escapeHtml(phaseLabel)}</span>
-                  </div>
-                  <div class="build-lab-step-card__title">${escapeHtml(stepTitle)}</div>
-                  ${s.concept ? `<div class="build-lab-step-card__invariant">${formatInlineCode(s.concept)}</div>` : ''}
-                  <div class="build-lab-step-card__concept">${formatInlineCode(s.instructions || 'Implement and verify core invariants in `src/main.cpp`.')}</div>
-                  ${s.hint ? `
-                    <details class="quiz-hint-details">
-                      <summary>Show hint for step ${idx + 1}</summary>
-                      <pre><code>${escapeHtml(s.hint)}</code></pre>
-                    </details>
-                  ` : ''}
+        <div class="build-lab-steps-grid">
+          ${steps.map((s, idx) => `
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">${String(idx + 1).padStart(2, '0')}</span>
                 </div>
-                <div class="build-lab-step-card__footer">
-                  <span>Step ${idx + 1} of ${steps.length} · <code>src/main.cpp</code></span>
-                  <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="${escapeHtml(slug)}" data-mode="guided" data-step-index="${idx}">
-                    Code Step ${idx + 1} →
-                  </button>
-                </div>
+                <div class="build-lab-step-card__title">${escapeHtml(s.title || `Step ${idx + 1}`)}</div>
+                <div class="build-lab-step-card__concept">${formatInlineCode(Array.isArray(s.instructions) ? s.instructions.join(' ') : (s.instructions || ''))}</div>
+                ${s.hint ? `
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step ${idx + 1}</summary>
+                    <pre><code>${escapeHtml(s.hint)}</code></pre>
+                  </details>
+                ` : ''}
               </div>
-            `;
-            }).join('')}
-          </div>
-        ` : ''}
+              <div class="build-lab-step-card__footer">
+                <span>Step ${idx + 1} of ${steps.length} · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="${escapeHtml(slug)}" data-mode="guided" data-step-index="${idx}">
+                  Start step ${idx + 1} →
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
       </section>
     `;
   }
@@ -780,8 +758,8 @@ window.Renderer = (() => {
           <button class="completion-toggle${isCompleted ? ' completed' : ''}" data-action="toggle-complete" data-slug="${slug}">
             ${isCompleted ? icons.check + ' Completed' : icons.circle + ' Mark Complete'}
           </button>
-          <button type="button" class="btn btn--secondary btn--sm" data-action="open-topic-codelab" data-slug="${slug}" data-mode="guided" title="Launch C++20 Coding Lab">
-            ▶ Run C++20 Lab
+          <button type="button" class="btn btn--secondary btn--sm" data-action="open-topic-codelab" data-slug="${slug}" data-mode="guided" title="Open a real Linux terminal for this lesson">
+            ▶ Open Terminal
           </button>
           <a href="#cheatsheet/${mod.id}" class="btn btn--secondary btn--sm" title="View printable cheat sheet for this module">
             Cheat Sheet
@@ -887,7 +865,8 @@ window.Renderer = (() => {
 
     if (simHtml) articleCol += simHtml;
 
-    articleCol += renderTopicCodeLabCard(slug, unit, mod, moduleContent);
+    const labCardHtml = renderTopicCodeLabCard(slug, unit);
+    articleCol += labCardHtml;
 
     if (hasQuiz) articleCol += `<div id="check-slider-${slug}">${quizHtml}</div>`;
 
@@ -918,7 +897,7 @@ window.Renderer = (() => {
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources</h2>
           <div class="further-reading__list">
-            ${unit.archive.sources.filter(s => s.startsWith('http')).map(s => '<a class="further-reading__link" href="' + s + '" target="_blank" rel="noopener">' + icons.link + ' ' + s.replace(/https?:\/\//, '').split('/').slice(0, 2).join('/') + '</a>').join('')}
+            ${unit.archive.sources.filter(s => s.startsWith('http')).map(s => '<a class="further-reading__link" href="' + s + '" target="_blank" rel="noopener">' + icons.link + ' ' + escapeHtml(sourceLabel(s)) + '</a>').join('')}
           </div>
         </div>`;
     }
@@ -938,7 +917,7 @@ window.Renderer = (() => {
     headings.forEach(h => {
       tocEntries.push({ id: h.id, label: h.title.replace(/^\d+\.\s*/, '') });
     });
-    tocEntries.push({ id: `guided-coding-practice-${slug}`, label: '3-Step C++20 Lab' });
+    if (labCardHtml) tocEntries.push({ id: `guided-coding-practice-${slug}`, label: 'Terminal Lab' });
     if (hasQuiz) tocEntries.push({ id: `check-slider-${slug}`, label: 'Self-Check Quiz' });
     if (hasTakeaways) tocEntries.push({ id: `topic-takeaways-${slug}`, label: 'Recap & Takeaways' });
 

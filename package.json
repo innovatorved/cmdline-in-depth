@@ -8,7 +8,7 @@
   "author": "Ved Gupta",
   "scripts": {
     "gen:curriculum": "node tools/gen-curriculum.js && node tools/gen-roadmap.js && node tools/gen-sources.js",
-    "build": "node tools/build.js",
+    "build": "node tools/fetch-image.js && node tools/build.js",
     "og": "node tools/generate-og.js",
     "validate": "node tools/validate.js",
     "check:rendered": "node tools/check-rendered.js",
@@ -16,7 +16,8 @@
     "stamp": "node tools/stamp-assets.js",
     "stamp:check": "node tools/stamp-assets.js --check",
     "prerender": "node tools/generate-static.js",
-    "serve": "python3 -m http.server 8000"
+    "serve": "python3 -m http.server 8000",
+    "fetch:image": "node tools/fetch-image.js"
   },
   "repository": {
     "type": "git",

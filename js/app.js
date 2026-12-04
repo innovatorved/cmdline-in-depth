@@ -576,11 +576,11 @@ window.App = (() => {
 
       case 'sandbox':
         if (window.SandboxController) {
-          window.SandboxController.mount(reader, { blueprintId: currentSlug || 'array-subarray-window-selector' });
+          window.SandboxController.mount(reader);
           activeSandbox = true;
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('Architecture Whiteboard & Capacity Sandbox | Command Line In Depth', '/sandbox', window.location.href);
+          window.Analytics.trackPageView('Linux Terminal Sandbox | Command Line In Depth', '/sandbox', window.location.href);
         }
         break;
 
@@ -951,12 +951,12 @@ window.App = (() => {
           link.onerror = function () {
             this.onerror = null;
             this.crossOrigin = 'anonymous';
-            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.css';
+            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
           };
           document.head.appendChild(link);
         }
         if (!window.CodeLab) {
-          neededBuildScripts.push(['js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.js']);
+          neededBuildScripts.push(['js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js']);
         }
 
         if (neededBuildScripts.length > 0 && window.loadScript) {
@@ -1014,7 +1014,6 @@ window.App = (() => {
     if (window.loadScript) {
       if (!window.IMPLEMENTATIONS_DATA) tasks.push(window.loadScript('data/implementations_code.js').catch(() => {}));
       if (!window.CHALLENGES_DATA) tasks.push(window.loadScript('data/challenges.js').catch(() => {}));
-      if (!window.WHITEBOARD_DATA) tasks.push(window.loadScript('data/whiteboard-blueprints.js').catch(() => {}));
     }
     Promise.all(tasks).then(() => {
       // Re-render if the learner is still on a view that needs this module
@@ -2081,13 +2080,13 @@ window.App = (() => {
       link.onerror = function () {
         this.onerror = null;
         this.crossOrigin = 'anonymous';
-        this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.css';
+        this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
       };
       document.head.appendChild(link);
     }
     if (window.CodeLab) return Promise.resolve(window.CodeLab);
     if (window.loadScript) {
-      return window.loadScript('js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.js')
+      return window.loadScript('js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js')
         .then(() => window.CodeLab);
     }
     return Promise.resolve(null);
@@ -3342,7 +3341,7 @@ window.App = (() => {
       globalCodeLabInstance = null;
     }
     if (mountEl) {
-      mountEl.innerHTML = '<div style="padding:2rem;color:var(--fg-muted);font-family:var(--font-mono);">Loading @innovatorved/code-lab@0.7.4 C++20 Workbench...</div>';
+      mountEl.innerHTML = '<div style="padding:2rem;color:var(--fg-muted);font-family:var(--font-mono);">Loading @innovatorved/code-lab@0.8.0 C++20 Workbench...</div>';
     }
 
     return ensureCodeLabLoaded().then((CodeLab) => {
@@ -3368,6 +3367,7 @@ window.App = (() => {
   }
 
   function openTopicCodeLab(slug, mode = 'guided', stepIndex) {
+    if (window.LinuxLab) return window.LinuxLab.openTopic(slug, stepIndex);
     const curLab = window.TopicGuidedLabs?.getLab ? window.TopicGuidedLabs.getLab(slug) : null;
     const unitTitle = document.querySelector('.lesson__title, h1')?.textContent?.trim() || slug;
     const title = curLab?.title || `${unitTitle} — C++20 Guided Lab`;
@@ -3440,6 +3440,9 @@ window.App = (() => {
 
   function openSnippetInCodeLab(code, lang, title) {
     const norm = (lang || 'cpp').toLowerCase();
+    if (window.LinuxLab && ['sh', 'bash', 'shell', 'console', 'terminal', 'zsh'].includes(norm)) {
+      return window.LinuxLab.runSnippet(code, title);
+    }
     let fileName = 'src/main.cpp';
     let entryFile = 'src/main.cpp';
     let runCmd = 'g++ -std=c++20 -O2 src/main.cpp -o app && ./app';
