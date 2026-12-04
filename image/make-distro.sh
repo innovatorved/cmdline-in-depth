@@ -34,5 +34,11 @@ replace 'install_user "$stage" /bin/sh' 'install_user "$stage" /bin/bash'
 replace 'install_readme "$stage" alpine NAME="Alpine Linux"' 'install_readme "$stage" cmdline NAME="Command Line In Depth (Alpine Linux)"'
 replace 'USERLAND="musl, busybox"' 'USERLAND="musl, GNU coreutils, bash"'
 replace 'distro_images alpine "$stage"' 'distro_images cmdline "$stage"'
+# Cloudflare Pages caps a file at 25 MiB: drop documentation the guest
+# never shows (lessons use --help and the online manuals), then report the
+# largest directories so the next trim is easy to pick.
+replace 'distro_images cmdline "$stage"' 'rm -rf "$stage"/usr/share/vim/vim*/doc "$stage"/usr/share/doc "$stage"/usr/share/info "$stage"/usr/share/man
+du -sk "$stage"/usr/share/* "$stage"/usr/lib/* "$stage"/usr/libexec/* 2>/dev/null | sort -rn | head -15 || true
+distro_images cmdline "$stage"'
 replace '"alpine-$CMDLINE_VERSION"' '"cmdline-$CMDLINE_VERSION"'
 echo "make-distro: wrote $dst"
