@@ -44,9 +44,10 @@ window.Lazy = (() => {
     return p;
   }
 
-  // Content (mNN-*.js) and questions (qNN-*.js) for a module number like "05"
+  // Content (mNN-*.js) and questions (qNN-*.js) for a module number like 1 or "05"
   function module(number) {
-    const prefixes = [`data/content/m${number}-`, `data/questions/q${number}-`];
+    const padded = String(number).padStart(2, '0');
+    const prefixes = [`data/content/m${padded}-`, `data/questions/q${padded}-`];
     const files = Object.keys(manifest()).filter(f => prefixes.some(p => f.startsWith(p)));
     return Promise.all(files.map(load));
   }

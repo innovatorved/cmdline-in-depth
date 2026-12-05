@@ -820,7 +820,7 @@ window.App = (() => {
     const mod = findModule(key);
     if (!mod || loadedModules.has(mod.id) || !window.Lazy) return;
     loadedModules.add(mod.id);
-    const num = mod.legacyNumber || mod.number;
+    const num = String(mod.legacyNumber || mod.number).padStart(2, '0');
     const tasks = [window.Lazy.module(num)];
     if (window.loadScript) {
       if (!window.IMPLEMENTATIONS_DATA) tasks.push(window.loadScript('data/implementations_code.js').catch(() => {}));
