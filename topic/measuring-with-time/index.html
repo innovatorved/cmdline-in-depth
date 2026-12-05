@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-measuring-with-time" data-action="quick-jump" data-target="topic-simulator-measuring-with-time">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-measuring-with-time" data-action="quick-jump" data-target="check-slider-measuring-with-time">
                 <span>Concept check</span>
@@ -929,7 +933,32 @@
     </button></div></div><pre><code class="language-bash">TIMEFORMAT<span class="tok-op">=%</span>R<span class="tok-op">;</span> { time sleep <span class="tok-num">0.2</span><span class="tok-op">;</span> } <span class="tok-num">2</span><span class="tok-op">&gt;</span> elapsed<span class="tok-op">.</span>txt</code></pre></div><p>The POSIX format is a fixed layout that scripts can parse on any system. The option <code>-p</code> selects it, and each line holds a label and a number with a decimal point and no unit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">{ time <span class="tok-op">-</span>p sleep <span class="tok-num">0</span><span class="tok-op">;</span> } <span class="tok-num">2</span><span class="tok-op">&gt;</span> posix<span class="tok-op">.</span>txt</code></pre></div><h2 id="topic-sec-5">Timing a pipeline</h2><p>A pipeline is one unit for time. The report covers the whole pipeline, from the start of the first stage to the end of the last one. To find the slow stage, time the stages separately, or put each one into its own timed group. The total real time tells you how long the user waits, and the per-stage user times tell you where the CPU goes.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Repeat a measurement before you trust it. A single run can include cache effects, a background job, or a pause for the disk. Three runs that agree within a few percent are a much better basis for a decision than one fast run.</p></div><h2 id="topic-sec-6">Measurement habits</h2><p>Measure the same input each time, and change one thing at a time. Keep the timing output with the command that produced it, because a number without its command is hard to reproduce later. When you compare two versions of a tool, compare their user and system times as well as the real time, because a change that moves work from user to system time may not be a real improvement.</p><p>The lab machine has no man pages, so use the help builtin for the keyword: the command help time shows the options that bash supports. For the POSIX rules, the shell command language page on the Open Group site describes the -p format. The next lessons use time to frame the other tools in this module, starting with the measures of memory and CPU pressure.</p><h2 id="topic-sec-7">When user time is larger than real time</h2><p>On a machine with several cores, a program with several threads can accumulate more user time than real time, because the CPU clocks add up the seconds spent by every thread. A user plus system total greater than the real time is not an error. It means the work ran in parallel, and the ratio of the two numbers is a rough count of how many cores were busy. The percent sign in TIMEFORMAT, written as %P, reports that ratio directly, so a single-threaded command shows a value near one hundred percent and a parallel one shows more.</p><h2 id="topic-sec-8">Timing from inside a script</h2><p>Inside a script, the SECONDS variable counts whole seconds since the shell started, which is too coarse for short commands. Bash 5 also provides EPOCHREALTIME, which holds the current time in seconds with a microsecond fraction. Save its value before and after a command, then subtract the two numbers with awk or with bash arithmetic on the integer parts. The result is wall-clock time, the same thing the real line reports, and it works even when you need the number in the middle of a larger script instead of in a report file.</p><p>The overhead of the time keyword is negligible for any command that runs longer than a few milliseconds, so there is no need to avoid it for real measurements. The overhead matters only for very short commands, where the result is dominated by process creation, and a loop of many runs is a better measurement than one run.</p></div></article>
+    </button></div></div><pre><code class="language-bash">{ time <span class="tok-op">-</span>p sleep <span class="tok-num">0</span><span class="tok-op">;</span> } <span class="tok-num">2</span><span class="tok-op">&gt;</span> posix<span class="tok-op">.</span>txt</code></pre></div><h2 id="topic-sec-5">Timing a pipeline</h2><p>A pipeline is one unit for time. The report covers the whole pipeline, from the start of the first stage to the end of the last one. To find the slow stage, time the stages separately, or put each one into its own timed group. The total real time tells you how long the user waits, and the per-stage user times tell you where the CPU goes.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Repeat a measurement before you trust it. A single run can include cache effects, a background job, or a pause for the disk. Three runs that agree within a few percent are a much better basis for a decision than one fast run.</p></div><h2 id="topic-sec-6">Measurement habits</h2><p>Measure the same input each time, and change one thing at a time. Keep the timing output with the command that produced it, because a number without its command is hard to reproduce later. When you compare two versions of a tool, compare their user and system times as well as the real time, because a change that moves work from user to system time may not be a real improvement.</p><p>The lab machine has no man pages, so use the help builtin for the keyword: the command help time shows the options that bash supports. For the POSIX rules, the shell command language page on the Open Group site describes the -p format. The next lessons use time to frame the other tools in this module, starting with the measures of memory and CPU pressure.</p><h2 id="topic-sec-7">When user time is larger than real time</h2><p>On a machine with several cores, a program with several threads can accumulate more user time than real time, because the CPU clocks add up the seconds spent by every thread. A user plus system total greater than the real time is not an error. It means the work ran in parallel, and the ratio of the two numbers is a rough count of how many cores were busy. The percent sign in TIMEFORMAT, written as %P, reports that ratio directly, so a single-threaded command shows a value near one hundred percent and a parallel one shows more.</p><h2 id="topic-sec-8">Timing from inside a script</h2><p>Inside a script, the SECONDS variable counts whole seconds since the shell started, which is too coarse for short commands. Bash 5 also provides EPOCHREALTIME, which holds the current time in seconds with a microsecond fraction. Save its value before and after a command, then subtract the two numbers with awk or with bash arithmetic on the integer parts. The result is wall-clock time, the same thing the real line reports, and it works even when you need the number in the middle of a larger script instead of in a report file.</p><p>The overhead of the time keyword is negligible for any command that runs longer than a few milliseconds, so there is no need to avoid it for real measurements. The overhead matters only for very short commands, where the result is dominated by process creation, and a loop of many runs is a better measurement than one run.</p></div></article><div class="simulator-mount" id="topic-simulator-measuring-with-time" data-sim="sim-time-real-user-sys"><section class="sh-sim" data-sim-id="sim-time-real-user-sys" aria-labelledby="sim-time-real-user-sys-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-time-real-user-sys-title">Real, user and sys: where the time went</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb"><code>time</code> reports three clocks. Reading them tells you whether a command was waiting, computing, or making system calls.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Waiting: time sleep 1</option><option value="1">Computing: a CPU loop on one CPU</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 3</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-table-wrap"><table class="sh-table"><caption>The three numbers `time` prints</caption>
+      <thead><tr><th scope="col">Clock</th><th scope="col">Counts</th><th scope="col">For sleep 1</th></tr></thead>
+      <tbody><tr class=""><td>real</td><td>wall clock time, start to finish</td><td>about 1 s</td></tr><tr class=""><td>user</td><td>CPU time spent in the program’s own code</td><td>about 0 s</td></tr><tr class=""><td>sys</td><td>CPU time spent in the kernel for its system calls</td><td>about 0 s</td></tr></tbody>
+    </table></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite"><code>time</code> prints three numbers once the command ends. <code>real</code> is the wall clock. <code>user</code> and <code>sys</code> add up the CPU time the process actually used.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">time sleep 1</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-measuring-with-time" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1211,6 +1240,18 @@ TIMEFORMAT=%R
             <div class="takeaways__item">Real time is wall-clock time, user time is CPU time in the program, and sys time is CPU time the kernel spends on its behalf.</div><div class="takeaways__item">The time keyword is part of bash, and its report goes to standard error, so group the command with braces to redirect it.</div><div class="takeaways__item">TIMEFORMAT controls the layout, with %R for elapsed seconds, and time -p prints the fixed POSIX format.</div><div class="takeaways__item">Measure several runs and compare user and system time along with real time before deciding that a change helped.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-system-health-report/" data-action="navigate-build" data-build-id="build-system-health-report">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A System Health Report Script</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Write a health report script with sections, strict mode, and an output file option.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1395,7 +1436,7 @@ TIMEFORMAT=%R
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1404,22 +1445,22 @@ TIMEFORMAT=%R
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

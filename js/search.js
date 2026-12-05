@@ -58,11 +58,10 @@ window.Search = (() => {
     // Ecosystem views
     const ecosystemViews = [
       { slug: 'graph', title: 'Interactive Visual Command Line Roadmap', kind: 'roadmap', moduleTitle: 'Interactive Dependency DAG & Career Paths', tags: ['roadmap', 'dag', 'graph', 'career', 'paths'] },
-      { slug: 'paths', title: 'Career Learning Paths & Tracks', kind: 'roadmap', moduleTitle: '5 Curated Engineering Tracks', tags: ['roadmap', 'career', 'paths', 'tracks', 'faang'] },
-      { slug: '', title: 'Production Incident & Troubleshooting Challenges', kind: 'challenge', moduleTitle: '12 Hands-On Outage Simulators', tags: ['challenges', 'incidents', 'outage', 'troubleshooting', 'sre'] },
+      { slug: 'paths', title: 'Career Learning Paths & Tracks', kind: 'roadmap', moduleTitle: '5 Curated Engineering Tracks', tags: ['roadmap', 'career', 'paths', 'tracks'] },
+      { slug: '', title: 'Production Incident & Troubleshooting Challenges', kind: 'challenge', moduleTitle: '20 broken Linux machines to fix', tags: ['challenges', 'incidents', 'outage', 'troubleshooting', 'sre'] },
       { slug: 'overview', title: 'Learner Dashboard, XP & Streak Hub', kind: 'dashboard', moduleTitle: 'Gamified Progress & Study Hub', tags: ['dashboard', 'xp', 'streak', 'progress'] },
-      { slug: 'srs', title: 'Spaced Repetition (SRS) Flashcard Deck', kind: 'dashboard', moduleTitle: '500+ SM-2 Active Recall Flashcards', tags: ['srs', 'flashcards', 'spaced', 'repetition', 'review', 'dashboard'] },
-      { slug: 'toolkit', title: 'Reference & Capacity Toolkit (Latency Numbers, Napkin Math & Trade-Off Matrix)', kind: 'dashboard', moduleTitle: 'Back-of-the-Envelope Calculator, 1ns=1s Latency Explorer & Staff Decision Matrix', tags: ['toolkit', 'latency', 'numbers', 'capacity', 'calculator', 'napkin', 'math', 'tradeoff', 'matrix', 'dashboard'] },
+      { slug: 'srs', title: 'Spaced Repetition (SRS) Flashcard Deck', kind: 'dashboard', moduleTitle: '750+ flashcards from the glossary and quizzes', tags: ['srs', 'flashcards', 'spaced', 'repetition', 'review', 'dashboard'] },
       { slug: '', title: 'Linux Terminal Sandbox', kind: 'sandbox', moduleTitle: 'A real Linux machine in your browser', tags: ['sandbox', 'terminal', 'linux', 'bash', 'shell'] }
     ];
     for (const v of ecosystemViews) {

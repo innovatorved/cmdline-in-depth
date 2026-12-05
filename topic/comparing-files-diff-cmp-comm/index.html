@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-comparing-files-diff-cmp-comm" data-action="quick-jump" data-target="topic-simulator-comparing-files-diff-cmp-comm">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-comparing-files-diff-cmp-comm" data-action="quick-jump" data-target="check-slider-comparing-files-diff-cmp-comm">
                 <span>Concept check</span>
@@ -938,7 +942,29 @@ diff old<span class="tok-op">.</span>txt new<span class="tok-op">.</span>txt</co
     </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
 sort old<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> old<span class="tok-op">.</span>sorted
 sort new<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> new<span class="tok-op">.</span>sorted
-comm <span class="tok-op">-</span><span class="tok-num">23</span> old<span class="tok-op">.</span>sorted new<span class="tok-op">.</span>sorted</code></pre></div><p>The output is the line b, which appears in the old file and not in the new sorted list.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>cmp -s</code> in a script that only needs a yes or no answer. Use diff when you need to show a person what changed, and use comm when the question is about membership in two lists.</p></div><h2 id="topic-sec-6">Comparing output without temporary files</h2><p>Many shells let you compare the output of two commands directly, using a process substitution such as <code>diff &lt;(command1) &lt;(command2)</code>. The shell gives each command a file-like name, so diff reads them as if they were files. This avoids temporary files, but it is a bash feature, not a POSIX one, so it belongs in bash scripts rather than in portable ones.</p><h2 id="topic-sec-7">Comparing whole directories</h2><p>To compare two trees, the recursive option of diff prints the changed files along with their differences. Adding <code>-q</code> reduces the output to the names of the files that differ, and a single line for each file that exists in only one tree. This is the right view when you want to know what changed rather than how. A common command is <code>diff -rq old new</code>, which lists the differences without printing each line.</p><p>Read the exit status of the directory comparison the same way as for a file: zero means identical trees, and one means at least one difference. Because the comparison is by content, a file that changed only its timestamp is not reported, which is the behavior you want for a backup check.</p><p>When the trees are large, a checksum of every file is often faster than a full textual diff, but a diff gives the detail that a checksum cannot. Choose the tool according to the question you are asking.</p><h2 id="topic-sec-8">Reading a diff you did not write</h2><p>When you review a change someone else made, start with the summary, then read the hunks in order. Each hunk begins with a header that gives the line ranges in the old and new files. A line that starts with a minus sign existed only in the old file, a line with a plus sign exists only in the new file, and an unmarked line is context that is the same in both. Reading the context tells you what the change is attached to, which is often more important than the change itself.</p><p>Be wary of whitespace-only changes, which create large diffs that hide the real edit. diff has options that ignore whitespace, and they are useful for review, although the final file must still be checked in its exact form before it is used.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab creates two versions of a small file, then asks you to save the diff, the first byte difference reported by cmp, and the lines unique to the first file using comm. Each answer is written to a file for the checker.</p></div></article>
+comm <span class="tok-op">-</span><span class="tok-num">23</span> old<span class="tok-op">.</span>sorted new<span class="tok-op">.</span>sorted</code></pre></div><p>The output is the line b, which appears in the old file and not in the new sorted list.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>cmp -s</code> in a script that only needs a yes or no answer. Use diff when you need to show a person what changed, and use comm when the question is about membership in two lists.</p></div><h2 id="topic-sec-6">Comparing output without temporary files</h2><p>Many shells let you compare the output of two commands directly, using a process substitution such as <code>diff &lt;(command1) &lt;(command2)</code>. The shell gives each command a file-like name, so diff reads them as if they were files. This avoids temporary files, but it is a bash feature, not a POSIX one, so it belongs in bash scripts rather than in portable ones.</p><h2 id="topic-sec-7">Comparing whole directories</h2><p>To compare two trees, the recursive option of diff prints the changed files along with their differences. Adding <code>-q</code> reduces the output to the names of the files that differ, and a single line for each file that exists in only one tree. This is the right view when you want to know what changed rather than how. A common command is <code>diff -rq old new</code>, which lists the differences without printing each line.</p><p>Read the exit status of the directory comparison the same way as for a file: zero means identical trees, and one means at least one difference. Because the comparison is by content, a file that changed only its timestamp is not reported, which is the behavior you want for a backup check.</p><p>When the trees are large, a checksum of every file is often faster than a full textual diff, but a diff gives the detail that a checksum cannot. Choose the tool according to the question you are asking.</p><h2 id="topic-sec-8">Reading a diff you did not write</h2><p>When you review a change someone else made, start with the summary, then read the hunks in order. Each hunk begins with a header that gives the line ranges in the old and new files. A line that starts with a minus sign existed only in the old file, a line with a plus sign exists only in the new file, and an unmarked line is context that is the same in both. Reading the context tells you what the change is attached to, which is often more important than the change itself.</p><p>Be wary of whitespace-only changes, which create large diffs that hide the real edit. diff has options that ignore whitespace, and they are useful for review, although the final file must still be checked in its exact form before it is used.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab creates two versions of a small file, then asks you to save the diff, the first byte difference reported by cmp, and the lines unique to the first file using comm. Each answer is written to a file for the checker.</p></div></article><div class="simulator-mount" id="topic-simulator-comparing-files-diff-cmp-comm" data-sim="sim-utf8-bytes"><section class="sh-sim" data-sim-id="sim-utf8-bytes" aria-labelledby="sim-utf8-bytes-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-utf8-bytes-title">Characters to bytes: UTF-8 and line endings</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">Files hold bytes. See how a code point becomes UTF-8 bytes, and why a Windows line ending breaks shell scripts.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Encode é (U+00E9)</option><option value="1">Encode € (U+20AC)</option><option value="2">CRLF: why a script fails with $&#039;\r&#039;</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 4</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><dl class="sh-facts"><div class="sh-facts__item"><dt>character</dt><dd>é</dd></div><div class="sh-facts__item"><dt>code point</dt><dd>U+00E9</dd></div><div class="sh-facts__item"><dt>decimal</dt><dd>233</dd></div></dl></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">Unicode gives <code>é</code> the number 0xE9. It is above 0x7F, so it cannot be a single ASCII byte.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">printf &quot;\xc3\xa9\n&quot; | od -An -tx1 -c</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-comparing-files-diff-cmp-comm" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1221,6 +1247,18 @@ comm -23 old.sorted new.sorted &gt; only-old.txt
             <div class="takeaways__item">cmp reports the first byte that differs, which is the fastest test for identical contents.</div><div class="takeaways__item">diff prints the changes between files in normal or unified format, and it is the right tool for patches and reviews.</div><div class="takeaways__item">comm compares two sorted files into three columns, and both inputs must be sorted with the same collation.</div><div class="takeaways__item">Exit status zero means the files are the same, which makes these tools reliable in scripts.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-wc-clone/" data-action="navigate-build" data-build-id="build-wc-clone">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A wc Clone in Bash</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Create a sample file, then write a script that prints lines, words, bytes and the name.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1409,7 +1447,7 @@ comm -23 old.sorted new.sorted &gt; only-old.txt
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1418,22 +1456,22 @@ comm -23 old.sorted new.sorted &gt; only-old.txt
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

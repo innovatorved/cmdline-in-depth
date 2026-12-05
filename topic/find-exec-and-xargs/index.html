@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-find-exec-and-xargs" data-action="quick-jump" data-target="topic-simulator-find-exec-and-xargs">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-find-exec-and-xargs" data-action="quick-jump" data-target="check-slider-find-exec-and-xargs">
                 <span>Concept check</span>
@@ -934,7 +938,32 @@ find batch <span class="tok-op">-</span>type f <span class="tok-op">-</span>prin
       <span class="code-block__chevron">▲</span>
     </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
 find batch <span class="tok-op">-</span>name <span class="tok-str">&#039;*.log&#039;</span> <span class="tok-op">-</span>exec cat {} <span class="tok-op">+</span>
-find batch <span class="tok-op">-</span>name <span class="tok-str">&#039;*.log&#039;</span> <span class="tok-op">-</span>exec <span class="tok-kw">echo</span> would remove {} <span class="tok-op">+</span></code></pre></div><p>The first command concatenates the log files. The second prints the names as a dry run before you delete anything, which is a good habit for any action that changes files.</p><h2 id="topic-sec-4">xargs as a separate tool</h2><p>The program xargs reads items from standard input, splits them according to the options, and runs the command you give with those items appended. The option <code>-0</code> tells it to split on NUL, which matches the output of find -print0. The option <code>-n</code> limits the number of arguments per call, and <code>-I</code> substitutes each item at a chosen place in the command. The option <code>-P</code> runs several commands in parallel, which can speed up independent work such as compressing many files.</p><p>Xargs is useful when the list comes from a program other than find, such as a list produced by grep or sort. The rule is the same: produce the list with NUL separators when the names may be unusual, and consume it with -0.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Without -0, xargs splits on whitespace and treats quotes and backslashes specially, which corrupts names. It is the most common source of files that were not found by a pipeline that appeared to work. Always pair -print0 with -0.</p></div><h2 id="topic-sec-5">Empty input</h2><p>If the input list is empty, xargs still runs the command once with no arguments by default. This can cause a surprise: a command such as rm would run with nothing, which is harmless, but some commands print a usage message or behave differently. The GNU option <code>--no-run-if-empty</code>, written as <code>-r</code>, stops the command from running when there is nothing to process.</p><h2 id="topic-sec-6">Choosing the right tool</h2><p>Use find with -exec and the plus sign when the action is a single command. Use find -print0 with xargs -0 when the action is a pipeline or when several stages must receive the same list. Use a loop with read -d with the NUL delimiter when the action needs shell logic. The ordering and safety rules are the same in all three cases.</p><h2 id="topic-sec-7">Choosing between the batch forms</h2><p>The batch form of -exec and xargs both pass names in groups, and they differ in one way that matters. The -exec form runs the command in the directory where find started, and it never reads standard input. The xargs form reads names from standard input, so the command inherits standard input from the pipeline and can be surprised by it. Commands that read from standard input when no file is given, such as cat without arguments, will wait for input if xargs passes none. The -r option avoids that case.</p><p>For a single action that must run in a specific directory, the simplest form is a subshell, as in <code>(cd dir &amp;&amp; find . -name pattern -exec command {} +)</code>. It keeps the path logic in one place and avoids passing absolute paths through every stage.</p><h2 id="topic-sec-8">Error handling in batch actions</h2><p>A batch action can fail on some of its names and succeed on others. With -exec and the semicolon form, each file gets its own status, and find itself returns nonzero when any command fails. With the plus form, a failing batch stops that batch, and the remaining batches still run. Check the exit status of the whole pipeline, and log the names that failed, so you can retry them.</p><p>Be careful with a pipeline that ends in xargs. The status of the pipeline is the status of the last command unless you set pipefail. Turn on pipefail in scripts that must notice failures in an early stage, and verify that the output of the batch is what you intended before you assume it succeeded.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab concatenates the log files with find -exec, lists base names through a NUL-separated pipeline, and prints a dry run of a removal. Each output is saved and checked in sorted form, so the checker does not depend on the order in which find visits the files.</p></div></article>
+find batch <span class="tok-op">-</span>name <span class="tok-str">&#039;*.log&#039;</span> <span class="tok-op">-</span>exec <span class="tok-kw">echo</span> would remove {} <span class="tok-op">+</span></code></pre></div><p>The first command concatenates the log files. The second prints the names as a dry run before you delete anything, which is a good habit for any action that changes files.</p><h2 id="topic-sec-4">xargs as a separate tool</h2><p>The program xargs reads items from standard input, splits them according to the options, and runs the command you give with those items appended. The option <code>-0</code> tells it to split on NUL, which matches the output of find -print0. The option <code>-n</code> limits the number of arguments per call, and <code>-I</code> substitutes each item at a chosen place in the command. The option <code>-P</code> runs several commands in parallel, which can speed up independent work such as compressing many files.</p><p>Xargs is useful when the list comes from a program other than find, such as a list produced by grep or sort. The rule is the same: produce the list with NUL separators when the names may be unusual, and consume it with -0.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Without -0, xargs splits on whitespace and treats quotes and backslashes specially, which corrupts names. It is the most common source of files that were not found by a pipeline that appeared to work. Always pair -print0 with -0.</p></div><h2 id="topic-sec-5">Empty input</h2><p>If the input list is empty, xargs still runs the command once with no arguments by default. This can cause a surprise: a command such as rm would run with nothing, which is harmless, but some commands print a usage message or behave differently. The GNU option <code>--no-run-if-empty</code>, written as <code>-r</code>, stops the command from running when there is nothing to process.</p><h2 id="topic-sec-6">Choosing the right tool</h2><p>Use find with -exec and the plus sign when the action is a single command. Use find -print0 with xargs -0 when the action is a pipeline or when several stages must receive the same list. Use a loop with read -d with the NUL delimiter when the action needs shell logic. The ordering and safety rules are the same in all three cases.</p><h2 id="topic-sec-7">Choosing between the batch forms</h2><p>The batch form of -exec and xargs both pass names in groups, and they differ in one way that matters. The -exec form runs the command in the directory where find started, and it never reads standard input. The xargs form reads names from standard input, so the command inherits standard input from the pipeline and can be surprised by it. Commands that read from standard input when no file is given, such as cat without arguments, will wait for input if xargs passes none. The -r option avoids that case.</p><p>For a single action that must run in a specific directory, the simplest form is a subshell, as in <code>(cd dir &amp;&amp; find . -name pattern -exec command {} +)</code>. It keeps the path logic in one place and avoids passing absolute paths through every stage.</p><h2 id="topic-sec-8">Error handling in batch actions</h2><p>A batch action can fail on some of its names and succeed on others. With -exec and the semicolon form, each file gets its own status, and find itself returns nonzero when any command fails. With the plus form, a failing batch stops that batch, and the remaining batches still run. Check the exit status of the whole pipeline, and log the names that failed, so you can retry them.</p><p>Be careful with a pipeline that ends in xargs. The status of the pipeline is the status of the last command unless you set pipefail. Turn on pipefail in scripts that must notice failures in an early stage, and verify that the output of the batch is what you intended before you assume it succeeded.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab concatenates the log files with find -exec, lists base names through a NUL-separated pipeline, and prints a dry run of a removal. Each output is saved and checked in sorted form, so the checker does not depend on the order in which find visits the files.</p></div></article><div class="simulator-mount" id="topic-simulator-find-exec-and-xargs" data-sim="sim-find-traversal"><section class="sh-sim" data-sim-id="sim-find-traversal" aria-labelledby="sim-find-traversal-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-find-traversal-title">find: walk, test left to right, then act</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb"><code>find</code> walks a tree and checks each entry against a list of tests, left to right, stopping at the first false one. The action decides what happens to entries that pass.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Walking the tree: find . -name &#039;*.c&#039; -type f</option><option value="1">One process per file (\;) or one for all (+)</option><option value="2">Names with spaces: -print0 and xargs -0</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 6</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><ul class="sh-tree"><li class="sh-tree__item is-on" style="--d:0"><span class="sh-tree__label">.</span></li><li class="sh-tree__item is-dim" style="--d:1"><span class="sh-tree__label">src</span></li><li class="sh-tree__item is-dim" style="--d:2"><span class="sh-tree__label">main.c</span></li><li class="sh-tree__item is-dim" style="--d:2"><span class="sh-tree__label">util.h</span></li><li class="sh-tree__item is-dim" style="--d:1"><span class="sh-tree__label">tests</span></li><li class="sh-tree__item is-dim" style="--d:2"><span class="sh-tree__label">t1.c</span></li></ul><div class="sh-table-wrap"><table class="sh-table">
+      <thead><tr><th scope="col">test, left to right</th><th scope="col">result</th></tr></thead>
+      <tbody><tr class=""><td>-name &#039;*.c&#039;</td><td>no</td></tr><tr class=""><td>-type f</td><td>not checked</td></tr><tr class=""><td>-print</td><td>nothing printed</td></tr></tbody>
+    </table></div><div class="sh-term"><div class="sh-term__line is-cmd"><span class="sh-term__ps">$</span> find . -name &#039;*.c&#039; -type f</div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite"><code>find</code> starts at <code>.</code> and tests that entry first. The name test fails, so <code>-type f</code> is skipped. <code>-and</code> is implied between tests, and evaluation stops at the first false one.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">cd &quot;$(mktemp -d /tmp/find.XXXX)&quot; &amp;&amp; mkdir -p src tests &amp;&amp; touch src/main.c src/util.h tests/t1.c &amp;&amp; find . -name &quot;*.c&quot; -type f</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-find-exec-and-xargs" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1215,6 +1244,18 @@ find batch -name &#039;*.log&#039; -exec echo would remove {} + &gt; preview.txt
             <div class="takeaways__item">NUL is the only byte that cannot appear in a file name, so -print0 with xargs -0 is the safe way to pass names between programs.</div><div class="takeaways__item">find -exec with a plus sign batches names as separate arguments and is much faster than one process per file.</div><div class="takeaways__item">xargs -r stops the command from running when its input is empty.</div><div class="takeaways__item">Run a dry run with echo before any action that deletes or changes files.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-duplicate-file-finder/" data-action="navigate-build" data-build-id="build-duplicate-file-finder">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A Duplicate File Finder</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Create a tree with two duplicates, then write a script that prints the later copies.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1403,7 +1444,7 @@ find batch -name &#039;*.log&#039; -exec echo would remove {} + &gt; preview.txt
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1412,22 +1453,22 @@ find batch -name &#039;*.log&#039; -exec echo would remove {} + &gt; preview.txt
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

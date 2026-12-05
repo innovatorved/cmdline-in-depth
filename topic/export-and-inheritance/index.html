@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-export-and-inheritance" data-action="quick-jump" data-target="topic-simulator-export-and-inheritance">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-export-and-inheritance" data-action="quick-jump" data-target="check-slider-export-and-inheritance">
                 <span>Concept check</span>
@@ -925,7 +929,29 @@ bash <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;child
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
     </button></div></div><pre><code class="language-bash"><span class="tok-kw">export</span> COLOR<span class="tok-op">=</span>blue
-bash <span class="tok-op">-</span>c <span class="tok-str">&quot;tr &#039;\\0&#039; &#039;\\n&#039; &lt; /proc/\$\$/environ | grep ^COLOR=&quot;</span></code></pre></div><p>The output is <code>COLOR=blue</code>. The child bash was started after the export, so its block contains the value. The variable <code>$$</code> is expanded inside the child, so it names the child process. If you export a variable in a shell that is already running, that shell's own block does not change, and the value appears only in programs started after the export. Bash does not rewrite the block as its variables change.</p><h2 id="topic-sec-6">Why scripts cannot change your shell</h2><p>This is the most frequent surprise for new users. You write a script that sets a variable and changes the directory, run it with <code>bash</code> or by path, and find nothing changed when it finishes. The script ran in a child process, so its changes lived in the child copy and disappeared with it. The fix is not to make the child change the parent, because the design does not allow that. The fix is to run the file inside the current shell with the <code>source</code> command, which reads its lines as if you had typed them at the prompt.</p><p>A useful rule is that anything you would have to type again in every new shell belongs in a file, and anything you type once to test an idea belongs at the prompt. Mixing the two is what turns a startup file into a pile of half-remembered experiments.</p><p>Sourcing has a cost. A sourced file can change anything in your shell, including PATH, aliases, and options, so a mistake in it affects the whole session. Use sourcing for configuration files that are meant to change the shell, and run ordinary tasks as child programs so that their side effects stay contained.</p><h2 id="topic-sec-7">A practical rule</h2><p>When you need a value in a program, export it before you start the program, and keep the export in the same place that starts the program. When you need a value for one run, use a prefix assignment. When you need a change to come back to the shell, a child process cannot do it for you. Use <code>source</code> or <code>.</code> to run the file inside the current shell instead, which the startup file lesson covers in detail.</p></div></article>
+bash <span class="tok-op">-</span>c <span class="tok-str">&quot;tr &#039;\\0&#039; &#039;\\n&#039; &lt; /proc/\$\$/environ | grep ^COLOR=&quot;</span></code></pre></div><p>The output is <code>COLOR=blue</code>. The child bash was started after the export, so its block contains the value. The variable <code>$$</code> is expanded inside the child, so it names the child process. If you export a variable in a shell that is already running, that shell's own block does not change, and the value appears only in programs started after the export. Bash does not rewrite the block as its variables change.</p><h2 id="topic-sec-6">Why scripts cannot change your shell</h2><p>This is the most frequent surprise for new users. You write a script that sets a variable and changes the directory, run it with <code>bash</code> or by path, and find nothing changed when it finishes. The script ran in a child process, so its changes lived in the child copy and disappeared with it. The fix is not to make the child change the parent, because the design does not allow that. The fix is to run the file inside the current shell with the <code>source</code> command, which reads its lines as if you had typed them at the prompt.</p><p>A useful rule is that anything you would have to type again in every new shell belongs in a file, and anything you type once to test an idea belongs at the prompt. Mixing the two is what turns a startup file into a pile of half-remembered experiments.</p><p>Sourcing has a cost. A sourced file can change anything in your shell, including PATH, aliases, and options, so a mistake in it affects the whole session. Use sourcing for configuration files that are meant to change the shell, and run ordinary tasks as child programs so that their side effects stay contained.</p><h2 id="topic-sec-7">A practical rule</h2><p>When you need a value in a program, export it before you start the program, and keep the export in the same place that starts the program. When you need a value for one run, use a prefix assignment. When you need a change to come back to the shell, a child process cannot do it for you. Use <code>source</code> or <code>.</code> to run the file inside the current shell instead, which the startup file lesson covers in detail.</p></div></article><div class="simulator-mount" id="topic-simulator-export-and-inheritance" data-sim="sim-env-inheritance"><section class="sh-sim" data-sim-id="sim-env-inheritance" aria-labelledby="sim-env-inheritance-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-env-inheritance-title">Shell variables, exports and exec</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">A variable stays private to the shell until it is exported. A child gets a copy of the exported set when it starts, and nothing a child changes comes back.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Shell variable vs exported variable</option><option value="1">Child changes never flow back</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 4</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-row"><div class="sh-stack"><div class="sh-caption">Shell memory</div><div class="sh-stack__layer"><span class="sh-stack__key">A</span><span class="sh-stack__label">1 (shell variable)</span></div><div class="sh-stack__layer"><span class="sh-stack__key">B</span><span class="sh-stack__label">2 (shell variable)</span></div></div><div class="sh-stack"><div class="sh-caption">Environment block</div><div class="sh-stack__layer is-on"><span class="sh-stack__key">B</span><span class="sh-stack__label">2 (exported)</span></div></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite"><code>export B</code> copies <code>B</code> into the environment block. <code>A</code> stays only in the shell’s own memory. The environment block is what a program receives when it starts.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">A=1; export B=2; bash -c &#039;echo &quot;A=[$A] B=[$B]&quot;&#039;</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-export-and-inheritance" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1188,6 +1214,18 @@ echo &quot;parent MODE=${MODE:-unset}&quot;
             <div class="takeaways__item">A child process gets a copy of the environment at exec time. Later changes in either process do not cross the boundary.</div><div class="takeaways__item">A directory change or a variable change inside a child process never affects the parent shell.</div><div class="takeaways__item">A prefix assignment gives one command a value for that run only. An export affects every command started afterward.</div><div class="takeaways__item">/proc/PID/environ shows the environment block a process was started with.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-dotfiles-installer/" data-action="navigate-build" data-build-id="build-dotfiles-installer">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A Dotfiles Installer with Backups</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Build install.sh in three steps: link dotfiles, move conflicting files into a backup, and refuse a missing source.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1368,7 +1406,7 @@ echo &quot;parent MODE=${MODE:-unset}&quot;
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1377,22 +1415,22 @@ echo &quot;parent MODE=${MODE:-unset}&quot;
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

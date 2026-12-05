@@ -5584,3 +5584,47 @@ body.view-ecosystem .main__content {
   padding: 0 8px;
   white-space: nowrap;
 }
+
+/* ── Incident challenges (/challenges) ─────────────────────── */
+.inc { max-width: 860px; margin: 0 auto; padding: 1.5rem 0 3rem; }
+.inc__head { margin-bottom: 1.25rem; }
+.inc__title { font-size: 1.75rem; line-height: 1.2; margin: 0.25rem 0 0.5rem; letter-spacing: -0.015em; }
+.inc__lede { color: var(--fg-muted); font-size: 15px; line-height: 1.6; margin: 0 0 0.75rem; max-width: 68ch; }
+.inc__meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--fg-muted); margin: 0; font-variant-numeric: tabular-nums; }
+.inc__filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 1rem; }
+.inc__chip { font: inherit; font-size: 12.5px; border: 1px solid var(--border); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.inc__chip.is-active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.inc__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.inc-card { display: grid; gap: 6px; height: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-lg, 10px); background: var(--surface); color: inherit; text-decoration: none; }
+.inc-card:hover { border-color: var(--fg-muted); }
+.inc-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.inc-card__top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--fg-muted); }
+.inc-card__title { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.inc-card__sub { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+.inc-card__foot { display: flex; gap: 12px; font-size: 12px; color: var(--fg-muted); font-variant-numeric: tabular-nums; margin-top: auto; text-transform: capitalize; }
+.inc-card__solved { font-size: 11.5px; font-weight: 600; color: var(--success); border: 1px solid var(--success-border); background: var(--success-bg); border-radius: 999px; padding: 0 8px; }
+.inc-sev { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; font-weight: 600; border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
+.inc-sev--sev-1 { color: var(--error); border-color: var(--error-border); background: var(--error-bg); }
+.inc-sev--sev-2 { color: var(--warning); border-color: var(--warning-border); background: var(--warning-bg); }
+.inc-panel { border: 1px solid var(--border); border-radius: var(--r-lg, 10px); background: var(--surface); padding: 1rem 1.25rem; margin: 0 0 1rem; }
+.inc-panel h2 { font-size: 16px; margin: 0 0 0.6rem; }
+.inc-panel p, .inc-panel li { font-size: 14.5px; line-height: 1.65; }
+.inc-panel ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
+.inc-panel__note { color: var(--fg-muted); font-size: 13.5px; }
+.inc-panel code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92em; }
+.inc-logs { background: #0f0f10; color: #e4e4e7; border-radius: 8px; padding: 10px 12px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
+.inc-logs__line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.inc-logs__line span:first-child { color: #a1a1aa; }
+.inc-logs__line--warn span:nth-child(2) { color: #fde68a; }
+.inc-logs__line--error span:nth-child(2) { color: #fecaca; }
+.inc-rc { display: grid; gap: 6px; }
+.inc-rc__opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 14px; line-height: 1.5; }
+.inc-rc__opt input { margin-top: 4px; }
+.inc-rc__opt.is-right { border-color: var(--success-border); background: var(--success-bg); }
+.inc-rc__opt.is-wrong { border-color: var(--error-border); background: var(--error-bg); }
+.inc-rc__fb { margin: 0.6rem 0 0; font-size: 14px; }
+.inc-rc__fb.is-right { color: var(--success); }
+.inc-rc__fb.is-wrong { color: var(--error); }
+.inc-hints { margin-top: 0.9rem; display: grid; gap: 6px; justify-items: start; }
+.inc-hints p { margin: 0; }
+.inc-panel details summary { cursor: pointer; color: var(--fg-muted); font-size: 14px; }

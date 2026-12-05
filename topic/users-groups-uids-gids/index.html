@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-users-groups-uids-gids" data-action="quick-jump" data-target="topic-simulator-users-groups-uids-gids">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-users-groups-uids-gids" data-action="quick-jump" data-target="check-slider-users-groups-uids-gids">
                 <span>Concept check</span>
@@ -925,7 +929,29 @@ id <span class="tok-op">-</span>G</code></pre></div><p>The first command prints 
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
     </button></div></div><pre><code class="language-bash">touch demo<span class="tok-op">.</span>txt
-stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot;</span> demo<span class="tok-op">.</span>txt</code></pre></div><p>The format string prints the owner name, the group name, the owner UID, and the group GID. Read the four values in order, and check that the names match the ones <code>id</code> printed earlier. If the names match but the numbers look unfamiliar, that is normal, because the numbers are assigned when the account is created.</p><h2 id="topic-sec-6">Why the numbers matter</h2><p>Because the kernel only uses numbers, a name in a file is never proof of anything by itself. Scripts that compare owner names are fine for reports, but security decisions should compare numeric IDs. The <code>stat</code> command with the <code>%u</code> and <code>%g</code> formats gives you those numbers directly.</p><p>Root is the one account the rest of the system treats as trusted with everything. A later unit explains how an ordinary account reaches root through <code>su</code> and <code>sudo</code>. The safe habit, which that unit describes, is to run one command as root when it is needed, rather than to work in a root shell all day. Knowing that the kernel sees only numbers is what makes that habit make sense.</p><h2 id="topic-sec-7">Hands-on: read your own identity</h2><p>Run <code>id</code>, then run <code>stat</code> on a file you create. Compare the owner and group values with the output of <code>id</code>. Then find the line for root in <code>/etc/passwd</code> and confirm that its UID is 0. The labs at the end of this unit ask you to save these values in files in your workspace, so the checks can confirm each step.</p></div></article>
+stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot;</span> demo<span class="tok-op">.</span>txt</code></pre></div><p>The format string prints the owner name, the group name, the owner UID, and the group GID. Read the four values in order, and check that the names match the ones <code>id</code> printed earlier. If the names match but the numbers look unfamiliar, that is normal, because the numbers are assigned when the account is created.</p><h2 id="topic-sec-6">Why the numbers matter</h2><p>Because the kernel only uses numbers, a name in a file is never proof of anything by itself. Scripts that compare owner names are fine for reports, but security decisions should compare numeric IDs. The <code>stat</code> command with the <code>%u</code> and <code>%g</code> formats gives you those numbers directly.</p><p>Root is the one account the rest of the system treats as trusted with everything. A later unit explains how an ordinary account reaches root through <code>su</code> and <code>sudo</code>. The safe habit, which that unit describes, is to run one command as root when it is needed, rather than to work in a root shell all day. Knowing that the kernel sees only numbers is what makes that habit make sense.</p><h2 id="topic-sec-7">Hands-on: read your own identity</h2><p>Run <code>id</code>, then run <code>stat</code> on a file you create. Compare the owner and group values with the output of <code>id</code>. Then find the line for root in <code>/etc/passwd</code> and confirm that its UID is 0. The labs at the end of this unit ask you to save these values in files in your workspace, so the checks can confirm each step.</p></div></article><div class="simulator-mount" id="topic-simulator-users-groups-uids-gids" data-sim="sim-kernel-permission-check"><section class="sh-sim" data-sim-id="sim-kernel-permission-check" aria-labelledby="sim-kernel-permission-check-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-kernel-permission-check-title">How the kernel decides who may access a file</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">The kernel picks one class (owner, group or other) and uses only that class’s bits. Directories read r, w and x differently, and the sticky bit limits who can delete.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Owner class wins, even when the group is open</option><option value="1">Directory bits: r lists, x enters</option><option value="2">Sticky /tmp: who may delete</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 4</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-cells-wrap"><div class="sh-cells"><div class="sh-cell"><span class="sh-cell__v">-</span><span class="sh-cell__tag">type</span></div><div class="sh-cell"><span class="sh-cell__v">-</span><span class="sh-cell__tag">owner</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div><div class="sh-cell"><span class="sh-cell__v">r</span><span class="sh-cell__tag">group</span></div><div class="sh-cell"><span class="sh-cell__v">w</span></div><div class="sh-cell"><span class="sh-cell__v">x</span></div><div class="sh-cell"><span class="sh-cell__v">-</span><span class="sh-cell__tag">other</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div></div></div><dl class="sh-facts"><div class="sh-facts__item"><dt>process</dt><dd>uid 1000, gid 1000</dd></div><div class="sh-facts__item"><dt>file</dt><dd>owner 1000, group 1000</dd></div><div class="sh-facts__item"><dt>mode</dt><dd>070</dd></div></dl></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">The kernel knows the process’s uid and gid, and the file’s owner and group. It picks exactly one class for the check and tries them in order: owner, group, other.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">cd &quot;$(mktemp -d /tmp/perm.XXXX)&quot; &amp;&amp; touch own.txt &amp;&amp; chmod 070 own.txt &amp;&amp; cat own.txt; echo &quot;status $?&quot;; stat -c &quot;%a %A&quot; own.txt</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-users-groups-uids-gids" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1200,6 +1226,18 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot
             <div class="takeaways__item">The kernel checks numeric UIDs and GIDs, and names are only labels that tools look up from /etc/passwd and /etc/group.</div><div class="takeaways__item">UID 0 is root, and the kernel lets root bypass most permission checks, so ordinary work should run under a normal account.</div><div class="takeaways__item">A new file belongs to your effective UID and effective GID, and group membership is read when a login session starts.</div><div class="takeaways__item">Use id, id -u, id -un, id -G, and stat -c with %U, %G, %u, and %g to read identity values directly.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-permission-auditor/" data-action="navigate-build" data-build-id="build-permission-auditor">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A World-Writable File Auditor</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Write audit.sh to list world-writable files in a directory, then add a --fix mode that prints chmod commands without running them.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1380,7 +1418,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1389,22 +1427,22 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

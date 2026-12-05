@@ -142,22 +142,16 @@ window.App = (() => {
       return;
     }
 
-    // Redirect legacy #build/<slug> or /build/<slug>/ routes to the unified C++20 curriculum topic view
+    // Build pages: /build/<slug>/ (or legacy #build/<slug>)
     if (hash.startsWith('build/') || path.startsWith('build/')) {
       const rawPart = hash.startsWith('build/') ? hash.slice(6) : path.slice(6);
       const [rawBuildSlug, queryStr] = rawPart.split('?');
       currentSlug = rawBuildSlug.replace(/\/+$/, '');
       currentBuildParams = new URLSearchParams(queryStr || window.location.search);
-      history.replaceState(null, '', '/topic/' + currentSlug + '/');
-      currentView = 'topic';
+      if (hash.startsWith('build/')) history.replaceState(null, '', '/build/' + currentSlug + '/');
+      currentView = 'build';
       activeTab = 'curriculum';
       syncSidebarTabs();
-      const requestedMode = currentBuildParams.get('mode');
-      const requestedStep = currentBuildParams.get('step');
-      if (requestedMode) {
-        const stepIdx = requestedStep !== null ? parseInt(requestedStep, 10) : undefined;
-        setTimeout(() => openTopicCodeLab(currentSlug, requestedMode, stepIdx), 120);
-      }
       return;
     }
 
@@ -319,15 +313,13 @@ window.App = (() => {
     if (!buildId) return;
     const [rawSlug, queryStr] = String(buildId).replace(/^\/build\//, '').split('?');
     const cleanId = rawSlug.replace(/\/+$/, '');
-    const params = new URLSearchParams(queryStr || '');
-    const requestedMode = params.get('mode');
-    const requestedStep = params.get('step');
-    navigateTo(cleanId, event);
-    if (requestedMode) {
-      const stepIdx = requestedStep !== null ? parseInt(requestedStep, 10) : undefined;
-      setTimeout(() => openTopicCodeLab(cleanId, requestedMode, stepIdx), 120);
-    }
+    history.pushState(null, '', '/build/' + cleanId + '/' + (queryStr ? '?' + queryStr : ''));
+    parseRoute();
+    renderCurrentView();
+    closeSidebar();
+    window.scrollTo(0, 0);
   }
+
 
   function navigate(pathOrUrl, event) {
     if (event && event.preventDefault) event.preventDefault();
@@ -626,7 +618,7 @@ window.App = (() => {
               const sim = window.SIMULATORS?.[simId];
               if (sim) {
                 try {
-                  if ((!mountEl.innerHTML.trim() || !mountEl.querySelector('[data-role="custom-input"]')) && typeof sim.render === 'function') {
+                  if (!mountEl.querySelector('.sh-sim') && typeof sim.render === 'function') {
                     mountEl.innerHTML = sim.render();
                   }
                   if (typeof sim.mount === 'function') {
@@ -674,7 +666,8 @@ window.App = (() => {
 
         const simFile = window.SIMULATOR_SCRIPT_MAP?.[currentSlug];
         if (simFile && window.loadScript) {
-          window.loadScript(simFile).then(handleSimulator).catch(err => {
+          const core = window.Simulators ? Promise.resolve() : window.loadScript('js/simulators.js');
+          core.then(() => window.loadScript(simFile)).then(handleSimulator).catch(err => {
             console.error('[Failed to load simulator script]', simFile, err);
           });
         } else {
@@ -737,232 +730,36 @@ window.App = (() => {
         const isPrerenderedBuild = reader.getAttribute('data-prerendered-build') === currentSlug;
         const renderBuildView = () => {
           document.body.classList.remove('codelab-fullscreen-lock');
-          if (reader.getAttribute('data-prerendered-build') === currentSlug) {
-            reader.removeAttribute('data-prerendered-build');
-          } else {
-            reader.removeAttribute('data-prerendered-build');
+          if (reader.getAttribute('data-prerendered-build') !== currentSlug) {
             reader.innerHTML = window.Renderer.renderBuild(currentSlug);
           }
-          initMermaid();
-
-          const impls = window.IMPLEMENTATIONS_DATA;
-          const build = impls?.[currentSlug];
-          const overlayEl = document.getElementById('build-lab-overlay');
-          const mountEl = document.getElementById('codelab-mount-' + currentSlug);
-          const requestedMode = currentBuildParams.get('mode');
-          const requestedLang = currentBuildParams.get('lang');
-          const requestedLab = currentBuildParams.get('lab');
-          const requestedStep = currentBuildParams.get('step');
-
-          const syncOverviewProgress = () => {
-            const sb = document.getElementById('sidebar-content');
-            if (activeTab === 'builds' && sb) renderBuildsSidebar(sb);
-            let completedIds = [];
-            try {
-              const raw = localStorage.getItem('sd-codelab-v1:' + currentSlug) || localStorage.getItem('sd_codelab_' + currentSlug);
-              const saved = JSON.parse(raw || 'null');
-              if (Array.isArray(saved?.completedSteps)) {
-                completedIds = saved.completedSteps;
-              } else {
-                const legacy = JSON.parse(localStorage.getItem('codelab_progress_' + currentSlug) || '[]');
-                if (Array.isArray(legacy)) completedIds = legacy;
-              }
-            } catch (_) {}
-            const steps = window.GUIDED_LABS_DATA?.[currentSlug]?.steps || [];
-            const badge = document.getElementById('build-lab-progress-badge');
-            if (badge && steps.length) {
-              badge.textContent = `${completedIds.length}/${steps.length} Steps Completed`;
-            }
-            const tabBadge = reader.querySelector('.build-view-tab__badge');
-            if (tabBadge && steps.length) {
-              tabBadge.textContent = `${completedIds.length}/${steps.length} Steps`;
-            }
-            const trackFill = reader.querySelector('.build-lab-progress-track__fill');
-            if (trackFill && steps.length) {
-              const pct = Math.round((completedIds.length / steps.length) * 100);
-              trackFill.style.width = `${pct}%`;
-            }
-            const cards = reader.querySelectorAll('.build-lab-step-card[data-step-index]');
-            cards.forEach(card => {
-              const idx = parseInt(card.getAttribute('data-step-index'), 10);
-              const step = steps[idx];
-              if (!step) return;
-              const isDone = completedIds.includes(step.id);
-              card.classList.toggle('is-done', isDone);
-              const numEl = card.querySelector('.build-lab-step-card__num');
-              if (numEl) {
-                numEl.innerHTML = isDone
-                  ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>'
-                  : `0${idx + 1}`;
-              }
-            });
+          reader.removeAttribute('data-prerendered-build');
+          const build = window.IMPLEMENTATIONS_DATA?.[currentSlug];
+          const openLab = () => window.LinuxLab?.openTopic(currentSlug);
+          const openRef = () => {
+            if (!build || !window.LinuxLab) return;
+            const files = Object.fromEntries(Object.entries(build.files || {}).filter(([f]) => !f.endsWith('.md')));
+            window.LinuxLab.open({ labId: 'ref-' + currentSlug, title: build.title + ' (reference)', files });
           };
-
-          syncOverviewProgress();
-
-          const closeBuildLab = () => {
-            if (!overlayEl) return;
-            overlayEl.classList.remove('is-open');
-            overlayEl.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('codelab-fullscreen-lock');
-            syncOverviewProgress();
-          };
-
-          const openBuildLab = (opts = {}) => {
-            if (!overlayEl || !mountEl || !window.CodeLab) return;
-            overlayEl.classList.add('is-open');
-            overlayEl.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('codelab-fullscreen-lock');
-
-            const rawLang = opts.lang || '';
-            const normLang = (rawLang === 'c++' ? 'cpp' : (rawLang === 'python' ? 'py' : rawLang));
-
-            if (!activeCodeLab) {
-              const guidedEntry = window.GUIDED_LABS_DATA?.[currentSlug] || window.SYSTEM_DESIGN_GUIDED_LABS?.[currentSlug] || null;
-              const buildEntry = build || window.IMPLEMENTATIONS_DATA?.[currentSlug] || window.SYSTEM_DESIGN_BUILDS?.[currentSlug] || null;
-              const refFiles = buildEntry?.files || null;
-              const steps = guidedEntry?.steps || null;
-              const cppFallback = (!guidedEntry?.cppStarterFiles && !guidedEntry?.cppSolutionFiles && !buildEntry?.cppFiles)
-                ? buildCppLabFiles(
-                    currentSlug,
-                    buildEntry?.title || guidedEntry?.title || currentSlug,
-                    buildEntry?.summary || guidedEntry?.summary || '',
-                    steps,
-                    refFiles
-                  )
-                : null;
-              const cppStarterFiles = guidedEntry?.cppStarterFiles || cppFallback?.cppStarterFiles || null;
-              const cppSolutionFiles = guidedEntry?.cppSolutionFiles || buildEntry?.cppFiles || cppFallback?.cppSolutionFiles || null;
-              const pyStarterFiles = guidedEntry?.pyStarterFiles || null;
-              const pySolutionFiles = guidedEntry?.pySolutionFiles || buildEntry?.pyFiles || null;
-
-              const mountOpts = {
-                labId: currentSlug,
-                title: buildEntry?.title || guidedEntry?.title || currentSlug,
-                summary: buildEntry?.summary || guidedEntry?.summary || '',
-                languages: ['js', 'ts', 'cpp', 'py'],
-                files: refFiles,
-                solutionFiles: guidedEntry?.solutionFiles || refFiles,
-                starterFiles: guidedEntry?.starterFiles || null,
-                tsStarterFiles: guidedEntry?.tsStarterFiles || null,
-                tsSolutionFiles: guidedEntry?.tsSolutionFiles || null,
-                cppFiles: cppSolutionFiles,
-                cppStarterFiles,
-                cppSolutionFiles,
-                cppEntry: guidedEntry?.cppEntry || 'main.cpp',
-                cppTestEntry: guidedEntry?.cppTestEntry || 'test.cpp',
-                pyFiles: pySolutionFiles,
-                pyStarterFiles,
-                pySolutionFiles,
-                pyEntry: guidedEntry?.pyEntry || 'main.py',
-                steps,
-                guided: guidedEntry ? {
-                  ...guidedEntry,
-                  cppStarterFiles,
-                  cppSolutionFiles,
-                  pyStarterFiles,
-                  pySolutionFiles
-                } : null,
-                backLabel: 'Back to Build Guide',
-                onClose: closeBuildLab,
-                onStepComplete: (step) => {
-                  const stepId = (step && typeof step === 'object') ? (step.id || step.index) : step;
-                  if (window.Progress?.markBuildStepComplete) {
-                    window.Progress.markBuildStepComplete(currentSlug, stepId);
-                  }
-                  if (window.Analytics?.trackCodeLabStep) {
-                    window.Analytics.trackCodeLabStep(currentSlug, stepId, true);
-                  }
-                  syncOverviewProgress();
-                },
-                onLabComplete: () => {
-                  if (window.Progress?.markBuildComplete) {
-                    window.Progress.markBuildComplete(currentSlug);
-                  }
-                  if (window.Analytics?.trackCodeLabStep) {
-                    window.Analytics.trackCodeLabStep(currentSlug, 'all_steps_complete', true);
-                  }
-                  syncOverviewProgress();
-                }
-              };
-              if (opts.mode === 'guided' || opts.mode === 'sandbox') {
-                mountOpts.mode = opts.mode;
-              }
-              if (normLang === 'js' || normLang === 'ts' || normLang === 'cpp' || normLang === 'py') {
-                mountOpts.language = normLang;
-              }
-              if (window.Analytics?.trackCodeLabOpen) {
-                window.Analytics.trackCodeLabOpen(currentSlug, mountOpts.mode || 'guided', mountOpts.language || 'javascript');
-              }
-              activeCodeLab = mountCodeLabWithExtensions(mountEl, mountOpts);
-              if (typeof opts.stepIndex === 'number' && !Number.isNaN(opts.stepIndex) && activeCodeLab?.selectStep) {
-                setTimeout(() => activeCodeLab.selectStep(opts.stepIndex, true), 80);
-              }
-            } else if (typeof activeCodeLab.configure === 'function') {
-              activeCodeLab.configure({ ...opts, lang: normLang });
-            } else if (activeCodeLab.editor) {
-              setTimeout(() => activeCodeLab.editor.layout(), 60);
-            }
-            setTimeout(() => {
-              const ed = activeCodeLab?._editor || activeCodeLab?.editor;
-              if (ed && typeof ed.layout === 'function') ed.layout();
-            }, 250);
-          };
-
-          reader.querySelectorAll('[data-action="open-code-lab"]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const mode = btn.getAttribute('data-lab-mode') || 'guided';
-              const stepAttr = btn.getAttribute('data-step-index');
-              const stepIndex = stepAttr !== null ? parseInt(stepAttr, 10) : undefined;
-              openBuildLab({ mode, lang: requestedLang || undefined, stepIndex });
-            });
-          });
-
-          if (requestedLab === 'open' || requestedMode === 'guided' || requestedMode === 'sandbox') {
-            const stepIdx = requestedStep !== null ? parseInt(requestedStep, 10) : undefined;
-            openBuildLab({
-              mode: requestedMode || 'guided',
-              lang: requestedLang || undefined,
-              stepIndex: Number.isNaN(stepIdx) ? undefined : stepIdx
-            });
-          }
-
+          reader.querySelectorAll('[data-action="open-build-lab"]').forEach(btn => btn.addEventListener('click', openLab));
+          reader.querySelectorAll('[data-action="open-build-ref"]').forEach(btn => btn.addEventListener('click', openRef));
+          if (currentBuildParams.get('lab') === 'open') openLab();
           if (window.Analytics) {
             const title = build?.title || currentSlug;
-            window.Analytics.trackPageView(title + ' — Interactive Build Lab | Command Line In Depth', '/build/' + currentSlug + '/', window.location.href);
+            window.Analytics.trackPageView(title + ' | Command Line In Depth', '/build/' + currentSlug + '/', window.location.href);
             window.Analytics.trackBuildView({ buildId: currentSlug, title });
           }
         };
 
         const neededBuildScripts = [];
-        if (!window.IMPLEMENTATIONS_DATA || !window.IMPLEMENTATIONS_DATA[currentSlug]) {
-          neededBuildScripts.push('data/implementations_code.js');
-        }
-        if (!window.GUIDED_LABS_DATA) {
-          neededBuildScripts.push('data/guided_labs.js');
-        }
-        if (!document.querySelector('link[href*="code-lab.css"], link[href*="@innovatorved/code-lab"]')) {
-          const link = document.createElement('link');
-          link.rel = 'stylesheet';
-          const cssHash = window.LAZY_MANIFEST?.['css/vendor/code-lab.css'] || window.ASSET_VERSION || '';
-          link.href = 'css/vendor/code-lab.css' + (cssHash ? '?v=' + cssHash : '');
-          link.onerror = function () {
-            this.onerror = null;
-            this.crossOrigin = 'anonymous';
-            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
-          };
-          document.head.appendChild(link);
-        }
-        if (!window.CodeLab) {
-          neededBuildScripts.push(['js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js']);
-        }
-
+        if (!window.IMPLEMENTATIONS_DATA || !window.IMPLEMENTATIONS_DATA[currentSlug]) neededBuildScripts.push('data/implementations_code.js');
+        if (!window.GUIDED_LABS_DATA) neededBuildScripts.push('data/guided_labs.js');
         if (neededBuildScripts.length > 0 && window.loadScript) {
           if (!isPrerenderedBuild) {
-            reader.innerHTML = '<div class="prose"><p style="padding:2rem 0;color:var(--fg-muted);">Loading Interactive IDE Lab &amp; Reference Build...</p></div>';
+            reader.innerHTML = '<div class="prose"><p style="padding:2rem 0;color:var(--fg-muted);">Loading the build…</p></div>';
           }
-          Promise.all(neededBuildScripts.map(s => Array.isArray(s) ? window.loadScript(s[0], s[1]) : window.loadScript(s))).then(renderBuildView).catch(err => {
-            console.error('[Failed to load build lab scripts]', err);
+          Promise.all(neededBuildScripts.map(s => window.loadScript(s))).then(renderBuildView).catch(err => {
+            console.error('[Failed to load build scripts]', err);
             renderBuildView();
           });
         } else {

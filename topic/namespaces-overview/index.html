@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-namespaces-overview" data-action="quick-jump" data-target="topic-simulator-namespaces-overview">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-namespaces-overview" data-action="quick-jump" data-target="check-slider-namespaces-overview">
                 <span>Concept check</span>
@@ -923,7 +927,29 @@
     </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>ns</code></pre></div><p>The output lists links such as <code>mnt -&gt; mnt:[4026531841]</code>. The exact numbers are not important. What matters is that they exist, and that a separate command can read them and compare them. Some kernels show more entries, such as time or cgroup, and the lab kernel may show a subset.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">readlink <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>ns<span class="tok-op">/</span>uts</code></pre></div><p>This prints one identifier, which names the UTS namespace of the shell that runs the command. A process that starts a new UTS namespace gets a different identifier, and its host name can change without affecting the rest of the system.</p><h2 id="topic-sec-4">Comparing namespaces</h2><p>Namespace identifiers are useful for answering a simple question: are two processes isolated from each other? If the net link of two processes has the same number, they share a network stack. If the pid numbers differ, one of them is in a separate PID view. Scripts can compare the identifiers with a plain string comparison.</p><p>Because inode numbers are assigned by the kernel and change on every boot, do not write them into a file that will be read later. Compare them while both values are current.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Namespace identifiers answer "same or different". They do not tell you what the namespace contains. For the contents, read the process's own status, mount table, and interfaces from inside the namespace.</p></div><h2 id="topic-sec-5">Who creates namespaces</h2><p>A process creates a namespace with the <code>unshare</code> system call or a <code>clone</code> flag such as <code>CLONE_NEWPID</code>, and it joins an existing one with <code>setns</code>. The next lesson uses the unshare and nsenter programs, which wrap those calls. Creating most namespaces needs privilege, and some kernels allow unprivileged users to create user namespaces, which then grant the rest. Whether this lab kernel allows that is something you will check directly.</p><p>Namespaces stay alive as long as at least one process is in them, even if the creating process has exited. This is why a container can keep running a shell after its init has exited, and why stale namespaces sometimes show up in /proc.</p><h2 id="topic-sec-6">Nested PID namespaces</h2><p>PID namespaces nest. A process in a child PID namespace has one PID in its own namespace and a different PID in each ancestor namespace, and the host sees the number from the outermost view. The process list from the host therefore shows every process, while the list from inside a container shows only the processes in that container, with small numbers starting from one. A tool that prints PIDs must say which view it is using, because the same process can have two numbers.</p><p>The other namespace types work differently. A mount table or a network interface belongs to exactly one namespace at a time, and moving an interface between namespaces is an explicit operation. Reading the namespace link tells you which namespace a process is in right now, and that is the only question the link answers.</p><h2 id="topic-sec-7">Why the links help when debugging</h2><p>When a tool reports one network interface and you see another, compare the net links of the tool and of your shell. A mismatch means the tool runs in a different network namespace, and the fix is to run it inside the namespace where the interface lives. The comparison takes seconds and avoids guesses about firewalls or routing tables.</p><h2 id="topic-sec-8">A common mistake with inode numbers</h2><p>Some people try to identify a namespace by its number and expect the same number to appear after a reboot. The kernel assigns each namespace an inode number from an internal pool, so the number has no meaning across boots. The number is only useful for comparing live processes, and that is the use the lab makes of it. Treat a saved listing as a snapshot of one moment, and read the links again before you compare them.</p></div></article>
+    </button></div></div><pre><code class="language-bash">readlink <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>ns<span class="tok-op">/</span>uts</code></pre></div><p>This prints one identifier, which names the UTS namespace of the shell that runs the command. A process that starts a new UTS namespace gets a different identifier, and its host name can change without affecting the rest of the system.</p><h2 id="topic-sec-4">Comparing namespaces</h2><p>Namespace identifiers are useful for answering a simple question: are two processes isolated from each other? If the net link of two processes has the same number, they share a network stack. If the pid numbers differ, one of them is in a separate PID view. Scripts can compare the identifiers with a plain string comparison.</p><p>Because inode numbers are assigned by the kernel and change on every boot, do not write them into a file that will be read later. Compare them while both values are current.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Namespace identifiers answer "same or different". They do not tell you what the namespace contains. For the contents, read the process's own status, mount table, and interfaces from inside the namespace.</p></div><h2 id="topic-sec-5">Who creates namespaces</h2><p>A process creates a namespace with the <code>unshare</code> system call or a <code>clone</code> flag such as <code>CLONE_NEWPID</code>, and it joins an existing one with <code>setns</code>. The next lesson uses the unshare and nsenter programs, which wrap those calls. Creating most namespaces needs privilege, and some kernels allow unprivileged users to create user namespaces, which then grant the rest. Whether this lab kernel allows that is something you will check directly.</p><p>Namespaces stay alive as long as at least one process is in them, even if the creating process has exited. This is why a container can keep running a shell after its init has exited, and why stale namespaces sometimes show up in /proc.</p><h2 id="topic-sec-6">Nested PID namespaces</h2><p>PID namespaces nest. A process in a child PID namespace has one PID in its own namespace and a different PID in each ancestor namespace, and the host sees the number from the outermost view. The process list from the host therefore shows every process, while the list from inside a container shows only the processes in that container, with small numbers starting from one. A tool that prints PIDs must say which view it is using, because the same process can have two numbers.</p><p>The other namespace types work differently. A mount table or a network interface belongs to exactly one namespace at a time, and moving an interface between namespaces is an explicit operation. Reading the namespace link tells you which namespace a process is in right now, and that is the only question the link answers.</p><h2 id="topic-sec-7">Why the links help when debugging</h2><p>When a tool reports one network interface and you see another, compare the net links of the tool and of your shell. A mismatch means the tool runs in a different network namespace, and the fix is to run it inside the namespace where the interface lives. The comparison takes seconds and avoids guesses about firewalls or routing tables.</p><h2 id="topic-sec-8">A common mistake with inode numbers</h2><p>Some people try to identify a namespace by its number and expect the same number to appear after a reboot. The kernel assigns each namespace an inode number from an internal pool, so the number has no meaning across boots. The number is only useful for comparing live processes, and that is the use the lab makes of it. Treat a saved listing as a snapshot of one moment, and read the links again before you compare them.</p></div></article><div class="simulator-mount" id="topic-simulator-namespaces-overview" data-sim="sim-container-anatomy"><section class="sh-sim" data-sim-id="sim-container-anatomy" aria-labelledby="sim-container-anatomy-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-container-anatomy-title">What a container really is: namespaces, cgroups and a root</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">A container is not a special kind of object. It is ordinary processes inside namespaces that limit what they can see, cgroups that limit what they can use, and a root directory of their own.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Namespaces: one kind of isolation each</option><option value="1">cgroups v2: limits as plain files</option><option value="2">Root directory: chroot and pivot_root</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 4</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-stack"><div class="sh-caption">ls -l /proc/PID/ns, one link per namespace (inode numbers are examples)</div><div class="sh-stack__layer"><span class="sh-stack__key">cgroup</span><span class="sh-stack__label">cgroup:[4026531835]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">ipc</span><span class="sh-stack__label">ipc:[4026531839]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">mnt</span><span class="sh-stack__label">mnt:[4026531841]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">net</span><span class="sh-stack__label">net:[4026531840]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">pid</span><span class="sh-stack__label">pid:[4026531836]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">user</span><span class="sh-stack__label">user:[4026531837]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">uts</span><span class="sh-stack__label">uts:[4026531838]</span></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">Each process points at one namespace of each kind. Two processes with the same inode number share that namespace. This shell uses the default, host-wide ones.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">ls -l /proc/$$/ns</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-namespaces-overview" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1206,6 +1232,18 @@ done &gt; all.txt
             <div class="takeaways__item">A namespace gives a set of processes a private view of one global resource, such as process IDs, mounts, host name, or network interfaces.</div><div class="takeaways__item">The seven common namespace types are mnt, pid, uts, net, ipc, user, and cgroup, and each is documented in namespaces(7).</div><div class="takeaways__item">ls -l /proc/PID/ns shows one link per namespace, and matching identifiers mean two processes share that namespace.</div><div class="takeaways__item">Namespaces are isolation and cgroups are limits, and a container is built from both.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-mini-container/" data-action="navigate-build" data-build-id="build-mini-container">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A Mini Container with unshare and chroot</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Create a root filesystem skeleton, write a launcher script with unshare and chroot, and check its syntax.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1390,7 +1428,7 @@ done &gt; all.txt
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1399,22 +1437,22 @@ done &gt; all.txt
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

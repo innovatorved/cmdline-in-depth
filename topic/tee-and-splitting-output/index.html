@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-tee-and-splitting-output" data-action="quick-jump" data-target="topic-simulator-tee-and-splitting-output">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-tee-and-splitting-output" data-action="quick-jump" data-target="check-slider-tee-and-splitting-output">
                 <span>Concept check</span>
@@ -934,7 +938,29 @@ cat run<span class="tok-op">.</span>log</code></pre></div><p>The file holds <cod
       <span class="code-block__chevron">▲</span>
     </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;1\n2\n3\n4\n5\n&#039;</span> <span class="tok-op">|</span> split <span class="tok-op">-</span>l <span class="tok-num">2</span> <span class="tok-op">-</span> part<span class="tok-op">-</span>
 ls part<span class="tok-op">-*</span>
-cat part<span class="tok-op">-*</span> <span class="tok-op">|</span> wc <span class="tok-op">-</span>l</code></pre></div><p>The files are named <code>part-aa</code>, <code>part-ab</code>, and <code>part-ac</code>, each holding up to two lines. Concatenating them restores all five lines, which the count confirms.</p></div></article>
+cat part<span class="tok-op">-*</span> <span class="tok-op">|</span> wc <span class="tok-op">-</span>l</code></pre></div><p>The files are named <code>part-aa</code>, <code>part-ab</code>, and <code>part-ac</code>, each holding up to two lines. Concatenating them restores all five lines, which the count confirms.</p></div></article><div class="simulator-mount" id="topic-simulator-tee-and-splitting-output" data-sim="sim-pipeline-wiring"><section class="sh-sim" data-sim-id="sim-pipeline-wiring" aria-labelledby="sim-pipeline-wiring-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-pipeline-wiring-title">How a pipeline is wired</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">A pipe is a kernel buffer with a write end and a read end. The shell creates it, forks one child per command, and wires each child to its end before <code>exec</code>.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">yes | head -1</option><option value="1">tee: copy a stream to a file</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 6</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-flow"><div class="sh-flow__node"><span class="sh-flow__label">yes</span><span class="sh-flow__sub">writes &quot;y&quot; forever</span></div><span class="sh-flow__arrow" aria-hidden="true">|</span><div class="sh-flow__node"><span class="sh-flow__label">head -1</span><span class="sh-flow__sub">reads one line, exits</span></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">Two commands joined by <code>|</code>. Both are started, and the pipe connects their standard streams. Nothing runs one after the other.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">yes | head -1; echo &quot;${PIPESTATUS[*]}&quot;</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-tee-and-splitting-output" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1192,6 +1218,18 @@ echo run2 | tee -a run.log &gt; /dev/null
             <div class="takeaways__item">tee copies standard input to standard output and to each named file, so a pipeline continues unchanged while a copy is saved.</div><div class="takeaways__item">Use tee -a to append to a log, and remember that without -a the file is truncated.</div><div class="takeaways__item">Merge standard error with 2>&1 before tee when the saved record must include diagnostics.</div><div class="takeaways__item">tee can feed one stream to a file and to another command, which lets one producer serve several consumers.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-timestamping-logger/" data-action="navigate-build" data-build-id="build-timestamping-logger">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A Timestamping Logger</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Write stamp.sh, then check how it handles a missing file.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1372,7 +1410,7 @@ echo run2 | tee -a run.log &gt; /dev/null
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1381,22 +1419,22 @@ echo run2 | tee -a run.log &gt; /dev/null
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

@@ -44,188 +44,7 @@ window.loadScript = window.loadScript || function loadScript(src) {
   });
 };
 
-window.SIMULATOR_SCRIPT_MAP = {
-  "ram-model-vs-modern-cpu": "js/simulators-linear.js",
-  "asymptotic-notations-rigor": "js/simulators-linear.js",
-  "recurrence-relations-master-theorem": "js/simulators-linear.js",
-  "akra-bazzi-uneven-divides": "js/simulators-linear.js",
-  "amortized-analysis-potential": "js/simulators-linear.js",
-  "space-complexity-stack-frames": "js/simulators-linear.js",
-  "cache-oblivious-algorithms": "js/simulators-linear.js",
-  "branch-prediction-simd-cost": "js/simulators-linear.js",
-  "complexity-tradeoff-framework": "js/simulators-linear.js",
-  "case-v8-elements-kinds": "js/simulators-linear.js",
-  "dynamic-arrays-geometric-resizing": "js/simulators-linear.js",
-  "prefix-sums-difference-arrays": "js/simulators-linear.js",
-  "two-pointers-invariant-proofs": "js/simulators-linear.js",
-  "sliding-window-monotonicity": "js/simulators-linear.js",
-  "kadane-subarray-invariants": "js/simulators-linear.js",
-  "bit-manipulation-twos-complement": "js/simulators-linear.js",
-  "bitsets-word-level-parallelism": "js/simulators-linear.js",
-  "in-place-matrix-cyclic-shifts": "js/simulators-linear.js",
-  "boyer-moore-majority-misra-gries": "js/simulators-linear.js",
-  "build-dynamic-circular-deque": "js/simulators-linear.js",
-  "singly-doubly-intrusive-lists": "js/simulators-linear.js",
-  "floyd-brent-cycle-detection": "js/simulators-linear.js",
-  "unrolled-linked-lists-ropes": "js/simulators-linear.js",
-  "skip-lists-probabilistic-indexing": "js/simulators-linear.js",
-  "stacks-expression-evaluation": "js/simulators-linear.js",
-  "monotonic-stack-next-greater": "js/simulators-linear.js",
-  "monotonic-deque-sliding-extrema": "js/simulators-linear.js",
-  "lru-lfu-eviction-structures": "js/simulators-hashing.js",
-  "case-redis-skiplist-ziplist": "js/simulators-linear.js",
-  "build-lfu-lru-cache": "js/simulators-hashing.js",
-  "universal-k-independent-hashing": "js/simulators-hashing.js",
-  "separate-chaining-vs-open-addressing": "js/simulators-hashing.js",
-  "robin-hood-cuckoo-hashing": "js/simulators-hashing.js",
-  "hashdos-siphash-random-seeds": "js/simulators-hashing.js",
-  "consistent-hashing-rendezvous": "js/simulators-hashing.js",
-  "bloom-filters-counting-xor": "js/simulators-hashing.js",
-  "count-min-sketch-heavy-hitters": "js/simulators-hashing.js",
-  "hyperloglog-cardinality": "js/simulators-hashing.js",
-  "case-rust-hashbrown-swisstable": "js/simulators-hashing.js",
-  "build-robin-hood-hash-map": "js/simulators-hashing.js",
-  "quadratic-sorts-inversions": "js/simulators-trees.js",
-  "mergesort-bottom-up-inversions": "js/simulators-trees.js",
-  "quicksort-partition-schemes": "js/simulators-trees.js",
-  "randomized-quicksort-expectation": "js/simulators-trees.js",
-  "decision-tree-lower-bound": "js/simulators-trees.js",
-  "counting-radix-bucket-sorts": "js/simulators-trees.js",
-  "quickselect-bfprt-median": "js/simulators-linear.js",
-  "external-merge-sort-replacement": "js/simulators-linear.js",
-  "case-timsort-pdqsort": "js/simulators-linear.js",
-  "build-hybrid-introsort-timsort": "js/simulators-linear.js",
-  "binary-search-boundary-invariants": "js/simulators-trees.js",
-  "parametric-search-answer-space": "js/simulators-trees.js",
-  "rotated-bitonic-unbounded-search": "js/simulators-trees.js",
-  "fractional-cascading": "js/simulators-linear.js",
-  "divide-and-conquer-closest-pair": "js/simulators-linear.js",
-  "karatsuba-strassen-algebraic-dc": "js/simulators-linear.js",
-  "fast-fourier-transform-polynomials": "js/simulators-linear.js",
-  "meet-in-the-middle-search": "js/simulators-trees.js",
-  "cdq-divide-and-conquer": "js/simulators-linear.js",
-  "case-git-bisect-eytzinger": "js/simulators-linear.js",
-  "tree-representations-traversals": "js/simulators-trees.js",
-  "morris-threaded-traversal": "js/simulators-trees.js",
-  "tree-serialization-reconstruction": "js/simulators-trees.js",
-  "bst-operations-hibbard-deletion": "js/simulators-trees.js",
-  "randomly-built-bst-height": "js/simulators-trees.js",
-  "binary-d-ary-heaps": "js/simulators-trees.js",
-  "mergeable-heaps-binomial-fibonacci": "js/simulators-trees.js",
-  "two-heaps-k-way-merge-patterns": "js/simulators-trees.js",
-  "case-timer-wheels-vs-heaps": "js/simulators-trees.js",
-  "build-indexed-d-ary-priority-queue": "js/simulators-trees.js",
-  "tree-rotations-avl-invariants": "js/simulators-trees.js",
-  "red-black-llrb-isomorphism": "js/simulators-trees.js",
-  "treaps-split-merge-paradigm": "js/simulators-trees.js",
-  "splay-trees-dynamic-optimality": "js/simulators-trees.js",
-  "augmented-trees-order-intervals": "js/simulators-trees.js",
-  "b-trees-bplus-trees-disk-pages": "js/simulators-trees.js",
-  "lsm-trees-write-amplification": "js/simulators-trees.js",
-  "persistent-trees-path-copying": "js/simulators-trees.js",
-  "case-linux-rbtree-cfs": "js/simulators-trees.js",
-  "build-llrb-order-statistic-tree": "js/simulators-trees.js",
-  "static-range-queries-sparse-table": "js/simulators-trees.js",
-  "fenwick-tree-binary-indexed": "js/simulators-trees.js",
-  "segment-trees-bottom-up-monoids": "js/simulators-trees.js",
-  "lazy-propagation-segment-tree-beats": "js/simulators-trees.js",
-  "dynamic-persistent-segment-trees": "js/simulators-trees.js",
-  "sqrt-decomposition-mos-algorithm": "js/simulators-trees.js",
-  "lowest-common-ancestor-rmq": "js/simulators-trees.js",
-  "heavy-light-decomposition": "js/simulators-trees.js",
-  "cartesian-trees-treap-duality": "js/simulators-trees.js",
-  "build-lazy-segment-tree": "js/simulators-trees.js",
-  "tries-radix-trees-patricia": "js/simulators-strings.js",
-  "bitwise-tries-max-xor": "js/simulators-strings.js",
-  "rabin-karp-polynomial-rolling-hash": "js/simulators-strings.js",
-  "kmp-prefix-function-automaton": "js/simulators-strings.js",
-  "z-algorithm-linear-box": "js/simulators-strings.js",
-  "boyer-moore-horspool-simd": "js/simulators-strings.js",
-  "aho-corasick-trie-automaton": "js/simulators-strings.js",
-  "manacher-palindromic-tree": "js/simulators-strings.js",
-  "case-ripgrep-teddy-simd": "js/simulators-strings.js",
-  "build-aho-corasick-scanner": "js/simulators-strings.js",
-  "suffix-trees-ukkonen-intuition": "js/simulators-strings.js",
-  "suffix-arrays-prefix-doubling-sais": "js/simulators-strings.js",
-  "kasai-lcp-array-rmq": "js/simulators-strings.js",
-  "suffix-automaton-sam-endpos": "js/simulators-strings.js",
-  "burrows-wheeler-transform-fm-index": "js/simulators-strings.js",
-  "thompson-nfa-vs-backtracking-regex": "js/simulators-strings.js",
-  "myers-diff-hirschberg-lcs": "js/simulators-strings.js",
-  "huffman-lz77-deflate": "js/simulators-strings.js",
-  "case-git-myers-histogram-diff": "js/simulators-strings.js",
-  "build-thompson-nfa-regex-engine": "js/simulators-strings.js",
-  "graph-representations-csr-cache": "js/simulators-graphs.js",
-  "bfs-01-bfs-multi-source": "js/simulators-graphs.js",
-  "dfs-edge-classification-timestamps": "js/simulators-graphs.js",
-  "topological-sort-kahn-dfs": "js/simulators-graphs.js",
-  "bipartite-graphs-2-coloring": "js/simulators-graphs.js",
-  "bridges-articulation-biconnected": "js/simulators-graphs.js",
-  "scc-tarjan-kosaraju-2sat": "js/simulators-graphs.js",
-  "eulerian-paths-hierholzer": "js/simulators-graphs.js",
-  "case-bundler-build-graph-cycles": "js/simulators-graphs.js",
-  "build-tarjan-scc-2sat-solver": "js/simulators-graphs.js",
-  "disjoint-set-union-ackermann": "js/simulators-graphs.js",
-  "dsu-rollback-weighted-offline": "js/simulators-graphs.js",
-  "mst-cut-cycle-properties": "js/simulators-graphs.js",
-  "dijkstra-relaxation-invariants": "js/simulators-graphs.js",
-  "astar-heuristic-admissibility": "js/simulators-graphs.js",
-  "bellman-ford-spfa-difference-constraints": "js/simulators-graphs.js",
-  "floyd-warshall-johnson-apsp": "js/simulators-graphs.js",
-  "state-space-dijkstra-layered-graphs": "js/simulators-graphs.js",
-  "case-osrm-contraction-hierarchies": "js/simulators-graphs.js",
-  "build-astar-bidirectional-router": "js/simulators-graphs.js",
-  "flow-networks-residual-graphs": "js/simulators-graphs.js",
-  "max-flow-min-cut-theorem": "js/simulators-graphs.js",
-  "edmonds-karp-shortest-augmenting": "js/simulators-graphs.js",
-  "dinic-level-graph-blocking-flow": "js/simulators-graphs.js",
-  "push-relabel-preflow": "js/simulators-graphs.js",
-  "bipartite-matching-hopcroft-karp": "js/simulators-graphs.js",
-  "weighted-matching-hungarian": "js/simulators-graphs.js",
-  "min-cost-max-flow-mcmf": "js/simulators-graphs.js",
-  "flow-reductions-project-selection": "js/simulators-graphs.js",
-  "build-dinic-max-flow-engine": "js/simulators-graphs.js",
-  "combinatorial-generation-permutations": "js/simulators-dp-adv.js",
-  "backtracking-state-space-trees": "js/simulators-dp-adv.js",
-  "exact-cover-knuth-algorithm-x": "js/simulators-dp-adv.js",
-  "branch-and-bound-admissible-bounds": "js/simulators-dp-adv.js",
-  "minimax-alpha-beta-pruning": "js/simulators-dp-adv.js",
-  "greedy-choice-exchange-arguments": "js/simulators-dp-adv.js",
-  "matroids-greedy-foundations": "js/simulators-dp-adv.js",
-  "regret-greedy-heap-rollback": "js/simulators-dp-adv.js",
-  "case-sat-solvers-cdcl-dpll": "js/simulators-dp-adv.js",
-  "build-dancing-links-exact-cover": "js/simulators-dp-adv.js",
-  "dp-optimal-substructure-dag": "js/simulators-dp-adv.js",
-  "memoization-tabulation-space-rolling": "js/simulators-dp-adv.js",
-  "knapsack-family-01-unbounded-bounded": "js/simulators-dp-adv.js",
-  "lis-patience-sorting": "js/simulators-dp-adv.js",
-  "sequence-dp-lcs-levenshtein": "js/simulators-dp-adv.js",
-  "interval-dp-matrix-chain-triangulation": "js/simulators-dp-adv.js",
-  "tree-dp-rerooting-technique": "js/simulators-dp-adv.js",
-  "dag-dp-longest-path-counting": "js/simulators-dp-adv.js",
-  "case-pretty-printing-knuth-plass": "js/simulators-dp-adv.js",
-  "build-hirschberg-linear-space-diff": "js/simulators-dp-adv.js",
-  "bitmask-dp-tsp-hamiltonian": "js/simulators-dp-adv.js",
-  "sos-dp-fast-zeta-mobius": "js/simulators-dp-adv.js",
-  "digit-dp-lexicographic-automata": "js/simulators-dp-adv.js",
-  "broken-profile-dp-grid-tiling": "js/simulators-dp-adv.js",
-  "divide-and-conquer-dp-quadrangle": "js/simulators-dp-adv.js",
-  "knuth-optimization-optimal-bst": "js/simulators-dp-adv.js",
-  "convex-hull-trick-li-chao-tree": "js/simulators-dp-adv.js",
-  "aliens-trick-wqs-binary-search": "js/simulators-dp-adv.js",
-  "matrix-exponentiation-linear-recurrences": "js/simulators-dp-adv.js",
-  "build-li-chao-convex-hull-dp": "js/simulators-dp-adv.js",
-  "geometry-primitives-orientation-ccw": "js/simulators-dp-adv.js",
-  "convex-hull-graham-andrew": "js/simulators-dp-adv.js",
-  "sweep-line-bentley-ottmann": "js/simulators-dp-adv.js",
-  "spatial-indexing-kd-quad-rtrees": "js/simulators-dp-adv.js",
-  "modular-arithmetic-gcd-crt": "js/simulators-dp-adv.js",
-  "primality-miller-rabin-pollard-rho": "js/simulators-dp-adv.js",
-  "las-vegas-monte-carlo-karger": "js/simulators-dp-adv.js",
-  "np-completeness-reductions": "js/simulators-dp-adv.js",
-  "approximation-algorithms-fptas": "js/simulators-dp-adv.js",
-  "build-kd-tree-nearest-neighbor": "js/simulators-dp-adv.js"
-};
+window.SIMULATOR_SCRIPT_MAP = window.SIMULATOR_SCRIPT_MAP || {};
 
 window.Renderer = (() => {
   // SVG Icons
@@ -1024,28 +843,10 @@ window.Renderer = (() => {
     if (!impls || !impls[buildId]) return '<p>Build not found.</p>';
 
     const build = impls[buildId];
-    const guided = window.GUIDED_LABS_DATA?.[buildId] || null;
-    const steps = Array.isArray(guided?.steps) ? guided.steps : [];
-    const files = orderedBuildFiles(build.files);
-    const lessons = [build.primarySlug, ...(build.relatedSlugs || [])].filter(Boolean)
-      .map(s => ({ slug: s, title: findUnitTitle(s) })).filter(l => l.title);
-    const demoFile = files.find(([f]) => /(^|\/)demo\.js$/i.test(f))?.[0];
-    const testFile = files.find(([f]) => /(^|\/)test\.js$/i.test(f))?.[0];
-
-    let completedIds = [];
-    try {
-      const raw =
-        localStorage.getItem('sd-codelab-v1:' + buildId) ||
-        localStorage.getItem('codelab_progress_' + buildId) ||
-        localStorage.getItem('sd_codelab_' + buildId);
-      const saved = JSON.parse(raw || 'null');
-      if (Array.isArray(saved?.completedSteps)) completedIds = saved.completedSteps;
-    } catch (_) {}
-
-    const totalSteps = steps.length || 4;
-    const progressPct = Math.min(100, Math.round((completedIds.length / Math.max(1, totalSteps)) * 100));
-    const difficulty = guided?.difficulty || 'Intermediate';
-    const estMinutes = guided?.estimatedMinutes || 25;
+    const steps = window.GUIDED_LABS_DATA?.[buildId]?.steps || [];
+    const files = Object.entries(build.files || {});
+    const readme = (build.files || {})['README.md'] || '';
+    const lessons = (build.relatedSlugs || []).map(s => ({ slug: s, title: findUnitTitle(s) })).filter(l => l.title);
 
     let html = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1056,89 +857,44 @@ window.Renderer = (() => {
 
       <div class="lesson-header">
         <div class="lesson-header__badge">
-          <span class="lesson-header__kind lesson-header__kind--build">${icons.code} Guided Algorithm Coding Lab</span>
+          <span class="lesson-header__kind lesson-header__kind--build">${icons.terminal} Build · ${escapeHtml(build.category || '')}</span>
         </div>
-        <h1 class="lesson-header__title">${escapeHtml(build.title || buildId.replace(/-/g, ' '))}</h1>
+        <h1 class="lesson-header__title">${escapeHtml(build.title || buildId)}</h1>
         ${build.summary ? `<p class="build-summary">${escapeHtml(build.summary)}</p>` : ''}
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item">${icons.clock} ~${estMinutes} min</span>
-          <span class="lesson-header__meta-item">${icons.code} ${escapeHtml(difficulty)}</span>
-          ${lessons.length ? `<span class="lesson-header__meta-item">${icons.book} Lesson${lessons.length > 1 ? 's' : ''}: ${lessons.map(l =>
-            `<a href="#" data-nav="topic" data-slug="${l.slug}">${escapeHtml(l.title)}</a>`).join(', ')}</span>` : ''}
+          <span class="lesson-header__meta-item">${icons.clock} ~${Number(build.estimatedMinutes) || 25} min</span>
+          <span class="lesson-header__meta-item">${icons.code} ${escapeHtml(build.difficulty || 'Intermediate')}</span>
+          <span class="lesson-header__meta-item">${icons.target} ${steps.length} checked step${steps.length === 1 ? '' : 's'}</span>
         </div>
       </div>
 
-      <section class="build-lab-card" aria-label="Guided Algorithm Lab Overview">
+      <section class="build-lab-card" aria-label="Guided lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
-            <div class="build-lab-card__eyebrow">
-              <span>Guided Algorithm Coding Lab</span>
-              <span class="build-lab-card__progress" id="build-lab-progress-badge">${completedIds.length}/${totalSteps} Steps Completed</span>
-            </div>
-            <h2 class="build-lab-card__title">Code &amp; Verify Algorithm Invariants in the Browser Workbench</h2>
-            <p class="build-lab-card__desc">
-              Complete ${totalSteps} progressive algorithmic steps with guided hints in <strong>C++20 (WebAssembly)</strong>, <strong>TypeScript</strong>, or <strong>JavaScript</strong> against automated unit test assertions — zero local setup required.
-            </p>
-            <div class="build-lab-progress-track" aria-hidden="true">
-              <div class="build-lab-progress-track__fill" style="width:${progressPct}%"></div>
-            </div>
+            <h2 class="build-lab-card__title">Build it on a real Linux machine</h2>
+            <p class="build-lab-card__desc">The guided lab boots Linux in your browser. Each step runs a check script on that machine, so it passes only when your files and output are right.</p>
           </div>
           <div class="build-lab-card__cta-col">
-            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-code-lab" data-lab-mode="guided">
-              ${icons.terminal}
-              <span>Launch Guided Lab</span>
-            </button>
-            <button type="button" class="btn btn--outline build-lab-card__launch-btn" data-action="open-code-lab" data-lab-mode="sandbox">
-              ${icons.code}
-              <span>Open Full Solution</span>
-            </button>
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-build-lab">${icons.terminal}<span>Start the guided lab</span></button>
+            <button type="button" class="btn btn--outline build-lab-card__launch-btn" data-action="open-build-ref">${icons.code}<span>Open the reference files</span></button>
           </div>
         </div>
-
-        ${steps.length ? `
-          <div class="build-lab-steps-grid" id="build-lab-steps-grid">
-            ${steps.map((s, idx) => {
-              const isDone = completedIds.includes(s.id);
-              const cleanTitle = (s.title || '').replace(/^Step\s*\d+:\s*/i, '');
-              return `
-                <button type="button" class="build-lab-step-card ${isDone ? 'is-done' : ''}" data-action="open-code-lab" data-lab-mode="guided" data-step-index="${idx}">
-                  <div class="build-lab-step-card__header">
-                    <span class="build-lab-step-card__num">${isDone ? icons.check : `0${idx + 1}`}</span>
-                    <span class="build-lab-step-card__target">${escapeHtml(s.targetFile || '')}${s.targetSymbol ? ` · ${escapeHtml(s.targetSymbol.split('/')[0].trim())}` : ''}</span>
-                  </div>
-                  <div class="build-lab-step-card__title">${escapeHtml(cleanTitle)}</div>
-                  <div class="build-lab-step-card__concept">${escapeHtml(s.concept || '')}</div>
-                  <div class="build-lab-step-card__footer">
-                    <span>${(s.testNames || []).length} test${(s.testNames || []).length === 1 ? '' : 's'}</span>
-                    <span class="build-lab-step-card__open">Step ${idx + 1} →</span>
-                  </div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        ` : ''}
       </section>
 
-      <div id="build-walkthrough-pane">`;
+      <article class="prose" id="build-readme-${escapeHtml(buildId)}">
+        ${convertMarkdownToHTML(readme.replace(/^#\s+[^\n]+\n+/, '').replace(/^[^\n#][^\n]*\n+(?=## )/, ''))}
+      </article>
 
-    for (const [filename, content] of files) {
-      if (filename.endsWith('.md')) {
-        const cleanMd = content
-          .replace(/^#\s+[^\n]+\n+/, '')
-          .replace(/\n##\s+(?:How to run|9\.\s*Verification & Running the Lab)\b[\s\S]*?(?=\n##\s+|\s*$)/g, '\n');
-        const anchor = `build-file-${buildId}-${filename.replace(/[^\w-]/g, '_')}`;
-        html += `<article class="prose" id="${anchor}">` + convertMarkdownToHTML(cleanMd) + '</article>';
-      }
-    }
+      <section class="prose build-files" aria-label="Reference files">
+        <h2>Reference files</h2>
+        <p>Read these after you have tried the lab. They are the solutions the checks were verified against.</p>
+        ${files.filter(([f]) => !f.endsWith('.md')).map(([f, code]) => `<h3><code>${escapeHtml(f)}</code></h3>${renderTopicCodeBlock(escapeHtml(code), 'bash')}`).join('')}
+      </section>
 
-    html += `
-      </div>
-
-      <div class="build-lab-overlay" id="build-lab-overlay" aria-hidden="true">
-        <div id="codelab-mount-${escapeHtml(buildId)}" class="build-lab-overlay__mount" data-build-id="${escapeHtml(buildId)}"></div>
-      </div>`;
+      ${lessons.length ? `<section class="prose"><h2>Lessons this build uses</h2><ul>${lessons.map(l => `<li><a href="/topic/${escapeHtml(l.slug)}/" data-nav="topic" data-slug="${escapeHtml(l.slug)}">${escapeHtml(l.title)}</a></li>`).join('')}</ul></section>` : ''}`;
     return html;
   }
+
 
 
   /**

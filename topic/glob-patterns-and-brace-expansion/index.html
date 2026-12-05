@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-glob-patterns-and-brace-expansion" data-action="quick-jump" data-target="topic-simulator-glob-patterns-and-brace-expansion">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-glob-patterns-and-brace-expansion" data-action="quick-jump" data-target="check-slider-glob-patterns-and-brace-expansion">
                 <span>Concept check</span>
@@ -935,7 +939,29 @@ touch globs<span class="tok-op">/</span>a<span class="tok-op">.</span>txt globs<
     </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
 <span class="tok-kw">echo</span> {a<span class="tok-op">,</span>b}<span class="tok-op">.</span>txt
 mkdir <span class="tok-op">-</span>p backup<span class="tok-op">/</span>{<span class="tok-num">2025</span><span class="tok-op">,</span><span class="tok-num">2026</span>}<span class="tok-op">/</span>{jan<span class="tok-op">,</span>feb}
-ls backup<span class="tok-op">/</span><span class="tok-num">2026</span></code></pre></div><p>Brace expansion happens first, which is why the command creates four directories in one step. Each combination becomes one path, and mkdir -p creates the missing parents.</p><h2 id="topic-sec-4">The order of expansions</h2><p>Bash performs several expansions in a fixed order: brace expansion, then tilde expansion, parameter and command substitution, arithmetic, word splitting, and pathname expansion, which is glob matching. Brace expansion happens before globbing, so <code>echo g{a,b}*</code> first becomes two patterns and then matches each. Word splitting happens before globbing as well, which is why an unquoted variable containing an asterisk is expanded into matches. Quoting a variable stops word splitting and globbing, and this is why quotes are essential around variables that hold names.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A glob that matches nothing is left as written by default. The command echo *.zip in an empty directory prints the literal string *.zip. Extended globs and nullglob, which the next unit covers, change this behavior.</p></div><h2 id="topic-sec-5">Sorting and locale</h2><p>Glob matches are sorted according to the collation of the current locale. In the C locale, uppercase letters sort before lowercase ones, and punctuation sorts by byte value. In a UTF-8 English locale, letters are compared more loosely, and the order of names that differ only in case or punctuation can change. A script that depends on order should set the locale or sort the output explicitly.</p><h2 id="topic-sec-6">Why a glob is not a regular expression</h2><p>Globs and regular expressions look similar, and they are different languages. A glob describes names and always matches a whole word, so the pattern <code>*.txt</code> means any name that ends in .txt. A regular expression describes text and can match anywhere in a line, so the same letters in grep mean something else. The question mark in a glob matches one character, while in a regular expression it makes the previous item optional. Mixing them is a frequent source of mistakes, especially in commands such as grep and find that take one or the other.</p><p>When you pass a glob to a command that expects a regular expression, the glob is expanded first by the shell. The command then receives the list of names, and the expression is applied to something it was not written for. Put patterns for grep in quotes so the shell does not expand them, and use find -name for glob matching on names.</p><h2 id="topic-sec-7">Building paths with braces and variables</h2><p>Brace expansion combines well with variables. The command <code>mkdir -p "$base"/{src,test,docs}</code> creates three directories under a base path, and the quotes keep the base intact when it contains spaces. Brace expansion runs before parameter expansion, so the list inside the braces is fixed text, and only the variable outside the braces is filled in later. Keep the list literal and the variable outside, as shown here, because a list stored in one string variable is a single word and is not split into the braces' items.</p><p>Sequences are handy for numbered files. The expansion <code>file{1..3}.txt</code> gives three names, and <code>{01..10}</code> keeps the leading zeros, which matters for sorting. A step can be given as in <code>{0..10..2}</code>, which counts by twos. These forms make test data easy to generate without a loop.</p><h2 id="topic-sec-8">Globs in loops and conditions</h2><p>A glob is most often used in a for loop, as in <code>for f in *.log; do ...; done</code>. The loop receives each matching name in turn, and the shell does the directory read for you. Quote the variable inside the loop, as in "$f", so that a name with spaces remains one argument. A loop over a glob is the clearest way to process a small, known set of files, and it avoids the parsing hazards of ls.</p><p>The test command can check a glob too, but only through a loop or an array, because a glob that matches several names gives a test several words. The usual check is to see whether a pattern matched anything, which the nullglob unit covers in detail. Until you have that option, test the first match with the -e test, which is false when the literal pattern was returned.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab creates a few files, matches them with a glob, and creates a set of directories with one brace expression. The checks compare the words the shell produced, so you can see exactly what the expansion gave.</p></div></article>
+ls backup<span class="tok-op">/</span><span class="tok-num">2026</span></code></pre></div><p>Brace expansion happens first, which is why the command creates four directories in one step. Each combination becomes one path, and mkdir -p creates the missing parents.</p><h2 id="topic-sec-4">The order of expansions</h2><p>Bash performs several expansions in a fixed order: brace expansion, then tilde expansion, parameter and command substitution, arithmetic, word splitting, and pathname expansion, which is glob matching. Brace expansion happens before globbing, so <code>echo g{a,b}*</code> first becomes two patterns and then matches each. Word splitting happens before globbing as well, which is why an unquoted variable containing an asterisk is expanded into matches. Quoting a variable stops word splitting and globbing, and this is why quotes are essential around variables that hold names.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A glob that matches nothing is left as written by default. The command echo *.zip in an empty directory prints the literal string *.zip. Extended globs and nullglob, which the next unit covers, change this behavior.</p></div><h2 id="topic-sec-5">Sorting and locale</h2><p>Glob matches are sorted according to the collation of the current locale. In the C locale, uppercase letters sort before lowercase ones, and punctuation sorts by byte value. In a UTF-8 English locale, letters are compared more loosely, and the order of names that differ only in case or punctuation can change. A script that depends on order should set the locale or sort the output explicitly.</p><h2 id="topic-sec-6">Why a glob is not a regular expression</h2><p>Globs and regular expressions look similar, and they are different languages. A glob describes names and always matches a whole word, so the pattern <code>*.txt</code> means any name that ends in .txt. A regular expression describes text and can match anywhere in a line, so the same letters in grep mean something else. The question mark in a glob matches one character, while in a regular expression it makes the previous item optional. Mixing them is a frequent source of mistakes, especially in commands such as grep and find that take one or the other.</p><p>When you pass a glob to a command that expects a regular expression, the glob is expanded first by the shell. The command then receives the list of names, and the expression is applied to something it was not written for. Put patterns for grep in quotes so the shell does not expand them, and use find -name for glob matching on names.</p><h2 id="topic-sec-7">Building paths with braces and variables</h2><p>Brace expansion combines well with variables. The command <code>mkdir -p "$base"/{src,test,docs}</code> creates three directories under a base path, and the quotes keep the base intact when it contains spaces. Brace expansion runs before parameter expansion, so the list inside the braces is fixed text, and only the variable outside the braces is filled in later. Keep the list literal and the variable outside, as shown here, because a list stored in one string variable is a single word and is not split into the braces' items.</p><p>Sequences are handy for numbered files. The expansion <code>file{1..3}.txt</code> gives three names, and <code>{01..10}</code> keeps the leading zeros, which matters for sorting. A step can be given as in <code>{0..10..2}</code>, which counts by twos. These forms make test data easy to generate without a loop.</p><h2 id="topic-sec-8">Globs in loops and conditions</h2><p>A glob is most often used in a for loop, as in <code>for f in *.log; do ...; done</code>. The loop receives each matching name in turn, and the shell does the directory read for you. Quote the variable inside the loop, as in "$f", so that a name with spaces remains one argument. A loop over a glob is the clearest way to process a small, known set of files, and it avoids the parsing hazards of ls.</p><p>The test command can check a glob too, but only through a loop or an array, because a glob that matches several names gives a test several words. The usual check is to see whether a pattern matched anything, which the nullglob unit covers in detail. Until you have that option, test the first match with the -e test, which is false when the literal pattern was returned.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab creates a few files, matches them with a glob, and creates a set of directories with one brace expression. The checks compare the words the shell produced, so you can see exactly what the expansion gave.</p></div></article><div class="simulator-mount" id="topic-simulator-glob-patterns-and-brace-expansion" data-sim="sim-glob-matching"><section class="sh-sim" data-sim-id="sim-glob-matching" aria-labelledby="sim-glob-matching-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-glob-matching-title">Globs, brace expansion and dotfiles</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">The shell expands a pattern against the directory listing before the command runs. Brace expansion happens earlier, and it never looks at the disk.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Brace expansion, then glob: echo {a,b}*.txt</option><option value="1">Dotfiles: echo * before and after dotglob</option><option value="2">No matches: nullglob</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 5</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-term"><div class="sh-term__line is-cmd"><span class="sh-term__ps">$</span> echo {a,b}*.txt</div></div><div class="sh-cells-wrap"><div class="sh-caption">ls of the test directory</div><div class="sh-cells"><div class="sh-cell"><span class="sh-cell__v">a1.txt</span></div><div class="sh-cell"><span class="sh-cell__v">a2.log</span></div><div class="sh-cell"><span class="sh-cell__v">b.txt</span></div><div class="sh-cell"><span class="sh-cell__v">notes.md</span></div></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">Nothing has been expanded yet. The directory listing below is what the glob step will read.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">cd &quot;$(mktemp -d /tmp/glob.XXXX)&quot; &amp;&amp; touch a1.txt a2.log b.txt notes.md &amp;&amp; echo {a,b}*.txt</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-glob-patterns-and-brace-expansion" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1216,6 +1242,18 @@ echo globs/?.log &gt; question.txt
             <div class="takeaways__item">A glob is expanded by the shell against existing names before the program starts, and a pattern with no matches is passed through unchanged.</div><div class="takeaways__item">Patterns do not match a leading dot unless the pattern starts with a dot, so hidden files are excluded by default.</div><div class="takeaways__item">Brace expansion is textual and does not check the file system, so it can build paths for directories that do not exist yet.</div><div class="takeaways__item">Expansion order matters: braces, then word splitting, then globbing, and quotes stop the last two.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-duplicate-file-finder/" data-action="navigate-build" data-build-id="build-duplicate-file-finder">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A Duplicate File Finder</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Create a tree with two duplicates, then write a script that prints the later copies.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1404,7 +1442,7 @@ echo globs/?.log &gt; question.txt
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1413,22 +1451,22 @@ echo globs/?.log &gt; question.txt
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

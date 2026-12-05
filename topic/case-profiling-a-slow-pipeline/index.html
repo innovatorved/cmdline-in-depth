@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-case-profiling-a-slow-pipeline" data-action="quick-jump" data-target="topic-simulator-case-profiling-a-slow-pipeline">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-case-profiling-a-slow-pipeline" data-action="quick-jump" data-target="check-slider-case-profiling-a-slow-pipeline">
                 <span>Concept check</span>
@@ -926,7 +930,32 @@
     </button></div></div><pre><code class="language-bash">vmstat <span class="tok-num">1</span> <span class="tok-num">5</span></code></pre></div><h2 id="topic-sec-5">Step 4: trace the slow stage</h2><p>When the stage is known, strace shows what it does with the kernel. The summary mode prints the number of calls and their time for each system call. If the stage makes millions of tiny read calls, the buffering is poor, and a larger read or a tool that buffers by default is the fix. If the time sits in one call, such as a wait on a socket, the problem is outside the stage.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>c <span class="tok-op">-</span>o strace<span class="tok-op">-</span>summary<span class="tok-op">.</span>txt sort <span class="tok-op">-</span>u words<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null</code></pre></div><p>Read the summary from the top. The call with the largest time share is where the stage spends its life, and the calls next to it explain why.</p><h2 id="topic-sec-6">Step 5: change one thing and measure again</h2><p>Make one change, such as sorting with a larger buffer, reading the input once instead of twice, or replacing a loop with a single awk program. Measure the total again with the same input. A change that cuts the real time without raising the system time is a real improvement. A change that moves work from one stage to another is not finished until the total falls.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Write down each change next to its measurements. A profile that shows which change helped is worth more than a faster script that nobody can explain.</p></div><h2 id="topic-sec-7">What the case teaches</h2><p>Profiling is a sequence of narrow questions: how long, which stage, what the system is doing, which call dominates, and did the change help. The tools in this module answer one question each. The time keyword gives the clocks, free, vmstat, and top give the pressure, and strace gives the calls. Used in that order, they turn a vague complaint into a specific fix.</p><h2 id="topic-sec-8">Writing down the answer</h2><p>The result of a profile is a short statement that another person can check: the slow stage, the measured share of time, the system evidence, the change, and the new total. A statement like that is more useful than a faster script, because it tells the next person where to look when the data grows. Keep the raw files of the measurements next to the statement, so the numbers can be read again.</p></div></article><div id="check-slider-case-profiling-a-slow-pipeline">
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>c <span class="tok-op">-</span>o strace<span class="tok-op">-</span>summary<span class="tok-op">.</span>txt sort <span class="tok-op">-</span>u words<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null</code></pre></div><p>Read the summary from the top. The call with the largest time share is where the stage spends its life, and the calls next to it explain why.</p><h2 id="topic-sec-6">Step 5: change one thing and measure again</h2><p>Make one change, such as sorting with a larger buffer, reading the input once instead of twice, or replacing a loop with a single awk program. Measure the total again with the same input. A change that cuts the real time without raising the system time is a real improvement. A change that moves work from one stage to another is not finished until the total falls.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Write down each change next to its measurements. A profile that shows which change helped is worth more than a faster script that nobody can explain.</p></div><h2 id="topic-sec-7">What the case teaches</h2><p>Profiling is a sequence of narrow questions: how long, which stage, what the system is doing, which call dominates, and did the change help. The tools in this module answer one question each. The time keyword gives the clocks, free, vmstat, and top give the pressure, and strace gives the calls. Used in that order, they turn a vague complaint into a specific fix.</p><h2 id="topic-sec-8">Writing down the answer</h2><p>The result of a profile is a short statement that another person can check: the slow stage, the measured share of time, the system evidence, the change, and the new total. A statement like that is more useful than a faster script, because it tells the next person where to look when the data grows. Keep the raw files of the measurements next to the statement, so the numbers can be read again.</p></div></article><div class="simulator-mount" id="topic-simulator-case-profiling-a-slow-pipeline" data-sim="sim-time-real-user-sys"><section class="sh-sim" data-sim-id="sim-time-real-user-sys" aria-labelledby="sim-time-real-user-sys-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-time-real-user-sys-title">Real, user and sys: where the time went</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb"><code>time</code> reports three clocks. Reading them tells you whether a command was waiting, computing, or making system calls.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Waiting: time sleep 1</option><option value="1">Computing: a CPU loop on one CPU</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 3</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-table-wrap"><table class="sh-table"><caption>The three numbers `time` prints</caption>
+      <thead><tr><th scope="col">Clock</th><th scope="col">Counts</th><th scope="col">For sleep 1</th></tr></thead>
+      <tbody><tr class=""><td>real</td><td>wall clock time, start to finish</td><td>about 1 s</td></tr><tr class=""><td>user</td><td>CPU time spent in the program’s own code</td><td>about 0 s</td></tr><tr class=""><td>sys</td><td>CPU time spent in the kernel for its system calls</td><td>about 0 s</td></tr></tbody>
+    </table></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite"><code>time</code> prints three numbers once the command ends. <code>real</code> is the wall clock. <code>user</code> and <code>sys</code> add up the CPU time the process actually used.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">time sleep 1</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div><div id="check-slider-case-profiling-a-slow-pipeline">
       <section class="check-slider" data-slug="case-profiling-a-slow-pipeline" data-total="4" aria-label="Check yourself">
         <div class="check-slider__head">
           <span class="check-slider__label">Check yourself</span>
@@ -1290,7 +1319,7 @@
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1299,22 +1328,22 @@
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

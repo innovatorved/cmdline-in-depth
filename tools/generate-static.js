@@ -168,9 +168,7 @@ for (const dir of ['data/content', 'data/archive', 'data/questions']) {
 }
 
 // 3. Load Simulators & Rendering Engines
-const simulatorFiles = [
-  'js/simulators.js'
-];
+const simulatorFiles = ['js/simulators.js', ...fs.readdirSync(path.join(__dirname, '..', 'js')).filter(f => /^simulators-.*\.js$/.test(f)).sort().map(f => `js/${f}`)];
 
 const slugToSimFile = {};
 

@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-cat-tac-and-concatenation" data-action="quick-jump" data-target="topic-simulator-cat-tac-and-concatenation">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-cat-tac-and-concatenation" data-action="quick-jump" data-target="check-slider-cat-tac-and-concatenation">
                 <span>Concept check</span>
@@ -922,7 +926,29 @@ cat no<span class="tok-op">-</span>newline<span class="tok-op">.</span>txt tail<
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
     </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-printf <span class="tok-str">&#039;one\ntwo\nthree\n&#039;</span> <span class="tok-op">|</span> tac</code></pre></div><p>The output is <code>three</code>, <code>two</code>, <code>one</code>, each on its own line.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>cat -n</code> to refer to a line in a message to someone else. Use <code>cat -A</code> when a file behaves oddly and you suspect hidden characters. Both options print to standard output, so you can redirect the result into a file for later.</p></div><h2 id="topic-sec-5">Standard input and the dash</h2><p>A program that reads standard input treats a file name as an optional convenience. The dash argument tells <code>cat</code> to read standard input at that point in the argument list, so <code>cat header.txt - footer.txt</code> wraps whatever is typed or piped between the two files. This is a clean way to add a banner to generated output. Many GNU tools accept the dash in the same way, and it is worth remembering because it lets you build command lines from pieces.</p><h2 id="topic-sec-6">File names with spaces and exit status</h2><p>File names with spaces need care. Quote the name, as in <code>cat "my notes.txt"</code>, or escape the space with a backslash. The shell removes the quotes before cat starts, so cat receives one argument that contains a space. Without the quotes, cat receives two arguments and reports that the first one does not exist. That message is confusing when the file plainly exists, and it is the first thing to check when a name seems to be missing.</p><p>In scripts, build lists of names with a glob or with find and a null delimiter, and pass them as separate quoted arguments. Never build a command line by pasting names into a string and parsing it again. The shell sorts glob matches according to the locale, so the order cat prints may not match the order you expect when names mix uppercase and lowercase letters or punctuation.</p><p>The exit status of cat is zero when every file was copied. If any file cannot be read, cat reports the error on standard error, keeps going, and exits with a nonzero status at the end. Running cat missing.txt existing.txt prints the contents of the second file and shows the error for the first. A script that depends on complete output must test the status, not only the text on the screen.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab creates two small files and asks you to join them, reverse the joined result, and number the lines. Each output goes to a file in <code>/workspace</code>, and the checker compares the bytes exactly. Watch the newline at the end of each file, because the comparison is strict about it.</p></div></article>
+printf <span class="tok-str">&#039;one\ntwo\nthree\n&#039;</span> <span class="tok-op">|</span> tac</code></pre></div><p>The output is <code>three</code>, <code>two</code>, <code>one</code>, each on its own line.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>cat -n</code> to refer to a line in a message to someone else. Use <code>cat -A</code> when a file behaves oddly and you suspect hidden characters. Both options print to standard output, so you can redirect the result into a file for later.</p></div><h2 id="topic-sec-5">Standard input and the dash</h2><p>A program that reads standard input treats a file name as an optional convenience. The dash argument tells <code>cat</code> to read standard input at that point in the argument list, so <code>cat header.txt - footer.txt</code> wraps whatever is typed or piped between the two files. This is a clean way to add a banner to generated output. Many GNU tools accept the dash in the same way, and it is worth remembering because it lets you build command lines from pieces.</p><h2 id="topic-sec-6">File names with spaces and exit status</h2><p>File names with spaces need care. Quote the name, as in <code>cat "my notes.txt"</code>, or escape the space with a backslash. The shell removes the quotes before cat starts, so cat receives one argument that contains a space. Without the quotes, cat receives two arguments and reports that the first one does not exist. That message is confusing when the file plainly exists, and it is the first thing to check when a name seems to be missing.</p><p>In scripts, build lists of names with a glob or with find and a null delimiter, and pass them as separate quoted arguments. Never build a command line by pasting names into a string and parsing it again. The shell sorts glob matches according to the locale, so the order cat prints may not match the order you expect when names mix uppercase and lowercase letters or punctuation.</p><p>The exit status of cat is zero when every file was copied. If any file cannot be read, cat reports the error on standard error, keeps going, and exits with a nonzero status at the end. Running cat missing.txt existing.txt prints the contents of the second file and shows the error for the first. A script that depends on complete output must test the status, not only the text on the screen.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab creates two small files and asks you to join them, reverse the joined result, and number the lines. Each output goes to a file in <code>/workspace</code>, and the checker compares the bytes exactly. Watch the newline at the end of each file, because the comparison is strict about it.</p></div></article><div class="simulator-mount" id="topic-simulator-cat-tac-and-concatenation" data-sim="sim-wc-counter"><section class="sh-sim" data-sim-id="sim-wc-counter" aria-labelledby="sim-wc-counter-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-wc-counter-title">How wc counts lines, words and bytes</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb"><code>wc</code> makes one pass over the bytes. A line is a newline character, a word is a run of non-blank characters, and bytes are not characters.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">&quot;hi there\nok\n&quot;</option><option value="1">No trailing newline: &quot;a b&quot;</option><option value="2">Bytes vs characters: &quot;héllo\n&quot;</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 5</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-cells-wrap"><div class="sh-cells"><div class="sh-cell"><span class="sh-cell__v">h</span></div><div class="sh-cell"><span class="sh-cell__v">i</span></div><div class="sh-cell"><span class="sh-cell__v">␠</span></div><div class="sh-cell"><span class="sh-cell__v">t</span></div><div class="sh-cell"><span class="sh-cell__v">h</span></div><div class="sh-cell"><span class="sh-cell__v">e</span></div><div class="sh-cell"><span class="sh-cell__v">r</span></div><div class="sh-cell"><span class="sh-cell__v">e</span></div><div class="sh-cell"><span class="sh-cell__v">\n</span></div><div class="sh-cell"><span class="sh-cell__v">o</span></div><div class="sh-cell"><span class="sh-cell__v">k</span></div><div class="sh-cell"><span class="sh-cell__v">\n</span></div></div></div><dl class="sh-facts"><div class="sh-facts__item"><dt>lines</dt><dd>0</dd></div><div class="sh-facts__item"><dt>words</dt><dd>0</dd></div><div class="sh-facts__item"><dt>bytes</dt><dd>0</dd></div></dl></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">Twelve bytes in total. <code>wc</code> starts with three counters at zero and an &quot;inside a word&quot; flag set to false.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">printf &quot;hi there\nok\n&quot; | wc</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-cat-tac-and-concatenation" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1203,6 +1229,18 @@ cat -n joined.txt &gt; numbered.txt
             <div class="takeaways__item">cat copies the bytes of each input in order and does not interpret the text.</div><div class="takeaways__item">Files are joined without a separator, so a file that lacks a final newline runs into the next one.</div><div class="takeaways__item">cat -n numbers lines, and cat -A shows hidden characters such as tabs and carriage returns.</div><div class="takeaways__item">tac prints lines last first, and it must read the whole input before it can print the first line.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-wc-clone/" data-action="navigate-build" data-build-id="build-wc-clone">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A wc Clone in Bash</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Create a sample file, then write a script that prints lines, words, bytes and the name.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1383,7 +1421,7 @@ cat -n joined.txt &gt; numbered.txt
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1392,22 +1430,22 @@ cat -n joined.txt &gt; numbered.txt
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

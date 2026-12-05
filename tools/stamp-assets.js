@@ -67,7 +67,8 @@ function generateManifest() {
       vm.runInNewContext(buf.toString('utf8'), { window: win });
     }
   }
-  for (const extra of ['data/implementations_code.js', 'data/guided_labs.js', 'data/topic_guided_labs.js', 'js/vendor/code-lab.js', 'js/vendor/code-lab-linux.js', 'css/vendor/code-lab.css']) {
+  const simScripts = ['js/simulators.js', ...fs.readdirSync(path.join(root, 'js')).filter(f => /^simulators-.*\.js$/.test(f)).sort().map(f => `js/${f}`)];
+  for (const extra of ['data/implementations_code.js', 'data/guided_labs.js', 'data/topic_guided_labs.js', 'js/vendor/code-lab.js', 'js/vendor/code-lab-linux.js', 'css/vendor/code-lab.css', ...simScripts]) {
     const abs = path.join(root, extra);
     if (fs.existsSync(abs)) {
       manifest[extra] = hashOf(fs.readFileSync(abs));
@@ -80,8 +81,15 @@ function generateManifest() {
   }
   const questions = Object.values(win.QUESTION_BANK).reduce((n, qs) => n + qs.length, 0);
   const simWin = { SIMULATORS: {} };
+  const simScriptMap = {};
   for (const f of ['js/simulators.js', ...fs.readdirSync(path.join(root, 'js')).filter(f => /^simulators-.*\.js$/.test(f)).sort().map(f => `js/${f}`)]) {
-    if (fs.existsSync(path.join(root, f))) vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), { window: simWin });
+    if (!fs.existsSync(path.join(root, f))) continue;
+    const before = new Set(Object.keys(simWin.SIMULATORS));
+    vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), { window: simWin });
+    if (f === 'js/simulators.js') continue;
+    for (const id of Object.keys(simWin.SIMULATORS).filter(k => !before.has(k))) {
+      for (const slug of simWin.SIMULATORS[id].slugs || []) simScriptMap[slug] = f;
+    }
   }
   const sims = new Set(Object.keys(simWin.SIMULATORS));
   const site = { CURRICULUM_DATA: null, IMPLEMENTATIONS_DATA: {} };
@@ -99,6 +107,7 @@ function generateManifest() {
 window.ASSET_VERSION = ${JSON.stringify(assetVer)};
 window.LAZY_MANIFEST = ${JSON.stringify(manifest)};
 window.SITE_COUNTS = ${JSON.stringify(counts)};
+window.SIMULATOR_SCRIPT_MAP = ${JSON.stringify(simScriptMap)};
 `;
 
   // Prerender the landing page with the real Landing.render() for a first-time visitor,

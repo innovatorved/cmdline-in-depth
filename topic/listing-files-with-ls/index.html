@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-listing-files-with-ls" data-action="quick-jump" data-target="topic-simulator-listing-files-with-ls">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-listing-files-with-ls" data-action="quick-jump" data-target="check-slider-listing-files-with-ls">
                 <span>Concept check</span>
@@ -926,7 +930,35 @@ ls <span class="tok-op">-</span>lA <span class="tok-op">/</span>workspace</code>
     </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
 truncate <span class="tok-op">-</span>s 10M sparse<span class="tok-op">.</span>img
 ls <span class="tok-op">-</span>lh sparse<span class="tok-op">.</span>img
-ls <span class="tok-op">-</span>sh sparse<span class="tok-op">.</span>img</code></pre></div><p>The first listing shows a logical size of ten megabytes, while the second shows how much space is actually allocated, which is close to zero because the file has no written data. This distinction explains why copying a sparse file without special options can make it much larger.</p><h2 id="topic-sec-6">Why scripts should not parse ls</h2><p>The output of <code>ls -l</code> is designed for a person, and its format is not a stable interface. Column widths change with the data, the time format depends on the locale and on how old the file is, and a name that contains a newline breaks any line-based parser. A safe script uses a glob such as <code>*.txt</code>, which the shell expands before the program runs, or it uses <code>find -print0</code> with a null-delimited consumer. Use <code>ls</code> for looking at things and the other tools for doing things with them.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>In the lab you will create a small directory, list it three ways, sort it by size, and save each result in <code>/workspace</code>. Notice how the hidden file appears only with <code>-a</code> or <code>-A</code>, and how the order changes with <code>-S</code>.</p></div></article>
+ls <span class="tok-op">-</span>sh sparse<span class="tok-op">.</span>img</code></pre></div><p>The first listing shows a logical size of ten megabytes, while the second shows how much space is actually allocated, which is close to zero because the file has no written data. This distinction explains why copying a sparse file without special options can make it much larger.</p><h2 id="topic-sec-6">Why scripts should not parse ls</h2><p>The output of <code>ls -l</code> is designed for a person, and its format is not a stable interface. Column widths change with the data, the time format depends on the locale and on how old the file is, and a name that contains a newline breaks any line-based parser. A safe script uses a glob such as <code>*.txt</code>, which the shell expands before the program runs, or it uses <code>find -print0</code> with a null-delimited consumer. Use <code>ls</code> for looking at things and the other tools for doing things with them.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>In the lab you will create a small directory, list it three ways, sort it by size, and save each result in <code>/workspace</code>. Notice how the hidden file appears only with <code>-a</code> or <code>-A</code>, and how the order changes with <code>-S</code>.</p></div></article><div class="simulator-mount" id="topic-simulator-listing-files-with-ls" data-sim="sim-inode-links"><section class="sh-sim" data-sim-id="sim-inode-links" aria-labelledby="sim-inode-links-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-inode-links-title">Names, inodes and links</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">A directory is a list of (name, inode number) pairs. The inode holds the file itself. Hard links add names; symlinks store a path.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Hard links: ln a b, then rm</option><option value="1">Symlinks: ln -s a s, then move a</option><option value="2">How ls -l reads a directory</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 5</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-row"><div class="sh-table-wrap"><table class="sh-table"><caption>directory /workspace</caption>
+      <thead><tr><th scope="col">name</th><th scope="col">inode</th></tr></thead>
+      <tbody><tr class="is-on"><td>a</td><td>1201</td></tr></tbody>
+    </table></div><div class="sh-table-wrap"><table class="sh-table"><caption>inode table</caption>
+      <thead><tr><th scope="col">inode</th><th scope="col">type</th><th scope="col">links</th><th scope="col">data</th></tr></thead>
+      <tbody><tr class="is-on"><td>1201</td><td>regular</td><td>1</td><td>&quot;hi\n&quot;</td></tr></tbody>
+    </table></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite"><code>echo hi &gt; a</code> allocates inode 1201 and adds the entry <code>a → 1201</code> to the directory. The link count is 1.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">cd /workspace; echo hi &gt; a; ln a b; ls -li a b; rm a; cat b; stat -c &quot;%h links&quot; b</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-listing-files-with-ls" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1207,6 +1239,18 @@ ls -lS listing &gt; by-size.txt
             <div class="takeaways__item">ls reads metadata from each inode, and the long format shows type, permissions, links, owner, group, size, and time.</div><div class="takeaways__item">-a shows hidden entries including . and .., -A shows hidden entries without those two, and -d shows a directory itself.</div><div class="takeaways__item">-S sorts by size, -t sorts by time, and -r reverses either order.</div><div class="takeaways__item">Scripts should use globs or find instead of parsing the human-readable output of ls.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-tree-clone/" data-action="navigate-build" data-build-id="build-tree-clone">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A tree Clone in Bash</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Create a sample tree, then write a script that prints it with indentation and sorted entries.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1387,7 +1431,7 @@ ls -lS listing &gt; by-size.txt
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1396,22 +1440,22 @@ ls -lS listing &gt; by-size.txt
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

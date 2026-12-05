@@ -17,26 +17,14 @@
 
   var DashboardController = {
     _container: null,
-    _activeTab: 'overview', // overview | srs | notes | toolkit
+    _activeTab: 'overview', // overview | srs | notes
     _cardIndex: 0,
     _cardFlipped: false,
     _srsCategoryFilter: 'all',
     _reviewedTodayCount: 0,
-    _selectedNoteSlug: 'ram-model-vs-modern-cpu',
+    _selectedNoteSlug: 'what-happens-when-you-type-a-command',
     _importFeedback: null,
     _abortController: null,
-    _latencyScaleMode: 'actual', // actual | humanized
-    _matrixCategory: 'all', // all | hashing | trees | graphs | strings | dp-sorting
-    _capState: {
-      inputN: 100000,
-      queriesQ: 100000,
-      timeLimitSec: 1.0,
-      opsPerSec: 100000000,
-      elemBytes: 8,
-      nodeOverheadBytes: 24,
-      cacheLineBytes: 64,
-      memoryLimitMb: 256
-    },
 
     mount: function(container, options) {
       if (this._abortController) {
@@ -161,7 +149,6 @@
               '<div class="view-tabs" role="tablist">' +
                 '<button class="view-tab ' + (this._activeTab === 'overview' ? 'active' : '') + '" data-dash-tab="overview" role="tab" aria-selected="' + (this._activeTab === 'overview') + '">Overview &amp; XP</button>' +
                 '<button class="view-tab ' + (this._activeTab === 'srs' ? 'active' : '') + '" data-dash-tab="srs" role="tab" aria-selected="' + (this._activeTab === 'srs') + '">SRS Flashcards</button>' +
-                '<button class="view-tab ' + (this._activeTab === 'toolkit' ? 'active' : '') + '" data-dash-tab="toolkit" role="tab" aria-selected="' + (this._activeTab === 'toolkit') + '">Reference &amp; Capacity Toolkit</button>' +
                 '<button class="view-tab ' + (this._activeTab === 'notes' ? 'active' : '') + '" data-dash-tab="notes" role="tab" aria-selected="' + (this._activeTab === 'notes') + '">Notes &amp; Bookmarks</button>' +
               '</div>' +
             '</div>' +
@@ -174,7 +161,6 @@
 
     _renderTabBody: function() {
       if (this._activeTab === 'srs') return this._renderSrsTab();
-      if (this._activeTab === 'toolkit') return this._renderToolkitTab();
       if (this._activeTab === 'notes') return this._renderNotesTab();
       return this._renderOverviewTab();
     },
@@ -196,10 +182,6 @@
         return prog && prog.isCompleted && (prog.isCompleted('challenge:' + c.id) || prog.isCompleted(c.id));
       }).length;
 
-      var blueprints = (root.WHITEBOARD_DATA && Array.isArray(root.WHITEBOARD_DATA.blueprints))
-        ? root.WHITEBOARD_DATA.blueprints
-        : (Array.isArray(root.WHITEBOARD_BLUEPRINTS) ? root.WHITEBOARD_BLUEPRINTS : []);
-      var blueprintCount = blueprints.length || 10;
 
       var buildSlugs = root.IMPLEMENTATIONS_DATA ? Object.keys(root.IMPLEMENTATIONS_DATA) : [];
       var totalBuilds = buildSlugs.length || 20;
@@ -254,7 +236,7 @@
             '<div class="eco-card dash-kpi-card">' +
               '<span class="kpi-label">Total Study Time</span>' +
               '<strong class="kpi-val" id="dash-time-val">' + escapeHtml(timeSpent.formatted || '0m') + '</strong>' +
-              '<span class="kpi-sub">' + solvedChallenges + '/12 Challenges · ' + blueprintCount + ' Blueprints</span>' +
+              '<span class="kpi-sub">' + solvedChallenges + '/' + challenges.length + ' incidents solved</span>' +
             '</div>' +
           '</div>' +
 
@@ -276,16 +258,12 @@
                   '<button class="eco-btn eco-btn--sm eco-btn--primary" data-dash-tab="srs">Review Cards →</button>' +
                 '</div>' +
                 '<div class="rec-action-item">' +
-                  '<div><strong>Reference &amp; Capacity Toolkit</strong><p>Interactive Napkin-Math Calculator, Hardware Latency Numbers &amp; Trade-Off Matrix.</p></div>' +
-                  '<button class="eco-btn eco-btn--sm" data-dash-tab="toolkit">Open Toolkit →</button>' +
-                '</div>' +
-                '<div class="rec-action-item">' +
-                  '<div><strong>Incident Troubleshooting Simulators</strong><p>' + (12 - solvedChallenges) + ' production outage scenarios with CodeLab hotfixes.</p></div>' +
+                  '<div><strong>Incident challenges</strong><p>' + Math.max(0, challenges.length - solvedChallenges) + ' broken Linux machines left to diagnose and fix.</p></div>' +
                   '<button class="eco-btn eco-btn--sm" data-dash-nav="challenges">Open Challenges →</button>' +
                 '</div>' +
                 '<div class="rec-action-item">' +
-                  '<div><strong>Interactive Architecture Sandbox</strong><p>Model multi-tab system topologies across ' + blueprintCount + ' blueprints &amp; run live rubric audits.</p></div>' +
-                  '<button class="eco-btn eco-btn--sm" data-dash-nav="sandbox">Launch Sandbox →</button>' +
+                  '<div><strong>Linux terminal</strong><p>A real Linux machine in your browser for free practice.</p></div>' +
+                  '<button class="eco-btn eco-btn--sm" data-dash-nav="sandbox">Open terminal →</button>' +
                 '</div>' +
               '</div>' +
             '</section>' +
@@ -392,9 +370,7 @@
       }
       if (units.length === 0) {
         units = [
-          { slug: 'ram-model-vs-modern-cpu', title: 'RAM Model vs Modern CPU Cache Hierarchy' },
-          { slug: 'robin-hood-cuckoo-hashing', title: 'Robin Hood & Cuckoo Hashing' },
-          { slug: 'red-black-llrb-isomorphism', title: 'Left-Leaning Red-Black (LLRB) Trees' }
+          { slug: 'what-happens-when-you-type-a-command', title: 'What Happens When You Type a Command' }
         ];
       }
 
@@ -452,264 +428,6 @@
           '</section>' +
         '</div>'
       );
-    },
-
-    _renderToolkitTab: function() {
-      var cap = this._capState || {
-        inputN: 100000,
-        queriesQ: 100000,
-        timeLimitSec: 1.0,
-        opsPerSec: 100000000,
-        elemBytes: 8,
-        nodeOverheadBytes: 24,
-        cacheLineBytes: 64,
-        memoryLimitMb: 256
-      };
-
-      var n = Math.max(1, cap.inputN || 100000);
-      var q = Math.max(1, cap.queriesQ || 100000);
-      var budgetOps = Math.round((cap.timeLimitSec || 1.0) * (cap.opsPerSec || 100000000));
-      var log2N = Math.max(1, Math.ceil(Math.log2(n)));
-      var nLogN = Math.round(n * log2N);
-
-      var maxClass = 'O(N log N) / O(N)';
-      var recommendedPatterns = 'Sorting, Segment/Fenwick Tree, Heap, Two Pointers, Monotonic Stack';
-      if (n <= 11) {
-        maxClass = 'O(N!) / O(2^N)';
-        recommendedPatterns = 'Permutations, Backtracking, Exact Branch-and-Bound';
-      } else if (n <= 22) {
-        maxClass = 'O(2^N · N)';
-        recommendedPatterns = 'Bitmask DP, Meet-in-the-Middle (2^(N/2)), SOS DP';
-      } else if (n <= 450) {
-        maxClass = 'O(N^3)';
-        recommendedPatterns = 'Floyd-Warshall, Interval DP, Gaussian Elimination, Edmonds-Karp';
-      } else if (n <= 5000) {
-        maxClass = 'O(N^2)';
-        recommendedPatterns = '2D DP, Quadratic Graph Scan, All-Pairs Distance';
-      } else if (n <= 300000) {
-        maxClass = 'O(N log N) or O(N √N)';
-        recommendedPatterns = 'Merge/IntroSort, Dijkstra, Lazy Segment Tree, Mo\'s Algorithm';
-      } else if (n <= 5000000) {
-        maxClass = 'O(N) Linear';
-        recommendedPatterns = 'Sliding Window, KMP/Z-Algorithm, Monotonic Deque, Linear Sieve';
-      } else {
-        maxClass = 'O(log N) / O(1)';
-        recommendedPatterns = 'Binary Search on Answer, Matrix Exponentiation, Closed-Form Math';
-      }
-
-      var flatVectorMb = ((n * cap.elemBytes) / (1024 * 1024)).toFixed(2);
-      var pointerNodeMb = ((n * (cap.elemBytes + cap.nodeOverheadBytes)) / (1024 * 1024)).toFixed(2);
-      var segTreeMb = ((4 * n * cap.elemBytes) / (1024 * 1024)).toFixed(2);
-      var cacheLinesScanned = Math.ceil((n * cap.elemBytes) / Math.max(16, cap.cacheLineBytes));
-
-      var latencyItems = [
-        { op: 'L1 Cache Reference', ns: 1, real: '1 ns', human: '1 sec', category: 'CPU / SRAM', note: 'Register & L1 SRAM hit (64B cache line)' },
-        { op: 'Branch Mispredict', ns: 3, real: '3 ns', human: '3 sec', category: 'CPU Pipeline', note: 'Unsorted pivot partition penalty (~15-20 cycles)' },
-        { op: 'L2 Cache Reference', ns: 4, real: '4 ns', human: '4 sec', category: 'CPU / SRAM', note: 'Core-local L2 SRAM cache access' },
-        { op: 'Atomic CAS / Lock Instruction', ns: 17, real: '17 ns', human: '17 sec', category: 'Concurrency', note: 'Uncontended hardware compare-and-swap' },
-        { op: 'Main Memory (DRAM) Pointer Chase', ns: 100, real: '100 ns', human: '1 min 40 sec', category: 'DRAM', note: 'std::map / linked-list node hop (cache miss cost)' },
-        { op: '1,000 Sequential 64-bit Array Adds', ns: 250, real: '250 ns', human: '4 min 10 sec', category: 'SIMD / RAM', note: 'Hardware prefetcher + AVX2 vectorized loop' },
-        { op: '1,000 Pointer-Chasing Tree Hops', ns: 100000, real: '100 µs', human: '1.15 days', category: 'DRAM', note: 'Why flat B-Trees / Eytzinger layout beat pointer BSTs' },
-        { op: 'Read 1 MB Contiguous std::vector', ns: 64000, real: '64 µs', human: '18 hours', category: 'DRAM', note: 'Sequential scan saturates memory bus bandwidth' },
-        { op: 'Sort 10^6 64-bit Integers (std::sort)', ns: 45000000, real: '45 ms', human: '1.4 years', category: 'Algorithm', note: 'Introsort / pdqsort (~20M log2(1M) ops)' },
-        { op: 'Sort 10^6 64-bit Integers (Radix Sort)', ns: 8000000, real: '8 ms', human: '3 months', category: 'Algorithm', note: '4-pass LSD 16-bit bucket sweep without comparisons' }
-      ];
-
-      var isHumanScale = this._latencyScaleMode === 'human';
-      var latencyRowsHtml = latencyItems.map(function(item) {
-        var logPct = Math.min(100, Math.max(6, Math.round((Math.log10(item.ns + 1) / Math.log10(150000000)) * 100)));
-        return (
-          '<tr>' +
-            '<td><strong>' + escapeHtml(item.op) + '</strong></td>' +
-            '<td><span class="eco-pill">' + escapeHtml(item.category) + '</span></td>' +
-            '<td class="latency-val-cell">' + escapeHtml(isHumanScale ? item.human : item.real) + '</td>' +
-            '<td style="min-width:140px;">' +
-              '<div class="latency-bar-track">' +
-                '<div class="latency-bar-fill" style="width:' + logPct + '%;"></div>' +
-              '</div>' +
-            '</td>' +
-            '<td class="latency-note-cell">' + escapeHtml(item.note) + '</td>' +
-          '</tr>'
-        );
-      }).join('');
-
-      var matrixRows = [
-        { cat: 'hashing', name: 'Robin Hood / SwissTable Open Addressing', write: 'O(1) amortized flat-array insert with PSL swap or SIMD 16-way probe', read: 'O(1) expected lookup with L1 cache locality & bounded probe variance', bestFor: 'High-throughput in-memory hash tables, compiler symbol tables, dedup indexes', watchOut: 'Load factor > 87.5% requires full array resize & rehash spike', slug: 'robin-hood-cuckoo-hashing', buildId: 'build-robin-hood-hash-map' },
-        { cat: 'hashing', name: 'Bloom / Cuckoo / Xor Probabilistic Filter', write: 'O(k) bitwise hash sets or Cuckoo 2-choice kick relocation', read: 'O(1) membership test (~7-10 bits/key at 1% false-positive rate)', bestFor: 'Eliminating negative disk/SSTable lookups and CDN one-hit-wonder filtering', watchOut: 'Standard Bloom filters forbid deletion; Cuckoo insertion can cycle past load 95%', slug: 'bloom-filters-counting-xor', buildId: 'build-bloom-cuckoo-filter' },
-        { cat: 'hashing', name: 'Intrusive O(1) LRU / LFU Eviction Cache', write: 'O(1) hash map + intrusive doubly-linked frequency/recency list splice', read: 'Strict O(1) worst-case lookup + recency/frequency promotion', bestFor: 'Hot working-set caching under skewed Zipfian traffic distributions', watchOut: 'Pure LRU suffers scan pollution on sequential scans; W-TinyLFU or LFU bucket needed', slug: 'lru-lfu-eviction-structures', buildId: 'build-lfu-lru-cache' },
-        { cat: 'trees', name: 'Left-Leaning Red-Black (LLRB) / Order-Statistic Tree', write: 'O(log N) insert/delete with at most 2 rotations per level + size maintenance', read: 'O(log N) exact lookup, predecessor/successor, rank(k), and select(i)', bestFor: 'Adversarial-resistant ordered dictionaries and live percentile rank queries', watchOut: 'Pointer chasing incurs ~100ns DRAM miss per tree level vs flat B-Trees', slug: 'red-black-llrb-isomorphism', buildId: 'build-llrb-order-statistic-tree' },
-        { cat: 'trees', name: 'Lazy Segment Tree vs Fenwick Tree (BIT)', write: 'O(log N) range update via O(1) lazy tag composition or lowbit prefix delta', read: 'O(log N) arbitrary monoid range query (min, max, sum, GCD, affine)', bestFor: 'Dynamic range-update + range-query workloads over N <= 10^6 elements', watchOut: 'Segment tree uses 4N memory; Fenwick requires invertible group operation for arbitrary ranges', slug: 'lazy-propagation-segment-tree-beats', buildId: 'build-lazy-segment-tree' },
-        { cat: 'graphs', name: 'Bidirectional A* & 4-Ary Indexed Heap Dijkstra', write: 'O(log_4 V) decreaseKey via flat position-indexed 4-ary heap', read: 'O((V + E) log_4 V) shortest path; A* prunes search space via admissible heuristic', bestFor: 'Road network routing, dependency resolution, and non-negative weighted graphs', watchOut: 'Fails on negative edge weights (requires Bellman-Ford / Johnson reweighting)', slug: 'dijkstra-relaxation-invariants', buildId: 'build-astar-bidirectional-router' },
-        { cat: 'graphs', name: 'Indexed D-Ary Priority Queue & Timer Wheel', write: 'O(log_d N) siftUp/siftDown with cache-aligned d=4 children per cache line', read: 'O(1) peekMin and O(log_d N) extractMin / key mutation by handle', bestFor: 'Event-driven schedulers, network packet pacing, and Dijkstra/Prim kernels', watchOut: 'Unindexed binary heaps require lazy deletion duplicates bloated to O(E) memory', slug: 'binary-d-ary-heaps', buildId: 'build-indexed-d-ary-priority-queue' },
-        { cat: 'strings', name: 'Aho-Corasick Multi-Pattern Automaton', write: 'O(sum(|P|) * |Sigma|) trie construction + BFS failure & dictionary suffix links', read: 'Single-pass O(N + Z) text scan regardless of pattern dictionary size k', bestFor: 'Intrusion detection (IDS), log scrubbing, and multi-keyword lexer engines', watchOut: 'Full 256-way transition tables consume high RAM unless compressed or bit-packed', slug: 'aho-corasick-trie-automaton', buildId: 'build-aho-corasick-scanner' },
-        { cat: 'dp-sorting', name: 'Convex Hull Trick (Li Chao Segment Tree)', write: 'O(log X) line insertion f(x) = m*x + b via midpoint dominance split', read: 'O(log X) minimum/maximum envelope evaluation at arbitrary query coordinate x', bestFor: 'Reducing O(N^2) 1D/1D dynamic programming recurrences with bilinear cost to O(N log N)', watchOut: 'Standard monotonic deque CHT fails when slopes m_j or queries x_i are non-monotonic', slug: 'convex-hull-trick-li-chao-tree', buildId: 'build-li-chao-convex-hull-dp' },
-        { cat: 'dp-sorting', name: 'Hybrid Introsort & Adaptive TimSort', write: '3-way Dutch Flag quicksort + heapsort depth guard + galloping natural run merge', read: 'O(N log N) worst-case guaranteed; O(N) on partially sorted real-world data', bestFor: 'General-purpose standard library sorting (unstable primitives vs stable objects)', watchOut: 'Naive Lomuto/2-way quicksort degrades to O(N^2) on all-equal duplicate keys', slug: 'case-timsort-pdqsort', buildId: 'build-hybrid-introsort-timsort' }
-      ];
-
-      var activeCat = this._matrixCategory || 'all';
-      var filteredMatrix = matrixRows.filter(function(r) {
-        return activeCat === 'all' || r.cat === activeCat;
-      });
-
-      var matrixHtml = filteredMatrix.map(function(r) {
-        return (
-          '<tr>' +
-            '<td><strong>' + escapeHtml(r.name) + '</strong><br><span class="eco-pill" style="margin-top:4px;display:inline-block;">' + escapeHtml(r.cat.toUpperCase()) + '</span></td>' +
-            '<td style="font-size:0.84rem;">' + escapeHtml(r.write) + '</td>' +
-            '<td style="font-size:0.84rem;">' + escapeHtml(r.read) + '</td>' +
-            '<td style="font-size:0.84rem;">' + escapeHtml(r.bestFor) + '</td>' +
-            '<td style="font-size:0.84rem;color:var(--fg-muted);">' + escapeHtml(r.watchOut) + '</td>' +
-            '<td style="white-space:nowrap;">' +
-              '<button class="eco-btn eco-btn--sm" data-open-topic="' + escapeHtml(r.slug) + '">Topic →</button> ' +
-              '<button class="eco-btn eco-btn--sm eco-btn--primary" data-open-build="' + escapeHtml(r.buildId) + '">CodeLab →</button>' +
-            '</td>' +
-          '</tr>'
-        );
-      }).join('');
-
-      return (
-        '<div class="dashboard-toolkit-wrap">' +
-          '<section class="eco-card" style="margin-bottom:24px;">' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">' +
-              '<div>' +
-                '<h2 class="eco-card__title">Interactive Constraints → Complexity &amp; Memory Footprint Calculator</h2>' +
-                '<p class="eco-card__desc">Enter problem input size N, query count Q, time limit, and element byte size to determine maximum feasible Big-O complexity and cache/DRAM footprint.</p>' +
-              '</div>' +
-              '<button class="eco-btn eco-btn--primary" data-action="open-capacity-codelab">Benchmark Complexity in CodeLab</button>' +
-            '</div>' +
-
-            '<div class="eco-grid eco-grid--4" style="gap:12px;margin-bottom:20px;">' +
-              '<label class="cap-input-group"><span class="kpi-label">Input Size (N)</span><input type="number" class="knob-select" data-cap-field="inputN" value="' + cap.inputN + '" min="1" step="1000"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">Queries (Q)</span><input type="number" class="knob-select" data-cap-field="queriesQ" value="' + cap.queriesQ + '" min="1" step="1000"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">Time Limit (sec)</span><input type="number" class="knob-select" data-cap-field="timeLimitSec" value="' + cap.timeLimitSec + '" min="0.1" max="10" step="0.5"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">CPU Ops / Sec Budget</span><input type="number" class="knob-select" data-cap-field="opsPerSec" value="' + cap.opsPerSec + '" min="1000000" step="10000000"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">Element Size (Bytes)</span><input type="number" class="knob-select" data-cap-field="elemBytes" value="' + cap.elemBytes + '" min="1" max="128" step="4"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">Pointer Node Overhead (B)</span><input type="number" class="knob-select" data-cap-field="nodeOverheadBytes" value="' + cap.nodeOverheadBytes + '" min="0" max="64" step="8"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">CPU Cache Line (Bytes)</span><input type="number" class="knob-select" data-cap-field="cacheLineBytes" value="' + cap.cacheLineBytes + '" min="32" max="128" step="32"></label>' +
-              '<label class="cap-input-group"><span class="kpi-label">Memory Limit (MB)</span><input type="number" class="knob-select" data-cap-field="memoryLimitMb" value="' + cap.memoryLimitMb + '" min="16" max="2048" step="64"></label>' +
-            '</div>' +
-
-            '<div class="eco-grid eco-grid--4" id="dash-cap-results">' +
-              '<div class="eco-card dash-kpi-card">' +
-                '<span class="kpi-label">Max Feasible Time Complexity</span>' +
-                '<strong class="kpi-val" id="cap-peak-qps">' + escapeHtml(maxClass) + '</strong>' +
-                '<span class="kpi-sub">Budget: ~' + budgetOps.toLocaleString() + ' ops (' + cap.timeLimitSec + 's)</span>' +
-              '</div>' +
-              '<div class="eco-card dash-kpi-card">' +
-                '<span class="kpi-label">N log₂ N Operations</span>' +
-                '<strong class="kpi-val" id="cap-concurrency">' + nLogN.toLocaleString() + ' ops</strong>' +
-                '<span class="kpi-sub">log₂(N) = ' + log2N + ' levels · Q log₂ N = ' + (q * log2N).toLocaleString() + '</span>' +
-              '</div>' +
-              '<div class="eco-card dash-kpi-card">' +
-                '<span class="kpi-label">Contiguous vs Pointer Memory</span>' +
-                '<strong class="kpi-val" id="cap-bandwidth">' + flatVectorMb + ' MB Flat Array</strong>' +
-                '<span class="kpi-sub">Pointer Nodes: ' + pointerNodeMb + ' MB · 4N SegTree: ' + segTreeMb + ' MB</span>' +
-              '</div>' +
-              '<div class="eco-card dash-kpi-card">' +
-                '<span class="kpi-label">Recommended Algorithmic Patterns</span>' +
-                '<strong class="kpi-val" id="cap-storage" style="font-size:0.92rem;">' + escapeHtml(recommendedPatterns) + '</strong>' +
-                '<span class="kpi-sub">Sequential Scan: ' + cacheLinesScanned.toLocaleString() + ' cache lines (' + cap.cacheLineBytes + 'B)</span>' +
-              '</div>' +
-            '</div>' +
-          '</section>' +
-
-          '<section class="eco-card" style="margin-bottom:24px;">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">' +
-              '<div>' +
-                '<h2 class="eco-card__title">Hardware Latency &amp; Algorithmic Operation Timings</h2>' +
-                '<p class="eco-card__desc">Why cache locality and flat arrays beat pointer chasing in practice (if 1 ns = 1 second, 1,000 pointer-chasing tree hops take 1.15 days).</p>' +
-              '</div>' +
-              '<div style="display:flex;gap:8px;">' +
-                '<button class="eco-btn eco-btn--sm ' + (!isHumanScale ? 'eco-btn--primary' : '') + '" data-latency-scale="real">Actual Hardware (ns / ms)</button>' +
-                '<button class="eco-btn eco-btn--sm ' + (isHumanScale ? 'eco-btn--primary' : '') + '" data-latency-scale="human">Humanized Scale (1 ns = 1 sec)</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="eco-table-wrap">' +
-              '<table class="eco-table">' +
-                '<thead><tr>' +
-                  '<th>Operation</th>' +
-                  '<th>Layer</th>' +
-                  '<th>' + (isHumanScale ? 'Humanized (1ns=1s)' : 'Typical Latency') + '</th>' +
-                  '<th>Log10 Scale</th>' +
-                  '<th>Algorithmic Implication</th>' +
-                '</tr></thead>' +
-                '<tbody>' + latencyRowsHtml + '</tbody>' +
-              '</table>' +
-            '</div>' +
-          '</section>' +
-
-          '<section class="eco-card">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">' +
-              '<div>' +
-                '<h2 class="eco-card__title">Algorithm &amp; Data Structure Trade-Off Matrix</h2>' +
-                '<p class="eco-card__desc">Side-by-side comparison of hashing schemes, balanced trees, range query structures, graph shortest-path kernels, string automata, and DP optimizations.</p>' +
-              '</div>' +
-              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                ['all', 'hashing', 'trees', 'graphs', 'strings', 'dp-sorting'].map(function(cat) {
-                  return '<button class="eco-btn eco-btn--sm ' + (activeCat === cat ? 'eco-btn--primary' : '') + '" data-matrix-cat="' + cat + '">' +
-                    (cat === 'all' ? 'All Primitives' : cat.toUpperCase()) +
-                  '</button>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-            '<div class="eco-table-wrap">' +
-              '<table class="eco-table">' +
-                '<thead><tr>' +
-                  '<th>Data Structure / Algorithm</th>' +
-                  '<th>Update / Build Cost</th>' +
-                  '<th>Query Cost</th>' +
-                  '<th>Sweet Spot</th>' +
-                  '<th>Degenerate Case / Watch Out</th>' +
-                  '<th>Deep Dive &amp; Lab</th>' +
-                '</tr></thead>' +
-                '<tbody>' + matrixHtml + '</tbody>' +
-              '</table>' +
-            '</div>' +
-          '</section>' +
-        '</div>'
-      );
-    },
-
-    _openCapacityCodeLab: function() {
-      var cap = this._capState;
-      var code = [
-        '// Constraints -> Complexity & Memory Footprint Simulator',
-        '// Edit the parameters below and click Run to evaluate asymptotic feasibility!',
-        '',
-        'const config = ' + JSON.stringify(cap, null, 2) + ';',
-        '',
-        'const N = config.inputN;',
-        'const Q = config.queriesQ;',
-        'const budgetOps = config.timeLimitSec * config.opsPerSec;',
-        'const log2N = Math.ceil(Math.log2(Math.max(2, N)));',
-        'const nLogN = N * log2N;',
-        'const flatMb = (N * config.elemBytes) / (1024 * 1024);',
-        'const nodeMb = (N * (config.elemBytes + config.nodeOverheadBytes)) / (1024 * 1024);',
-        'const segTreeMb = (4 * N * config.elemBytes) / (1024 * 1024);',
-        '',
-        'console.log("=== COMPLEXITY & MEMORY FOOTPRINT REPORT ===");',
-        'console.log(`Input Size (N)     : ${N.toLocaleString()} | Queries (Q): ${Q.toLocaleString()}`);',
-        'console.log(`Operation Budget   : ${budgetOps.toLocaleString()} ops in ${config.timeLimitSec}s`);',
-        'console.log(`O(N log2 N) Cost   : ${nLogN.toLocaleString()} ops (${((nLogN / budgetOps) * 100).toFixed(1)}% of budget)`);',
-        'console.log(`O(N^2) Cost        : ${(N * N).toLocaleString()} ops (${N * N <= budgetOps ? "FEASIBLE" : "TLE - Exceeds Budget"})`);',
-        'console.log(`Flat Vector Memory : ${flatMb.toFixed(2)} MB (${Math.ceil((N * config.elemBytes) / config.cacheLineBytes).toLocaleString()} cache lines)`);',
-        'console.log(`Pointer Node Memory: ${nodeMb.toFixed(2)} MB (std::set / pointer tree overhead)`);',
-        'console.log(`4N Segment Tree    : ${segTreeMb.toFixed(2)} MB (Limit: ${config.memoryLimitMb} MB)`);'
-      ].join('\n');
-
-      if (root.App && typeof root.App.openGlobalCodeLab === 'function') {
-        root.App.openGlobalCodeLab({
-          labId: 'complexity-estimator',
-          title: 'Complexity & Memory Footprint Simulator',
-          summary: 'Interactive Constraints-to-Big-O & Cache Footprint Model',
-          mode: 'sandbox',
-          entry: 'complexity-model.js',
-          files: {
-            'complexity-model.js': code,
-            'README.md': '# Complexity & Memory Footprint Simulator\n\nClick **Run** to evaluate time-complexity feasibility ($O(N \\log N)$ vs $O(N^2)$) and memory footprint across flat vectors, pointer nodes, and $4N$ segment trees.\n'
-          }
-        });
-      }
     },
 
     _bindEvents: function() {
@@ -799,36 +517,7 @@
         var openBuildBtn = e.target.closest('[data-open-build]');
         if (openBuildBtn && root.App && root.App.navigateToBuild) {
           e.preventDefault();
-          root.App.navigateToBuild(openBuildBtn.getAttribute('data-open-build') + '?mode=guided', e);
-          return;
-        }
-
-        var capCodeLabBtn = e.target.closest('[data-action="open-capacity-codelab"]');
-        if (capCodeLabBtn) {
-          if (root.Analytics && typeof root.Analytics.trackToolkitUse === 'function') {
-            root.Analytics.trackToolkitUse('open_capacity_codelab', JSON.stringify(self._capState));
-          }
-          self._openCapacityCodeLab();
-          return;
-        }
-
-        var scaleBtn = e.target.closest('[data-latency-scale]');
-        if (scaleBtn) {
-          self._latencyScaleMode = scaleBtn.getAttribute('data-latency-scale') || 'real';
-          if (root.Analytics && typeof root.Analytics.trackToolkitUse === 'function') {
-            root.Analytics.trackToolkitUse('latency_scale', self._latencyScaleMode);
-          }
-          self.render();
-          return;
-        }
-
-        var matrixCatBtn = e.target.closest('[data-matrix-cat]');
-        if (matrixCatBtn) {
-          self._matrixCategory = matrixCatBtn.getAttribute('data-matrix-cat') || 'all';
-          if (root.Analytics && typeof root.Analytics.trackToolkitUse === 'function') {
-            root.Analytics.trackToolkitUse('matrix_category', self._matrixCategory);
-          }
-          self.render();
+          root.App.navigateToBuild(openBuildBtn.getAttribute('data-open-build'), e);
           return;
         }
 
@@ -867,14 +556,6 @@
           return;
         }
 
-        var capField = e.target && e.target.getAttribute && e.target.getAttribute('data-cap-field');
-        if (capField && self._capState) {
-          var val = parseFloat(e.target.value);
-          if (!isNaN(val) && val > 0) {
-            self._capState[capField] = val;
-            self.render();
-          }
-        }
       }, sig);
     }
   };

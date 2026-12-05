@@ -266,9 +266,7 @@ if (forbiddenSourceErrors === 0) {
 
 // 2c. Simulator Registry & Mount Validation
 global.document = global.document || { addEventListener: () => {} };
-const simFiles = [
-  'js/simulators.js'
-];
+const simFiles = ['js/simulators.js', ...fs.readdirSync(path.join(__dirname, '..', 'js')).filter(f => /^simulators-.*\.js$/.test(f)).sort().map(f => `js/${f}`)];
 for (const sf of simFiles) {
   const sp = path.join(__dirname, '..', sf);
   if (fs.existsSync(sp)) {

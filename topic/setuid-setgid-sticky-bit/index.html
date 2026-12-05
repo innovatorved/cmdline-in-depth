@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-setuid-setgid-sticky-bit" data-action="quick-jump" data-target="topic-simulator-setuid-setgid-sticky-bit">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-setuid-setgid-sticky-bit" data-action="quick-jump" data-target="check-slider-setuid-setgid-sticky-bit">
                 <span>Concept check</span>
@@ -920,7 +924,29 @@ chmod <span class="tok-num">1777</span> drop
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</span> drop</code></pre></div><p>The output shows <code>drwxrwxrwt</code> and the octal value 1777. The t in the last position marks the sticky bit. Setting the bit on a directory you own is a safe experiment, because it only changes who may delete entries inside it.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The sticky bit has a different meaning on regular files on some older systems. On Linux it has no effect on regular files, and you should treat it as a directory-only bit.</p></div><h2 id="topic-sec-5">Finding special bits with find</h2><p>The <code>find</code> command can search by mode. The expression <code>-perm -4000</code> matches files that have every bit in 4000 set, which means setuid. The expression <code>-perm -2000</code> matches setgid files. Using a minus sign means at least these bits, rather than exactly these bits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">find <span class="tok-op">/</span>usr<span class="tok-op">/</span>bin <span class="tok-op">-</span>perm <span class="tok-op">-</span><span class="tok-num">4000</span> <span class="tok-op">-</span>type f <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> head</code></pre></div><p>The output varies from one system to another, and in the lab it depends on which programs are installed. The point of the search is to know which programs elevate their privilege, and to review them when you audit a machine. A short list is normal, and a long unexpected list deserves a closer look.</p><p>The sticky bit combines with the other bits in a predictable way. A directory with mode 1777 accepts new entries from anyone, and it protects the entries that others create. A directory with mode 1755 lets only its owner create entries, so the sticky bit adds nothing there. The bit by itself never grants new access. It only narrows who may delete or rename entries.</p><p>Setuid and setgid should be audited, not assumed. A program with the setuid bit that appears on a system without a deliberate install is worth reviewing. The find command in this unit gives you the list, and stat gives you the owner, so the two together show what a program is and who it runs as.</p><p>Copying a setuid program with cp does not keep the bit unless you ask for it with the preserve option. That default is a protection, because it stops an ordinary copy from silently creating a new privileged program. The bit has to be set on purpose, which is the behavior you want for any mechanism that grants elevated rights.</p><h2 id="topic-sec-6">Hands-on: set and find the bits</h2><p>Set the sticky bit on a directory you own, then search a directory of your own for files with setuid and setgid bits. The labs for this unit ask you to build exactly that setup, using files you create, and to record the list that find prints. The checks compare the recorded output with the modes you set, so you can see how find matches the bit.</p></div></article>
+    </button></div></div><pre><code class="language-bash">find <span class="tok-op">/</span>usr<span class="tok-op">/</span>bin <span class="tok-op">-</span>perm <span class="tok-op">-</span><span class="tok-num">4000</span> <span class="tok-op">-</span>type f <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> head</code></pre></div><p>The output varies from one system to another, and in the lab it depends on which programs are installed. The point of the search is to know which programs elevate their privilege, and to review them when you audit a machine. A short list is normal, and a long unexpected list deserves a closer look.</p><p>The sticky bit combines with the other bits in a predictable way. A directory with mode 1777 accepts new entries from anyone, and it protects the entries that others create. A directory with mode 1755 lets only its owner create entries, so the sticky bit adds nothing there. The bit by itself never grants new access. It only narrows who may delete or rename entries.</p><p>Setuid and setgid should be audited, not assumed. A program with the setuid bit that appears on a system without a deliberate install is worth reviewing. The find command in this unit gives you the list, and stat gives you the owner, so the two together show what a program is and who it runs as.</p><p>Copying a setuid program with cp does not keep the bit unless you ask for it with the preserve option. That default is a protection, because it stops an ordinary copy from silently creating a new privileged program. The bit has to be set on purpose, which is the behavior you want for any mechanism that grants elevated rights.</p><h2 id="topic-sec-6">Hands-on: set and find the bits</h2><p>Set the sticky bit on a directory you own, then search a directory of your own for files with setuid and setgid bits. The labs for this unit ask you to build exactly that setup, using files you create, and to record the list that find prints. The checks compare the recorded output with the modes you set, so you can see how find matches the bit.</p></div></article><div class="simulator-mount" id="topic-simulator-setuid-setgid-sticky-bit" data-sim="sim-kernel-permission-check"><section class="sh-sim" data-sim-id="sim-kernel-permission-check" aria-labelledby="sim-kernel-permission-check-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-kernel-permission-check-title">How the kernel decides who may access a file</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">The kernel picks one class (owner, group or other) and uses only that class’s bits. Directories read r, w and x differently, and the sticky bit limits who can delete.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Owner class wins, even when the group is open</option><option value="1">Directory bits: r lists, x enters</option><option value="2">Sticky /tmp: who may delete</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 4</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-cells-wrap"><div class="sh-cells"><div class="sh-cell"><span class="sh-cell__v">-</span><span class="sh-cell__tag">type</span></div><div class="sh-cell"><span class="sh-cell__v">-</span><span class="sh-cell__tag">owner</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div><div class="sh-cell"><span class="sh-cell__v">r</span><span class="sh-cell__tag">group</span></div><div class="sh-cell"><span class="sh-cell__v">w</span></div><div class="sh-cell"><span class="sh-cell__v">x</span></div><div class="sh-cell"><span class="sh-cell__v">-</span><span class="sh-cell__tag">other</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div><div class="sh-cell"><span class="sh-cell__v">-</span></div></div></div><dl class="sh-facts"><div class="sh-facts__item"><dt>process</dt><dd>uid 1000, gid 1000</dd></div><div class="sh-facts__item"><dt>file</dt><dd>owner 1000, group 1000</dd></div><div class="sh-facts__item"><dt>mode</dt><dd>070</dd></div></dl></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">The kernel knows the process’s uid and gid, and the file’s owner and group. It picks exactly one class for the check and tries them in order: owner, group, other.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">cd &quot;$(mktemp -d /tmp/perm.XXXX)&quot; &amp;&amp; touch own.txt &amp;&amp; chmod 070 own.txt &amp;&amp; cat own.txt; echo &quot;status $?&quot;; stat -c &quot;%a %A&quot; own.txt</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-setuid-setgid-sticky-bit" aria-label="Terminal lab">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
@@ -1195,6 +1221,18 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
             <div class="takeaways__item">The setuid bit, value 4, makes a program run with the effective UID of the file owner, and the setgid bit, value 2, does the same for the group.</div><div class="takeaways__item">On a directory, setgid makes new entries inherit the directory group, and the sticky bit, value 1, lets only the owner of an entry, the owner of the directory, or root delete it.</div><div class="takeaways__item">The mode 1777 on /tmp combines the sticky bit with write access for everyone.</div><div class="takeaways__item">Use find with -perm -4000 or -perm -2000 to list setuid and setgid files, and review the list when you audit a system.</div>
           </div>
         </div>
+      <div class="lesson-builds">
+        <h2 class="lesson-builds__title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        
+          <a class="lesson-builds__item" href="/build/build-permission-auditor/" data-action="navigate-build" data-build-id="build-permission-auditor">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="lesson-builds__name">Build: A World-Writable File Auditor</span>
+              
+            </div>
+            <span class="lesson-builds__summary">Write audit.sh to list world-writable files in a directory, then add a --fix mode that prints chmod commands without running them.</span>
+            <span class="lesson-builds__cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+          </a>
+      </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
@@ -1371,7 +1409,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1380,22 +1418,22 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

@@ -74,13 +74,25 @@ window.LinuxLab = (() => {
     return loadPromise;
   }
 
+  // code-lab runs `setup` as root, which would leave root-owned files the learner
+  // cannot edit or chmod. Run it as `user` instead; fall back to root + chown.
+  function setupAsUser(script) {
+    const b64 = btoa(unescape(encodeURIComponent(script)));
+    return [
+      'f=/tmp/.lab-setup.sh',
+      `echo ${b64} | base64 -d > "$f"; chmod 755 "$f"`,
+      'if su user -s /bin/sh -c true 2>/dev/null; then su user -s /bin/bash -c "cd /workspace && bash $f"',
+      'else (cd /workspace && bash "$f"); rc=$?; chown -R user:user /workspace; exit $rc; fi'
+    ].join('\n');
+  }
+
   /**
    * Mount a terminal lab into `el`.
    * opts: { labId, title, summary, steps, files, stepIndex, mounts, onLabComplete, onClose }
    */
   async function mount(el, opts = {}) {
     const [CodeLab] = await Promise.all([loadCodeLab(), rangeWorkerReady()]);
-    const steps = Array.isArray(opts.steps) ? opts.steps : [];
+    const steps = (Array.isArray(opts.steps) ? opts.steps : []).map(s => (s.setup ? { ...s, setup: setupAsUser(s.setup) } : s));
     const files = opts.files && Object.keys(opts.files).length ? opts.files : { 'notes.txt': '' };
     let wb = null;
     const showTerminal = () => {

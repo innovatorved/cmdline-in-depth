@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-case-what-a-container-really-is" data-action="quick-jump" data-target="topic-simulator-case-what-a-container-really-is">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-case-what-a-container-really-is" data-action="quick-jump" data-target="check-slider-case-what-a-container-really-is">
                 <span>Concept check</span>
@@ -928,7 +932,29 @@
     </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>ns</code></pre></div><p>Run this in the host shell and in a shell inside the container, then compare the two listings. The comparison is a list of yes and no answers, which you can write down before reading anything else.</p><h2 id="topic-sec-4">Step 3: read the cgroup</h2><p>The membership file shows the group that the container belongs to. Under cgroups v2 there is one line. The path after the last colon shows the container's group, and the control files in that directory show its limits. The limits are the answer to the memory complaint. If memory.max holds a value, the kernel enforces it, and if it reads max, there is no limit at all. A missing limit explains the complaint without any mystery in the application.</p><p>The same reasoning applies to cgroup namespaces. When the cgroup namespace is private, the container sees its own group as the root, so the path it reads looks shorter than the path on the host. Two readers can see different paths for the same group, and both are correct.</p><h2 id="topic-sec-5">Step 4: read the root filesystem</h2><p>The container's view of the filesystem comes from its mount namespace and its root, which chroot or pivot_root set. The mountinfo file lists what the container can see. A container whose mountinfo lists the host /proc as a bind mount can see host processes through /proc, which breaks the process isolation from step 2. A correct container shows a fresh proc mount and a root that is a directory from its image.</p><p>The lab cannot create these mounts, so the exercise is about reading the evidence and recognizing a broken setup. The method is the same on a real host.</p><h2 id="topic-sec-6">Step 5: the system call filter</h2><p>Namespaces and cgroups do not stop a process from calling a dangerous system call. A seccomp filter does that, and it is attached to the process and inherited by children. The status file has a Seccomp line that shows the mode: 0 for none, 1 for strict, and 2 for a filter. A container that reports mode 2 is filtering calls, and the rules are in the runtime's profile. You can see which calls are blocked by watching for EPERM in an strace run of a failing command.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">grep Seccomp <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>status</code></pre></div><h2 id="topic-sec-7">Putting the answer together</h2><p>The complaint about visible processes is explained by a shared PID namespace or a /proc mount from the host. The complaint about memory is explained by a missing limit in memory.max. Both answers came from /proc, not from the runtime's configuration, which is the point of the exercise: the kernel records what is in effect, and the files show it. A container is ordinary processes with a documented set of settings, and any of them can be checked from a shell.</p><h2 id="topic-sec-8">Step 6: write down what you found</h2><p>A useful investigation ends with a short record. List the PID, the namespace comparison, the cgroup path and its limit, the mount evidence, and the Seccomp mode. Each entry should name the file it came from, so that another person can repeat the reading. The record also becomes the test plan for a fix: after a change, read the same files again and check that each answer changed in the expected way.</p><h2 id="topic-sec-9">Limits of this method</h2><p>Reading /proc shows the kernel state for the processes you can see. It cannot show the intent of the runtime, such as a configuration that was meant to set a limit but failed to write it. When the files and the intent disagree, the files win, because they describe what is actually in effect. The disagreement is then a bug to trace, and the trace starts from the files.</p></div></article><div id="check-slider-case-what-a-container-really-is">
+    </button></div></div><pre><code class="language-bash">grep Seccomp <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>status</code></pre></div><h2 id="topic-sec-7">Putting the answer together</h2><p>The complaint about visible processes is explained by a shared PID namespace or a /proc mount from the host. The complaint about memory is explained by a missing limit in memory.max. Both answers came from /proc, not from the runtime's configuration, which is the point of the exercise: the kernel records what is in effect, and the files show it. A container is ordinary processes with a documented set of settings, and any of them can be checked from a shell.</p><h2 id="topic-sec-8">Step 6: write down what you found</h2><p>A useful investigation ends with a short record. List the PID, the namespace comparison, the cgroup path and its limit, the mount evidence, and the Seccomp mode. Each entry should name the file it came from, so that another person can repeat the reading. The record also becomes the test plan for a fix: after a change, read the same files again and check that each answer changed in the expected way.</p><h2 id="topic-sec-9">Limits of this method</h2><p>Reading /proc shows the kernel state for the processes you can see. It cannot show the intent of the runtime, such as a configuration that was meant to set a limit but failed to write it. When the files and the intent disagree, the files win, because they describe what is actually in effect. The disagreement is then a bug to trace, and the trace starts from the files.</p></div></article><div class="simulator-mount" id="topic-simulator-case-what-a-container-really-is" data-sim="sim-container-anatomy"><section class="sh-sim" data-sim-id="sim-container-anatomy" aria-labelledby="sim-container-anatomy-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-container-anatomy-title">What a container really is: namespaces, cgroups and a root</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">A container is not a special kind of object. It is ordinary processes inside namespaces that limit what they can see, cgroups that limit what they can use, and a root directory of their own.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Namespaces: one kind of isolation each</option><option value="1">cgroups v2: limits as plain files</option><option value="2">Root directory: chroot and pivot_root</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 4</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-stack"><div class="sh-caption">ls -l /proc/PID/ns, one link per namespace (inode numbers are examples)</div><div class="sh-stack__layer"><span class="sh-stack__key">cgroup</span><span class="sh-stack__label">cgroup:[4026531835]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">ipc</span><span class="sh-stack__label">ipc:[4026531839]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">mnt</span><span class="sh-stack__label">mnt:[4026531841]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">net</span><span class="sh-stack__label">net:[4026531840]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">pid</span><span class="sh-stack__label">pid:[4026531836]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">user</span><span class="sh-stack__label">user:[4026531837]</span></div><div class="sh-stack__layer"><span class="sh-stack__key">uts</span><span class="sh-stack__label">uts:[4026531838]</span></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite">Each process points at one namespace of each kind. Two processes with the same inode number share that namespace. This shell uses the default, host-wide ones.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">ls -l /proc/$$/ns</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div><div id="check-slider-case-what-a-container-really-is">
       <section class="check-slider" data-slug="case-what-a-container-really-is" data-total="4" aria-label="Check yourself">
         <div class="check-slider__head">
           <span class="check-slider__label">Check yourself</span>
@@ -1296,7 +1322,7 @@
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1305,22 +1331,22 @@
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>

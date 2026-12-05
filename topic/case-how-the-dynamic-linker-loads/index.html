@@ -35,14 +35,14 @@
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
   <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=76d1c2fee2">
+  <link rel="stylesheet" href="css/components.css?v=765bcbc834">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
-  <link rel="stylesheet" href="css/simulators.css?v=0f57d01f2d" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=1f1ea411ac"></script>
+  <script src="js/manifest.js?v=0be85a8e62"></script>
 
   <script type="application/ld+json">
 {
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+              <a class="topic-quick-jump__pill" href="#topic-simulator-case-how-the-dynamic-linker-loads" data-action="quick-jump" data-target="topic-simulator-case-how-the-dynamic-linker-loads">
+                <span>Simulator</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#check-slider-case-how-the-dynamic-linker-loads" data-action="quick-jump" data-target="check-slider-case-how-the-dynamic-linker-loads">
                 <span>Concept check</span>
@@ -926,7 +930,29 @@
     </button></div></div><pre><code class="language-bash">ldd <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls</code></pre></div><p>The ldd output is the list the loader built, shown with the path where each library was found. On this machine the loader is the musl loader, and the C library it provides is part of the same file. The order of the lines shows the order of discovery, which is useful when two copies of a library exist.</p><h2 id="topic-sec-5">Step four: relocation and symbol resolution</h2><p>A shared library does not know the address where it will be mapped, so the loader adjusts the code and data that refer to addresses. This process is called relocation. The loader also resolves symbols, which are names such as the function that prints a string. A call from the program to a library function is bound to the address of the function in the library that provides it.</p><p>Binding can be done at load time or at the first call. Lazy binding delays the work until a function is used, which speeds up the start. Some hardened programs choose eager binding, so that every symbol is resolved at start and a missing one fails at once.</p><h2 id="topic-sec-6">Step five: run initializers and jump to main</h2><p>Before control reaches the program, the loader runs the constructor functions of each library, in dependency order. The C library uses this step to set up its state. Only then does the loader jump to the program entry point, which calls main. The program sees its arguments, its environment, and a working C library.</p><h2 id="topic-sec-7">Where the time goes</h2><p>A slow start usually spends its time in relocation, in searching many directories for a library, or in reading many files from a cold disk. A failure at start usually happens in the search step, and the loader prints the name of the library it could not find. Both costs grow with the number of libraries, which is why a program that links many optional libraries starts more slowly than one that does not.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a program fails at start with a loader error, compare the missing name with the output of ldd for that program. The name is the library the search could not satisfy, and the fix is to make it visible on the search path.</p></div><h2 id="topic-sec-8">What to check when a program will not start</h2><p>Start with the interpreter line from file, then list the libraries with ldd, and look for the word not found. Check the runpath and LD_LIBRARY_PATH if the library exists somewhere else on disk. Finally, read the loaded libraries of a running process from its maps file, because that shows what the loader actually mapped.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>c <span class="tok-str">&quot;\.so&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>maps</code></pre></div><p>The command counts the shared objects that the current shell has mapped. A running process shows its real libraries, which is the ground truth when the static view from ldd is not enough.</p></div></article><div id="check-slider-case-how-the-dynamic-linker-loads">
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>c <span class="tok-str">&quot;\.so&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>maps</code></pre></div><p>The command counts the shared objects that the current shell has mapped. A running process shows its real libraries, which is the ground truth when the static view from ldd is not enough.</p></div></article><div class="simulator-mount" id="topic-simulator-case-how-the-dynamic-linker-loads" data-sim="sim-dynamic-linker"><section class="sh-sim" data-sim-id="sim-dynamic-linker" aria-labelledby="sim-dynamic-linker-title" tabindex="0">
+        <header class="sh-sim__head">
+          <h3 class="sh-sim__title" id="sim-dynamic-linker-title">From execve to main: the dynamic linker</h3>
+          <span class="sh-sim__badge">Visualizer</span>
+        </header>
+        <p class="sh-sim__blurb">A dynamically linked program does not start in its own code. The kernel starts a small dynamic linker first, which maps the libraries and fixes addresses before <code>main</code> runs.</p>
+        <div class="sh-sim__controls">
+          <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">What the loader does for curl</option><option value="1">Where the loader looks, and a missing library</option></select></label>
+          <div class="sh-sim__buttons">
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
+            <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
+          </div>
+          <span class="sh-sim__status" data-role="status">1 / 6</span>
+        </div>
+        <div class="sh-sim__stage" data-role="stage"><div class="sh-flow"><div class="sh-flow__node is-on"><span class="sh-flow__label">execve(curl)</span></div><span class="sh-flow__arrow" aria-hidden="true">→</span><div class="sh-flow__node"><span class="sh-flow__label">kernel reads ELF header</span></div><span class="sh-flow__arrow" aria-hidden="true">→</span><div class="sh-flow__node"><span class="sh-flow__label">PT_INTERP names ld-musl</span></div><span class="sh-flow__arrow" aria-hidden="true">→</span><div class="sh-flow__node"><span class="sh-flow__label">ld-musl maps DT_NEEDED</span></div><span class="sh-flow__arrow" aria-hidden="true">→</span><div class="sh-flow__node"><span class="sh-flow__label">relocations</span></div><span class="sh-flow__arrow" aria-hidden="true">→</span><div class="sh-flow__node"><span class="sh-flow__label">entry point, then main</span></div></div></div>
+        <p class="sh-sim__note" data-role="note" aria-live="polite"><code>execve()</code> starts the process as before. The kernel reads the ELF headers of <code>curl</code> and maps its code and data. The kernel does not load the libraries itself.</p>
+        <div class="sh-sim__live" data-role="live">
+          <code data-role="live-cmd">ldd $(command -v curl)</code>
+          <button type="button" class="btn btn--secondary btn--sm" data-role="run-live">Try it in the terminal</button>
+        </div>
+      </section></div><div id="check-slider-case-how-the-dynamic-linker-loads">
       <section class="check-slider" data-slug="case-how-the-dynamic-linker-loads" data-total="4" aria-label="Check yourself">
         <div class="check-slider__head">
           <span class="check-slider__label">Check yourself</span>
@@ -1290,7 +1316,7 @@
   <script type="text/plain" data-defer src="data/curriculum.js?v=4f9d29efc3"></script>
   <script type="text/plain" data-defer src="data/roadmap.js?v=0c63527f04"></script>
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
-  <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
+  <script type="text/plain" data-defer src="data/srs-cards.js?v=0bb079d0ed"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
   <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
@@ -1299,22 +1325,22 @@
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
   <script type="text/plain" data-defer src="js/analytics.js?v=01e9738772"></script>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
-  <script type="text/plain" data-defer src="js/search.js?v=4084c97fe8"></script>
+  <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=ebc7b7725f"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=ca03ec3d71"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
   <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
   <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
-  <script type="text/plain" data-defer src="js/challenges.js?v=a08b5b8a96"></script>
-  <script type="text/plain" data-defer src="js/dashboard.js?v=27ffad4681"></script>
+  <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
+  <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=3dad1bccce"></script>
   <script type="text/plain" data-defer src="js/topic-codelab.js?v=12d4b3cfce"></script>
   <script type="text/plain" data-defer src="js/linux-image.js?v=168f51f994"></script>
-  <script type="text/plain" data-defer src="js/linux-lab.js?v=8de87b051c"></script>
+  <script type="text/plain" data-defer src="js/linux-lab.js?v=f04e399676"></script>
   
-  <script type="text/plain" data-defer src="js/app.js?v=fed0c6d396"></script>
+  <script type="text/plain" data-defer src="js/app.js?v=031177a743"></script>
 
   <!-- App bootstrap & deferred script loader -->
   <script src="js/bootstrap.js?v=af1ebcef2c"></script>
