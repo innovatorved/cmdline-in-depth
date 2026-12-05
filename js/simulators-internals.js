@@ -365,9 +365,9 @@
       },
       {
         label: 'Computing: a CPU loop on one CPU',
-        live: 'time (i=0; while [ $i -lt 50000 ]; do i=$((i+1)); done)',
+        live: 'time (i=0; while [ $i -lt 20000 ]; do i=$((i+1)); done)',
         frames: [
-          F(term(['$ time (i=0; while [ $i -lt 50000 ]; do i=$((i+1)); done)']),
+          F(term(['$ time (i=0; while [ $i -lt 20000 ]; do i=$((i+1)); done)']),
             'This loop never waits. Each pass changes a number and tests it, so the process is busy for the whole run.'),
           F(stack('The machine: 1 CPU', [
             { key: 'cpu0', label: 'running the loop in user mode', state: 'on' },
