@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -943,13 +944,13 @@
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">here<span class="tok-op">=</span>$(pwd)
+    </button></div></div><pre tabindex="0"><code class="language-bash">here<span class="tok-op">=</span>$(pwd)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;You are in $here&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;Parent is $(basename &quot;</span>$(dirname <span class="tok-str">&quot;$here&quot;</span>)<span class="tok-str">&quot;)&quot;</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">You are in <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-text">You are in <span class="tok-op">/</span>workspace
 Parent is <span class="tok-op">/</span></code></pre></div>
 <p>The second line nests one substitution inside another. Bash evaluates the innermost command first, then the outer one, which is the natural reading order. Notice that the inner double quotes protect the path from splitting while the outer substitution runs.</p>
 <h2 id="topic-sec-2">Multi-line output</h2>
@@ -957,13 +958,13 @@ Parent is <span class="tok-op">/</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;a\nb\n&#039;</span>)
+    </button></div></div><pre tabindex="0"><code class="language-bash">x<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;a\nb\n&#039;</span>)
 <span class="tok-kw">echo</span> $x
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;$x&quot;</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">a b
+    </button></div></div><pre tabindex="0"><code class="language-text">a b
 a
 b</code></pre></div>
 <p>When you need to process each line, a substitution is the wrong tool. Redirect the command into a loop with <code>while read</code>, or read the lines into an array. The substitution is best for a single value, and it is most reliable when every use of it is quoted.</p>
@@ -972,12 +973,12 @@ b</code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;Ada\n\n&#039;</span>)
+    </button></div></div><pre tabindex="0"><code class="language-bash">name<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;Ada\n\n&#039;</span>)
 printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$name&quot;</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">[Ada]</code></pre></div>
+    </button></div></div><pre tabindex="0"><code class="language-text">[Ada]</code></pre></div>
 <p>If you need the exact bytes of a command's output, redirect that output to a file instead of capturing it in a variable. The file keeps every byte, and you can read it back with a tool that does not strip anything.</p>
 <h2 id="topic-sec-4">Quoting controls splitting</h2>
 <p>An unquoted substitution behaves like an unquoted parameter. Its result is split into words at the characters in <code>IFS</code>, and each word is then subject to filename expansion. A quoted substitution stays one word. The rule is the same one you saw in the expansion order lesson, applied to output from a command rather than a variable.</p>
@@ -987,14 +988,14 @@ printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&qu
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">v<span class="tok-op">=</span><span class="tok-num">1</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">v<span class="tok-op">=</span><span class="tok-num">1</span>
 out<span class="tok-op">=</span>$(v<span class="tok-op">=</span><span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;inner sees $v&quot;</span>)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;$out&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;outer sees $v&quot;</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">inner sees <span class="tok-num">2</span>
+    </button></div></div><pre tabindex="0"><code class="language-text">inner sees <span class="tok-num">2</span>
 outer sees <span class="tok-num">1</span></code></pre></div>
 <p>Working with the status of a substitution is also different from working with a plain command. In an assignment such as <code>x=$(false)</code>, the exit status of the assignment is the exit status of the substitution, so <code>echo $?</code> prints 1. A common mistake is <code>export x=$(false)</code>. The <code>export</code> builtin succeeds, so the failure is hidden. Declare the variable first, then assign it on a separate line when the status matters.</p>
 <h2 id="topic-sec-6">A bash shortcut for reading files</h2>
@@ -1004,14 +1005,14 @@ outer sees <span class="tok-num">1</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">count<span class="tok-op">=</span>$(wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> notes<span class="tok-op">.</span>txt)
+    </button></div></div><pre tabindex="0"><code class="language-bash">count<span class="tok-op">=</span>$(wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> notes<span class="tok-op">.</span>txt)
 <span class="tok-kw">if</span> [ <span class="tok-str">&quot;$count&quot;</span> <span class="tok-op">-</span>gt <span class="tok-num">2</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;more than two lines&quot;</span>
 <span class="tok-kw">fi</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">more than two lines</code></pre></div>
+    </button></div></div><pre tabindex="0"><code class="language-text">more than two lines</code></pre></div>
 <h2 id="topic-sec-8">Choosing between capture and redirection</h2>
 <p>Capture a value when the result is short and you will use it several times in a script, such as a count, a path, or a version string. Redirect to a file when the output is large, binary, or needs to be exact. A pipeline is often clearer than either: <code>wc -l &lt; notes.txt</code> produces only the number, and that number is easy to store. The rest of this module returns to substitutions when it discusses arithmetic and word splitting, which both depend on the value the substitution produces.</p>
 </div>
@@ -1024,7 +1025,7 @@ outer sees <span class="tok-num">1</span></code></pre></div>
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">echo ~/&quot;$name&quot; $(date +%Y) *.txt</option><option value="1">Brace before parameter: echo {$x,$((x+1))}</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1464,7 +1465,7 @@ printf &#039;%s\n&#039; &quot;$msg&quot; &gt; copy.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1527,12 +1528,12 @@ printf &#039;%s\n&#039; &quot;$msg&quot; &gt; copy.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

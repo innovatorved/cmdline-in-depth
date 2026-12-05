@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,17 +931,17 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Three bits above the nine</h2><p>The mode has room for three more bits above the nine permission bits. In octal they are written as a leading digit. The value 4 is setuid, 2 is setgid, and 1 is the sticky bit. A mode such as 4755 combines setuid with rwxr-xr-x. In <code>ls -l</code> the bits appear in place of an execute letter, as an s for setuid or setgid and as a t for the sticky bit. A capital S or T means the bit is set but the execute bit is not, which is usually a mistake.</p><h2 id="topic-sec-2">Setuid on executable files</h2><p>When a program file has the setuid bit set, the kernel gives the new process an effective UID equal to the owner of the file, instead of the UID of the user who started it. The real UID stays the same, so the program knows who started it. This is how an ordinary user can run passwd, which must write to a file that only root may change. The program runs as root for the duration of its work.</p><p>The effective UID is the identity the kernel uses for permission checks. For a setuid program, that identity is the owner of the file. For every other program, the effective UID equals the real UID. The setgid bit does the same job for the group. It sets the effective GID of the new process to the group of the file.</p><p>Setuid is powerful, and it is also a common source of security bugs. A setuid root program that trusts its input or its environment can be tricked into doing things its author never intended. That is why the set of setuid files on a system is kept small, and why you should never set the bit on a script that you wrote yourself.</p><h2 id="topic-sec-3">Setgid on directories</h2><p>On a directory, the setgid bit has a different effect. New files and subdirectories created inside it take the group of the directory, instead of the primary group of the creator. This is useful for a shared project, because every file lands in the project group without anyone having to run chgrp. New subdirectories also inherit the setgid bit, so the rule continues down the tree.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir shared
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir shared
 chmod <span class="tok-num">2775</span> shared
 ls <span class="tok-op">-</span>ld shared</code></pre></div><p>The mode 2775 gives the directory setgid plus full access for the owner and group, and read and execute for others. The <code>ls -ld</code> line shows an s in the group execute position. The lab in this unit checks the sticky bit, and a later unit covers the setgid bit on directories in more depth.</p><h2 id="topic-sec-4">The sticky bit on directories</h2><p>The sticky bit on a directory restricts deletion. A directory that is writable by everyone, such as /tmp, would otherwise let any user remove any file in it. With the sticky bit set, a user may remove or rename an entry only if the user owns the entry, owns the directory, or is root. The mode of /tmp is 1777, which is the sticky bit on top of full access for everyone.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir drop
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir drop
 chmod <span class="tok-num">1777</span> drop
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</span> drop</code></pre></div><p>The output shows <code>drwxrwxrwt</code> and the octal value 1777. The t in the last position marks the sticky bit. Setting the bit on a directory you own is a safe experiment, because it only changes who may delete entries inside it.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The sticky bit has a different meaning on regular files on some older systems. On Linux it has no effect on regular files, and you should treat it as a directory-only bit.</p></div><h2 id="topic-sec-5">Finding special bits with find</h2><p>The <code>find</code> command can search by mode. The expression <code>-perm -4000</code> matches files that have every bit in 4000 set, which means setuid. The expression <code>-perm -2000</code> matches setgid files. Using a minus sign means at least these bits, rather than exactly these bits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">find <span class="tok-op">/</span>usr<span class="tok-op">/</span>bin <span class="tok-op">-</span>perm <span class="tok-op">-</span><span class="tok-num">4000</span> <span class="tok-op">-</span>type f <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> head</code></pre></div><p>The output varies from one system to another, and in the lab it depends on which programs are installed. The point of the search is to know which programs elevate their privilege, and to review them when you audit a machine. A short list is normal, and a long unexpected list deserves a closer look.</p><p>The sticky bit combines with the other bits in a predictable way. A directory with mode 1777 accepts new entries from anyone, and it protects the entries that others create. A directory with mode 1755 lets only its owner create entries, so the sticky bit adds nothing there. The bit by itself never grants new access. It only narrows who may delete or rename entries.</p><p>Setuid and setgid should be audited, not assumed. A program with the setuid bit that appears on a system without a deliberate install is worth reviewing. The find command in this unit gives you the list, and stat gives you the owner, so the two together show what a program is and who it runs as.</p><p>Copying a setuid program with cp does not keep the bit unless you ask for it with the preserve option. That default is a protection, because it stops an ordinary copy from silently creating a new privileged program. The bit has to be set on purpose, which is the behavior you want for any mechanism that grants elevated rights.</p><h2 id="topic-sec-6">Hands-on: set and find the bits</h2><p>Set the sticky bit on a directory you own, then search a directory of your own for files with setuid and setgid bits. The labs for this unit ask you to build exactly that setup, using files you create, and to record the list that find prints. The checks compare the recorded output with the modes you set, so you can see how find matches the bit.</p></div></article><div class="simulator-mount" id="topic-simulator-setuid-setgid-sticky-bit" data-sim="sim-kernel-permission-check"><section class="sh-sim" data-sim-id="sim-kernel-permission-check" aria-labelledby="sim-kernel-permission-check-title" tabindex="0">
+    </button></div></div><pre tabindex="0"><code class="language-bash">find <span class="tok-op">/</span>usr<span class="tok-op">/</span>bin <span class="tok-op">-</span>perm <span class="tok-op">-</span><span class="tok-num">4000</span> <span class="tok-op">-</span>type f <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> head</code></pre></div><p>The output varies from one system to another, and in the lab it depends on which programs are installed. The point of the search is to know which programs elevate their privilege, and to review them when you audit a machine. A short list is normal, and a long unexpected list deserves a closer look.</p><p>The sticky bit combines with the other bits in a predictable way. A directory with mode 1777 accepts new entries from anyone, and it protects the entries that others create. A directory with mode 1755 lets only its owner create entries, so the sticky bit adds nothing there. The bit by itself never grants new access. It only narrows who may delete or rename entries.</p><p>Setuid and setgid should be audited, not assumed. A program with the setuid bit that appears on a system without a deliberate install is worth reviewing. The find command in this unit gives you the list, and stat gives you the owner, so the two together show what a program is and who it runs as.</p><p>Copying a setuid program with cp does not keep the bit unless you ask for it with the preserve option. That default is a protection, because it stops an ordinary copy from silently creating a new privileged program. The bit has to be set on purpose, which is the behavior you want for any mechanism that grants elevated rights.</p><h2 id="topic-sec-6">Hands-on: set and find the bits</h2><p>Set the sticky bit on a directory you own, then search a directory of your own for files with setuid and setgid bits. The labs for this unit ask you to build exactly that setup, using files you create, and to record the list that find prints. The checks compare the recorded output with the modes you set, so you can see how find matches the bit.</p></div></article><div class="simulator-mount" id="topic-simulator-setuid-setgid-sticky-bit" data-sim="sim-kernel-permission-check"><section class="sh-sim" data-sim-id="sim-kernel-permission-check" aria-labelledby="sim-kernel-permission-check-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-kernel-permission-check-title">How the kernel decides who may access a file</h3>
           <span class="sh-sim__badge">Visualizer</span>
@@ -949,7 +950,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Owner class wins, even when the group is open</option><option value="1">Directory bits: r lists, x enters</option><option value="2">Sticky /tmp: who may delete</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1373,7 +1374,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1436,12 +1437,12 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

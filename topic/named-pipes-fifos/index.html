@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,21 +927,21 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">An anonymous pipe with a name</h2><p>The pipes you have used so far are created by the shell and disappear when the pipeline finishes. A FIFO is created with <code>mkfifo</code> and appears in a directory listing with the type letter <code>p</code>. Any process that knows its path can open it, and the kernel connects the two ends. The data moves through kernel memory, not through the disk, and no bytes are stored in the file.</p><p>Because the FIFO is a path, two processes started in different shells, or by different scripts, can use it. The processes do not need a common parent, which is what a normal pipe requires.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkfifo chan
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkfifo chan
 ls <span class="tok-op">-</span>l chan</code></pre></div><p>The listing shows a line beginning with <code>p</code>, which marks a named pipe. The size is zero, because the file holds no data. The name <code>chan</code> is now a rendezvous point for any reader and writer that use it.</p><h2 id="topic-sec-2">Blocking is the point</h2><p>Opening a FIFO blocks until the other side is also open. A reader waits for a writer, and a writer waits for a reader. This is the synchronization that makes FIFOs useful: the open is the handshake. A command that writes to a FIFO with no reader will hang, and a command that reads from one with no writer will hang as well.</p><p>To avoid waiting in the foreground, start one side in the background with <code>&amp;</code>. The example below starts a reader that waits, then writes a message into the pipe from the foreground.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cat chan <span class="tok-op">&amp;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat chan <span class="tok-op">&amp;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello through the fifo&quot;</span> <span class="tok-op">&gt;</span> chan
 wait</code></pre></div><p>The reader prints <code>hello through the fifo</code> once the writer opens the pipe. The <code>wait</code> builtin makes the shell wait for the background reader to finish. Without it the prompt might return before the line was printed.</p><h2 id="topic-sec-3">Passing data between two commands</h2><p>FIFOs are useful when a program needs a named input that it reads as a file, and the producer is a separate process. The pattern is to start the producer in the background writing into the FIFO, then run the consumer on the FIFO path. The consumer reads until the writer closes its end.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkfifo feed
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkfifo feed
 (printf <span class="tok-str">&#039;3\n1\n2\n&#039;</span> <span class="tok-op">&gt;</span> feed <span class="tok-op">&amp;</span>)
 sort <span class="tok-op">-</span>n feed</code></pre></div><p>The output is <code>1</code>, <code>2</code>, <code>3</code>. The producer wrote three lines in the background, and <code>sort</code> read the FIFO as a file, sorted it, and printed the result. The writer closes when it finishes, and that end-of-file tells sort that the input is complete.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>A FIFO is not storage. Data written with no reader present is not saved, and the writer blocks. Use a regular file when the data must survive, and a FIFO only when the two programs are running at the same time.</p></div><h2 id="topic-sec-4">Why a FIFO needs both ends</h2><p>A FIFO works only when a reader and a writer both open it. The open call on either side waits until the other side arrives, so the two programs meet at the path. This waiting is a feature for coordinating separate processes, but it is also the source of most FIFO bugs. If the writer exits without opening the FIFO, the reader waits forever. If the reader exits early, the writer receives SIGPIPE, just as it would with an anonymous pipe.</p><p>Opening a FIFO for reading and writing at once, with the bash form <code>&lt;&gt;</code>, avoids the wait on one side, but it also prevents the reader from seeing end of file when the writer closes. Use the plain read or plain write open unless you have a specific reason for the other form.</p><h2 id="topic-sec-5">Cleaning up</h2><p>A FIFO stays in the file system until you remove it, even after every process that used it has finished. Remove it with <code>rm</code> when you are done, and do it in scripts with a trap so the file is cleaned up on exit. A leftover FIFO is harmless to the data but confusing to the next person who finds it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">rm <span class="tok-op">-</span>f chan feed
+    </button></div></div><pre tabindex="0"><code class="language-bash">rm <span class="tok-op">-</span>f chan feed
 ls <span class="tok-op">-</span>l <span class="tok-op">|</span> grep <span class="tok-op">-</span>c <span class="tok-str">&quot;^p&quot;</span></code></pre></div><p>The final count is <code>0</code>, because both FIFOs were removed. The <code>grep</code> pattern matches lines that start with the type letter for a named pipe.</p><h2 id="topic-sec-6">When to use which tool</h2><p>For most work an anonymous pipe is the right choice, because it needs no file and no cleanup. Process substitution gives a file-like path without a name in the file system. A FIFO is worth the extra care when the two programs are started separately, or when a tool insists on a long-lived named input that another process feeds over time. Choosing the simplest mechanism that fits keeps scripts easier to read.</p><p>FIFOs also behave differently under interruption. If a reader is killed while the writer is still blocked, the writer may be stopped by a signal. Handling such cases is the reason real systems put a supervisor around named pipes. For a learning environment, remember the handshake and the cleanup, and you will avoid most surprises.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-named-pipes-fifos" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1360,7 +1361,7 @@ rm chan
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1423,12 +1424,12 @@ rm chan
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -925,7 +926,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The request starts with execve</h2><p>A script starts the same way as any other program. The shell forks a child process, and in the child it calls <code>execve</code> with the path of the file and the argument list. The execve system call replaces the memory image of the calling process with a new program. The process ID does not change. The process that becomes the script keeps the PID that fork gave it, which is why the shell and the script share a process identity in the process list.</p><p>The kernel does not run every file in the same way. Before it loads a program, it checks the start of the file to choose a handler. An ELF binary is recognized by its magic bytes. A file that starts with the two characters <code>#!</code> is handled by the script loader. That loader reads the first line of the file, which is a short piece of text, and it refuses to continue if the line is too long for the buffer it reads.</p><h2 id="topic-sec-2">Recognizing the #! prefix</h2><p>The script loader splits the rest of the first line into an interpreter path and at most one optional argument. Leading and trailing spaces are dropped. The interpreter path ends at the first space, and the optional argument is the text that follows, up to the end of the line. That text is passed as one string. It is not split again, which matters for the rules that come next.</p><p>For the line <code>#!/bin/bash</code> and a call such as <code>./hello.sh first second</code>, the kernel builds the argument list for the interpreter. The list holds the interpreter path, then the script path, then the remaining arguments. The kernel does not execute the script text itself. It starts bash with the script path as its first argument. In the process list, the command line reads <code>/bin/bash ./hello.sh first second</code>, which is why ps shows the interpreter name.</p><p>If the shebang has an optional argument, as in <code>#!/bin/bash -e</code>, the kernel places that argument between the interpreter and the script path. The list becomes bash, then the option, then the script path, then the rest of the arguments. Linux supports this one extra argument and no more.</p><h2 id="topic-sec-3">What the shebang line cannot do</h2><p>The line <code>#!/usr/bin/env bash -e</code> looks as if it passes two options to bash. On Linux it does not work as intended. The kernel passes everything after the path as one argument, so env receives the single argument <code>bash -e</code>. Env then looks for a program whose name contains a space, and it fails with an error that names <code>bash -e</code>. The fix is to drop the option and put <code>set -e</code> inside the script, or to use an absolute interpreter path with a single argument.</p><p>Two more limits follow from the same design. The interpreter path must be a real path that the kernel can open. The line should be short, because the loader reads only the start of the file. A file with Windows line endings leaves a carriage return at the end of the interpreter path. That produces the message no such file or directory, even though the file exists, which is a confusing result for a common mistake.</p><h2 id="topic-sec-4">Scripts with no shebang</h2><p>If a file has the execute bit but no <code>#!</code> prefix, execve returns the error ENOEXEC, which means that the format is not recognized. The kernel has done nothing else at that point, so the program is not started. Bash then takes over. It runs the file itself as a shell script in a new child process, which is why a file without a shebang can still work when you run it with <code>./</code> in bash. Other shells may treat such a file differently, and that is a good reason to write a shebang in every script.</p><p>The error names are worth knowing. ENOENT means the path does not exist, and it is the source of the message no such file or directory. EACCES means the permission bits do not allow execution, and it is the source of Permission denied and status 126. ENOEXEC is the unrecognized-format case. The shell turns these outcomes into the standard exit statuses 126 and 127 that the earlier units described.</p><h2 id="topic-sec-5">Seeing it with strace</h2><p>The strace tool records the system calls that a process makes. Filtering the output to execve shows the handoff directly. The command below traces one script run, and it assumes that hello.sh exists and is executable:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>execve <span class="tok-op">./</span>hello<span class="tok-op">.</span>sh</code></pre></div><p>The first line of the report is the execve call for the script path. The kernel loads the interpreter inside that same system call, so the line names <code>./hello.sh</code> and not <code>/bin/bash</code>. The interpreter then runs under the same process. The last line reports the exit status of the process.</p><p>To see the interpreter name while a long script runs, use <code>ps -o args</code> in a second terminal, which shows the command line that the kernel built. strace writes its report to standard error, so use <code>2&gt;&amp;1</code> when you pipe the output to another command. The report is the most direct evidence of what the kernel did, and it is worth reading once.</p></div></article><div class="simulator-mount" id="topic-simulator-case-how-the-kernel-runs-a-script" data-sim="sim-script-kernel-exec"><section class="sh-sim" data-sim-id="sim-script-kernel-exec" aria-labelledby="sim-script-kernel-exec-title" tabindex="0">
+    </button></div></div><pre tabindex="0"><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>execve <span class="tok-op">./</span>hello<span class="tok-op">.</span>sh</code></pre></div><p>The first line of the report is the execve call for the script path. The kernel loads the interpreter inside that same system call, so the line names <code>./hello.sh</code> and not <code>/bin/bash</code>. The interpreter then runs under the same process. The last line reports the exit status of the process.</p><p>To see the interpreter name while a long script runs, use <code>ps -o args</code> in a second terminal, which shows the command line that the kernel built. strace writes its report to standard error, so use <code>2&gt;&amp;1</code> when you pipe the output to another command. The report is the most direct evidence of what the kernel did, and it is worth reading once.</p></div></article><div class="simulator-mount" id="topic-simulator-case-how-the-kernel-runs-a-script" data-sim="sim-script-kernel-exec"><section class="sh-sim" data-sim-id="sim-script-kernel-exec" aria-labelledby="sim-script-kernel-exec-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-script-kernel-exec-title">How the kernel runs a script</h3>
           <span class="sh-sim__badge">Visualizer</span>
@@ -934,7 +935,7 @@
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">With #!/bin/bash</option><option value="1">No shebang: the shell takes over</option><option value="2">#!/usr/bin/env bash searches PATH</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1247,7 +1248,7 @@
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1310,12 +1311,12 @@
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

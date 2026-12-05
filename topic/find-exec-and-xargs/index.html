@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -945,14 +946,14 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem with newlines</h2><p>File names can contain any byte except the slash and NUL, including spaces, tabs, and newlines. A pipeline that passes names on separate lines breaks when a name contains a newline, because the receiver splits it in two. A pipeline that passes names separated by spaces breaks on any name with a space. The solution is to use the NUL byte as the separator, because it cannot appear in a name. The find action <code>-print0</code> and the xargs option <code>-0</code> work together for this purpose.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 mkdir <span class="tok-op">-</span>p batch
 touch batch<span class="tok-op">/</span>one<span class="tok-op">.</span>log batch<span class="tok-op">/</span>two<span class="tok-op">.</span>log batch<span class="tok-op">/</span>three<span class="tok-op">.</span>txt
 touch <span class="tok-str">&quot;batch/with space.txt&quot;</span>
 find batch <span class="tok-op">-</span>type f <span class="tok-op">-</span>print0 <span class="tok-op">|</span> xargs <span class="tok-op">-</span><span class="tok-num">0</span> <span class="tok-op">-</span>n <span class="tok-num">1</span> basename <span class="tok-op">|</span> sort</code></pre></div><p>The output lists the four base names in sorted order, including the one with a space, which a newline-based pipeline would have broken into two words.</p><h2 id="topic-sec-2">find -exec with a semicolon</h2><p>The action <code>-exec command {} \;</code> runs the command once for each match, with the match substituted for the two braces. The escaped semicolon ends the command. This form is simple and always correct, because each name is passed as one argument. Its cost is that it starts one process per file, which is slow for thousands of files.</p><p>The braces are replaced by the name as a single argument, even if the name contains spaces, so the expansion is safe. The command runs in the directory where find was started, and find prints nothing on its own, because the action has replaced the implicit print.</p><h2 id="topic-sec-3">find -exec with a plus sign</h2><p>The form <code>-exec command {} +</code> collects many names and passes them to the command in batches, the same way xargs does. It is much faster for large sets, and it is also safe with spaces, because the names are passed as separate arguments and not as a string. The batches may be split into several invocations, so a command that expects all the names at once must not rely on a single call.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 find batch <span class="tok-op">-</span>name <span class="tok-str">&#039;*.log&#039;</span> <span class="tok-op">-</span>exec cat {} <span class="tok-op">+</span>
 find batch <span class="tok-op">-</span>name <span class="tok-str">&#039;*.log&#039;</span> <span class="tok-op">-</span>exec <span class="tok-kw">echo</span> would remove {} <span class="tok-op">+</span></code></pre></div><p>The first command concatenates the log files. The second prints the names as a dry run before you delete anything, which is a good habit for any action that changes files.</p><h2 id="topic-sec-4">xargs as a separate tool</h2><p>The program xargs reads items from standard input, splits them according to the options, and runs the command you give with those items appended. The option <code>-0</code> tells it to split on NUL, which matches the output of find -print0. The option <code>-n</code> limits the number of arguments per call, and <code>-I</code> substitutes each item at a chosen place in the command. The option <code>-P</code> runs several commands in parallel, which can speed up independent work such as compressing many files.</p><p>Xargs is useful when the list comes from a program other than find, such as a list produced by grep or sort. The rule is the same: produce the list with NUL separators when the names may be unusual, and consume it with -0.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Without -0, xargs splits on whitespace and treats quotes and backslashes specially, which corrupts names. It is the most common source of files that were not found by a pipeline that appeared to work. Always pair -print0 with -0.</p></div><h2 id="topic-sec-5">Empty input</h2><p>If the input list is empty, xargs still runs the command once with no arguments by default. This can cause a surprise: a command such as rm would run with nothing, which is harmless, but some commands print a usage message or behave differently. The GNU option <code>--no-run-if-empty</code>, written as <code>-r</code>, stops the command from running when there is nothing to process.</p><h2 id="topic-sec-6">Choosing the right tool</h2><p>Use find with -exec and the plus sign when the action is a single command. Use find -print0 with xargs -0 when the action is a pipeline or when several stages must receive the same list. Use a loop with read -d with the NUL delimiter when the action needs shell logic. The ordering and safety rules are the same in all three cases.</p><h2 id="topic-sec-7">Choosing between the batch forms</h2><p>The batch form of -exec and xargs both pass names in groups, and they differ in one way that matters. The -exec form runs the command in the directory where find started, and it never reads standard input. The xargs form reads names from standard input, so the command inherits standard input from the pipeline and can be surprised by it. Commands that read from standard input when no file is given, such as cat without arguments, will wait for input if xargs passes none. The -r option avoids that case.</p><p>For a single action that must run in a specific directory, the simplest form is a subshell, as in <code>(cd dir &amp;&amp; find . -name pattern -exec command {} +)</code>. It keeps the path logic in one place and avoids passing absolute paths through every stage.</p><h2 id="topic-sec-8">Error handling in batch actions</h2><p>A batch action can fail on some of its names and succeed on others. With -exec and the semicolon form, each file gets its own status, and find itself returns nonzero when any command fails. With the plus form, a failing batch stops that batch, and the remaining batches still run. Check the exit status of the whole pipeline, and log the names that failed, so you can retry them.</p><p>Be careful with a pipeline that ends in xargs. The status of the pipeline is the status of the last command unless you set pipefail. Turn on pipefail in scripts that must notice failures in an early stage, and verify that the output of the batch is what you intended before you assume it succeeded.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab concatenates the log files with find -exec, lists base names through a NUL-separated pipeline, and prints a dry run of a removal. Each output is saved and checked in sorted form, so the checker does not depend on the order in which find visits the files.</p></div></article><div class="simulator-mount" id="topic-simulator-find-exec-and-xargs" data-sim="sim-find-traversal"><section class="sh-sim" data-sim-id="sim-find-traversal" aria-labelledby="sim-find-traversal-title" tabindex="0">
         <header class="sh-sim__head">
@@ -963,7 +964,7 @@ find batch <span class="tok-op">-</span>name <span class="tok-str">&#039;*.log&#
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Walking the tree: find . -name &#039;*.c&#039; -type f</option><option value="1">One process per file (\;) or one for all (+)</option><option value="2">Names with spaces: -print0 and xargs -0</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1420,7 +1421,7 @@ find batch -name &#039;*.log&#039; -exec echo would remove {} + &gt; preview.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1483,12 +1484,12 @@ find batch -name &#039;*.log&#039; -exec echo would remove {} + &gt; preview.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

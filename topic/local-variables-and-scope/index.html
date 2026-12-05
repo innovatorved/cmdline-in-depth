@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,33 +927,33 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem with global variables</h2><p>Suppose a script uses the variable <code>i</code> as a loop counter in the main body. Then it calls a helper function that also uses <code>i</code> as its own counter. The helper quietly overwrites the main counter, and the main loop ends early or runs forever. Nothing in the syntax warns you, because shell variables do not need a declaration. The name is simply shared by everything that runs in the same shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span>outer
+    </button></div></div><pre tabindex="0"><code class="language-bash">i<span class="tok-op">=</span>outer
 <span class="tok-fn">helper</span>() { i<span class="tok-op">=</span>inner<span class="tok-op">;</span> }
 helper
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;$i&quot;</span></code></pre></div><p>The script prints <code>inner</code>. The function changed the one variable that the main code was also using. Functions are the main reason to scope variables carefully, because they are the place where you reuse names.</p><h2 id="topic-sec-2">Declaring a local variable</h2><p>The <code>local</code> builtin creates a variable that is visible only inside the function where it is declared, and inside any function called from there. When the function returns, the variable is removed and any global of the same name is visible again. You can give a local a value at the same time, and you can declare several at once with <code>local a b c</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span>outer
+    </button></div></div><pre tabindex="0"><code class="language-bash">i<span class="tok-op">=</span>outer
 <span class="tok-fn">helper</span>() { <span class="tok-kw">local</span> i<span class="tok-op">=</span>inner<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;in helper: $i&quot;</span><span class="tok-op">;</span> }
 helper
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;after: $i&quot;</span></code></pre></div><p>The script prints <code>in helper: inner</code> and then <code>after: outer</code>. The local variable shadowed the global one during the call and left it untouched afterward. This is the form you should use for almost every variable inside a function, including loop counters and temporary strings.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Declare locals at the top of the function, before you assign anything else. A local without a value, as in <code>local count</code>, is created empty, so it does not inherit a global value of the same name.</p></div><h2 id="topic-sec-3">Dynamic scope and what it means</h2><p>Bash scopes locals dynamically, which means the visibility follows the call stack, not the text of the program. If <code>outer</code> declares a local <code>x</code> and then calls <code>inner</code>, then <code>inner</code> sees that <code>x</code> even though <code>inner</code> was defined somewhere else in the file. A lexically scoped language would not do that. Shell programmers rely on it deliberately, and sometimes it causes bugs when a helper reads a name it did not expect.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">inner</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;inner sees x=$x&quot;</span><span class="tok-op">;</span> }
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">inner</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;inner sees x=$x&quot;</span><span class="tok-op">;</span> }
 <span class="tok-fn">outer</span>() { <span class="tok-kw">local</span> x<span class="tok-op">=</span><span class="tok-num">42</span><span class="tok-op">;</span> inner<span class="tok-op">;</span> }
 outer
 inner</code></pre></div><p>The first call to <code>inner</code> prints <code>inner sees x=42</code>, because <code>outer</code> has a local <code>x</code> on the call stack. The final call prints <code>inner sees x=</code>, because no caller has declared <code>x</code> at that point. The helper did not change. Only the call stack around it did.</p><h2 id="topic-sec-4">local is only valid inside a function</h2><p>The <code>local</code> keyword is an error at the top level of a script or at the prompt. Bash reports that it can only be used in a function, and the command fails. This is a useful check: if you see that message, the declaration you meant to be inside a function has been placed outside it by mistake, often because a closing brace is missing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">local</span> y<span class="tok-op">=</span><span class="tok-num">1</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">local</span> y<span class="tok-op">=</span><span class="tok-num">1</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The first line prints an error message that names the <code>local</code> builtin, and the second line prints <code>status=1</code>. Running the same statement inside a function would succeed, which is why the error is informative rather than a mystery.</p><h2 id="topic-sec-5">Locals, arrays, and declare</h2><p><code>local</code> is a synonym for a declare with a function-local scope, so it accepts the same attributes. <code>local -a</code> creates a local indexed array, and <code>local -A</code> creates a local associative array. The units on arrays use these forms. Use <code>declare -p name</code> to print the attributes and value of a variable, which is a good way to check what a function really created.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">f</span>() { <span class="tok-kw">local</span> <span class="tok-op">-</span>a items<span class="tok-op">=</span>(one two)<span class="tok-op">;</span> declare <span class="tok-op">-</span>p items<span class="tok-op">;</span> }
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">f</span>() { <span class="tok-kw">local</span> <span class="tok-op">-</span>a items<span class="tok-op">=</span>(one two)<span class="tok-op">;</span> declare <span class="tok-op">-</span>p items<span class="tok-op">;</span> }
 f</code></pre></div><p>The output has the form <code>declare -a items=([0]="one" [1]="two")</code>. The exact spacing is set by bash, so do not depend on it in scripts. The attribute letters and the values are what matter.</p><h2 id="topic-sec-6">Hands-on: prove the scope</h2><p>Type the two functions below at the prompt, then call them. The point is to see that the global value comes back. The lab for this unit asks you to write the same test as a file, so that the result does not depend on the state of your interactive shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span>global
+    </button></div></div><pre tabindex="0"><code class="language-bash">x<span class="tok-op">=</span>global
 <span class="tok-fn">show</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;show: x=$x&quot;</span><span class="tok-op">;</span> }
 <span class="tok-fn">set_local</span>() { <span class="tok-kw">local</span> x<span class="tok-op">=</span><span class="tok-kw">local</span><span class="tok-op">;</span> show<span class="tok-op">;</span> }
 set_local
@@ -1355,7 +1356,7 @@ bash -c &#039;local y=1&#039; 2&gt; err.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1418,12 +1419,12 @@ bash -c &#039;local y=1&#039; 2&gt; err.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

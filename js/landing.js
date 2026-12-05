@@ -130,7 +130,7 @@ window.Landing = (() => {
         <span class="landing-pg__plan-steps">${preset.plan.map(p => `<code>${esc(p)}</code>`).join('<span aria-hidden="true">·</span>')}</span>
       </div>`;
     return `
-      <div class="landing-pg__table-wrap">
+      <div class="landing-pg__table-wrap" tabindex="0" role="region" aria-label="Pipeline stages">
         <table class="landing-pg__table">
           <thead><tr>${head}</tr></thead>
           <tbody>${body}</tbody>

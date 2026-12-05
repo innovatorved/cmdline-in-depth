@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,20 +927,20 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Declaring the array</h2><p>You must declare an associative array with <code>declare -A</code> before you assign to it. Without the declaration, bash treats a key such as <code>apple</code> as an arithmetic expression, which usually evaluates to zero and silently stores the value in element zero of an ordinary array. This is the single most common mistake with associative arrays, so make the declaration a habit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+    </button></div></div><pre tabindex="0"><code class="language-bash">declare <span class="tok-op">-</span>A color
 color[apple]<span class="tok-op">=</span>red
 color[lime]<span class="tok-op">=</span>green
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;apple is ${color[apple]}&quot;</span></code></pre></div><p>The output is <code>apple is red</code>. Keys are ordinary strings. They are not sorted and they are not numbered, and the order in which bash returns them is not something to rely on.</p><h2 id="topic-sec-2">Keys with spaces and special characters</h2><p>A key that contains a space or a character with meaning to the shell must be quoted in the subscript. The quotes protect the key from word splitting and globbing, in the same way they protect ordinary words. Inside the subscript of an associative array, quoting is the rule that makes the key exact.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+    </button></div></div><pre tabindex="0"><code class="language-bash">declare <span class="tok-op">-</span>A color
 color[<span class="tok-str">&quot;light green&quot;</span>]<span class="tok-op">=</span>pale
 color[dark<span class="tok-op">*</span>]<span class="tok-op">=</span>star
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;${color[light green]}&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;${color[&quot;</span>light green<span class="tok-str">&quot;]}&quot;</span></code></pre></div><p>The last echo prints <code>pale</code>, because the subscript is quoted and names exactly one key. Writing the same key without quotes, as in <code>${color[light green]}</code>, does not name one key at all: the subscript is split at the space and the lookup fails or reads the wrong entry. The star key is stored safely because an assignment subscript is not globbed, but a read of the same key should also be quoted.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Always quote the subscript of an associative array in both assignments and reads, for example <code>"${color[$key]}"</code> when the key is in a variable. An unquoted key with a space is split into words, and the lookup fails silently.</p></div><h2 id="topic-sec-3">Listing keys and values</h2><p>The expansion <code>${!color[@]}</code> lists the keys, and <code>${color[@]}</code> lists the values. Both work with quoted forms that produce one word per item. The number of entries is <code>${#color[@]}</code>. Because the order is not guaranteed, sort the keys when you print them.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+    </button></div></div><pre tabindex="0"><code class="language-bash">declare <span class="tok-op">-</span>A color
 color[apple]<span class="tok-op">=</span>red
 color[lime]<span class="tok-op">=</span>green
 <span class="tok-kw">for</span> k <span class="tok-kw">in</span> $(printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;${!color[@]}&quot;</span> <span class="tok-op">|</span> sort)<span class="tok-op">;</span> <span class="tok-kw">do</span>
@@ -947,18 +948,18 @@ color[lime]<span class="tok-op">=</span>green
 <span class="tok-kw">done</span></code></pre></div><p>The loop prints <code>apple=red</code> and then <code>lime=green</code>. The keys are passed through <code>sort</code>, so the output order is stable. The inner <code>printf</code> prints one key per line, and the command substitution splits them into words that the <code>for</code> loop reads. That only works because the keys in this example contain no spaces. For keys with spaces, use a <code>while read</code> loop over the sorted output instead.</p><h2 id="topic-sec-4">Checking whether a key exists</h2><p>An empty value and a missing key look the same when you read them. To test for a key, use the <code>-v</code> test on the array element, which is true when the key is set even if the value is empty. Bash 4.3 and later support this form.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+    </button></div></div><pre tabindex="0"><code class="language-bash">declare <span class="tok-op">-</span>A color
 color[apple]<span class="tok-op">=</span>
 <span class="tok-kw">if</span> [[ <span class="tok-op">-</span>v color[apple] ]]<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;apple is set&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
 <span class="tok-kw">if</span> [[ <span class="tok-op">-</span>v color[pear] ]]<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;pear is set&quot;</span><span class="tok-op">;</span> <span class="tok-kw">else</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;pear is missing&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span></code></pre></div><p>The output is <code>apple is set</code> followed by <code>pear is missing</code>, even though the apple value is empty. Without the <code>-v</code> test, an empty value would look the same as a missing key and the script would make the wrong decision.</p><h2 id="topic-sec-5">Using a map as a counter</h2><p>A common use of an associative array is counting. Each time you see a word, you add one to the count stored under that word. The arithmetic form <code>((counts[$w]++))</code> works on associative arrays, so you do not need a separate lookup step.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A counts
+    </button></div></div><pre tabindex="0"><code class="language-bash">declare <span class="tok-op">-</span>A counts
 <span class="tok-kw">for</span> w <span class="tok-kw">in</span> red blue red green red<span class="tok-op">;</span> <span class="tok-kw">do</span> ((counts[$w]<span class="tok-op">++</span>))<span class="tok-op">;</span> <span class="tok-kw">done</span>
 <span class="tok-kw">for</span> k <span class="tok-kw">in</span> $(printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;${!counts[@]}&quot;</span> <span class="tok-op">|</span> sort)<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;$k ${counts[$k]}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div><p>The output is <code>blue 1</code>, <code>green 1</code>, and <code>red 3</code>. The same pattern works for counting log levels, file extensions, or any category, which is why associative arrays replace many uses of <code>sort | uniq -c</code> inside a script.</p><h2 id="topic-sec-6">Hands-on: a lookup table</h2><p>Type the block below. It declares a map of short codes to names and prints one entry. The lab for this unit writes the same map into a script and checks the output, so that you practice the declaration and the quoting outside your interactive shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A code
+    </button></div></div><pre tabindex="0"><code class="language-bash">declare <span class="tok-op">-</span>A code
 code[US]<span class="tok-op">=</span><span class="tok-str">&quot;United States&quot;</span>
 code[IN]<span class="tok-op">=</span><span class="tok-str">&quot;India&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;${code[IN]} has ${#code[@]} entries in this map&quot;</span></code></pre></div><p>The output is <code>India has 2 entries in this map</code>. The count reflects the two keys that were set.</p></div></article>
@@ -1368,7 +1369,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1431,12 +1432,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

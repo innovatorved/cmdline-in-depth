@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,14 +932,14 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Owner and group are separate fields</h2><p>The mode tells the kernel what the owner, the group, and everyone else may do. The owner and group tell the kernel which triplet applies to you. The owner is a numeric UID, and the group is a numeric GID. Changing either one changes which class of bits applies to a given process, even when the mode itself stays the same.</p><p>This is why a file that you can read today might become unreadable after someone changes its group. The mode did not change, but the group the kernel compares against did. When a permission problem appears after a change of ownership, check the owner and group before you change the mode.</p><h2 id="topic-sec-2">Why chown needs root</h2><p>Changing the owner of a file to another user is a privileged operation. On Linux, only root can give a file to a different UID. The reason is practical. If an ordinary user could hand a file to someone else, the recipient could be filled with large files that the sender could no longer remove, and quotas and accounting would stop meaning anything. The kernel therefore refuses the change for normal accounts.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">chown root notes<span class="tok-op">.</span>txt</code></pre></div><p>As an ordinary user, that command fails with an error such as <code>Operation not permitted</code>, and the exit status is non-zero. The file keeps its owner. The error is not a bug in your command. It is the kernel enforcing the rule, and the answer is never to try a different program with the same effect.</p><h2 id="topic-sec-3">chgrp to a group you belong to</h2><p>The group is handled differently. The owner of a file may change its group to any group that the owner belongs to. The kernel checks the list of supplementary groups of the process, so you can move a file to a group you are a member of, but not to a group you are not in. This rule lets you share a file with a team without asking root for each change.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">chown root notes<span class="tok-op">.</span>txt</code></pre></div><p>As an ordinary user, that command fails with an error such as <code>Operation not permitted</code>, and the exit status is non-zero. The file keeps its owner. The error is not a bug in your command. It is the kernel enforcing the rule, and the answer is never to try a different program with the same effect.</p><h2 id="topic-sec-3">chgrp to a group you belong to</h2><p>The group is handled differently. The owner of a file may change its group to any group that the owner belongs to. The kernel checks the list of supplementary groups of the process, so you can move a file to a group you are a member of, but not to a group you are not in. This rule lets you share a file with a team without asking root for each change.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">id <span class="tok-op">-</span>G
+    </button></div></div><pre tabindex="0"><code class="language-bash">id <span class="tok-op">-</span>G
 chgrp <span class="tok-str">&quot;$(id -g)&quot;</span> notes<span class="tok-op">.</span>txt</code></pre></div><p>The first command lists your group numbers. The second changes the group of a file to your primary group, which is always allowed. Trying to set a group you do not belong to fails in the same way as the owner change above. The chgrp command is the one to use when you want to share a file, because it leaves the owner in place.</p><h2 id="topic-sec-4">Reading ownership with ls -ln and stat</h2><p>The <code>ls -l</code> command shows owner and group names, which are looked up from the password and group files. The <code>-n</code> option shows the numbers instead, which is the form the kernel actually stores. The two forms can disagree when a name is missing from the database, so the numeric form is the safe one to check when something looks wrong.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">touch owned<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">touch owned<span class="tok-op">.</span>txt
 ls <span class="tok-op">-</span>l owned<span class="tok-op">.</span>txt
 ls <span class="tok-op">-</span>ln owned<span class="tok-op">.</span>txt
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %u %G %g %n&quot;</span> owned<span class="tok-op">.</span>txt</code></pre></div><p>The <code>stat</code> format above prints the owner name and number, and the group name and number, followed by the file name. Use it when you need the exact values for a script. A file you just created shows your own UID and your primary GID, because the kernel copied them from the process that created it.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Commands such as chown -R and chgrp -R apply the change to a whole tree, and they fail for most of the files you do not own. Read the error messages carefully, because a partial change can leave a tree in a mixed state.</p></div><h2 id="topic-sec-5">Group changes and the primary group</h2><p>A process has one effective group and a list of supplementary groups. The effective group is the one that new files inherit, and it is normally the primary group named in the password file. When you change the group of a file you own, you choose one of the groups in your list, and the chgrp command checks that list before it makes the change.</p><p>The primary group is a convenient target because it is always in your list. A command such as <code>chgrp "$(id -g)" file</code> gives the file your primary group without typing a name. The same command fails for a group that you are not in, which is the behavior that stops a user from moving a file into a group that the user does not belong to.</p><h2 id="topic-sec-6">Ownership problems in shared places</h2><p>Ownership explains a family of failures on shared systems. A file copied from another account, or extracted from an archive made by someone else, keeps the owner number recorded in the source. If that number is not yours, you may be unable to change the mode, even when the group bits look generous, because the owner check comes first. The practical fix is to copy the file again so that your account becomes the owner, rather than to fight the owner number with more chmod calls.</p><p>The setgid bit on a shared directory removes much of this friction. A new file created in that directory takes the group of the directory, so the group is correct from the start, and the chgrp step is unnecessary. The setuid and setgid unit describes the directory form of the bit in more detail.</p><h2 id="topic-sec-7">Hands-on: see the numeric owner</h2><p>Create a file, then print its numeric owner with <code>stat -c %u</code>. Compare that number with <code>id -u</code>. Then try <code>chown root</code> on the file, and check the exit status with <code>echo $?</code>. The lab for this unit asks you to save the owner UID in a file, and to record the exit status of a failed attempt to give the file to root. Both checks read the real state of the file, so you cannot pass them by typing values from memory.</p></div></article>
@@ -1334,7 +1335,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %u %G %g %n&q
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1397,12 +1398,12 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %u %G %g %n&q
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

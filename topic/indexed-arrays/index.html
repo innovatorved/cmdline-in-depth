@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,32 +927,32 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Creating an array</h2><p>You create an indexed array with parentheses on the right side of an assignment. Each word inside the parentheses becomes one element. Quoting still applies, so a value with a space must be quoted to remain one element. The elements are numbered from zero, and the array can be sparse, which means some indices can be missing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+    </button></div></div><pre tabindex="0"><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;${fruits[1]}&quot;</span></code></pre></div><p>The second line prints <code>red delicious</code>, which is a single element. Reading an element always needs the braces, because <code>$fruits[1]</code> means the scalar <code>$fruits</code> followed by the text <code>[1]</code>. The expansion <code>${fruits[1]}</code> is the form to use.</p><h2 id="topic-sec-2">Expanding all elements</h2><p>The two expansions <code>"${fruits[@]}"</code> and <code>"${fruits[*]}"</code> look similar but behave differently. The quoted <code>@</code> form expands to one word per element, keeping each element intact even if it contains spaces. The quoted <code>*</code> form joins all elements into a single word, separated by the first character of <code>IFS</code>. In almost every script you want the <code>@</code> form.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+    </button></div></div><pre tabindex="0"><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
 printf <span class="tok-str">&quot;[%s]\n&quot;</span> <span class="tok-str">&quot;${fruits[@]}&quot;</span>
 printf <span class="tok-str">&quot;[%s]\n&quot;</span> <span class="tok-str">&quot;${fruits[*]}&quot;</span></code></pre></div><p>The first <code>printf</code> prints three bracketed lines, one for each element, including <code>[red delicious]</code>. The second prints one line, <code>[apple red delicious cherry]</code>, because the star form joined everything into a single argument. Forgetting the quotes or using the star form is the most common array bug.</p><h2 id="topic-sec-3">Length, indices, and appending</h2><p><code>${#fruits[@]}</code> gives the number of elements, and <code>${#fruits[1]}</code> gives the length of one element. The expansion <code>${!fruits[@]}</code> lists the indices that are set, which matters for sparse arrays. You can add an element to the end with <code>+=</code>, and you can set any index directly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+    </button></div></div><pre tabindex="0"><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
 fruits<span class="tok-op">+=</span>(mango)
 fruits[<span class="tok-num">10</span>]<span class="tok-op">=</span>kiwi
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;count=${#fruits[@]}&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;indices=${!fruits[@]}&quot;</span></code></pre></div><p>The output is <code>count=5</code> and <code>indices=0 1 2 3 10</code>. The array holds five elements, but index 10 is the highest, and indices 4 to 9 are not set. A loop written as <code>for ((i=0; i&lt;${#fruits[@]}; i++))</code> would miss kiwi and would try to read unset elements. Loop over the indices or over the values instead.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Indexed arrays in bash start at zero, and negative indices count from the end. <code>${fruits[-1]}</code> is the last element, which was added in bash 4.3. Older shells do not support it, so use it only where you control the bash version.</p></div><h2 id="topic-sec-4">Iterating over an array safely</h2><p>The standard way to loop over an array is <code>for item in "${fruits[@]}"</code>. The quotes keep each element together, and the loop sees exactly the elements that were stored. To loop with indices, use <code>for i in "${!fruits[@]}"</code> and read <code>${fruits[$i]}</code> inside the body. This form still works after you remove an element with <code>unset</code>, which leaves a hole in the index sequence.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+    </button></div></div><pre tabindex="0"><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
 unset <span class="tok-str">&quot;fruits[1]&quot;</span>
 <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-str">&quot;${!fruits[@]}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;$i: ${fruits[$i]}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div><p>The loop prints <code>0: apple</code> and <code>2: cherry</code>. The index 1 is missing, and the loop skips it without a special case. Notice that the subscript in <code>unset</code> is quoted, so the brackets are not treated as a glob.</p><h2 id="topic-sec-5">Arrays from command output</h2><p>Arrays are a good way to collect the lines produced by a command. Bash 4 and later provide <code>mapfile</code>, also called <code>readarray</code>, which reads standard input into an array with one element per line. The <code>-t</code> option removes the trailing newline from each element.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mapfile <span class="tok-op">-</span>t lines <span class="tok-op">&lt;</span> <span class="tok-op">&lt;</span>(printf <span class="tok-str">&quot;%s\n&quot;</span> alpha beta gamma)
+    </button></div></div><pre tabindex="0"><code class="language-bash">mapfile <span class="tok-op">-</span>t lines <span class="tok-op">&lt;</span> <span class="tok-op">&lt;</span>(printf <span class="tok-str">&quot;%s\n&quot;</span> alpha beta gamma)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;${#lines[@]} lines, second is ${lines[1]}&quot;</span></code></pre></div><p>The output is <code>3 lines, second is beta</code>. The process substitution <code>&lt;(...)</code> feeds the output of the command to <code>mapfile</code> as if it were a file, and it runs in the current shell, so the array is still set afterward.</p><h2 id="topic-sec-6">Hands-on: build and inspect an array</h2><p>Run the block below and compare the output with your expectation before you run it. Then change the quotes in the last line and see how the output shifts. The lab for this unit asks you to write a script that does the same thing and leaves its output in a file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">tools<span class="tok-op">=</span>(ls <span class="tok-str">&quot;grep -r&quot;</span> awk)
+    </button></div></div><pre tabindex="0"><code class="language-bash">tools<span class="tok-op">=</span>(ls <span class="tok-str">&quot;grep -r&quot;</span> awk)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;count=${#tools[@]}&quot;</span>
 printf <span class="tok-str">&quot;&lt;[%s]&gt;\n&quot;</span> <span class="tok-str">&quot;${tools[@]}&quot;</span></code></pre></div><p>The output shows three elements, and the element <code>grep -r</code> stays one element, because the quoted expansion keeps it together.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-indexed-arrays" aria-label="Terminal lab">
@@ -1355,7 +1356,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1418,12 +1419,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

@@ -113,7 +113,7 @@ window.Simulators = (() => {
         <div class="sh-sim__controls">
           ${presets.length > 1 ? `<label class="sh-sim__preset">Example <select data-role="preset">${presets.map((x, i) => `<option value="${i}">${esc(x.label)}</option>`).join('')}</select></label>` : `<span class="sh-sim__preset">${esc(p.label)}</span>`}
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>

@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,20 +927,20 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why a lock file alone is not enough</h2><p>A common first attempt is to create a file such as <code>job.pid</code> at the start of a script and refuse to run if it exists. The approach fails in two ways. If the script crashes, the file stays behind and blocks every later run. And between the check and the creation, a second copy can start, so both pass the test. The file is a flag, not a lock, and the operating system does not enforce it.</p><h2 id="topic-sec-2">What flock does</h2><p><code>flock</code> asks the kernel for a lock on a file. The lock is attached to the open file description, the handle that a process holds. When the process exits, for any reason, the kernel closes the handle and releases the lock. A stale lock cannot survive a crash, and two processes cannot both hold an exclusive lock on the same file at the same time.</p><p>The usual form for a script is to open the lock file on a numbered descriptor and then lock that descriptor. The file itself can be empty. Its only job is to be a name that every copy of the script agrees on.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">exec <span class="tok-num">9</span><span class="tok-op">&gt;/</span>workspace<span class="tok-op">/</span>job<span class="tok-op">.</span>lock
+    </button></div></div><pre tabindex="0"><code class="language-bash">exec <span class="tok-num">9</span><span class="tok-op">&gt;/</span>workspace<span class="tok-op">/</span>job<span class="tok-op">.</span>lock
 flock <span class="tok-op">-</span>n <span class="tok-num">9</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;lock acquired&quot;</span>
 flock <span class="tok-op">-</span>n <span class="tok-num">9</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;still free&quot;</span></code></pre></div><p>The first <code>flock -n</code> takes the lock and prints the message. The second call runs in the same shell and asks for the same lock on the same descriptor, which the shell already holds, so it also succeeds. To see a real conflict, a second process must open the file on its own descriptor, as the next example does.</p><h2 id="topic-sec-3">Failing fast with -n</h2><p>Without <code>-n</code>, <code>flock</code> waits until the lock is free. With <code>-n</code>, it returns status 1 at once if another holder has the lock. Use <code>-n</code> when a second copy should give up and report, and use the blocking form when it should queue behind the first.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">exec <span class="tok-num">9</span><span class="tok-op">&gt;/</span>workspace<span class="tok-op">/</span>job<span class="tok-op">.</span>lock
+    </button></div></div><pre tabindex="0"><code class="language-bash">exec <span class="tok-num">9</span><span class="tok-op">&gt;/</span>workspace<span class="tok-op">/</span>job<span class="tok-op">.</span>lock
 flock <span class="tok-op">-</span>x <span class="tok-num">9</span>
 bash <span class="tok-op">-</span>c <span class="tok-str">&#039;exec 8&gt;/workspace/job.lock; flock -n 8 || echo &quot;busy&quot;&#039;</span></code></pre></div><p>The outer shell holds the exclusive lock on descriptor 9. The inner bash opens the same file on its own descriptor and tries a non-blocking lock. It fails, and the message <code>busy</code> is printed. Locks held by different open file descriptions conflict even when they belong to the same program.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Give the lock file a name that describes the job, such as <code>/var/lock/deploy.lock</code>, and keep it outside the directory that the job rewrites. Deleting the lock file while a process holds it does not release the lock, so a removed lock file can lead to two holders of different files.</p></div><h2 id="topic-sec-4">Running a command under a lock</h2><p>For a single command, <code>flock</code> can also run it for you. The <code>-c</code> option takes a command string, runs it with the lock held, and releases the lock when the command ends. This form avoids managing the descriptor yourself.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">flock <span class="tok-op">/</span>workspace<span class="tok-op">/</span>job<span class="tok-op">.</span>lock <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;critical section ran&quot;&#039;</span></code></pre></div><p>The output is <code>critical section ran</code>. The lock was held for exactly the duration of the command, and the status of flock is the status of the command it ran.</p><h2 id="topic-sec-5">Locks and strict mode</h2><p>A failing <code>flock -n</code> returns status 1, which strict mode treats as an error. That is usually what you want, but a script that prints a friendly message and exits should use an explicit <code>|| { echo busy; exit 1; }</code> so that the reason is visible. Combine the lock with a trap only if the script also needs cleanup beyond the lock, because the kernel releases the lock on exit anyway.</p><h2 id="topic-sec-6">Hands-on: hold and test a lock</h2><p>Run the block below. It holds an exclusive lock on one descriptor, then tries to take the same lock from a child bash. The child should report busy. The lab for this unit writes a locking script and checks that it refuses to run while the lock is held.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">flock <span class="tok-op">/</span>workspace<span class="tok-op">/</span>job<span class="tok-op">.</span>lock <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;critical section ran&quot;&#039;</span></code></pre></div><p>The output is <code>critical section ran</code>. The lock was held for exactly the duration of the command, and the status of flock is the status of the command it ran.</p><h2 id="topic-sec-5">Locks and strict mode</h2><p>A failing <code>flock -n</code> returns status 1, which strict mode treats as an error. That is usually what you want, but a script that prints a friendly message and exits should use an explicit <code>|| { echo busy; exit 1; }</code> so that the reason is visible. Combine the lock with a trap only if the script also needs cleanup beyond the lock, because the kernel releases the lock on exit anyway.</p><h2 id="topic-sec-6">Hands-on: hold and test a lock</h2><p>Run the block below. It holds an exclusive lock on one descriptor, then tries to take the same lock from a child bash. The child should report busy. The lab for this unit writes a locking script and checks that it refuses to run while the lock is held.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">exec <span class="tok-num">9</span><span class="tok-op">&gt;/</span>workspace<span class="tok-op">/</span>demo<span class="tok-op">.</span>lock
+    </button></div></div><pre tabindex="0"><code class="language-bash">exec <span class="tok-num">9</span><span class="tok-op">&gt;/</span>workspace<span class="tok-op">/</span>demo<span class="tok-op">.</span>lock
 flock <span class="tok-op">-</span>x <span class="tok-num">9</span>
 bash <span class="tok-op">-</span>c <span class="tok-str">&#039;exec 8&gt;/workspace/demo.lock; flock -n 8 &amp;&amp; echo free || echo busy&#039;</span></code></pre></div><p>The output is <code>busy</code>, because the lock belongs to the first shell.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-locking-with-flock" aria-label="Terminal lab">
@@ -1354,7 +1355,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1417,12 +1418,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

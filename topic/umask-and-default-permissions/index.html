@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -940,12 +941,12 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Default modes are not zero</h2><p>When a program creates a regular file with the <code>open</code> system call, it passes a requested mode. For a new file the usual request is 0666, which means read and write for all three classes. For a new directory the usual request is 0777. The kernel does not use those values as they are. It first removes the bits that are set in the umask of the process. The result is the mode that the file actually gets.</p><p>This means the programs you run do not decide the final mode on their own. The request is a starting point, and the umask is the filter. Two users running the same program can end up with different modes for the same kind of file, because their shells have different umasks.</p><h2 id="topic-sec-2">The arithmetic</h2><p>The umask is an octal number with the same layout as a mode. A bit that is set in the umask is removed from the requested mode. The operation is a bitwise and with the complement of the umask. In practice you can subtract each digit. For a file requested at 666, a umask of 022 leaves 644. For a directory requested at 777, the same umask leaves 755.</p><table><thead><tr><th>umask</th><th>New file (from 666)</th><th>New directory (from 777)</th></tr></thead><tbody><tr><td>022</td><td>644</td><td>755</td></tr><tr><td>027</td><td>640</td><td>750</td></tr><tr><td>077</td><td>600</td><td>700</td></tr></tbody></table><p>The table covers the three umasks that you will meet most often. A umask of 022 is common on desktop systems, because the owner gets full control and everyone else can read. A umask of 027 keeps group members able to read but blocks everyone else. A umask of 077 makes every new file and directory private to the owner.</p><h2 id="topic-sec-3">Why new files are not executable</h2><p>The default request for a file is 0666, which contains no execute bits at all. The umask can only remove bits, and it cannot add them. So a new regular file is never executable, even with a umask of 000. You must add execute with chmod, which is the reason a freshly written script fails with Permission denied until you change its mode. Directories are different, because their default request includes execute, so a new directory is searchable by default.</p><h2 id="topic-sec-4">Setting the umask</h2><p>The <code>umask</code> builtin prints the current value, and it can set a new one for the current shell and every program that shell starts afterward. Typing <code>umask</code> alone shows the value in octal. Typing <code>umask 027</code> changes it for the rest of that shell session. Because the setting is per process, it does not change any file that already exists, and it does not affect other terminals.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">umask
+    </button></div></div><pre tabindex="0"><code class="language-bash">umask
 umask <span class="tok-num">027</span>
 umask</code></pre></div><p>The first command shows the current value. The second sets a stricter one, and the third shows the new value. The change lasts until the shell exits. A permanent setting belongs in a startup file, which later modules cover, but for experiments the builtin is enough.</p><h2 id="topic-sec-5">Testing with a subshell</h2><p>A subshell lets you try a umask without changing your own shell. Parentheses run the enclosed commands in a child shell that inherits the current settings and then exits. Any umask change made inside the parentheses disappears when the subshell ends, so your prompt keeps its normal value.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">(umask <span class="tok-num">077</span><span class="tok-op">;</span> touch private<span class="tok-op">.</span>txt)
+    </button></div></div><pre tabindex="0"><code class="language-bash">(umask <span class="tok-num">077</span><span class="tok-op">;</span> touch private<span class="tok-op">.</span>txt)
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</span> private<span class="tok-op">.</span>txt</code></pre></div><p>The file is created with mode 600, and the outer shell still has its original umask. This pattern is useful in scripts that must create sensitive files, and it is the pattern the lab for this unit uses when it checks the results.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>If a file you create has the wrong mode, do not reach for chmod 777. Check the umask with the umask builtin first. Most surprises come from a umask that was set in a startup file, not from the program that created the file.</p></div><h2 id="topic-sec-6">Umask for groups and for other accounts</h2><p>The usual umask values show different trade-offs. A umask of 022 leaves group and others with read access to what you create, which suits a public document folder. A umask of 002 also gives group write access, which is common in team setups where every member of a shared group must edit the same files. The value 007 is a strict choice for a group-only area, because it removes every right from others while keeping the owner and group.</p><p>Choose the umask once, at the level where it belongs, and then leave it alone. Changing it in the middle of a session makes it hard to predict the result of a later command, and it is easy to forget that a subshell change ended. Most surprises come from two different umask values in use at the same time, such as one value in an open terminal and a different value inside a script that runs later.</p><h2 id="topic-sec-7">Programs that request their own modes</h2><p>Not every program leaves the mode entirely to the umask. Some programs request an explicit mode, such as 0600 for a private key, and the umask still removes its bits from that request. A umask can make a file more private than the program asked for, but it can never make the file less private than the request. So a restrictive umask also protects files created by programs that request permissive modes without thinking about privacy.</p><p>Programs that create temporary or secret files usually request 0600 directly, and they rely on the umask only as a second layer. That design is sound, because a careless umask cannot expose the file, and a careless request cannot expose it either. When you write your own script, do the same: ask for the mode you want, and let the umask narrow it further if you choose.</p><h2 id="topic-sec-8">Hands-on: predict and check</h2><p>Before you run anything, predict the mode of a new file under umask 027. Then create the file inside a subshell and check the mode with stat. The lab for this unit asks you to create one file and one directory under umask 027, record their modes, and then create a private file under umask 077. The checks read the real modes, so the values must come from the umask arithmetic and not from typing numbers that you expect.</p></div></article><div class="simulator-mount" id="topic-simulator-umask-and-default-permissions" data-sim="sim-permission-bits"><section class="sh-sim" data-sim-id="sim-permission-bits" aria-labelledby="sim-permission-bits-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-permission-bits-title">Reading, changing and defaulting permission bits</h3>
@@ -955,7 +956,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</spa
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Decode -rw-r----- (640)</option><option value="1">chmod: symbolic steps, then octal</option><option value="2">umask 022 gives 644 files and 755 directories</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1377,7 +1378,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</spa
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1440,12 +1441,12 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</spa
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

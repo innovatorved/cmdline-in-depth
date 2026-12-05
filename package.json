@@ -17,7 +17,13 @@
     "stamp:check": "node tools/stamp-assets.js --check",
     "prerender": "node tools/generate-static.js",
     "serve": "python3 -m http.server 8000",
-    "fetch:image": "node tools/fetch-image.js"
+    "fetch:image": "node tools/fetch-image.js",
+    "e2e:visualizers": "node tests/e2e/visualizers.mjs",
+    "e2e:live": "node tests/e2e/labs.mjs live",
+    "e2e:challenges": "node tests/e2e/labs.mjs challenges",
+    "e2e:guided": "node tests/e2e/labs.mjs guided",
+    "e2e": "npm run e2e:visualizers && npm run e2e:a11y && npm run e2e:live && npm run e2e:challenges && npm run e2e:guided",
+    "e2e:a11y": "node tests/e2e/a11y.mjs"
   },
   "repository": {
     "type": "git",
@@ -30,5 +36,9 @@
     "shell",
     "unkernel",
     "code-lab"
-  ]
+  ],
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^24.43.1"
+  }
 }

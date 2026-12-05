@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -936,7 +937,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why a pager exists</h2><p>A terminal shows a fixed number of rows, and a file can have millions. A pager solves the problem by reading the input on demand and showing one screenful at a time. It keeps only what it needs in memory, and it can jump to any part of a file by seeking, when the input is a regular file. That is why <code>less</code> opens a huge file at once, while a program that reads the whole file first would make you wait.</p><p>When the output of a command is sent to a pipe, <code>less</code> reads from the pipe, and it caches what it has read so that you can scroll backward. It cannot seek in a pipe, so jumping to the end of a long stream means reading all of it first. This difference is the reason some operations are instant on a file and slow on a stream.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 seq <span class="tok-num">1</span> <span class="tok-num">500</span> <span class="tok-op">&gt;</span> long<span class="tok-op">.</span>txt
 less long<span class="tok-op">.</span>txt</code></pre></div><p>Inside the pager, press <code>q</code> to quit. Space moves one page forward, and <code>b</code> moves one page back. The lab has no mouse, so the keys are the way to move.</p><h2 id="topic-sec-2">Moving around</h2><p>The arrow keys and the Page Up and Page Down keys work, but the letter keys are faster once you know them. The key <code>g</code> goes to the first line and <code>G</code> goes to the last. A count before a motion repeats it, so <code>50j</code> moves down fifty lines. A colon followed by a number, such as <code>:100</code> or the older form of a number followed by g, jumps to that line. Percent moves to a point in the file by position, which is useful for a long file where you only know roughly where you want to be.</p><h2 id="topic-sec-3">Searching</h2><p>Type a slash and a pattern to search forward, or a question mark to search backward. The pattern is a regular expression, so <code>/error[0-9]</code> finds the word error followed by a digit. The keys <code>n</code> and <code>N</code> repeat the search in the same or the opposite direction. The matches are highlighted when the terminal supports it, and pressing Escape followed by u clears the highlight without changing the search.</p><p>Searching is incremental in the sense that less reads more of the file as needed. A search through a huge file on a regular file is fast because the pager can seek, but a search through a slow stream may pause while the input is read.</p><h2 id="topic-sec-4">Marks: remembering places</h2><p>Press <code>m</code> followed by a letter to set a mark at the current top line. Press an apostrophe followed by the same letter to return to that line. Marks are a small convenience, and they make it easy to compare two distant parts of a long file. Lowercase letters are per session, and they disappear when you quit.</p><h2 id="topic-sec-5">Follow mode</h2><p>Press <code>F</code> to enter follow mode. It works like <code>tail -f</code>: less waits for new output at the end of the file and displays it as it appears. Press Ctrl-C to stop following and return to normal paging, and press <code>q</code> to leave less. Follow mode is the reason many people use less for logs, because they can scroll back to read context and then follow again.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A pager is interactive, so it needs a terminal on standard output. When standard output is not a terminal, less behaves like cat and copies the input through. That behavior is useful in scripts, and it explains why a command that works in the terminal can print the whole file when you redirect it.</p></div><h2 id="topic-sec-6">Useful options</h2><p>The option <code>-N</code> numbers the lines in the display, <code>-S</code> chops long lines instead of wrapping them, and <code>-X</code> leaves the screen contents visible after you quit. The option <code>-F</code> quits at once if the whole file fits on one screen. You can set these in the environment variable <code>LESS</code> so they apply to every invocation, which is a common setup in a shell profile.</p><p>To read the version of the pager in the lab, use the <code>--version</code> option. It prints one line starting with the word less and the release number. This is a quick way to see which features are available, since older versions lack some of them.</p><h2 id="topic-sec-7">Reading long help text in a pager</h2><p>Many programs print long help text to standard output, and a pager is the right place to read it. Pipe the output into less, as in <code>ls --help | less</code>, and search the text with a slash. This works with any command that prints help, including the shell builtins that bash provides through its help command. The pager does not need a file, because it reads from the pipe as the program writes.</p><p>Piping help into a pager is a practical substitute for a manual on a system that lacks man pages. It gives you the same search and navigation as a manual, and the text is the version that the installed program actually uses. Check the version first if the output seems to describe options you do not have.</p><p>If you set the variable LESS in your shell profile, every invocation of less uses those options. A common choice is to add -R so that color codes are shown, and -F so that short output is printed without starting the pager. Choose options that make short output behave like cat, because scripts and pipelines should not stop at a prompt.</p><h2 id="topic-sec-8">Practice in the lab</h2><p>The lab cannot drive an interactive pager, so it asks you to use less in the ways that finish without a keyboard. You will read its version, and you will run it on a file whose output is redirected. Notice that the output is the same as the input, because a pager that is not attached to a terminal copies its input.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-paging-with-less" aria-label="Terminal lab">
@@ -1339,7 +1340,7 @@ less small.txt &gt; piped.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1402,12 +1403,12 @@ less small.txt &gt; piped.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

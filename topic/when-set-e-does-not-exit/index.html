@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,30 +931,30 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The commands that do not trigger exit</h2><p>Bash ignores <code>set -e</code> for a command when the command is part of a condition that the script is testing on purpose. The main cases are the condition of an <code>if</code> or <code>while</code>, the commands on the left side of <code>&amp;&amp;</code> or <code>||</code>, and a command whose status is inverted with <code>!</code>. In each case the failure is information for the script, not an error.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
 <span class="tok-kw">if</span> grep <span class="tok-op">-</span>q nothing <span class="tok-op">/</span>dev<span class="tok-op">/</span>null<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> found<span class="tok-op">;</span> <span class="tok-kw">else</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;not found&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
 false <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;handled&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;still running&quot;</span></code></pre></div><p>All three lines run without exiting. The grep fails inside the condition of the <code>if</code>, so the else branch runs. The <code>false</code> is on the left of <code>||</code>, so the script continues to the echo, and the last line prints too. This is what you want, and it is why strict mode can be used with ordinary tests.</p><h2 id="topic-sec-2">Arithmetic that returns a failure</h2><p>The most surprising exit under <code>set -e</code> comes from arithmetic. The command <code>(( expression ))</code> returns status 1 when the value of the expression is zero, and status 0 otherwise. So a post-increment of a counter that starts at zero evaluates to zero, and the command fails, which stops the script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
 count<span class="tok-op">=</span><span class="tok-num">0</span>
 (( count<span class="tok-op">++</span> ))
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$count&quot;</span></code></pre></div><p>The script ends after the arithmetic line, without printing the count. The value of <code>count++</code> before the increment is zero, so the command reports failure. The fix is either to use the assignment form <code>count=$((count+1))</code>, which always returns status zero, or to add <code>|| true</code> to the arithmetic command.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Prefer <code>count=$((count + 1))</code> in strict scripts. An assignment that uses an arithmetic expansion does not report the arithmetic result as a status, so it cannot stop the script.</p></div><h2 id="topic-sec-3">Functions called in a condition</h2><p>When a function is called in a context where <code>set -e</code> is suspended, the suspension applies to everything the function does. So a function that contains a failing command keeps running after that command when it is called from an <code>if</code>, a <code>while</code> test, or the left side of <code>||</code>. This is one of the hardest cases to notice, because the function looks correct when you read it alone.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
 <span class="tok-fn">step</span>() { false<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;step kept going&quot;</span><span class="tok-op">;</span> }
 <span class="tok-kw">if</span> step<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;step succeeded&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;end&quot;</span></code></pre></div><p>The output includes <code>step kept going</code>, and the function returns the status of its last command, which is the echo. The <code>if</code> then sees success, so the script goes on to print <code>step succeeded</code> and <code>end</code>. Calling the function on its own, outside any condition, would stop the script at the <code>false</code>.</p><h2 id="topic-sec-4">Command substitution and subshells</h2><p>A command substitution runs in a subshell. By default in bash, that subshell does not inherit <code>set -e</code>, so a failure inside <code>$(...)</code> does not stop it. The substitution simply returns whatever text it printed. Recent bash versions offer <code>shopt -s inherit_errexit</code>, which turns the inheritance on, and scripts that need reliable failures should enable it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
 value<span class="tok-op">=</span>$(false<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;inside&quot;</span>)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;value=$value&quot;</span></code></pre></div><p>The output is <code>value=inside</code>. The failing <code>false</code> inside the substitution did not stop the subshell, and the assignment took the status of the substitution, which is the status of its last command. Writing the substitution as <code>value=$(cmd) || exit 1</code> adds the check explicitly.</p><h2 id="topic-sec-5">Assignments hide the status of a command</h2><p>When you declare a variable and assign it in one step, such as <code>local v=$(cmd)</code>, the status of the declaration is the status of <code>local</code>, not of <code>cmd</code>. That status is zero, so the failure is hidden. Declare the variable first, then assign it on a separate line, so that the failing command is the one bash checks.</p><h2 id="topic-sec-6">Hands-on: test the exceptions</h2><p>Run the block below. It checks the rules from this unit in a fresh bash with strict mode. Predict each line before reading the output. The lab asks you to write one script that survives the expected failure and one that does not.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -e; count=0; (( count++ )) || true; echo &quot;survived count=$count&quot;&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -e; count=0; (( count++ )) || true; echo &quot;survived count=$count&quot;&#039;</span>
 bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -e; false || echo handled; echo after&#039;</span></code></pre></div><p>The first line prints <code>survived count=1</code>, because the OR suppresses the failing arithmetic. The second line prints <code>handled</code> and then <code>after</code>. Both scripts finish with status zero.</p></div></article><div class="simulator-mount" id="topic-simulator-when-set-e-does-not-exit" data-sim="sim-errexit-traps"><section class="sh-sim" data-sim-id="sim-errexit-traps" aria-labelledby="sim-errexit-traps-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-errexit-traps-title">set -e exceptions and trap cleanup</h3>
@@ -963,7 +964,7 @@ bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -e; false ||
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Where set -e does not exit</option><option value="1">Pipelines without pipefail</option><option value="2">mktemp, EXIT, ERR and INT order</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1396,7 +1397,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1459,12 +1460,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

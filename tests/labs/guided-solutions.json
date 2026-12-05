@@ -1,0 +1,739 @@
+{
+ "what-happens-when-you-type-a-command": {
+  "tty": "tty > tty.txt",
+  "shell-pid": "echo $PPID > shell-pid.txt",
+  "execve": "strace -e trace=execve -o trace.txt ls >/dev/null"
+ },
+ "terminals-ttys-and-ptys": {
+  "stty": "stty -a > stty.txt",
+  "fds": "ls -l /proc/$$/fd > fds.txt",
+  "eof": "echo hello > notes.txt"
+ },
+ "shell-read-parse-execute-loop": {
+  "quoted": "touch 'my notes.txt'",
+  "braces": "touch day{1..5}.log",
+  "tilde": "echo ~/{a,b} > expanded.txt"
+ },
+ "builtins-programs-aliases-functions": {
+  "type-a": "type -a echo > echo.txt",
+  "type-t": "type -t cd ls [[ printf > kinds.txt",
+  "function": "echo 'greet() { echo \"hello, $1\"; }' > funcs.sh"
+ },
+ "arguments-options-and-conventions": {
+  "dash-file": "rm -- -n",
+  "argv": "./showargs 'a b' -c d > args.txt",
+  "long-option": "ls -1 --sort=size sizes > sorted.txt"
+ },
+ "reading-man-pages-and-help": {
+  "help-cd": "echo -P > cd-option.txt",
+  "ls-help": "echo --human-readable > ls-option.txt",
+  "section": "echo 2 > section.txt"
+ },
+ "system-calls-the-kernel-boundary": {
+  "cat-trace": "strace -o cat-trace.txt cat hello.txt",
+  "summary": "strace -c -o summary.txt ls -R /usr/share > /dev/null",
+  "enoent": "strace -e trace=openat -o enoent.txt cat /nope"
+ },
+ "exit-status-basics": {
+  "ls-status": "ls /nope; echo $? > status.txt",
+  "not-found": "nosuchcmd; echo $? > notfound.txt",
+  "pipestatus": "false | true; echo \"${PIPESTATUS[@]}\" > pipestatus.txt",
+  "script": "echo '[ -f \"$1\" ]' > isfile.sh"
+ },
+ "case-linux-kernel-in-the-browser": {
+  "kernel": "uname -r > kernel.txt",
+  "cpus": "nproc > cpus.txt",
+  "rootfs": "awk '$2==\"/\"{t=$3} END{print t}' /proc/mounts > rootfs.txt; awk '$3==\"erofs\"{print $1; exit}' /proc/mounts > device.txt"
+ },
+ "build-command-explainer": {
+  "skeleton": "cat > explain <<'EOF'\n#!/usr/bin/env bash\n# explain: report what each command name resolves to.\nset -u\n\nstatus=0\nfor name in \"$@\"; do\n  kind=$(type -t -- \"$name\")\n  case $kind in\n    '')\n      echo \"$name: not found\"\n      status=1\n      ;;\n    file)\n      path=$(command -v -- \"$name\")\n      echo \"$name: file $path\"\n      file -L \"$path\"\n      ;;\n    *)\n      echo \"$name: $kind\"\n      ;;\n  esac\ndone\nexit \"$status\"\nEOF\nchmod +x explain",
+  "kinds": "true",
+  "status": "true"
+ },
+ "filesystem-hierarchy": {
+  "top-level": "ls -1 / > top-level.txt",
+  "version": "cat /proc/version > kernel.txt",
+  "distro": "grep '^ID=' /etc/os-release > distro.txt"
+ },
+ "absolute-relative-and-dot-paths": {
+  "make-tree": "cd /workspace\nmkdir -p demo/a/b",
+  "canonical": "realpath -m /workspace/demo/./a/../a/b > /workspace/canonical.txt",
+  "relative": "realpath --relative-to=/workspace /workspace/demo/a/../a/b > /workspace/relative.txt"
+ },
+ "cd-pwd-and-the-working-directory": {
+  "where": "cd /workspace\nmkdir -p demo/a\ncd demo/a\npwd > /workspace/where.txt",
+  "physical": "cd /workspace\nmkdir -p demo/a\nln -sfn /workspace/demo/a shortcut\ncd shortcut\npwd > /workspace/logical.txt\npwd -P > /workspace/physical.txt",
+  "back": "cd /workspace\ncd /tmp\ncd - > /dev/null\npwd > /workspace/back.txt"
+ },
+ "listing-files-with-ls": {
+  "long": "ls -l listing > long.txt",
+  "all": "ls -la listing > all.txt",
+  "by-size": "ls -lS listing > by-size.txt"
+ },
+ "inodes-and-directory-entries": {
+  "inode-number": "ls -i inodes/original.txt > inode.txt",
+  "hard-link": "ln inodes/original.txt inodes/alias.txt"
+ },
+ "hard-links-and-symlinks": {
+  "hard": "ln links/target.txt links/hard.txt",
+  "soft": "cd /workspace/links\nln -s target.txt soft.txt",
+  "dangling": "ln -s missing.txt links/dangling.txt"
+ },
+ "stat-timestamps-and-metadata": {
+  "size": "stat -c %s meta/data.txt > size.txt",
+  "type": "stat -c %F meta > type.txt",
+  "epoch": "touch -d @1000000000 meta/data.txt\nstat -c %Y meta/data.txt > epoch.txt"
+ },
+ "file-types-devices-fifos-sockets": {
+  "fifo": "find types -maxdepth 1 -type p > fifos.txt",
+  "device": "stat -c %F /dev/null > device.txt",
+  "link": "find types -maxdepth 1 -type l > links.txt"
+ },
+ "build-tree-clone": {
+  "sample": "cd /workspace\nmkdir -p sample/sub/deeper\necho one > sample/a.txt\necho two > sample/sub/b.txt\necho three > sample/sub/deeper/c.txt",
+  "script": "cd /workspace\ncat > mytree.sh <<'EOF'\n#!/usr/bin/env bash\nset -eu\nwalk() {\n  local dir=$1 depth=$2 entry name indent\n  indent=$(printf '%*s' $((depth * 2)) '')\n  for entry in \"$dir\"/*; do\n    [ -e \"$entry\" ] || [ -L \"$entry\" ] || continue\n    name=$(basename \"$entry\")\n    if [ -d \"$entry\" ] && [ ! -L \"$entry\" ]; then\n      printf '%s%s/\\n' \"$indent\" \"$name\"\n      walk \"$entry\" $((depth + 1))\n    else\n      printf '%s%s\\n' \"$indent\" \"$name\"\n    fi\n  done\n}\nwalk \"$1\" 0\nEOF\nbash mytree.sh sample > /dev/null"
+ },
+ "cat-tac-and-concatenation": {
+  "join": "cd /workspace\ncat a.txt b.txt > joined.txt",
+  "reverse": "cd /workspace\ntac joined.txt > reversed.txt",
+  "number": "cd /workspace\ncat -n joined.txt > numbered.txt"
+ },
+ "head-tail-and-follow": {
+  "head": "cd /workspace\nhead -n 3 numbers.txt > first.txt",
+  "tail": "cd /workspace\ntail -n 2 numbers.txt > last.txt",
+  "from-line": "cd /workspace\ntail -n +98 numbers.txt > from98.txt"
+ },
+ "paging-with-less": {
+  "version": "cd /workspace\nless --version | head -n 1 > less-version.txt",
+  "pipe-copy": "cd /workspace\nless small.txt > piped.txt"
+ },
+ "counting-with-wc": {
+  "lines": "cd /workspace\nwc -l < words.txt > lines.txt",
+  "words": "cd /workspace\nwc -w < words.txt > words-count.txt",
+  "bytes": "cd /workspace\nwc -c < words.txt > bytes.txt"
+ },
+ "encodings-utf8-and-line-endings": {
+  "utf8-bytes": "cd /workspace\nwc -c < utf8.txt > bytes.txt",
+  "carriage-returns": "cd /workspace\ntr -cd '\\r' < dos.txt | wc -c > cr.txt",
+  "identify": "cd /workspace\nfile dos.txt > kind.txt"
+ },
+ "inspecting-files-file-od-hexdump": {
+  "type": "cd /workspace\nfile data.gz > type.txt",
+  "signature": "cd /workspace\nod -An -tx1 -N3 data.gz > magic.txt"
+ },
+ "comparing-files-diff-cmp-comm": {
+  "diff": "cd /workspace\ndiff old.txt new.txt > changes.diff || true",
+  "first-difference": "cd /workspace\ncmp old.txt new.txt > cmp.txt 2>&1 || true",
+  "unique": "cd /workspace\nsort old.txt > old.sorted\nsort new.txt > new.sorted\ncomm -23 old.sorted new.sorted > only-old.txt"
+ },
+ "editing-with-nano-and-vim": {
+  "append": "cd /workspace\nvim -es -c 'normal A world' -c wq note.txt",
+  "version": "cd /workspace\nnano --version | head -n 1 > nano-version.txt",
+  "substitute": "cd /workspace\nvim -es -c '%s/hello/HELLO/' -c wq note.txt"
+ },
+ "build-wc-clone": {
+  "sample": "cd /workspace\nprintf 'one two\\nthree\\n' > sample.txt",
+  "script": "cd /workspace\ncat > mywc.sh <<'EOF'\n#!/usr/bin/env bash\nset -eu\nset -f\n[ $# -eq 1 ] || { echo \"usage: mywc.sh FILE\" >&2; exit 2; }\nfile=$1\nlines=$(wc -l < \"$file\" | tr -d ' ')\nbytes=$(wc -c < \"$file\" | tr -d ' ')\nwords=0\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  set -- $line\n  words=$((words + $#))\ndone < \"$file\"\necho \"$lines $words $bytes $file\"\nEOF\nbash mywc.sh sample.txt > /dev/null"
+ },
+ "creating-files-and-directories": {
+  "nested": "cd /workspace\nmkdir -p lab/deep/er/path",
+  "touch-keeps": "cd /workspace\ntouch keep.txt\ncat keep.txt > after-touch.txt",
+  "status": "cd /workspace\nmkdir lab/deep/er/path 2>/dev/null; echo $? > mkdir-status.txt"
+ },
+ "copy-move-and-rename": {
+  "copy": "cd /workspace\ncp src/file.txt copy.txt\ncp -r src backup",
+  "rename": "cd /workspace\nmv copy.txt renamed.txt",
+  "move-into": "cd /workspace\nmkdir -p dest\nmv renamed.txt dest/"
+ },
+ "deleting-safely-with-rm": {
+  "rmdir-empty": "cd /workspace\nrmdir trash/empty",
+  "rmdir-refuse": "cd /workspace\nrmdir trash/full 2> rmdir-error.txt",
+  "rm-verbose": "cd /workspace\nrm -v trash/a.txt > removed.txt"
+ },
+ "glob-patterns-and-brace-expansion": {
+  "glob-txt": "cd /workspace\necho globs/*.txt > txt-list.txt",
+  "braces": "cd /workspace\nmkdir -p backup/{2025,2026}/{jan,feb}",
+  "single-char": "cd /workspace\necho globs/?.log > question.txt"
+ },
+ "extended-globs-dotglob-nullglob": {
+  "dotglob": "cd /workspace\n(shopt -s dotglob; echo eg/* > dotglob.txt)",
+  "extglob": "cd /workspace\nshopt -s extglob\necho eg/@(a|b).txt > extglob.txt",
+  "nullglob": "cd /workspace\n(shopt -s nullglob; echo eg/*.zip > nullglob.txt)"
+ },
+ "finding-files-with-find": {
+  "by-name": "cd /workspace\nfind tree -name '*.c' | sort > c-files.txt",
+  "dirs": "cd /workspace\nfind tree -type d | sort > dirs.txt",
+  "large": "cd /workspace\nhead -c 5000 /dev/zero > tree/big.bin\nfind tree -type f -size +1k > large.txt"
+ },
+ "find-exec-and-xargs": {
+  "exec-cat": "cd /workspace\nfind batch -name '*.log' -exec cat {} + > logs-combined.txt",
+  "null-names": "cd /workspace\nfind batch -type f -print0 | xargs -0 -n 1 basename | sort > names.txt",
+  "dry-run": "cd /workspace\nfind batch -name '*.log' -exec echo would remove {} + > preview.txt"
+ },
+ "locating-commands-and-files": {
+  "command-v": "cd /workspace\ncommand -v printf > where-printf.txt",
+  "type-t": "cd /workspace\ntype -t cd > kind-cd.txt",
+  "type-a": "cd /workspace\ntype -a echo > echo-kinds.txt"
+ },
+ "build-duplicate-file-finder": {
+  "sample": "cd /workspace\nmkdir -p files/sub\nprintf 'same\\n' > files/a.txt\ncp files/a.txt files/b.txt\ncp files/a.txt files/sub/d.txt\nprintf 'other\\n' > files/c.txt",
+  "script": "cd /workspace\ncat > dupes.sh <<'EOF'\n#!/usr/bin/env bash\nset -eu\n[ $# -eq 1 ] || { echo \"usage: dupes.sh DIR\" >&2; exit 2; }\ndeclare -A first=()\nwhile IFS= read -r -d '' f; do\n  sum=$(md5sum \"$f\" | cut -d' ' -f1)\n  if [[ -v first[$sum] ]]; then\n    printf '%s\\n' \"$f\"\n  else\n    first[$sum]=$f\n  fi\ndone < <(find \"$1\" -type f -print0 | sort -z)\nEOF\nbash dupes.sh files > /dev/null"
+ },
+ "users-groups-uids-gids": {
+  "identity": "cd /workspace; id -u > identity.txt; id -un >> identity.txt",
+  "groups": "cd /workspace; id -G | tr ' ' '\\n' > groups.txt",
+  "owner": "cd /workspace; touch owned.txt; stat -c %U owned.txt > owner.txt"
+ },
+ "reading-permission-bits": {
+  "answers": "cd /workspace; stat -c %A perm/a.txt > perm/answers.txt; stat -c %a perm/a.txt >> perm/answers.txt",
+  "triplets": "cd /workspace; m=$(stat -c %A perm/b.sh); echo \"$(echo $m | cut -c2-4) $(echo $m | cut -c5-7) $(echo $m | cut -c8-10)\" > perm/triplets.txt"
+ },
+ "chmod-symbolic-and-octal": {
+  "symbolic-owner": "cd /workspace; chmod u+x chm/tool.sh",
+  "octal-640": "cd /workspace; chmod 640 chm/data.txt",
+  "remove-write": "cd /workspace; chmod go-w chm/shared.txt"
+ },
+ "chown-and-chgrp": {
+  "numeric-owner": "cd /workspace; stat -c %u own/owned.txt > own/uid.txt",
+  "give-away-fails": "cd /workspace; chown root own/owned.txt 2>/dev/null; echo $? > own/status.txt"
+ },
+ "umask-and-default-permissions": {
+  "umask-027": "cd /workspace; (umask 027; touch um/a.txt; mkdir um/d); stat -c %a um/a.txt um/d > um/modes.txt",
+  "umask-077": "cd /workspace; (umask 077; touch um/private.txt); stat -c %a um/private.txt > um/private-mode.txt"
+ },
+ "directory-permissions": {
+  "search-removed": "cd /workspace; chmod u-x dirp",
+  "delete-read-only": "cd /workspace; chmod u+w box; rm -f box/old.txt"
+ },
+ "setuid-setgid-sticky-bit": {
+  "sticky": "cd /workspace; chmod +t drop",
+  "find-setuid": "cd /workspace; find bin -perm -4000 > suid.txt",
+  "find-setgid": "cd /workspace; find bin -perm -2000 > sgid.txt"
+ },
+ "sudo-su-and-root": {
+  "who": "cd /workspace; if [ \"$(id -u)\" -eq 0 ]; then echo root; else echo not-root; fi > who.txt",
+  "sudo-present": "cd /workspace; if command -v sudo >/dev/null 2>&1; then echo present; else echo absent; fi > sudo.txt"
+ },
+ "build-permission-auditor": {
+  "audit-list": "cd /workspace\ncat > audit.sh <<'EOF'\n#!/bin/bash\nfind \"$1\" -type f -perm -002 | sort\nEOF",
+  "audit-fix": "cd /workspace\ncat > audit.sh <<'EOF'\n#!/bin/bash\nfix=0\nif [ \"$1\" = \"--fix\" ]; then\n  fix=1\n  shift\nfi\ndir=$1\nif [ -z \"$dir\" ] || [ ! -d \"$dir\" ]; then\n  echo \"usage: audit.sh [--fix] DIR\" >&2\n  exit 2\nfi\nfind \"$dir\" -type f -perm -002 | sort | while IFS= read -r path; do\n  if [ \"$fix\" -eq 1 ]; then\n    echo \"chmod o-w $path\"\n  else\n    echo \"$path\"\n  fi\ndone\nEOF"
+ },
+ "regular-expressions-bre-ere": {
+  "bre": "grep 'ca*t' words.txt > bre.txt",
+  "ere": "grep -E 'colou?r' colors.txt > ere.txt"
+ },
+ "searching-with-grep": {
+  "count": "grep -ic error app.log > count.txt",
+  "context": "grep -n -A1 ERROR app.log > context.txt",
+  "files": "grep -rl TODO notes > todo.txt"
+ },
+ "columns-cut-paste-column": {
+  "cut": "cut -d: -f1,3 users.txt > ids.txt",
+  "paste": "paste -d, names.txt codes.txt > pairs.txt",
+  "align": "cut -d: -f1,3 users.txt | column -s: -t > aligned.txt"
+ },
+ "sort-and-uniq": {
+  "uniq": "sort letters.txt | uniq -c > counts.txt",
+  "rank": "sort -t: -k2,2nr scores.txt > ranked.txt"
+ },
+ "tr-and-character-classes": {
+  "upper": "tr 'a-z' 'A-Z' < greet.txt > upper.txt",
+  "digits": "tr -cd '[:digit:]' < order.txt > digits.txt",
+  "squeeze": "tr -s ' ' < messy.txt > tidy.txt"
+ },
+ "stream-editing-with-sed": {
+  "print": "sed -n '2,3p' list.txt > middle.txt",
+  "delete": "sed '/^#/d; /^$/d' conf.txt > clean.txt",
+  "swap": "sed -E 's/([A-Za-z]+) ([A-Za-z]+)/\\2, \\1/' name.txt > swapped.txt"
+ },
+ "awk-fields-patterns-actions": {
+  "fields": "awk '{ print $1 }' people.txt > names.txt",
+  "filter": "awk '$2 > 26 { print $1 }' people.txt > older.txt",
+  "format": "awk '{ printf \"%-8s%4d\\n\", $1, $2 }' people.txt > table.txt"
+ },
+ "awk-aggregation-and-reports": {
+  "count": "awk '{ n[$1]++ } END { for (u in n) print u, n[u] }' requests.txt | sort > counts.txt",
+  "avg": "awk '{ s[$1] += $2; c[$1]++ } END { for (k in s) printf \"%s avg=%.1f\\n\", k, s[k] / c[k] }' latency.txt | sort > avg.txt"
+ },
+ "build-log-analysis-pipeline": {
+  "clients": "awk 'NF >= 9 { print $1 }' access.log | sort | uniq -c | sort -rn | head -5 > clients.txt",
+  "status": "awk 'NF >= 9 { print $9 }' access.log | sort | uniq -c | sort -k2,2n > status.txt",
+  "script": "cat > report.sh <<'EOF'\n#!/bin/bash\n[ $# -eq 1 ] || { echo \"usage: report.sh LOGFILE\" >&2; exit 2; }\nlog=$1\n[ -r \"$log\" ] || { echo \"cannot read $log\" >&2; exit 2; }\necho \"Top clients\"\nawk 'NF >= 9 { print $1 }' \"$log\" | sort | uniq -c | sort -rn | head -5\necho \"Status codes\"\nawk 'NF >= 9 { print $9 }' \"$log\" | sort | uniq -c | sort -k2,2n\necho \"Top paths\"\nawk 'NF >= 9 { print $7 }' \"$log\" | sort | uniq -c | sort -rn | head -3\nEOF"
+ },
+ "stdin-stdout-stderr": {
+  "fds": "ls -l /proc/$$/fd > fds.txt",
+  "split": "ls /workspace /no/such > listing.txt 2> errors.txt",
+  "script": "printf 'echo ok\\necho warn >&2\\n' > diag.sh\nbash diag.sh > out.txt 2> err.txt"
+ },
+ "output-redirection": {
+  "append": "echo one > log.txt\necho two >> log.txt",
+  "noclobber": "set -o noclobber\necho one > guard.txt\n{ echo two > guard.txt; } 2> refused.txt"
+ },
+ "input-redirection-and-here-docs": {
+  "heredoc": "cat > config.txt <<'END'\nhost=${HOST}\nport=8080\nEND",
+  "herestring": "read -r first rest <<< \"alpha beta gamma\"\necho \"$first\" > first.txt",
+  "count": "wc -l < letters.txt > count.txt"
+ },
+ "redirecting-stderr": {
+  "merge": "ls /workspace /no/such > all.txt 2>&1",
+  "order": "ls /no/such 2>&1 > wrong.txt | cat > seen.txt",
+  "group": "{ ls /no/such1; ls /no/such2; } 2> errs.txt"
+ },
+ "pipes-and-pipelines": {
+  "count": "printf 'b\\na\\nb\\n' | sort | uniq -c > counts.txt",
+  "status": "ls /no/such 2>/dev/null | wc -l\necho \"${PIPESTATUS[0]}\" > status.txt",
+  "head": "yes | head -n 3 > three.txt"
+ },
+ "tee-and-splitting-output": {
+  "checkpoint": "printf 'a\\nb\\n' | tee copy.txt | wc -l > count.txt",
+  "append": "echo run1 | tee -a run.log > /dev/null\necho run2 | tee -a run.log > /dev/null"
+ },
+ "process-substitution": {
+  "diff": "diff <(printf 'a\\nb\\n') <(printf 'a\\nc\\n') > diff.txt",
+  "loop": "count=0\nwhile read -r x; do count=$((count+1)); done < <(printf 'a\\nb\\nc\\n')\necho \"$count\" > count.txt",
+  "join": "cat <(printf 'a\\nb\\n') <(printf 'c\\n') > joined.txt"
+ },
+ "named-pipes-fifos": {
+  "make": "mkfifo chan",
+  "pass": "printf 'hello\\n' > chan &\ncat chan > msg.txt\nwait",
+  "clean": "rm -f chan"
+ },
+ "build-timestamping-logger": {
+  "stamp": "cat > stamp.sh <<'EOF'\n#!/bin/bash\nin=/dev/stdin\nif [ $# -ge 1 ]; then\n  [ -r \"$1\" ] || { echo \"cannot read $1\" >&2; exit 1; }\n  in=$1\nfi\nwhile IFS= read -r line; do\n  printf '%s %s\\n' \"$(date +%H:%M:%S)\" \"$line\"\ndone < \"$in\"\nEOF\nprintf 'first\\n  indented\\nlast\\n' | bash stamp.sh > stamped.txt",
+  "missing": "bash stamp.sh nope.txt > m.out 2> m.err\necho $? > m.status"
+ },
+ "order-of-shell-expansions": {
+  "brace-before-parameter": "cd /workspace\nx=5; echo {1..$x} > brace-first.txt\n",
+  "glob-after-parameter": "cd /workspace\npattern='a-*.txt'\necho $pattern > globs.txt\n",
+  "quoting-stops-globbing": "cd /workspace\npattern='a-*.txt'\necho \"$pattern\" > quoted.txt\n"
+ },
+ "variable-and-parameter-expansion": {
+  "default-value": "cd /workspace\nname=''\necho \"${name:-guest}\" > greet.txt\n",
+  "trim-a-path": "cd /workspace\nfile=/var/log/report.final.txt\necho \"${file##*/}\" > base.txt\necho \"${file%.*}\" > stem.txt\n",
+  "length-and-case": "cd /workspace\nword=bash\necho \"${word^^} ${#word}\" > shout.txt\n"
+ },
+ "command-substitution": {
+  "strip-trailing-newlines": "cd /workspace\nname=$(printf 'Ada\\n\\n'); printf '[%s]\\n' \"$name\" > trimmed.txt\n",
+  "count-lines": "cd /workspace\nlines=$(wc -l < notes.txt)\necho \"$lines\" > count.txt\n",
+  "read-with-shortcut": "cd /workspace\nmsg=$(< message.txt)\nprintf '%s\\n' \"$msg\" > copy.txt\n"
+ },
+ "arithmetic-expansion": {
+  "sum-and-product": "cd /workspace\necho $(( (7 + 5) * 3 )) > sum.txt\n",
+  "divide-and-remainder": "cd /workspace\necho $(( 17 / 5 )) $(( 17 % 5 )) > divmod.txt\n",
+  "bases-and-zeros": "cd /workspace\necho $(( 16#ff )) $(( 010 )) > bases.txt\n"
+ },
+ "word-splitting-and-ifs": {
+  "count-unquoted-and-quoted": "cd /workspace\ns=' alpha   beta gamma '\nset -- $s; echo $# > unquoted.txt\nset -- \"$s\"; echo $# > quoted.txt\n",
+  "colon-empty-field": "cd /workspace\np='a::c'\n( IFS=:; set -- $p; echo \"$# [$2]\" > colon.txt )\n",
+  "read-with-custom-ifs": "cd /workspace\nIFS=: read -r user shell rest <<< 'root:x:0:0:root:/root:/bin/bash'\necho \"$user $shell\" > passwd.txt\n"
+ },
+ "single-double-and-ansi-c-quotes": {
+  "single-quotes-literal": "cd /workspace\necho '$HOME is literal' > single.txt\n",
+  "ansi-c-tab": "cd /workspace\necho $'col1\\tcol2' > tab.txt\n",
+  "mixed-quotes": "cd /workspace\necho \"it's \\\"quoted\\\"\" > mixed.txt\n"
+ },
+ "filenames-with-spaces-and-dashes": {
+  "create-option-like-names": "cd /workspace\ntouch -- -draft.txt 'my notes.txt'\n",
+  "count-with-nul-loop": "cd /workspace/names\nn=0\nwhile IFS= read -r -d '' f; do\n  n=$((n + 1))\ndone < <(find . -maxdepth 1 -type f -print0)\necho \"$n\" > /workspace/count-names.txt\n"
+ },
+ "escaping-and-backslashes": {
+  "escape-dollar": "cd /workspace\necho \\$HOME > esc1.txt\n",
+  "apostrophe-trick": "cd /workspace\nprintf '%s\\n' 'it'\\''s' > esc2.txt\n",
+  "line-continuation": "cd /workspace\necho alpha\\\nbeta > joined.txt\n"
+ },
+ "build-safe-batch-renamer": {
+  "list-matches-nul-safe": "cd /workspace/photos\nwhile IFS= read -r -d '' f; do\n  case ${f##*/} in\n    *draft*) printf '%s\\n' \"${f##*/}\" ;;\n  esac\ndone < <(find . -mindepth 1 -maxdepth 1 -print0) > /workspace/plan.txt\n",
+  "rename-with-end-of-options": "cd /workspace/photos\nfor f in *draft*; do mv -- \"$f\" \"${f//draft/done}\"; done\n",
+  "skip-a-collision": "cd /workspace/photos\nif [ -e done-x.txt ]; then\n  echo 'skip: done-x.txt exists' > /workspace/conflict.txt\nelse\n  mv -- draft-x.txt done-x.txt\nfi\n"
+ },
+ "shell-vs-environment-variables": {
+  "plain-vs-exported": "cat > /workspace/vars-demo.sh <<'EOF'\n#!/bin/bash\nPLAIN=one\nexport SHARED=two\nbash -c 'echo \"PLAIN=${PLAIN:-unset}\"; echo \"SHARED=${SHARED:-unset}\"'\nEOF\n",
+  "printenv-lists-exports": "cat > /workspace/printenv-demo.sh <<'EOF'\n#!/bin/bash\nX=local\nexport Y=exported\nif printenv X >/dev/null; then echo \"X is in the environment\"; else echo \"X is not in the environment\"; fi\nprintenv Y\nEOF\n"
+ },
+ "export-and-inheritance": {
+  "child-copy-not-link": "cat > /workspace/child-changes.sh <<'EOF'\n#!/bin/bash\nexport STATE=start\nbash -c 'export STATE=changed; cd /tmp; echo \"child dir=$(pwd)\"'\necho \"parent STATE=$STATE\"\necho \"parent dir=$(pwd)\"\nEOF\n",
+  "prefix-for-one-command": "cat > /workspace/prefix-demo.sh <<'EOF'\n#!/bin/bash\nMODE=fast bash -c 'echo \"child MODE=$MODE\"'\necho \"parent MODE=${MODE:-unset}\"\nEOF\n"
+ },
+ "how-path-lookup-works": {
+  "first-directory-wins": "cat > /workspace/path-order.sh <<'EOF'\n#!/bin/bash\nmkdir -p /workspace/tools/first /workspace/tools/second\nprintf '#!/bin/bash\\necho first\\n' > /workspace/tools/first/greet\nprintf '#!/bin/bash\\necho second\\n' > /workspace/tools/second/greet\nchmod +x /workspace/tools/first/greet /workspace/tools/second/greet\nPATH=/workspace/tools/second:/workspace/tools/first:$PATH\ngreet > /workspace/which-greet.txt\nEOF\n",
+  "type-kinds": "cat > /workspace/kinds.sh <<'EOF'\n#!/bin/bash\n{ type -t printf; type -t time; type -t ls; } > /workspace/kinds.txt\nEOF\n",
+  "exit-statuses": "cat > /workspace/status.sh <<'EOF'\n#!/bin/bash\ncd /workspace\nnosuch-tool-xyz 2>/dev/null\necho \"missing=$?\" > /workspace/status.txt\nprintf 'hello\\n' > /workspace/notexec\n./notexec 2>/dev/null\necho \"noexec=$?\" >> /workspace/status.txt\nEOF\n"
+ },
+ "login-and-interactive-shells": {
+  "interactive-flag": "cat > /workspace/flags.sh <<'EOF'\n#!/bin/bash\nbash -c 'case $- in *i*) echo interactive;; *) echo batch;; esac'\nbash -i -c 'case $- in *i*) echo interactive;; *) echo batch;; esac' 2>/dev/null </dev/null\nEOF\n",
+  "login-flag": "cat > /workspace/login-check.sh <<'EOF'\n#!/bin/bash\nbash -c 'shopt -q login_shell && echo login || echo not-login'\nbash -l -c 'shopt -q login_shell && echo login || echo not-login' 2>/dev/null </dev/null\nEOF\n"
+ },
+ "startup-files-bashrc-profile": {
+  "rcfile-test": "cat > /workspace/rc-test.sh <<'EOF'\n#!/bin/bash\ncat > /workspace/demo.bashrc <<'RC'\nDEMO_GREETING=from-rc\nRC\nbash --rcfile /workspace/demo.bashrc -i -c 'echo \"$DEMO_GREETING\"' 2>/dev/null </dev/null\nEOF\n",
+  "profile-chain": "cat > /workspace/profile-chain.sh <<'EOF'\n#!/bin/bash\nmkdir -p /workspace/fakehome\nprintf 'FROM_RC=rc\\n' > /workspace/fakehome/.bashrc\nprintf 'FROM_PROFILE=profile\\n. \"$HOME/.bashrc\"\\n' > /workspace/fakehome/.bash_profile\nenv -i HOME=/workspace/fakehome PATH=/usr/bin:/bin:/usr/local/bin bash -l -c 'echo \"$FROM_PROFILE $FROM_RC\"' 2>/dev/null </dev/null\nEOF\n"
+ },
+ "aliases-vs-functions": {
+  "function-in-script": "cat > /workspace/fn-demo.sh <<'EOF'\n#!/bin/bash\nshout() { echo \"$1!\"; }\nshout hello\ntype -t shout\nEOF\n",
+  "alias-needs-expand-aliases": "cat > /workspace/alias-demo.sh <<'EOF'\n#!/bin/bash\nalias greet=\"echo from-alias\"\ngreet\nshopt -s expand_aliases\ngreet\nEOF\n"
+ },
+ "customising-the-prompt-ps1": {
+  "expanded-prompt": "cat > /workspace/prompt-demo.sh <<'EOF'\n#!/bin/bash\ncat > /workspace/prompt.rc <<'RC'\nPS1='\\u in \\w \\$ '\nRC\nbash --rcfile /workspace/prompt.rc -i -c 'printf \"[%s]\\n\" \"${PS1@P}\"' 2>/dev/null </dev/null\nEOF\n",
+  "ps4-trace": "cat > /workspace/trace-demo.sh <<'EOF'\n#!/bin/bash\nPS4='+trace: '\nset -x\necho hi\nset +x\nEOF\n"
+ },
+ "locale-lang-and-lc-all": {
+  "byte-order-sort": "cat > /workspace/sort-demo.sh <<'EOF'\n#!/bin/bash\nprintf 'b\\nA\\na\\nB\\n' > /workspace/words.txt\nLC_ALL=C sort /workspace/words.txt > /workspace/sorted-c.txt\nEOF\n",
+  "clean-locale-environment": "cat > /workspace/locale-env.sh <<'EOF'\n#!/bin/bash\nenv -i LANG=C.UTF-8 LC_ALL=C bash -c 'printf \"%s\\n\" \"LC_ALL=$LC_ALL\" \"LANG=$LANG\"' > /workspace/locale-env.txt\nEOF\n"
+ },
+ "build-dotfiles-installer": {
+  "link-dotfiles": "cat > /workspace/install.sh <<'EOF'\n#!/bin/bash\nset -eu\nsrc=$1\ndest=$2\nmkdir -p \"$dest\"\nfor f in \"$src\"/.[!.]*; do\n  name=$(basename \"$f\")\n  ln -sfn \"$(readlink -f \"$f\")\" \"$dest/$name\"\n  echo \"linked $name\"\ndone\nEOF\n",
+  "back-up-existing": "cat > /workspace/install.sh <<'EOF'\n#!/bin/bash\nset -eu\nsrc=$1\ndest=$2\nbackup=\"$dest/.dotfiles-backup\"\nmkdir -p \"$dest\"\nfor f in \"$src\"/.[!.]*; do\n  [ -e \"$f\" ] || continue\n  name=$(basename \"$f\")\n  target=\"$dest/$name\"\n  if [ -L \"$target\" ] && [ \"$(readlink -f \"$target\")\" = \"$(readlink -f \"$f\")\" ]; then continue; fi\n  if [ -e \"$target\" ] || [ -L \"$target\" ]; then mkdir -p \"$backup\"; mv \"$target\" \"$backup/$name\"; fi\n  ln -s \"$(readlink -f \"$f\")\" \"$target\"\n  echo \"linked $name\"\ndone\nEOF\n",
+  "refuse-missing-source": "cat > /workspace/install.sh <<'EOF'\n#!/bin/bash\n# usage: install.sh SRC_DIR DEST_DIR\nset -eu\nsrc=${1:?usage: install.sh SRC_DIR DEST_DIR}\ndest=${2:?usage: install.sh SRC_DIR DEST_DIR}\n[ -d \"$src\" ] || { echo \"no such source directory: $src\" >&2; exit 1; }\nbackup=\"$dest/.dotfiles-backup\"\nmkdir -p \"$dest\"\nfor f in \"$src\"/.[!.]*; do\n  [ -e \"$f\" ] || continue\n  name=$(basename \"$f\")\n  target=\"$dest/$name\"\n  if [ -L \"$target\" ] && [ \"$(readlink -f \"$target\")\" = \"$(readlink -f \"$f\")\" ]; then continue; fi\n  if [ -e \"$target\" ] || [ -L \"$target\" ]; then mkdir -p \"$backup\"; mv \"$target\" \"$backup/$name\"; fi\n  ln -s \"$(readlink -f \"$f\")\" \"$target\"\n  echo \"linked $name\"\ndone\nEOF\n"
+ },
+ "what-is-a-process": {
+  "start-subshell": "cd /workspace\n( sleep 300; true ) &\necho $! > sub.pid\n",
+  "read-parent-state": "cd /workspace\nps -o ppid=,stat= -p \"$(cat sub.pid)\" > sub-info.txt\n"
+ },
+ "listing-processes-ps-top-proc": {
+  "ps-snapshot": "cd /workspace\nps -eo pid,comm > ps.txt\n",
+  "filter-by-name": "cd /workspace\npgrep -x bash > bash-pids.txt\n",
+  "draw-tree": "cd /workspace\npstree -p $$ > tree.txt\n"
+ },
+ "fork-exec-and-wait": {
+  "wait-status": "cd /workspace\nsleep 1 & pid=$!\nwait \"$pid\"; echo \"status=$?\" > wait.txt\n",
+  "exec-replaces-shell": "cd /workspace\nsh -c 'exec sleep 1; echo never' > exec.txt 2>&1\necho \"status=$?\" >> exec.txt\n"
+ },
+ "signals-and-kill": {
+  "list-names": "cd /workspace\nkill -l 15 > sig.txt\nkill -l 9 >> sig.txt\n",
+  "terminate-job": "cd /workspace\nsleep 300 & echo $! > job.pid\nkill -TERM \"$(cat job.pid)\"\nwait \"$(cat job.pid)\"; echo \"status=$?\" > killed.txt\n"
+ },
+ "foreground-and-background-jobs": {
+  "start-background": "cd /workspace\nsleep 300 & echo $! > job.pid\n",
+  "wait-for-two": "cd /workspace\nsleep 1 & p1=$!\nsleep 1 & p2=$!\nwait $p1 $p2\necho \"joined $?\" > joined.txt\n"
+ },
+ "nohup-disown-and-sighup": {
+  "nohup-job": "cd /workspace\nnohup sleep 300 > job.log 2>&1 &\necho $! > job.pid\n",
+  "ignore-in-trap": "cd /workspace\nbash -c 'trap \"\" HUP; sleep 300 & echo $! > trap.pid'\n"
+ },
+ "zombies-and-orphans": {
+  "state-line": "cd /workspace\ngrep \"^State:\" /proc/$$/status > state.txt\n",
+  "orphan-pid": "cd /workspace\nsh -c 'sleep 300 & echo $!' > orphan.txt\nps -o ppid= -p \"$(cat orphan.txt)\" > orphan-ppid.txt\n"
+ },
+ "resource-limits-and-ulimit": {
+  "subshell-soft-limit": "cd /workspace\n(ulimit -Sn 100; ulimit -Sn) > nofile.txt\n",
+  "hard-limit": "cd /workspace\nulimit -Hn > hard.txt\n",
+  "all-limits": "cd /workspace\nulimit -a > limits.txt\n"
+ },
+ "build-process-supervisor": {
+  "write-supervisor": "cd /workspace\ncat > supervise.sh <<'EOF'\n#!/bin/bash\n# usage: supervise.sh MAX_RESTARTS COMMAND [ARGS...]\nmax=$1; shift\nif [ \"$#\" -eq 0 ]; then echo \"no command\" >&2; exit 2; fi\nrestarts=0\nwhile true; do\n  \"$@\"\n  status=$?\n  if [ \"$status\" -eq 0 ]; then\n    exit 0\n  fi\n  if [ \"$restarts\" -ge \"$max\" ]; then\n    echo \"giving up after $restarts restarts, status $status\" >&2\n    exit \"$status\"\n  fi\n  restarts=$((restarts + 1))\n  echo \"restart $restarts after status $status\" >&2\n  sleep 0.1\ndone\nEOF\n",
+  "restart-limit": "cd /workspace\nbash supervise.sh 2 false 2> supervise.log; echo \"status $?\" > run.txt\n"
+ },
+ "package-managers-apk-and-apt": {
+  "count-packages": "cd /workspace\ngrep -c \"^P:\" /lib/apk/db/installed > count.txt\n",
+  "bash-block": "cd /workspace\ngrep -A1 \"^P:bash$\" /lib/apk/db/installed > bash-pkg.txt\n"
+ },
+ "installing-from-source": {
+  "build-plan": "cd /workspace\nprintf \"%s\\n\" \"./configure --prefix=$HOME/.local\" make \"make install\" > plan.txt\n",
+  "check-make": "cd /workspace\nif command -v make >/dev/null 2>&1; then echo yes; else echo no; fi > make.txt\n"
+ },
+ "shared-libraries-and-ldd": {
+  "ldd-ls": "cd /workspace\nldd /bin/ls > ldd-ls.txt\n",
+  "ldd-bash": "cd /workspace\nldd /bin/bash > ldd-bash.txt\nwc -l ldd-bash.txt\n"
+ },
+ "init-systems-and-services": {
+  "sysinit-lines": "cd /workspace\ngrep -n \"sysinit\" /etc/inittab > sysinit.txt\n",
+  "count-respawn": "cd /workspace\ngrep -c \"respawn\" /etc/inittab > respawn.txt\n"
+ },
+ "system-logs-and-dmesg": {
+  "dmesg-first": "cd /workspace\ndmesg | head -n 1 > dmesg-first.txt\n",
+  "log-directory": "cd /workspace\nls /var/log > logs.txt\n"
+ },
+ "scheduling-with-cron": {
+  "every-five": "cd /workspace\necho \"*/5 * * * * /workspace/backup.sh\" > mycron\n",
+  "weekday-job": "cd /workspace\necho \"0 9 * * 1-5 /workspace/report.sh\" > weekday.cron\n"
+ },
+ "crontab-syntax-and-pitfalls": {
+  "escaped-percent": "cd /workspace\necho \"0 0 * * * date +\\%Y-\\%m-\\%d >> dates.log\" > dated.cron\n",
+  "weekday-range": "cd /workspace\necho \"0 9 * * 1-5 /workspace/report.sh\" > weekday.cron\n"
+ },
+ "one-off-and-delayed-jobs": {
+  "timeout-status": "cd /workspace\ntimeout 1 sleep 5; echo \"status=$?\" > timeout.txt\n",
+  "delayed-write": "cd /workspace\n(sleep 1; echo delayed > delayed.txt) &\nwait\n"
+ },
+ "build-backup-rotator": {
+  "write-rotator": "cd /workspace\ncat > rotate.sh <<'EOF'\n#!/bin/bash\n# usage: rotate.sh SOURCE_DIR DEST_DIR KEEP\nif [ \"$#\" -ne 3 ]; then echo \"usage: rotate.sh SOURCE DEST KEEP\" >&2; exit 2; fi\nsrc=$1; dest=$2; keep=$3\nmkdir -p \"$dest\" || exit 1\nname=\"backup-$(date +%Y%m%d-%H%M%S-%N).tar.gz\"\ntar -czf \"$dest/$name\" -C \"$src\" . || exit 1\ni=0\nfor f in $(ls -1 \"$dest\"/backup-*.tar.gz | sort -r); do\n  i=$((i + 1))\n  if [ \"$i\" -gt \"$keep\" ]; then rm -f -- \"$f\"; fi\ndone\nEOF\n",
+  "rotate-three": "cd /workspace\nmkdir -p src && echo data > src/a.txt\nbash rotate.sh src backups 2; sleep 1\nbash rotate.sh src backups 2; sleep 1\nbash rotate.sh src backups 2\n"
+ },
+ "block-devices-and-partitions": {
+  "list-disks": "cd /workspace && ls /sys/block > disks.txt",
+  "size-bytes": "cd /workspace && echo $(( $(cat /sys/block/wda/size) * 512 )) > wda-bytes.txt",
+  "read-only": "cd /workspace && lsblk -d -n -o NAME,RO | awk '$1 == \"wda\" { print $2 }' > wda-ro.txt"
+ },
+ "filesystems-and-mount": {
+  "root-type": "cd /workspace && awk '$2 == \"/\" { print $3 }' /proc/mounts > root-fs.txt",
+  "tmp-type": "cd /workspace && findmnt -n -o FSTYPE /tmp > tmp-fs.txt",
+  "mount-report": "cd /workspace && cat > mounts.sh <<'EOF'\n#!/bin/bash\nawk '$3 == \"tmpfs\" || $3 == \"overlay\" { print $2, $3 }' /proc/mounts\nEOF"
+ },
+ "disk-usage-df-du": {
+  "df-source": "cd /workspace && df -P /workspace | awk 'NR == 2 { print $1 }' > df-source.txt",
+  "make-data": "cd /workspace && mkdir -p data && head -c 1048576 /dev/zero > data/one.bin && head -c 2048 /dev/zero > data/two.bin",
+  "measure": "cd /workspace && du -sb --apparent-size data | cut -f1 > data-bytes.txt"
+ },
+ "tmpfs-and-overlayfs": {
+  "tmp-is-tmpfs": "cd /workspace && findmnt -n -o FSTYPE /tmp > tmp-type.txt",
+  "root-is-overlay": "cd /workspace && findmnt -n -o FSTYPE / > root-type.txt"
+ },
+ "archiving-with-tar": {
+  "create": "cd /workspace && mkdir -p project && echo alpha > project/a.txt && echo beta > project/b.txt && tar -cf project.tar project",
+  "restore": "cd /workspace && mkdir -p restore && tar -xf project.tar -C restore",
+  "subset": "cd /workspace && tar -cf only-a.tar -C project a.txt"
+ },
+ "compression-gzip-and-xz": {
+  "gzip-round-trip": "cd /workspace && seq 1 1000 > numbers.txt && gzip -k -f numbers.txt",
+  "xz-round-trip": "cd /workspace && xz -k -6 -f numbers.txt",
+  "smaller": "cd /workspace && if [ \"$(stat -c %s numbers.txt.gz)\" -lt \"$(stat -c %s numbers.txt.xz)\" ]; then echo numbers.txt.gz; else echo numbers.txt.xz; fi > smaller.txt"
+ },
+ "copying-trees-cp-a": {
+  "copy-tree": "cd /workspace && mkdir -p src && echo one > src/a && chmod 640 src/a && ln -s a src/link && cp -a src copy",
+  "mirror-contents": "cd /workspace && mkdir -p mirror && cp -a src/. mirror/"
+ },
+ "checksums-and-integrity": {
+  "digest": "cd /workspace && echo hello > msg.txt && sha256sum msg.txt > msg.sha256",
+  "detect": "cd /workspace && echo tampered >> msg.txt && (sha256sum -c msg.sha256 > verify.txt 2>&1 || true)",
+  "bundle": "cd /workspace && mkdir -p bundle && printf 'x\\n' > bundle/x && printf 'y\\n' > bundle/y && printf 'z\\n' > bundle/z && sha256sum bundle/* > bundle.sha256"
+ },
+ "build-incremental-backup": {
+  "full": "cd /workspace && mkdir -p notes && echo first > notes/a.txt && echo second > notes/b.txt && tar --listed-incremental=snap.snar -cf full.tar notes",
+  "incremental": "cd /workspace && sleep 1 && echo more >> notes/a.txt && echo third > notes/c.txt && tar --listed-incremental=snap.snar -cf incr.tar notes",
+  "restore-chain": "cd /workspace && mkdir -p restore && tar -xf full.tar -C restore && tar -xf incr.tar -C restore"
+ },
+ "first-script-and-shebang": {
+  "hello-script": "cat > /workspace/hello.sh <<'EOF'\n#!/bin/bash\necho \"hello from a script\"\nEOF\n",
+  "make-executable": "chmod +x /workspace/hello.sh\n"
+ },
+ "positional-parameters": {
+  "count-args": "cat > /workspace/args.sh <<'EOF'\necho \"count=$#\"\nfor arg in \"$@\"; do\n  echo \"[$arg]\"\ndone\nEOF\n",
+  "shift-greet": "cat > /workspace/greet.sh <<'EOF'\nname=${1:-world}\nif [ \"$#\" -gt 0 ]; then shift; fi\necho \"hello $name\"\necho \"rest=$#\"\nEOF\n"
+ },
+ "test-brackets-and-double-brackets": {
+  "kind-of-path": "cat > /workspace/kind.sh <<'EOF'\np=$1\nif [ ! -e \"$p\" ]; then\n  echo missing\nelif [ -d \"$p\" ]; then\n  echo directory\nelif [ -f \"$p\" ]; then\n  echo file\nelse\n  echo other\nfi\nEOF\n",
+  "pattern-with-brackets": "cat > /workspace/match.sh <<'EOF'\nif [[ $1 == *.log ]]; then\n  echo log\nelse\n  echo other\nfi\nEOF\n"
+ },
+ "if-elif-and-case": {
+  "classify-ext": "cat > /workspace/classify.sh <<'EOF'\ncase $1 in\n  *.txt|*.md) echo text ;;\n  *.sh) echo script ;;\n  *.tar|*.tar.gz|*.tgz) echo archive ;;\n  *) echo unknown ;;\nesac\nEOF\n",
+  "grade-score": "cat > /workspace/grade.sh <<'EOF'\nif [ $# -ne 1 ] || ! [[ $1 =~ ^[0-9]+$ ]]; then\n  echo \"usage: grade.sh SCORE\" >&2\n  exit 2\nfi\nif [ \"$1\" -ge 90 ]; then\n  echo A\nelif [ \"$1\" -ge 80 ]; then\n  echo B\nelse\n  echo C\nfi\nEOF\n"
+ },
+ "loops-for-while-until": {
+  "sum-loop": "cat > /workspace/sum.sh <<'EOF'\nn=$1\ntotal=0\ni=1\nwhile [ \"$i\" -le \"$n\" ]; do\n  total=$((total + i))\n  i=$((i + 1))\ndone\necho \"$total\"\nEOF\n",
+  "list-txt": "cat > /workspace/list.sh <<'EOF'\nfor f in \"$1\"/*.txt; do\n  [ -e \"$f\" ] || continue\n  echo \"${f##*/}\"\ndone\nEOF\n"
+ },
+ "reading-input-with-read": {
+  "greet-stdin": "cat > /workspace/name.sh <<'EOF'\nif read -r name; then\n  echo \"hello $name\"\nelse\n  echo \"no name\"\n  exit 1\nfi\nEOF\n",
+  "raw-lines": "cat > /workspace/lines.sh <<'EOF'\nwhile IFS= read -r line || [ -n \"$line\" ]; do\n  printf '[%s]\\n' \"$line\"\ndone\nEOF\n"
+ },
+ "exit-codes-and-logical-operators": {
+  "need-dir": "cat > /workspace/need.sh <<'EOF'\nif [ -d \"$1\" ]; then\n  echo \"ok $1\"\n  exit 0\nfi\necho \"missing $1\" >&2\nexit 3\nEOF\n",
+  "touchlog": "cat > /workspace/touchlog.sh <<'EOF'\nif mkdir -p \"$(dirname \"$1\")\" && touch \"$1\"; then\n  echo \"made $1\"\nelse\n  echo \"failed $1\" >&2\n  exit 1\nfi\nEOF\n"
+ },
+ "option-parsing-with-getopts": {
+  "flags": "cat > /workspace/opts.sh <<'EOF'\nverbose=0\nname=anon\nwhile getopts \"vn:\" opt; do\n  case $opt in\n    v) verbose=1 ;;\n    n) name=$OPTARG ;;\n  esac\ndone\nshift $((OPTIND - 1))\necho \"verbose=$verbose name=$name files=$#\"\nEOF\n",
+  "usage-errors": "cat > /workspace/opts.sh <<'EOF'\nverbose=0\nname=anon\nwhile getopts \"vn:\" opt; do\n  case $opt in\n    v) verbose=1 ;;\n    n) name=$OPTARG ;;\n    *) echo \"usage: opts.sh [-v] [-n NAME] [FILE...]\" >&2; exit 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))\necho \"verbose=$verbose name=$name files=$#\"\nEOF\n"
+ },
+ "build-cli-todo-app": {
+  "add-and-list": "cat > /workspace/todo.sh <<'EOF'\nfile=${TODO_FILE:-todo.txt}\ncase ${1:-} in\n  add)\n    shift\n    printf '%s\\n' \"$*\" >> \"$file\" ;;\n  list)\n    [ -f \"$file\" ] || exit 0\n    n=0\n    while IFS= read -r line; do\n      n=$((n + 1))\n      printf '%d. %s\\n' \"$n\" \"$line\"\n    done < \"$file\" ;;\nesac\nEOF\n",
+  "done-command": "cat > /workspace/todo.sh <<'EOF'\nfile=${TODO_FILE:-todo.txt}\ncase ${1:-} in\n  add)\n    shift\n    printf '%s\\n' \"$*\" >> \"$file\" ;;\n  list)\n    [ -f \"$file\" ] || exit 0\n    n=0\n    while IFS= read -r line; do\n      n=$((n + 1))\n      printf '%d. %s\\n' \"$n\" \"$line\"\n    done < \"$file\" ;;\n  done)\n    text=$(sed -n \"${2}p\" \"$file\")\n    sed -i \"${2}d\" \"$file\"\n    echo \"removed: $text\" ;;\nesac\nEOF\n",
+  "usage-and-errors": "cat > /workspace/todo.sh <<'EOF'\n#!/bin/bash\n# Usage: todo.sh add TEXT... | list | done N\nset -u\nfile=${TODO_FILE:-todo.txt}\nusage() { echo \"usage: todo.sh add TEXT... | list | done N\" >&2; exit 2; }\ncmd=${1:-}\n[ $# -gt 0 ] && shift\ncase $cmd in\n  add)\n    [ $# -gt 0 ] || usage\n    printf '%s\\n' \"$*\" >> \"$file\" ;;\n  list)\n    [ -f \"$file\" ] || exit 0\n    n=0\n    while IFS= read -r line; do\n      n=$((n + 1))\n      printf '%d. %s\\n' \"$n\" \"$line\"\n    done < \"$file\" ;;\n  done)\n    [[ ${1:-} =~ ^[1-9][0-9]*$ ]] || usage\n    text=$(sed -n \"${1}p\" \"$file\" 2>/dev/null)\n    [ -n \"$text\" ] || { echo \"no task $1\" >&2; exit 1; }\n    sed -i \"${1}d\" \"$file\"\n    echo \"removed: $text\" ;;\n  *) usage ;;\nesac\nEOF\n"
+ },
+ "defining-functions-and-return-values": {
+  "greet": "cat > /workspace/funcs.sh <<'EOF'\ngreet() {\n  echo \"hello $1\"\n}\nEOF",
+  "returns": "cat >> /workspace/funcs.sh <<'EOF'\nis_even() {\n  if (( $1 % 2 == 0 )); then return 0; fi\n  return 1\n}\nEOF"
+ },
+ "local-variables-and-scope": {
+  "scope-script": "cat > /workspace/scope.sh <<'EOF'\nx=global\nshow() { echo \"show: x=$x\"; }\nset_local() { local x=local; show; }\nset_local\necho \"after: x=$x\"\nEOF",
+  "local-error": "bash -c 'local y=1' 2> /workspace/err.txt || true"
+ },
+ "indexed-arrays": {
+  "array-script": "cat > /workspace/arr.sh <<'EOF'\nfruits=(apple \"red delicious\" cherry)\necho \"count=${#fruits[@]}\"\nprintf \"[%s]\\n\" \"${fruits[@]}\"\nEOF",
+  "sparse": "cat > /workspace/sparse.sh <<'EOF'\nfruits=(apple \"red delicious\" cherry)\nfruits[10]=kiwi\necho \"${#fruits[@]}\"\necho \"${!fruits[@]}\"\nEOF"
+ },
+ "associative-arrays": {
+  "map": "cat > /workspace/map.sh <<'EOF'\ndeclare -A color\ncolor[apple]=red\ncolor[lime]=green\nfor k in $(printf \"%s\\n\" \"${!color[@]}\" | sort); do\n  echo \"$k=${color[$k]}\"\ndone\nEOF",
+  "spaces": "cat > /workspace/map2.sh <<'EOF'\ndeclare -A color\ncolor[apple]=red\ncolor[\"light green\"]=pale\necho \"count=${#color[@]}\"\nv=\"${color[\"light green\"]}\"\necho \"light green=$v\"\nEOF"
+ },
+ "defaults-and-alternates": {
+  "defaults": "cat > /workspace/defaults.sh <<'EOF'\nunset name\necho \"hello ${name:-world}\"\nname=\"\"\necho \"empty: ${name:-fallback}\"\nname=Ana\necho \"set: ${name:+yes}\"\nEOF",
+  "required": "cat > /workspace/required.sh <<'EOF'\n: \"${DEPLOY_ENV:?DEPLOY_ENV must be set}\"\necho \"deploying to $DEPLOY_ENV\"\nEOF"
+ },
+ "trimming-and-substitution": {
+  "paths": "cat > /workspace/paths.sh <<'EOF'\np=/home/user/projects/app.tar.gz\necho \"${p#*/}\"\necho \"${p##*/}\"\necho \"${p%%.*}\"\necho \"${p%.*}\"\nEOF",
+  "replace": "cat > /workspace/replace.sh <<'EOF'\ns=\"one two two\"\necho \"${s/two/2}\"\necho \"${s//two/2}\"\necho \"${s/#one/1}\"\necho \"${s/%two/end}\"\nEOF"
+ },
+ "length-substrings-and-case": {
+  "measure": "cat > /workspace/text.sh <<'EOF'\ns=\"Hello, World\"\necho \"${#s}\"\necho \"${s:7:5}\"\necho \"${s: -5}\"\necho \"${s^^}\"\necho \"${s,,}\"\nEOF",
+  "case": "cat > /workspace/case.sh <<'EOF'\nw=hELLO\necho \"${w^}\"\necho \"${w~~}\"\nEOF"
+ },
+ "formatted-output-with-printf": {
+  "table": "cat > /workspace/table.sh <<'EOF'\nprintf \"%-8s|%5s\\n\" name qty\nprintf \"%-8s|%5d\\n\" apple 3 pear 12\nEOF",
+  "reuse": "cat > /workspace/fmt.sh <<'EOF'\nprintf \"%s-%s\\n\" a b c d\nprintf -v line \"%05.1f\" 3.14159\necho \"$line\"\nprintf \"%q\\n\" \"a b\"\nEOF"
+ },
+ "build-ini-config-parser": {
+  "parse-basic": "cat > /workspace/ini.sh <<'EOF'\n#!/usr/bin/env bash\n# Usage: ini.sh FILE\n# Prints one section.key=value line for every key in FILE.\nset -euo pipefail\nfile=${1:?usage: ini.sh FILE}\nsection=\nwhile IFS= read -r line || [[ -n $line ]]; do\n  line=${line#\"${line%%[![:space:]]*}\"}\n  line=${line%\"${line##*[![:space:]]}\"}\n  case $line in\n    ''|'#'*|';'*) continue ;;\n    \\[*\\]) section=${line:1:-1}; continue ;;\n  esac\n  [[ $line == *=* ]] || continue\n  key=${line%%=*}\n  value=${line#*=}\n  key=${key%\"${key##*[![:space:]]}\"}\n  value=${value#\"${value%%[![:space:]]*}\"}\n  printf \"%s.%s=%s\\n\" \"$section\" \"$key\" \"$value\"\ndone < \"$file\"\nEOF",
+  "messy": "cat > /workspace/ini.sh <<'EOF'\n#!/usr/bin/env bash\n# Usage: ini.sh FILE\n# Prints one section.key=value line for every key in FILE.\nset -euo pipefail\nfile=${1:?usage: ini.sh FILE}\nsection=\nwhile IFS= read -r line || [[ -n $line ]]; do\n  line=${line#\"${line%%[![:space:]]*}\"}\n  line=${line%\"${line##*[![:space:]]}\"}\n  case $line in\n    ''|'#'*|';'*) continue ;;\n    \\[*\\]) section=${line:1:-1}; continue ;;\n  esac\n  [[ $line == *=* ]] || continue\n  key=${line%%=*}\n  value=${line#*=}\n  key=${key%\"${key##*[![:space:]]}\"}\n  value=${value#\"${value%%[![:space:]]*}\"}\n  printf \"%s.%s=%s\\n\" \"$section\" \"$key\" \"$value\"\ndone < \"$file\"\nEOF"
+ },
+ "errexit-nounset-pipefail": {
+  "pipefail": "cat > /workspace/strict.sh <<'EOF'\n#!/bin/bash\nset -eo pipefail\nfalse | cat\necho \"reached end\"\nEOF",
+  "nounset": "cat > /workspace/unset.sh <<'EOF'\n#!/bin/bash\nset -u\necho \"$NOPE\"\necho after\nEOF"
+ },
+ "when-set-e-does-not-exit": {
+  "arith": "cat > /workspace/arith.sh <<'EOF'\n#!/bin/bash\nset -e\ncount=0\n(( count++ ))\necho survived\nEOF",
+  "guard": "cat > /workspace/guard.sh <<'EOF'\n#!/bin/bash\nset -e\ncount=0\n(( count++ )) || true\necho \"survived count=$count\"\nEOF"
+ },
+ "trap-and-cleanup": {
+  "cleanup": "cat > /workspace/cleanup.sh <<'EOF'\n#!/bin/bash\nwork=/workspace/work.d\nmkdir -p \"$work\"\ntouch \"$work/note.txt\"\ntrap 'rm -rf \"$work\"; echo cleaned' EXIT\necho working\nEOF",
+  "status": "cat > /workspace/exit.sh <<'EOF'\n#!/bin/bash\ntrap 'echo bye' EXIT\nexit 3\nEOF"
+ },
+ "temporary-files-with-mktemp": {
+  "make-file": "cat > /workspace/mk.sh <<'EOF'\n#!/bin/bash\nf=$(mktemp /workspace/scratch.XXXXXX)\necho \"$f\" > /workspace/made.txt\nEOF",
+  "dir": "cat > /workspace/dir.sh <<'EOF'\n#!/bin/bash\nd=$(mktemp -d /workspace/work.XXXXXX)\ntrap 'rm -rf \"$d\"' EXIT\necho hello > \"$d/note.txt\"\necho \"$d\"\nEOF"
+ },
+ "debugging-with-xtrace": {
+  "trace-file": "cat > /workspace/trace.sh <<'EOF'\nPS4='+ line ${LINENO}: '\nset -x\nx=1\necho \"x=$x\"\nset +x\nEOF\nbash /workspace/trace.sh > /dev/null 2> /workspace/trace.log",
+  "trace-one": "bash -x -c 'a=5; echo $a' 2> /workspace/xtrace.log >/dev/null"
+ },
+ "linting-with-shellcheck": {
+  "broken": "printf '%s\\n' 'if [ 1 -eq 1 ]; then' '  echo yes' > /workspace/broken.sh\nbash -n /workspace/broken.sh 2> /workspace/syntax.txt || true",
+  "quoted": "cat > /workspace/fixed.sh <<'EOF'\n#!/bin/bash\nname=$1\nprintf '%s\\n' \"$name\"\nEOF"
+ },
+ "locking-with-flock": {
+  "lock-script": "cat > /workspace/lock.sh <<'EOF'\n#!/bin/bash\nexec 9>/workspace/job.lock\nflock -n 9 || { echo busy; exit 1; }\necho locked\nEOF",
+  "wrap": "cat > /workspace/wrap.sh <<'EOF'\n#!/bin/bash\nflock /workspace/job.lock -c 'echo \"critical section ran\"'\nEOF"
+ },
+ "portable-sh-vs-bash": {
+  "posix-case": "cat > /workspace/posix.sh <<'EOF'\n#!/bin/sh\ncase \"$1\" in\n  yes|y) echo affirmative ;;\n  *) echo negative ;;\nesac\nEOF",
+  "portable-test": "cat > /workspace/count.sh <<'EOF'\n#!/bin/sh\nn=$#\nif [ \"$n\" -eq 0 ]; then echo none; else echo \"count=$n\"; fi\nEOF"
+ },
+ "build-safe-deploy-script": {
+  "deploy-release": "cat > /workspace/deploy.sh <<'EOF'\n#!/usr/bin/env bash\nset -euo pipefail\nrelease=${1:?usage: deploy.sh RELEASE_DIR}\nsite=/workspace/site\nmkdir -p \"$site\"\nln -sfn \"$release\" \"$site/current\"\nif [[ -f \"$release/ok\" ]]; then echo \"deployed $release\"; exit 0; fi\necho \"health check failed for $release\" >&2\nexit 1\nEOF",
+  "rollback": "cat > /workspace/deploy.sh <<'EOF'\n#!/usr/bin/env bash\n# Usage: deploy.sh RELEASE_DIR\n# Points /workspace/site/current at RELEASE_DIR, checks it, and rolls back on failure.\nset -euo pipefail\nrelease=${1:?usage: deploy.sh RELEASE_DIR}\nsite=/workspace/site\nmkdir -p \"$site\"\nprev=$(readlink \"$site/current\" 2>/dev/null || true)\nln -sfn \"$release\" \"$site/current\"\nif [[ -f \"$release/ok\" ]]; then\n  echo \"deployed $release\"\n  exit 0\nfi\necho \"health check failed for $release\" >&2\nif [[ -n $prev ]]; then\n  ln -sfn \"$prev\" \"$site/current\"\n  echo \"rolled back to $prev\" >&2\nelse\n  rm -f \"$site/current\"\nfi\nexit 1\nEOF"
+ },
+ "ip-addresses-and-interfaces": {
+  "brief": "ip -br addr show lo > /workspace/ipbrief.txt",
+  "prefix": "ip -o -4 addr show lo | awk '{print $4}' > /workspace/prefix.txt"
+ },
+ "routes-and-dns-resolution": {
+  "lookup": "getent hosts localhost > /workspace/lookup.txt",
+  "routefile": "head -1 /proc/net/route > /workspace/route-header.txt"
+ },
+ "sockets-and-ports-with-ss": {
+  "ss-header": "ss -tan > /workspace/sockets.txt",
+  "refused": "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9999' 2>/dev/null; echo $? > /workspace/refused.txt"
+ },
+ "http-from-the-shell-with-curl": {
+  "status-code": "head -1 /workspace/response.txt | awk '{print $2}' > /workspace/status.txt",
+  "request-file": "printf 'GET / HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' > /workspace/request.txt"
+ },
+ "raw-tcp-with-netcat": {
+  "exchange": "timeout 5 busybox nc -l -p 9124 > /workspace/received.txt &\nsleep 1\nprintf 'hello\\n' | busybox nc 127.0.0.1 9124\nsleep 1",
+  "send-file": "timeout 5 busybox nc -l -p 9125 > /workspace/recv2.txt &\nsleep 1\nbusybox nc 127.0.0.1 9125 < /workspace/note.txt\nsleep 1"
+ },
+ "ssh-keys-and-config": {
+  "config": "mkdir -p /workspace/.ssh\nchmod 700 /workspace/.ssh\ncat > /workspace/.ssh/config <<'EOF'\nHost devbox\n  HostName 203.0.113.10\n  User deploy\n  IdentityFile ~/.ssh/id_ed25519\n  IdentitiesOnly yes\nEOF\nchmod 600 /workspace/.ssh/config",
+  "aliases": "cat >> /workspace/.ssh/config <<'EOF'\n\nHost staging\n  HostName 203.0.113.11\nEOF\ngrep '^Host ' /workspace/.ssh/config | awk '{print $2}' > /workspace/hosts.txt"
+ },
+ "copying-over-ssh": {
+  "pipe-copy": "mkdir -p /workspace/dst\ntar -C /workspace/src -cf - . | tar -C /workspace/dst -xf -",
+  "verify": "cd /workspace && diff -r src dst && echo identical > /workspace/verify.txt"
+ },
+ "packet-filtering-basics": {
+  "allow": "cat > /workspace/allow.sh <<'EOF'\n#!/bin/bash\ncase \"$1\" in\n  22|443) echo ACCEPT ;;\n  *) echo DROP ;;\nesac\nEOF",
+  "table": "cd /workspace && for p in 22 80 443 8080; do echo \"$p $(bash allow.sh $p)\"; done > /workspace/table.txt"
+ },
+ "build-port-health-checker": {
+  "one-port": "cat > /workspace/portcheck.sh <<'EOF'\n#!/usr/bin/env bash\nport=$1\nif timeout 1 bash -c \"exec 3<>/dev/tcp/127.0.0.1/$port\" 2>/dev/null; then\n  echo \"$port open\"\n  exit 0\nfi\necho \"$port closed\"\nexit 1\nEOF",
+  "many-ports": "cat > /workspace/portcheck.sh <<'EOF'\n#!/usr/bin/env bash\n# Usage: portcheck.sh PORT...\nset -u\nif [ \"$#\" -eq 0 ]; then\n  echo \"usage: portcheck.sh PORT...\" >&2\n  exit 2\nfi\nstatus=0\nfor port in \"$@\"; do\n  if timeout 1 bash -c \"exec 3<>/dev/tcp/127.0.0.1/$port\" 2>/dev/null; then\n    echo \"$port open\"\n  else\n    echo \"$port closed\"\n    status=1\n  fi\ndone\nexit \"$status\"\nEOF"
+ },
+ "tracing-syscalls-with-strace": {
+  "execve-trace": "strace -o /workspace/execve.txt -e trace=execve ls /workspace > /dev/null",
+  "count-calls": "strace -c -o /workspace/summary.txt ls /workspace > /dev/null",
+  "failed-call": "strace -o /workspace/errors.txt -e trace=file ls /nope > /dev/null 2>&1; true"
+ },
+ "the-proc-filesystem": {
+  "self-status": "grep -E \"^(Name|Uid):\" /proc/self/status > /workspace/proc-status.txt",
+  "self-cwd": "cd /workspace && readlink /proc/self/cwd > /workspace/cwd.txt",
+  "self-cmdline": "cat /proc/self/cmdline | tr \"\\0\" \" \" > /workspace/cmdline.txt"
+ },
+ "open-files-and-the-fd-table": {
+  "list-fds": "ls -l /proc/self/fd > /workspace/fds.txt",
+  "extra-fd": "cd /workspace\nexec 3> three.txt\nls -l /proc/self/fd > fds-with-3.txt\nexec 3>&-",
+  "redirect-order": "ls /nope > /workspace/stdout.txt 2> /workspace/stderr.txt; true"
+ },
+ "memory-maps-and-vmas": {
+  "dump-maps": "cat /proc/self/maps > /workspace/maps.txt",
+  "shared-libs": "cat /proc/self/maps > /workspace/maps.txt\nawk '{print $6}' /workspace/maps.txt | grep / | sort -u > /workspace/files.txt",
+  "exec-regions": "cat /proc/self/maps > /workspace/maps.txt\nawk '$2 ~ /x/' /workspace/maps.txt | wc -l > /workspace/exec-regions.txt"
+ },
+ "namespaces-overview": {
+  "list-namespaces": "ls -l /proc/self/ns > /workspace/namespaces.txt",
+  "uts-link": "readlink /proc/self/ns/uts > /workspace/uts.txt",
+  "all-namespaces": "cd /workspace\nfor ns in /proc/self/ns/*; do\n  printf \"%s %s\\n\" \"$(basename \"$ns\")\" \"$(readlink \"$ns\")\"\ndone > /workspace/all.txt"
+ },
+ "unshare-and-nsenter": {
+  "unshare-help": "unshare --help > /workspace/unshare-help.txt 2>&1",
+  "try-unshare": "cd /workspace\nunshare -U true 2> unshare-err.txt\necho \"status=$?\" > unshare-try.txt",
+  "nsenter-help": "nsenter --help > /workspace/nsenter-help.txt 2>&1"
+ },
+ "cgroups-v2-basics": {
+  "read-membership": "cat /proc/self/cgroup > /workspace/cgroup.txt",
+  "root-controls": "ls /sys/fs/cgroup > /workspace/cgroup-root.txt 2>&1; true",
+  "write-note": "cd /workspace\npath=$(cut -d: -f3 cgroup.txt | head -n 1)\necho \"cgroup path: $path\" > note.txt"
+ },
+ "chroot-and-pivot-root": {
+  "try-chroot": "cd /workspace\nchroot /workspace true 2> chroot-err.txt\necho \"status=$?\" > chroot-try.txt",
+  "uid-check": "id -u > /workspace/uid.txt",
+  "mount-points": "awk '{print $5}' /proc/self/mountinfo | sort -u > /workspace/mount-points.txt"
+ },
+ "build-mini-container": {
+  "rootfs": "cd /workspace\nmkdir -p rootfs/bin rootfs/proc rootfs/etc\necho mini > rootfs/etc/hostname",
+  "launcher": "cat > /workspace/run-box.sh <<'EOF'\n#!/bin/bash\nset -eu\nunshare --uts --mount --fork chroot /workspace/rootfs /bin/sh\nEOF",
+  "syntax-check": "cd /workspace\nbash -n run-box.sh && echo \"syntax ok\" > syntax.txt"
+ },
+ "measuring-with-time": {
+  "time-keyword": "{ time sleep 1; } 2> /workspace/timing.txt",
+  "timeformat": "TIMEFORMAT=%R\n{ time sleep 0.2; } 2> /workspace/elapsed.txt",
+  "posix-format": "{ time -p sleep 0; } 2> /workspace/posix.txt"
+ },
+ "cpu-and-memory-pressure": {
+  "free-memory": "free -m > /workspace/memory.txt",
+  "vmstat-sample": "vmstat 1 2 > /workspace/vmstat.txt",
+  "top-snapshot": "top -b -n 1 > /workspace/top.txt"
+ },
+ "tmux-sessions-windows-panes": {
+  "config-file": "cat > /workspace/tmux.conf <<'EOF'\nset -g prefix C-a\nunbind C-b\nbind C-a send-prefix\nset -g base-index 1\nEOF",
+  "detached-session": "cd /workspace\ntmux -L lab -f tmux.conf new-session -d -s build\ntmux -L lab show-options -g prefix > /workspace/prefix.txt\ntmux -L lab kill-server",
+  "windows-panes": "cd /workspace\ntmux -L lab -f tmux.conf new-session -d -s build -n shell\ntmux -L lab new-window -d -t build -n logs\ntmux -L lab list-windows -t build > /workspace/windows.txt\ntmux -L lab kill-server"
+ },
+ "vim-motions-operators-text-objects": {
+  "motion-operator": "cd /workspace\nprintf \"alpha beta gamma\\n\" > words.txt\nvim -Nes -u NONE -c \"normal! wdw\" -c \"wq\" words.txt",
+  "text-object": "cd /workspace\nprintf \"say \\\"old\\\" now\\n\" > quote.txt\nvim -Nes -u NONE -c \"normal! f\\\"ci\\\"new\" -c \"wq\" quote.txt",
+  "line-move": "cd /workspace\nprintf \"three\\ntwo\\none\\n\" > lines.txt\nvim -Nes -u NONE -c \"normal! ggddp\" -c \"wq\" lines.txt"
+ },
+ "git-from-the-command-line": {
+  "init-commit": "cd /workspace\ngit init -q repo\ngit -C repo config user.name \"Lab User\"\ngit -C repo config user.email \"lab@example.com\"\necho hello > repo/hello.txt\ngit -C repo add hello.txt\ngit -C repo commit -q -m \"first commit\"",
+  "second-commit": "cd /workspace\necho second >> repo/hello.txt\ngit -C repo commit -q -a -m \"second commit\"",
+  "branch-list": "cd /workspace\ngit -C repo switch -q -c feature\ngit -C repo branch --list > /workspace/branches.txt"
+ },
+ "processing-json-with-jq": {
+  "extract-names": "cd /workspace\ncat > data.json <<'EOF'\n{\"users\":[{\"name\":\"ada\",\"age\":36,\"active\":true},{\"name\":\"linus\",\"age\":54,\"active\":false},{\"name\":\"grace\",\"age\":85,\"active\":true}]}\nEOF\njq -r '.users[].name' data.json > names.txt",
+  "filter-active": "cd /workspace\ncat > data.json <<'EOF'\n{\"users\":[{\"name\":\"ada\",\"age\":36,\"active\":true},{\"name\":\"linus\",\"age\":54,\"active\":false},{\"name\":\"grace\",\"age\":85,\"active\":true}]}\nEOF\njq -r '.users[] | select(.active) | .name' data.json > active.txt",
+  "compute-average": "cd /workspace\ncat > data.json <<'EOF'\n{\"users\":[{\"name\":\"ada\",\"age\":36,\"active\":true},{\"name\":\"linus\",\"age\":54,\"active\":false},{\"name\":\"grace\",\"age\":85,\"active\":true}]}\nEOF\njq '[.users[].age] | add / length' data.json > average.txt"
+ },
+ "history-and-readline": {
+  "list-functions": "bind -l > /workspace/functions.txt",
+  "key-bindings": "bind -p > /workspace/bindings.txt",
+  "custom-binding": "cat > /workspace/my-inputrc <<'EOF'\n\"\\C-xp\": \"pwd\\n\"\nEOF\nbind -f /workspace/my-inputrc"
+ },
+ "building-your-own-toolkit": {
+  "first-tool": "cat > /workspace/wc-lines.sh <<'EOF'\n#!/bin/bash\nfor f in \"$@\"; do\n  printf \"%s %s\\n\" \"$(wc -l < \"$f\")\" \"$f\"\ndone\nEOF",
+  "usage-status": "cd /workspace\ncat > wc-lines.sh <<'EOF'\n#!/bin/bash\nif [ \"$#\" -eq 0 ]; then\n  echo \"usage: wc-lines.sh FILE...\" >&2\n  exit 2\nfi\nfor f in \"$@\"; do\n  printf \"%s %s\\n\" \"$(wc -l < \"$f\")\" \"$f\"\ndone\nEOF",
+  "executable": "cd /workspace\nprintf \"one\\ntwo\\n\" > notes.txt\nchmod +x wc-lines.sh\n./wc-lines.sh notes.txt > tool-output.txt"
+ },
+ "build-system-health-report": {
+  "report-sections": "cat > /workspace/health.sh <<'EOF'\n#!/bin/bash\necho \"== Memory ==\"\nfree -m\necho \"== Disk ==\"\ndf -h /workspace\necho \"== Load ==\"\ncat /proc/loadavg\nEOF\nbash /workspace/health.sh > /workspace/report.txt",
+  "strict-mode": "cd /workspace\nsed -i '1a set -euo pipefail' health.sh\nbash health.sh > /workspace/report.txt",
+  "output-option": "cd /workspace\ncat > health.sh <<'EOF'\n#!/bin/bash\nset -euo pipefail\nout=/dev/stdout\nif [ \"${1:-}\" = \"-o\" ]; then out=\"$2\"; fi\n{\n  echo \"== Memory ==\"\n  free -m\n  echo \"== Disk ==\"\n  df -h /workspace\n  echo \"== Load ==\"\n  cat /proc/loadavg\n} > \"$out\"\nEOF\nbash health.sh -o summary.txt"
+ }
+}

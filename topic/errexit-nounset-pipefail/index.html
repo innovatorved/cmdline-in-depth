@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,37 +931,37 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why the default is dangerous</h2><p>A bash script reads its commands one by one and runs each one, whatever the previous one returned. The exit status of each command is stored in <code>$?</code>, and nothing checks it unless you write the check yourself. That is convenient at the prompt, where you want to see the next command run no matter what. In a script that deploys or deletes things, it means one failed step can be followed by many steps that assume it worked.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>no<span class="tok-op">/</span>such<span class="tok-op">/</span>dir
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>no<span class="tok-op">/</span>such<span class="tok-op">/</span>dir
 rm <span class="tok-op">-</span>rf <span class="tok-op">./</span>build<span class="tok-op">/*</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;cleaned&quot;</span></code></pre></div><p>If the <code>cd</code> fails, the shell stays in the old directory, and the <code>rm</code> runs there. The script then prints cleaned. The three lines look reasonable, but the second line now acts on the wrong place. Each of the three options in this unit prevents one kind of this failure.</p><h2 id="topic-sec-2">set -e: stop on the first failure</h2><p><code>set -e</code>, which is the same as <code>set -o errexit</code>, makes bash exit as soon as a simple command returns a non-zero status. The exit status of the script becomes the status of the command that failed. There are several exceptions, and the next unit covers them, but the basic rule is that a failing command ends the script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
 cd <span class="tok-op">/</span>no<span class="tok-op">/</span>such<span class="tok-op">/</span>dir
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;never printed&quot;</span></code></pre></div><p>The <code>cd</code> fails, and bash exits with a non-zero status before the echo runs. The message from <code>cd</code> is printed to standard error, which tells you what happened. In an interactive terminal, <code>set -e</code> is dangerous, because it would close your shell on the first mistake, so use it in scripts rather than at the prompt.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Running <code>set -e</code> at an interactive prompt can end your terminal session when any command fails. Put it in a script, or run it inside <code>bash -c</code> when you only want to test it.</p></div><h2 id="topic-sec-3">set -u: catch unset variables</h2><p><code>set -u</code>, or <code>set -o nounset</code>, makes any expansion of an unset variable an error. Without it, a typo such as <code>$DESTIONATION</code> expands to nothing, and a command such as <code>rm -rf "$dir"/*</code> with an empty <code>dir</code> becomes <code>rm -rf /*</code>. With it, bash reports the variable name and exits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>u
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>u
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;dir is $dest_dir&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;never printed&quot;</span></code></pre></div><p>Bash prints an error that ends with <code>unbound variable</code> and exits. Use the default forms from the parameter expansion unit when a variable may legitimately be unset, such as <code>${dest_dir:-/tmp}</code>. Bash also allows the common idiom <code>"$@"</code> with no arguments under <code>set -u</code> in recent versions, but check your own edge cases.</p><h2 id="topic-sec-4">set -o pipefail: the status of a whole pipeline</h2><p>Without <code>pipefail</code>, the status of a pipeline is the status of its last command. A failure early in the pipeline is hidden by a successful final stage, so <code>set -e</code> does not see it. Setting <code>pipefail</code> makes the pipeline report the rightmost non-zero status among its stages, or zero if all stages succeed.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">false <span class="tok-op">|</span> cat
+    </button></div></div><pre tabindex="0"><code class="language-bash">false <span class="tok-op">|</span> cat
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;plain status=$?&quot;</span>
 <span class="tok-kw">set</span> <span class="tok-op">-</span>o pipefail
 false <span class="tok-op">|</span> cat
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;pipefail status=$?&quot;</span></code></pre></div><p>The first status is zero, because <code>cat</code> succeeded. After <code>pipefail</code> is turned on, the same pipeline reports 1, because <code>false</code> failed. The <code>PIPESTATUS</code> array keeps the status of every stage, which helps when you need to know which stage failed.</p><h2 id="topic-sec-5">Putting the three together</h2><p>Most scripts begin with one line that enables all three: <code>set -euo pipefail</code>. It is a strong default, and the scripts in the later units assume it. Think of the line as a contract that says any unexpected failure or unexpected empty value should stop the run. Code that is meant to tolerate a failure must then say so explicitly, for example with <code>|| true</code>, or with a test in an <code>if</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
 <span class="tok-kw">set</span> <span class="tok-op">-</span>euo pipefail
 printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;strict mode on&quot;</span></code></pre></div><h2 id="topic-sec-6">Hands-on: see each option work</h2><p>Run the two blocks below in order. Each one runs a short script in a fresh bash, so your own shell is not affected. The first shows pipefail, and the second shows nounset.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -eo pipefail; false | cat; echo &quot;reached end&quot;&#039;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -eo pipefail; false | cat; echo &quot;reached end&quot;&#039;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -u; echo &quot;$NOPE&quot;; echo &quot;after&quot;&#039;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The first run does not print <code>reached end</code>, and it reports a status of 1. The second run prints an unbound variable error and never prints <code>after</code>. The lab for this unit asks you to write two scripts that stop in exactly these ways, and it checks the result.</p></div></article><div class="simulator-mount" id="topic-simulator-errexit-nounset-pipefail" data-sim="sim-errexit-traps"><section class="sh-sim" data-sim-id="sim-errexit-traps" aria-labelledby="sim-errexit-traps-title" tabindex="0">
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -u; echo &quot;$NOPE&quot;; echo &quot;after&quot;&#039;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The first run does not print <code>reached end</code>, and it reports a status of 1. The second run prints an unbound variable error and never prints <code>after</code>. The lab for this unit asks you to write two scripts that stop in exactly these ways, and it checks the result.</p></div></article><div class="simulator-mount" id="topic-simulator-errexit-nounset-pipefail" data-sim="sim-errexit-traps"><section class="sh-sim" data-sim-id="sim-errexit-traps" aria-labelledby="sim-errexit-traps-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-errexit-traps-title">set -e exceptions and trap cleanup</h3>
           <span class="sh-sim__badge">Visualizer</span>
@@ -969,7 +970,7 @@ printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Where set -e does not exit</option><option value="1">Pipelines without pipefail</option><option value="2">mktemp, EXIT, ERR and INT order</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1408,7 +1409,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1471,12 +1472,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

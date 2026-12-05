@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,7 +931,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>Write <code>explain</code>, a bash script in <code>/workspace</code>. It takes command names as arguments. For each name it prints what the shell would run: a kind from <code>type -t</code>. For files it also prints the full path from <code>command -v</code> and the output of <code>file -L</code> on that path. The script exits 0 if every name was found and 1 otherwise.</p><p>Here is the output format for <code>explain cd ls printf [[ nosuchcmd</code>. The <code>file -L</code> line is illustrative, and the exact text and path depend on your system.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">cd<span class="tok-op">:</span> builtin
+    </button></div></div><pre tabindex="0"><code class="language-text">cd<span class="tok-op">:</span> builtin
 ls<span class="tok-op">:</span> file <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls
 <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls<span class="tok-op">:</span> <span class="tok-op">...</span> (file <span class="tok-op">-</span>L output)
 printf<span class="tok-op">:</span> builtin
@@ -938,25 +939,25 @@ printf<span class="tok-op">:</span> builtin
 nosuchcmd<span class="tok-op">:</span> not found</code></pre></div><p>A missing name is reported, not fatal. The script keeps going through the remaining arguments, and only the exit status records that something was missing.</p><h2 id="topic-sec-2">Build it step by step</h2><h3>Start with the shebang and set -u</h3><p>The first line is <code>#!/usr/bin/env bash</code>. The kernel reads the shebang and runs the interpreter it names. Using <code>env</code> finds bash through <code>PATH</code>, so the script works even when bash lives in a different place, such as a Homebrew prefix.</p><p>Next comes <code>set -u</code>. It makes any reference to an unset variable an error, so a typo such as <code>$nmae</code> stops the script instead of quietly expanding to nothing. Bash 5 does not complain about an empty <code>"$@"</code> under this option, so running the script with no arguments is safe.</p><h3>Loop over the arguments</h3><p>Write the loop as <code>for name in "$@"; do</code>. The double quotes matter. <code>"$@"</code> expands to one word per argument, and each argument stays intact even if it contains spaces. An unquoted <code>$@</code> would split arguments again, and an argument containing a glob character such as <code>*</code> would be expanded against the files in the current directory.</p><p>Pass each name to <code>type</code> after <code>--</code>, which stops a name beginning with a hyphen from being read as an option. Keep the variable quoted as <code>"$name"</code> as well.</p><h3>Capture the kind and branch on it</h3><p>Capture the kind with <code>kind=$(type -t -- "$name")</code>. When a name is not found, <code>type -t</code> prints nothing and returns a nonzero status, so <code>$kind</code> ends up empty. An empty value is your signal for "not found". Command substitution also strips trailing newlines, so you do not need to clean up the output.</p><p>Dispatch on the kind with a <code>case</code> statement. The shape is this, and your version should fill in each branch:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">case $kind in
+    </button></div></div><pre tabindex="0"><code class="language-text">case $kind in
   <span class="tok-str">&#039;&#039;</span>)   print <span class="tok-str">&quot;not found&quot;</span> and set status to <span class="tok-num">1</span>
   file)  print the kind<span class="tok-op">,</span> the path<span class="tok-op">,</span> and file <span class="tok-op">-</span>L output
   <span class="tok-op">*</span>)     print the kind
 esac</code></pre></div><p>The empty pattern <code>''</code> matches the not-found case. The <code>file</code> branch needs the path, so it calls <code>command -v -- "$name"</code>. The catch-all <code>*</code> covers alias, keyword, function, and builtin, which print their kind unchanged.</p><h3>Quote the file path</h3><p>The file branch calls <code>file -L "$path"</code>. The <code>-L</code> flag tells <code>file</code> to follow symbolic links, so you see what the link points to rather than the link itself. Quoting the path keeps a directory name with spaces from becoming two arguments.</p><h2 id="topic-sec-3">Test it</h2><p>Make the script executable, then run it on the names from the specification. The first run should exit 1 because <code>nosuchcmd</code> is not found. The second run should exit 0.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">chmod <span class="tok-op">+</span>x explain
+    </button></div></div><pre tabindex="0"><code class="language-bash">chmod <span class="tok-op">+</span>x explain
 <span class="tok-op">./</span>explain cd ls printf <span class="tok-str">&quot;[[&quot;</span> nosuchcmd
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span>
 <span class="tok-op">./</span>explain cd ls printf
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>Then try a name with a leading hyphen, such as <code>./explain -x</code>. Because of the <code>--</code>, it should print <code>-x: not found</code> rather than an error from <code>type</code>.</p><h2 id="topic-sec-4">Stretch goals</h2><h3>Show all definitions with type -a</h3><p>Some names exist twice. <code>echo</code> is a builtin, and <code>/bin/echo</code> is also a program on disk. Running <code>type -a echo</code> prints both, in lookup order: the builtin first, then the file. Extend the script so that when the kind is <code>builtin</code>, it also runs <code>type -a -- "$name"</code> and prints the extra lines it reports.</p><h3>Print the first line of help</h3><p>For file names, <code>"$path" --help 2&gt;&amp;1 | head -n 1</code> often shows a one-line usage summary. For builtins, <code>help "$name" | head -n 1</code> prints the bash synopsis. Not every program supports <code>--help</code>, and some write it to stderr, so keep the redirection in place and handle empty output.</p><h2 id="topic-sec-5">Why aliases are invisible to the script</h2><p>Define an alias in your terminal, then ask about it:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">alias</span> ll<span class="tok-op">=</span><span class="tok-str">&quot;ls -l&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">alias</span> ll<span class="tok-op">=</span><span class="tok-str">&quot;ls -l&quot;</span>
 type <span class="tok-op">-</span>t ll</code></pre></div><p>The terminal reports <code>alias</code>. Now run <code>./explain ll</code>. It reports <code>ll: not found</code>, and the exit status is 1. The explanation is in how bash works. An alias lives in the memory of an interactive shell, and it is created by the line you type or by <code>~/.bashrc</code> when the interactive shell starts.</p><p>When you run a script, bash starts a new, non-interactive process. That process does not read <code>~/.bashrc</code>, and alias expansion is off by default in non-interactive shells. The script's <code>type -t</code> therefore looks in its own empty alias table. It reports on its own shell, not on the shell that launched it.</p><p>To show an alias definition from inside the script, the lookup needs a different source of truth. One option is to ask an interactive child shell with <code>bash -i -c</code>, which reads <code>~/.bashrc</code> and so sees the alias. It is slower and may print startup output, so treat it as an exercise rather than a default.</p><h2 id="topic-sec-6">Reference solution</h2><p>This version meets the specification. Save it as <code>/workspace/explain</code>, make it executable, and compare it with your own version. Read each branch and check it against the behavior you saw in the tests.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">23 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
 <span class="tok-comment"># explain: report what each command name resolves to.</span>
 <span class="tok-kw">set</span> <span class="tok-op">-</span>u
 
@@ -987,7 +988,7 @@ status<span class="tok-op">=</span><span class="tok-num">0</span>
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">An external program: ls -l /tmp</option><option value="1">A builtin: cd /tmp</option><option value="2">A builtin with redirection: echo hi &gt; out.txt</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1411,7 +1412,7 @@ status<span class="tok-op">=</span><span class="tok-num">0</span>
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1474,12 +1475,12 @@ status<span class="tok-op">=</span><span class="tok-num">0</span>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

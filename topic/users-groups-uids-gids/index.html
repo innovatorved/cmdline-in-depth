@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,16 +936,16 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Users are numbers with names attached</h2><p>Every process on Linux carries a user ID, usually written UID, and every file records the UID of its owner. When a process asks to read or write a file, the kernel compares the process UID with the owner recorded on the file. The kernel never compares names. The name you see in your prompt is a label that libraries and tools look up from the number, and that lookup happens in user space, outside the kernel.</p><p>UID 0 belongs to the superuser, which is called root. The kernel gives root a special status: root bypasses most of the permission checks that this module describes. Every other UID is an ordinary account. System services usually run under their own UIDs with no login shell, so a flaw in one service cannot quietly change the files that belong to another account. Keeping accounts separate is the basic reason the permission system exists.</p><p>Groups follow the same pattern. Each group has a numeric group ID, or GID. A file has one owner and one group. A running process has an effective GID, plus a list of supplementary group IDs. When the kernel checks the group bits of a file, it compares them against all of those values, so membership in a group can grant access even when the group is not your primary group.</p><h2 id="topic-sec-2">The password and group files</h2><p>On a traditional Linux system, the mapping between names and numbers lives in two plain text files. The file <code>/etc/passwd</code> has one line per account, with seven colon-separated fields: the login name, a placeholder for the password, the UID, the primary GID, a comment, the home directory, and the login shell. The password hash itself is kept in a separate file that only root can read, which is why the second field usually contains only an x.</p><p>The file <code>/etc/group</code> has one line per group, with four fields: the group name, a placeholder, the GID, and a comma-separated list of member names. Membership in that list is what makes a group supplementary. The primary group is the one named in the passwd file, and it is the group that new files usually receive. Reading the two files is harmless, and it is the quickest way to see how a name turns into a number.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">grep <span class="tok-str">&quot;^root:&quot;</span> <span class="tok-op">/</span>etc<span class="tok-op">/</span>passwd</code></pre></div><p>On most systems the line for root begins with <code>root:x:0:0</code>. That shows the name root maps to UID 0 and GID 0. The two zeros are the reason root is special: the kernel only needs the number to decide what the process may do.</p><h2 id="topic-sec-3">Asking the shell who you are</h2><p>The <code>id</code> command prints your identity on one line. Each number is followed by its name in parentheses. The format is always the same, which makes the output easy to scan in a script or in a bug report. The fields are <code>uid</code> for your real and effective user, <code>gid</code> for your effective primary group, and <code>groups</code> for every group the process carries.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">grep <span class="tok-str">&quot;^root:&quot;</span> <span class="tok-op">/</span>etc<span class="tok-op">/</span>passwd</code></pre></div><p>On most systems the line for root begins with <code>root:x:0:0</code>. That shows the name root maps to UID 0 and GID 0. The two zeros are the reason root is special: the kernel only needs the number to decide what the process may do.</p><h2 id="topic-sec-3">Asking the shell who you are</h2><p>The <code>id</code> command prints your identity on one line. Each number is followed by its name in parentheses. The format is always the same, which makes the output easy to scan in a script or in a bug report. The fields are <code>uid</code> for your real and effective user, <code>gid</code> for your effective primary group, and <code>groups</code> for every group the process carries.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">id
+    </button></div></div><pre tabindex="0"><code class="language-bash">id
 id <span class="tok-op">-</span>u
 id <span class="tok-op">-</span>un
 id <span class="tok-op">-</span>G</code></pre></div><p>The first command prints the full line. The next three print only parts of it. The <code>-u</code> option prints the numeric UID, <code>-un</code> prints the user name, and <code>-G</code> prints every group number on one line. Scripts usually use the numeric form, because a name can be ambiguous when two directories disagree, while a number is what the kernel actually checks.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab has no man pages installed. Use <code>id --help</code> to see the options of this command, and the online pages at man7.org for the system calls that the kernel uses to report identity.</p></div><h2 id="topic-sec-4">Groups and shared access</h2><p>Groups let several accounts share files without giving everyone full access. Suppose a team keeps a directory of documents. The owner can be a team lead, the group can be called docs, and the group bits can allow read and write. Each member who is listed in the group file receives those bits without any change to the files themselves. Adding a person to the team becomes one line in <code>/etc/group</code> instead of an edit to every file.</p><p>Membership is read when a login session starts. A shell that was already open before a membership change keeps its old group list, and the new group does not appear in that shell until you log in again. This surprises many people, and it is the first thing to check when a new group does not seem to work. The new list is visible in a fresh session with <code>id -Gn</code>.</p><p>Only root can change memberships, because only root can edit <code>/etc/group</code>. As an ordinary user you can list your groups and check which group a file belongs to, but you cannot grant yourself a new one. That limit is deliberate, because group membership grants access to files.</p><h2 id="topic-sec-5">What a new file receives</h2><p>When a process creates a file, the kernel sets the owner of the new file to the effective UID of the process. The group is set to the effective GID, unless the parent directory has the setgid bit set, a case covered in a later unit of this module. For now the rule is simple: your new files belong to you and to your primary group.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">touch demo<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">touch demo<span class="tok-op">.</span>txt
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot;</span> demo<span class="tok-op">.</span>txt</code></pre></div><p>The format string prints the owner name, the group name, the owner UID, and the group GID. Read the four values in order, and check that the names match the ones <code>id</code> printed earlier. If the names match but the numbers look unfamiliar, that is normal, because the numbers are assigned when the account is created.</p><h2 id="topic-sec-6">Why the numbers matter</h2><p>Because the kernel only uses numbers, a name in a file is never proof of anything by itself. Scripts that compare owner names are fine for reports, but security decisions should compare numeric IDs. The <code>stat</code> command with the <code>%u</code> and <code>%g</code> formats gives you those numbers directly.</p><p>Root is the one account the rest of the system treats as trusted with everything. A later unit explains how an ordinary account reaches root through <code>su</code> and <code>sudo</code>. The safe habit, which that unit describes, is to run one command as root when it is needed, rather than to work in a root shell all day. Knowing that the kernel sees only numbers is what makes that habit make sense.</p><h2 id="topic-sec-7">Hands-on: read your own identity</h2><p>Run <code>id</code>, then run <code>stat</code> on a file you create. Compare the owner and group values with the output of <code>id</code>. Then find the line for root in <code>/etc/passwd</code> and confirm that its UID is 0. The labs at the end of this unit ask you to save these values in files in your workspace, so the checks can confirm each step.</p></div></article><div class="simulator-mount" id="topic-simulator-users-groups-uids-gids" data-sim="sim-kernel-permission-check"><section class="sh-sim" data-sim-id="sim-kernel-permission-check" aria-labelledby="sim-kernel-permission-check-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-kernel-permission-check-title">How the kernel decides who may access a file</h3>
@@ -954,7 +955,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Owner class wins, even when the group is open</option><option value="1">Directory bits: r lists, x enters</option><option value="2">Sticky /tmp: who may delete</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1382,7 +1383,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1445,12 +1446,12 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %G %u %g&quot
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

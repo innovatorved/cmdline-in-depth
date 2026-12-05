@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,16 +936,16 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Fork, exec, and the copy</h2><p>When bash runs an external command, it creates a new process by duplicating itself and then replaces the copy with the new program. The duplication step is <code>fork</code>, and the replacement step is <code>execve</code>. The environment is handed over during the replacement. Bash builds an array of <code>NAME=value</code> strings from its exported variables and passes that array to <code>execve</code> along with the program path and the arguments. The new program receives only that array.</p><p>Because of this order, the environment a program sees is fixed when the program starts. Bash can change its own variables at any moment, but the child already has its own copy. The child is not connected to the parent by a live link.</p><h2 id="topic-sec-2">A child can read but not write back</h2><p>The next example shows the rule in both directions. The inner bash changes the variable and the directory, and the outer shell keeps its original values.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">export</span> COLOR<span class="tok-op">=</span>blue
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">export</span> COLOR<span class="tok-op">=</span>blue
 bash <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;child sees $COLOR&quot;; COLOR=red; cd /tmp; echo &quot;child now $COLOR in $(pwd)&quot;&#039;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;parent still $COLOR in $(pwd)&quot;</span></code></pre></div><p>The output is three lines. The child first sees <code>blue</code>, then changes its own copy to <code>red</code> and moves to <code>/tmp</code>. The parent then prints <code>blue</code> and the directory it was already in. The child's changes disappear when the child exits. This is the same reason that a script you run with <code>bash script.sh</code> cannot change the directory of your terminal. The working directory is per process, and the child gets its own copy of it.</p><p>Other process state behaves the same way. File descriptors, the umask, and signal handling are inherited as copies, and later changes in one process do not affect the other. The environment is simply the most visible of these copies, because you can inspect it with ordinary commands.</p><h2 id="topic-sec-3">Setting a value for one command</h2><p>A prefix assignment passes a value only to the program that follows it. The parent never sees the value. You can use this to give a program a setting without exporting it in your shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">MODE<span class="tok-op">=</span>fast bash <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;child MODE=$MODE&quot;&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">MODE<span class="tok-op">=</span>fast bash <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;child MODE=$MODE&quot;&#039;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;parent MODE=${MODE:-unset}&quot;</span></code></pre></div><p>The first line prints <code>child MODE=fast</code>. The second prints <code>parent MODE=unset</code>. The prefix form and the export form differ in one important way: the prefix form applies to a single command, while an exported variable applies to every command that the shell starts afterward.</p><h2 id="topic-sec-4">Cleaning the environment</h2><p>Sometimes you want a program to run with almost nothing from your shell. The <code>env</code> command can start a program with an empty environment when you use <code>-i</code>, and it can remove one variable with <code>-u</code>. Bash can do the same for a single <code>exec</code>: <code>exec -c</code> replaces the shell with the program and passes an empty environment. Clearing the environment is a common step in reproducing a bug, because it shows whether a program depends on something in your shell that you did not know about.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>An empty environment still leaves the program with the default behavior of the C library. Many programs then fall back to a default PATH or a default locale, so a clean run is not the same as a run on a machine with no software at all.</p></div><h2 id="topic-sec-5">Looking at the block the kernel received</h2><p>Linux stores the environment that a process started with in its <code>/proc</code> entry. The file <code>/proc/PID/environ</code> holds the strings separated by null bytes, so you translate the null bytes into newlines before you read them. The shell variable <code>$$</code> is the PID of the current bash process.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">export</span> COLOR<span class="tok-op">=</span>blue
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">export</span> COLOR<span class="tok-op">=</span>blue
 bash <span class="tok-op">-</span>c <span class="tok-str">&quot;tr &#039;\\0&#039; &#039;\\n&#039; &lt; /proc/\$\$/environ | grep ^COLOR=&quot;</span></code></pre></div><p>The output is <code>COLOR=blue</code>. The child bash was started after the export, so its block contains the value. The variable <code>$$</code> is expanded inside the child, so it names the child process. If you export a variable in a shell that is already running, that shell's own block does not change, and the value appears only in programs started after the export. Bash does not rewrite the block as its variables change.</p><h2 id="topic-sec-6">Why scripts cannot change your shell</h2><p>This is the most frequent surprise for new users. You write a script that sets a variable and changes the directory, run it with <code>bash</code> or by path, and find nothing changed when it finishes. The script ran in a child process, so its changes lived in the child copy and disappeared with it. The fix is not to make the child change the parent, because the design does not allow that. The fix is to run the file inside the current shell with the <code>source</code> command, which reads its lines as if you had typed them at the prompt.</p><p>A useful rule is that anything you would have to type again in every new shell belongs in a file, and anything you type once to test an idea belongs at the prompt. Mixing the two is what turns a startup file into a pile of half-remembered experiments.</p><p>Sourcing has a cost. A sourced file can change anything in your shell, including PATH, aliases, and options, so a mistake in it affects the whole session. Use sourcing for configuration files that are meant to change the shell, and run ordinary tasks as child programs so that their side effects stay contained.</p><h2 id="topic-sec-7">A practical rule</h2><p>When you need a value in a program, export it before you start the program, and keep the export in the same place that starts the program. When you need a value for one run, use a prefix assignment. When you need a change to come back to the shell, a child process cannot do it for you. Use <code>source</code> or <code>.</code> to run the file inside the current shell instead, which the startup file lesson covers in detail.</p></div></article><div class="simulator-mount" id="topic-simulator-export-and-inheritance" data-sim="sim-env-inheritance"><section class="sh-sim" data-sim-id="sim-env-inheritance" aria-labelledby="sim-env-inheritance-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-env-inheritance-title">Shell variables, exports and exec</h3>
@@ -954,7 +955,7 @@ bash <span class="tok-op">-</span>c <span class="tok-str">&quot;tr &#039;\\0&#03
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Shell variable vs exported variable</option><option value="1">Child changes never flow back</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1370,7 +1371,7 @@ echo &quot;parent MODE=${MODE:-unset}&quot;
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1433,12 +1434,12 @@ echo &quot;parent MODE=${MODE:-unset}&quot;
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

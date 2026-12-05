@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,21 +932,21 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Signals are asynchronous messages</h2><p>A signal is a small numbered message the kernel delivers to a process. It can arrive at any moment, interrupting whatever the process was doing. A process can handle it with a function, ignore it, or accept the default action, which for most signals ends the process. The number and the name refer to the same thing: SIGINT is 2, SIGTERM is 15, and SIGKILL is 9. The exit status of a process that died from a signal is 128 plus the number.</p><h2 id="topic-sec-2">Who receives the Ctrl-C</h2><p>The terminal does not send a signal to one process. It sends SIGINT to the foreground process group of the terminal. A process group is a set of processes started together, such as the stages of a pipeline. So when you run a pipeline in the foreground and press Ctrl-C, every stage receives the signal at about the same time. The kernel does this as the line discipline on the terminal reads the control character.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">100</span> <span class="tok-op">|</span> cat
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">100</span> <span class="tok-op">|</span> cat
 <span class="tok-comment"># press Ctrl-C here, both stages receive SIGINT</span></code></pre></div><p>Pressing Ctrl-C ends both <code>sleep</code> and <code>cat</code> and returns the prompt. Neither program had to know about the other. The shell waits for the whole pipeline, then sets <code>$?</code> from the last stage, which for a pipeline killed by SIGINT is 130.</p><h2 id="topic-sec-3">How a script handles the signal</h2><p>A script runs in the foreground process group like any other program. When SIGINT arrives, bash itself receives it. If bash is waiting for a foreground child, it waits for the child to finish dying, then reacts. If the script has a trap on INT, the trap runs after the child is gone, and the script may continue or exit as the trap says. Without a trap, the default action ends bash, and the script stops.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;trap &quot;echo interrupted; exit 130&quot; INT; sleep 100&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;trap &quot;echo interrupted; exit 130&quot; INT; sleep 100&#039;</span>
 <span class="tok-comment"># press Ctrl-C; the trap prints interrupted and the script exits 130</span></code></pre></div><p>The trap runs when the sleep ends, which happens because the signal reached the sleep too. The status 130 is the one a well-behaved script chooses for an interruption, because it matches the value a shell reports for death by SIGINT.</p><h2 id="topic-sec-4">Signals sent to one process</h2><p>The <code>kill</code> command sends a signal to a process ID, and by default it sends SIGTERM. A process that receives SIGTERM can clean up, which is why SIGTERM is the polite way to ask a program to stop. SIGKILL cannot be trapped or ignored, so the kernel removes the process without asking it. Use SIGKILL only when a process does not respond to SIGTERM.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">100</span> <span class="tok-op">&amp;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">100</span> <span class="tok-op">&amp;</span>
 pid<span class="tok-op">=</span>$<span class="tok-op">!</span>
 kill <span class="tok-op">-</span>TERM <span class="tok-str">&quot;$pid&quot;</span>
 wait <span class="tok-str">&quot;$pid&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The status is 143, which is 128 plus 15. The <code>$!</code> variable holds the process ID of the last background job, and <code>wait</code> reports how it ended.</p><h2 id="topic-sec-5">Background jobs and SIGINT</h2><p>A background job started by a non-interactive script has SIGINT and SIGQUIT ignored by default, as POSIX requires when job control is off. That is why Ctrl-C does not stop a background job started in a script, while the same command started in the foreground stops immediately. The behavior is deliberate, so that a background job can finish its own cleanup.</p><h2 id="topic-sec-6">Race conditions around signals</h2><p>A signal can arrive between two lines of your script, so state can be half written when it does. Cleanup traps should be idempotent, meaning running them twice is harmless, and writes that must be atomic should go to a temporary file that is then renamed into place. Renaming within one file system is atomic, so a reader sees either the old file or the new one.</p><h2 id="topic-sec-7">Hands-on: trap a signal you send yourself</h2><p>Run the block below. It sends TERM to a child bash that traps the signal. You can run it without a terminal, which makes it a repeatable test of the mechanism.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;bash -c &quot;trap \&quot;echo got term; exit 0\&quot; TERM; sleep 30 &amp; wait&quot; &amp; pid=$!; sleep 1; kill -TERM &quot;$pid&quot;; wait &quot;$pid&quot;; echo &quot;status=$?&quot;&#039;</span></code></pre></div><p>The child prints <code>got term</code> and exits with status 0. The outer script then prints the status of the child. The pause of one second gives the child time to start and set its trap before the signal arrives.</p></div></article><div id="check-slider-case-signal-delivery-to-a-script">
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;bash -c &quot;trap \&quot;echo got term; exit 0\&quot; TERM; sleep 30 &amp; wait&quot; &amp; pid=$!; sleep 1; kill -TERM &quot;$pid&quot;; wait &quot;$pid&quot;; echo &quot;status=$?&quot;&#039;</span></code></pre></div><p>The child prints <code>got term</code> and exits with status 0. The outer script then prints the status of the child. The pause of one second gives the child time to start and set its trap before the signal arrives.</p></div></article><div id="check-slider-case-signal-delivery-to-a-script">
       <section class="check-slider" data-slug="case-signal-delivery-to-a-script" data-total="4" aria-label="Check yourself">
         <div class="check-slider__head">
           <span class="check-slider__label">Check yourself</span>
@@ -1253,7 +1254,7 @@ wait <span class="tok-str">&quot;$pid&quot;</span><span class="tok-op">;</span> 
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1316,12 +1317,12 @@ wait <span class="tok-str">&quot;$pid&quot;</span><span class="tok-op">;</span> 
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

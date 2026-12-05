@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,18 +936,18 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Reading from a file with &lt;</h2><p>The operator <code>&lt;</code> connects a file to standard input. The command does not see a file name, only a stream of bytes from slot 0. Many programs accept a file argument as well, but programs that only read standard input, such as <code>tr</code> and <code>wc</code> in its default form, need redirection to read a file at all.</p><p>Redirecting input is the cleanest way to read a file without the program knowing its name. The count below is the same whether <code>wc</code> is given the name or the content through slot 0. The difference is only that the second form leaves no file name in the output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;a\nb\nc\n&#039;</span> <span class="tok-op">&gt;</span> letters<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">printf <span class="tok-str">&#039;a\nb\nc\n&#039;</span> <span class="tok-op">&gt;</span> letters<span class="tok-op">.</span>txt
 wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> letters<span class="tok-op">.</span>txt
 wc <span class="tok-op">-</span>l letters<span class="tok-op">.</span>txt</code></pre></div><p>The first command prints a bare <code>3</code>, because <code>wc</code> received only the number of lines and had no name to print. The second prints <code>3 letters.txt</code>, because it was given the file name. Scripts often use the bare form, since it is easier to capture.</p><h2 id="topic-sec-2">Here-documents</h2><p>A here-document is a block of text that becomes standard input for a command. It starts with <code>&lt;&lt;</code> followed by a delimiter word, and it ends at a line that holds only that word. Everything between is passed to the command. Here-documents make a script self-contained, because a configuration template or a SQL snippet can live next to the code that uses it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&lt;&lt;</span>EOF
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat <span class="tok-op">&lt;&lt;</span>EOF
 hello from a here<span class="tok-op">-</span>doc
 the second line
 EOF</code></pre></div><p>The output is the two lines between the markers, printed by <code>cat</code>. The text is written out exactly as typed, but with one important caveat: unless the delimiter is quoted, the shell expands variables and command substitutions inside the block before the command sees them.</p><h2 id="topic-sec-3">Expansion inside a here-document</h2><p>Unquoted delimiters allow expansion, and quoted delimiters turn it off. Quoting can be done by writing the delimiter in single quotes, double quotes, or with a backslash in front. This choice changes the meaning of every <code>$</code> inside the block.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">7 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span>Ada
+    </button></div></div><pre tabindex="0"><code class="language-bash">name<span class="tok-op">=</span>Ada
 cat <span class="tok-op">&lt;&lt;</span>EOF
 hi $name
 EOF
@@ -955,19 +956,19 @@ hi $name
 EOF</code></pre></div><p>The first block prints <code>hi Ada</code>, because <code>$name</code> was expanded. The second prints <code>hi $name</code> literally, because the delimiter was quoted. Use the quoted form when the text contains shell syntax you want to keep intact, such as a template with dollar signs for another tool.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>With <code>&lt;&lt;-</code>, bash removes leading tab characters from each line of the block, so you can indent a here-document inside a function. The delimiter line may also be indented with tabs. Spaces are not removed.</p></div><h2 id="topic-sec-4">Here-strings</h2><p>A here-string is a shorter form for a single line of input. The operator <code>&lt;&lt;&lt;</code> takes one word, expands it, and feeds it to standard input with a newline added at the end. It is the right choice when the input is a value you already have in a variable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">read <span class="tok-op">-</span>r first rest <span class="tok-op">&lt;&lt;&lt;</span> <span class="tok-str">&quot;alpha beta gamma&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">read <span class="tok-op">-</span>r first rest <span class="tok-op">&lt;&lt;&lt;</span> <span class="tok-str">&quot;alpha beta gamma&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;$first|$rest&quot;</span></code></pre></div><p>The output is <code>alpha|beta gamma</code>. The <code>read</code> builtin read one line from standard input, split it on whitespace, and stored the first word in <code>first</code> and the remainder in <code>rest</code>. A here-string avoided writing a temporary file.</p><h2 id="topic-sec-5">Reading a file once, one line at a time</h2><p>A file used as standard input has one offset, and every reader shares it. When a loop reads a file line by line, each read consumes the next line and the offset advances. When the loop finishes, the offset is at the end, and a second loop over the same redirection reads nothing unless you reopen the file. Reopening is the simple fix: each redirection opens the file again from the beginning.</p><p>This also explains why a command given a redirection in a loop body behaves differently from one given it once. The redirection on the loop applies to all iterations together, while a redirection inside the body applies to each iteration. Choose the placement deliberately, because a misplaced redirection is one of the more confusing bugs to track down.</p><pre><code class=&quot;language-bash&quot;>printf &#39;x\ny\n&#39; &gt; two.txt
 while read -r a; do echo &quot;first: $a&quot;; done &lt; two.txt
 while read -r b; do echo &quot;second: $b&quot;; done &lt; two.txt</code></pre><p>Both loops print both lines, because each redirection opens <code>two.txt</code> from the start.</p><h2 id="topic-sec-6">Feeding a program that reads a prompt</h2><p>Here-documents are also a clean way to answer a program that normally reads a line at a time from a terminal. The program reads each line from slot 0 exactly as if you had typed it, so you can script an interactive session in a repeatable way. This works for tools that read standard input without checking whether it is a terminal.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">while</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;got: $line&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span> <span class="tok-op">&lt;&lt;</span>EOF
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">while</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;got: $line&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span> <span class="tok-op">&lt;&lt;</span>EOF
 first
 second
 EOF</code></pre></div><p>The loop prints <code>got: first</code> and <code>got: second</code>. The here-document is attached to the whole <code>while</code> loop, so every <code>read</code> inside the loop consumes the next line of the block.</p><h2 id="topic-sec-7">Hands-on: write a template</h2><p>Create a small configuration file with a here-document, using a quoted delimiter so that the placeholder stays literal. Then check the file with cat.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> settings<span class="tok-op">.</span>conf <span class="tok-op">&lt;&lt;</span><span class="tok-str">&#039;END&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat <span class="tok-op">&gt;</span> settings<span class="tok-op">.</span>conf <span class="tok-op">&lt;&lt;</span><span class="tok-str">&#039;END&#039;</span>
 host<span class="tok-op">=</span>${HOST}
 port<span class="tok-op">=</span><span class="tok-num">8080</span>
 END
@@ -980,7 +981,7 @@ cat settings<span class="tok-op">.</span>conf</code></pre></div><p>The file cont
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Stdout first: ls /nope &gt;out.txt 2&gt;&amp;1</option><option value="1">Stderr first: ls /nope 2&gt;&amp;1 &gt;out.txt</option><option value="2">Input: wc -l &lt; names.txt</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1418,7 +1419,7 @@ wc -l &lt; letters.txt &gt; count.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1481,12 +1482,12 @@ wc -l &lt; letters.txt &gt; count.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -936,30 +937,30 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What a file carries besides its bytes</h2><p>A file has more than data. It has a mode, which holds the read, write, and execute bits and special flags, an owner and group, timestamps for access and modification, and sometimes extended attributes. A symbolic link is a file whose data is a path, and a hard link is a second name for the same inode. A copy that loses any of these may still look right at a glance and behave differently later.</p><p>By default, <code>cp</code> copies the contents of a file into a new file and sets the new file mode from the source mode masked by your umask. It does not copy the owner, and it does not copy the timestamps. For a single file that is often what you want. For a tree, the defaults can change the meaning of the data.</p><h2 id="topic-sec-2">What -a means</h2><p>The <code>-a</code> option is shorthand for <code>-dR --preserve=all</code>. The <code>-R</code> flag copies directories recursively. The <code>-d</code> flag copies symbolic links as links instead of following them, and it also preserves hard links among the copied files. The <code>--preserve=all</code> flag keeps mode, ownership, timestamps, and as much metadata as the system allows.</p><p>The option matters most for symbolic links. Without <code>-d</code>, copying a link can copy the file it points to, which may be somewhere else entirely or may not exist in the new tree. With <code>-a</code>, the new tree contains a link with the same target, and that is a faithful copy.</p><h2 id="topic-sec-3">Building a tree with a link</h2><p>To see the difference, build a small tree that includes a symbolic link, then copy it with <code>cp -a</code>. The tree has one file with a restrictive mode and one link to that file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p src
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p src
 <span class="tok-kw">echo</span> one <span class="tok-op">&gt;</span> src<span class="tok-op">/</span>a
 chmod <span class="tok-num">640</span> src<span class="tok-op">/</span>a
 ln <span class="tok-op">-</span>s a src<span class="tok-op">/</span>link
 cp <span class="tok-op">-</span>a src copy</code></pre></div><p>The copy is complete. The mode of <code>copy/a</code> is still 640, and <code>copy/link</code> is still a symbolic link that points to <code>a</code>. You can check both facts directly with <code>stat</code> and <code>readlink</code>. The first prints the mode in octal, and the second prints the target of the link without following it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</span> copy<span class="tok-op">/</span>a
+    </button></div></div><pre tabindex="0"><code class="language-bash">stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</span> copy<span class="tok-op">/</span>a
 readlink copy<span class="tok-op">/</span>link</code></pre></div><h2 id="topic-sec-4">Verifying a copy</h2><p>A copy is not finished until you compare it. <code>diff -r</code> compares the trees by name and by content. It reports a difference when a file is missing or its bytes change, but it does not compare modes or ownership. For those, use <code>stat</code> on each side, or ask <code>ls -l</code> for a long listing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">diff <span class="tok-op">-</span>r src copy <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> tree<span class="tok-op">-</span>matches</code></pre></div><p>Use the content comparison together with the metadata check. A tree that matches in content but has lost its modes is still a broken copy for programs that depend on execute bits or restricted access.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Ownership is preserved only when the copying user is allowed to set it. As an ordinary user, <code>cp -a</code> keeps your own ownership and cannot give files to another owner. Root can preserve owners, which is one reason backups are usually taken by a privileged account.</p></div><h2 id="topic-sec-5">Copying into a different place</h2><p>If the destination already exists, <code>cp -a src dest</code> creates <code>dest/src</code> when <code>dest</code> is a directory. Be deliberate about the trailing slash. A slash after the source name copies its contents instead of the directory itself. Both forms are useful, but mixing them up is the most common cause of a copy with an extra level of nesting.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">diff <span class="tok-op">-</span>r src copy <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> tree<span class="tok-op">-</span>matches</code></pre></div><p>Use the content comparison together with the metadata check. A tree that matches in content but has lost its modes is still a broken copy for programs that depend on execute bits or restricted access.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Ownership is preserved only when the copying user is allowed to set it. As an ordinary user, <code>cp -a</code> keeps your own ownership and cannot give files to another owner. Root can preserve owners, which is one reason backups are usually taken by a privileged account.</p></div><h2 id="topic-sec-5">Copying into a different place</h2><p>If the destination already exists, <code>cp -a src dest</code> creates <code>dest/src</code> when <code>dest</code> is a directory. Be deliberate about the trailing slash. A slash after the source name copies its contents instead of the directory itself. Both forms are useful, but mixing them up is the most common cause of a copy with an extra level of nesting.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p mirror
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p mirror
 cp <span class="tok-op">-</span>a src<span class="tok-op">/.</span> mirror<span class="tok-op">/</span></code></pre></div><p>The <code>src/.</code> form copies the contents of <code>src</code> into <code>mirror</code> directly. The result is the same as copying the tree, without the extra directory level.</p><h2 id="topic-sec-6">When not to preserve everything</h2><p>Preserving everything is right for a backup, but it is not always right for a copy meant to become a new file. Copying a downloaded program into a shared directory with its original owner may be wrong. Copying files out of another system may carry over settings that do not belong on the target. Read what a copy preserves before you choose the flag, and keep only the attributes the job needs.</p><p>The reverse problem is just as real. A plain <code>cp</code> of a tree can produce links whose targets were not copied, and it applies the umask of the copying shell to every file. These differences are silent. The tree looks fine until a script runs and fails on a missing link or on a file that is no longer executable.</p><h2 id="topic-sec-7">Permissions and the umask</h2><p>The umask is a mask that removes bits from the mode of every new file. With the common umask of 022, a file created with a requested mode of 666 receives 644, and a directory created with 777 receives 755. A plain copy applies the same mask to the copy. Preserving the mode keeps the source mode, including bits the mask would remove, which is what <code>-a</code> does for you.</p><p>You can see the effect of your own umask with one command. The mode printed is a three digit octal value, and it shows what a new regular file receives when you do not name a mode.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">umask
+    </button></div></div><pre tabindex="0"><code class="language-bash">umask
 touch fresh<span class="tok-op">.</span>txt
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</span> fresh<span class="tok-op">.</span>txt</code></pre></div><h2 id="topic-sec-8">Hands-on: a faithful mirror</h2><p>Make a tree with a link and a restrictive file, mirror it with the contents form of <code>cp -a</code>, and prove the copy is faithful with a content comparison and a link check. The test of a copy is whether the copy behaves the same as the source.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p tree<span class="tok-op">/</span>inner
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p tree<span class="tok-op">/</span>inner
 <span class="tok-kw">echo</span> data <span class="tok-op">&gt;</span> tree<span class="tok-op">/</span>inner<span class="tok-op">/</span>file
 ln <span class="tok-op">-</span>s inner<span class="tok-op">/</span>file tree<span class="tok-op">/</span>shortcut
 cp <span class="tok-op">-</span>a tree<span class="tok-op">/.</span> mirror2<span class="tok-op">/</span>
@@ -1370,7 +1371,7 @@ diff -r src mirror &amp;&amp; readlink mirror/link
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1433,12 +1434,12 @@ diff -r src mirror &amp;&amp; readlink mirror/link
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,15 +936,15 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What ls prints by default</h2><p>Run <code>ls</code> with no arguments and it lists the entries in the current directory, skipping names that start with a dot. When the output goes to a terminal, the names are arranged in columns, sorted alphabetically by the current locale, and often colored by file type. When the output goes to a pipe or a file, <code>ls</code> prints one name per line. This difference is deliberate. The program checks whether standard output is a terminal before it decides how to format the list.</p><p>The default view is for people. Its names are useful, but they do not tell you what kind of entry each name is, how large it is, or who may change it. For that you need the long format.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">ls
+    </button></div></div><pre tabindex="0"><code class="language-bash">ls
 ls <span class="tok-op">-</span>l <span class="tok-op">/</span>etc <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">5</span></code></pre></div><h2 id="topic-sec-2">Reading the long listing column by column</h2><p>The flag <code>-l</code> asks for one line per entry with these fields in order: the file type and permission bits, the number of hard links, the owner name, the group name, the size in bytes, the modification time, and the name. A symbolic link shows the target after an arrow. The first line of output is often a total in blocks, which you can ignore for now.</p><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td>First character</td><td>File type: <code>-</code> regular, <code>d</code> directory, <code>l</code> symbolic link, and others covered later in this unit</td></tr><tr><td>Next nine characters</td><td>Permission bits for owner, group, and others, read in threes</td></tr><tr><td>Second field</td><td>Hard link count. For a directory, it counts subdirectories plus two</td></tr><tr><td>Owner and group</td><td>Names looked up from the numeric user and group IDs stored in the inode</td></tr><tr><td>Size</td><td>Length in bytes. For a directory it is the size of the entry table, not the contents</td></tr><tr><td>Time</td><td>Modification time by default, shown in your locale</td></tr></tbody></table><p>Every column comes from the inode, except the name, which comes from the directory entry. The next units explain why that split matters.</p><h2 id="topic-sec-3">Hidden files, all files, and directories</h2><p>A name that starts with a dot is hidden by convention. The flag <code>-a</code> shows every entry, including <code>.</code> and <code>..</code>. The flag <code>-A</code> shows the hidden entries but leaves out <code>.</code> and <code>..</code>, which is usually what you want. When you pass a directory as an argument, <code>ls</code> lists its contents. The flag <code>-d</code> changes that: it shows the directory entry itself, which is necessary when you want to read the permissions of a directory rather than the files inside it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>ld <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">ls <span class="tok-op">-</span>ld <span class="tok-op">/</span>workspace
 ls <span class="tok-op">-</span>lA <span class="tok-op">/</span>workspace</code></pre></div><h2 id="topic-sec-4">Sorting and sizes</h2><p>By default the entries are sorted by name. The flag <code>-S</code> sorts by size, largest first, and <code>-t</code> sorts by modification time, newest first. Add <code>-r</code> to reverse any order. The flag <code>-h</code> prints sizes in human units such as K and M, but it changes only the presentation, not the order. These options combine: <code>ls -lhtr</code> shows the newest entry last, which is convenient at the bottom of a long listing.</p><p>The flag <code>-R</code> recurses into subdirectories. For a large tree, the find command from a later module is more precise, because it gives you tests on names, sizes, and times and it does not print the directory headers that make recursive output hard to parse.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>ls -1</code> when you want one name per line in a predictable format, for example to pipe into <code>wc -l</code> or <code>grep</code>. Even so, scripts should prefer globs or find over parsing <code>ls</code>, because file names can contain spaces and newlines.</p></div><h2 id="topic-sec-5">Reading times and sizes correctly</h2><p>The time column in a long listing is the modification time, and its format changes with the age of the file. Recent files show the time of day, while older files show the date and the year. The rule is intentional, and it helps a person scan a listing. It does not help a script, which should ask for an exact value with stat instead. The option <code>--time-style</code> in GNU ls lets you choose a fixed format, such as full ISO times, when you need the output to be stable to read.</p><p>Sizes need the same care. The number in the size column is the length of the file in bytes, which is the logical size. It is not the amount of disk space the file occupies. A file of one byte still occupies at least one block, and a file with holes may occupy much less than its logical size. The flag <code>-s</code> prints the allocated size in blocks, and the difference between the two numbers is a quick way to see whether a file is sparse. Combine <code>-s</code> with <code>-h</code> when you want a readable allocation.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 truncate <span class="tok-op">-</span>s 10M sparse<span class="tok-op">.</span>img
 ls <span class="tok-op">-</span>lh sparse<span class="tok-op">.</span>img
 ls <span class="tok-op">-</span>sh sparse<span class="tok-op">.</span>img</code></pre></div><p>The first listing shows a logical size of ten megabytes, while the second shows how much space is actually allocated, which is close to zero because the file has no written data. This distinction explains why copying a sparse file without special options can make it much larger.</p><h2 id="topic-sec-6">Why scripts should not parse ls</h2><p>The output of <code>ls -l</code> is designed for a person, and its format is not a stable interface. Column widths change with the data, the time format depends on the locale and on how old the file is, and a name that contains a newline breaks any line-based parser. A safe script uses a glob such as <code>*.txt</code>, which the shell expands before the program runs, or it uses <code>find -print0</code> with a null-delimited consumer. Use <code>ls</code> for looking at things and the other tools for doing things with them.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>In the lab you will create a small directory, list it three ways, sort it by size, and save each result in <code>/workspace</code>. Notice how the hidden file appears only with <code>-a</code> or <code>-A</code>, and how the order changes with <code>-S</code>.</p></div></article><div class="simulator-mount" id="topic-simulator-listing-files-with-ls" data-sim="sim-inode-links"><section class="sh-sim" data-sim-id="sim-inode-links" aria-labelledby="sim-inode-links-title" tabindex="0">
@@ -955,7 +956,7 @@ ls <span class="tok-op">-</span>sh sparse<span class="tok-op">.</span>img</code>
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Hard links: ln a b, then rm</option><option value="1">Symlinks: ln -s a s, then move a</option><option value="2">How ls -l reads a directory</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1395,7 +1396,7 @@ ls -lS listing &gt; by-size.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1458,12 +1459,12 @@ ls -lS listing &gt; by-size.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

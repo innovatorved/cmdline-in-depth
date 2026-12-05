@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -943,13 +944,13 @@
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $(( (<span class="tok-num">7</span> <span class="tok-op">+</span> <span class="tok-num">5</span>) <span class="tok-op">*</span> <span class="tok-num">3</span> ))
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">echo</span> $(( (<span class="tok-num">7</span> <span class="tok-op">+</span> <span class="tok-num">5</span>) <span class="tok-op">*</span> <span class="tok-num">3</span> ))
 n<span class="tok-op">=</span><span class="tok-num">4</span>
 <span class="tok-kw">echo</span> $(( n <span class="tok-op">*</span> n <span class="tok-op">+</span> <span class="tok-num">1</span> ))</code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text"><span class="tok-num">36</span>
+    </button></div></div><pre tabindex="0"><code class="language-text"><span class="tok-num">36</span>
 <span class="tok-num">17</span></code></pre></div>
 <p>The arithmetic step is one of the expansions covered in the order lesson. It runs after parameter expansion, so the value of a variable is available by the time the arithmetic is evaluated. Because the result is text again, you can pass it to a command or store it in another variable like any other value.</p>
 <h2 id="topic-sec-2">Operators you already know</h2>
@@ -957,14 +958,14 @@ n<span class="tok-op">=</span><span class="tok-num">4</span>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $(( <span class="tok-num">2</span> <span class="tok-op">**</span> <span class="tok-num">10</span> ))
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">echo</span> $(( <span class="tok-num">2</span> <span class="tok-op">**</span> <span class="tok-num">10</span> ))
 <span class="tok-kw">echo</span> $(( <span class="tok-num">5</span> <span class="tok-op">&gt;</span> <span class="tok-num">3</span> ))
 <span class="tok-kw">echo</span> $(( <span class="tok-num">5</span> <span class="tok-op">&lt;</span> <span class="tok-num">3</span> ))
 <span class="tok-kw">echo</span> $(( <span class="tok-num">6</span> <span class="tok-op">&amp;</span> <span class="tok-num">3</span> ))</code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text"><span class="tok-num">1024</span>
+    </button></div></div><pre tabindex="0"><code class="language-text"><span class="tok-num">1024</span>
 <span class="tok-num">1</span>
 <span class="tok-num">0</span>
 <span class="tok-num">2</span></code></pre></div>
@@ -976,29 +977,29 @@ n<span class="tok-op">=</span><span class="tok-num">4</span>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $(( <span class="tok-num">16</span><span class="tok-comment">#ff )) $(( 010 )) $(( 0x1f ))</span></code></pre></div>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">echo</span> $(( <span class="tok-num">16</span><span class="tok-comment">#ff )) $(( 010 )) $(( 0x1f ))</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text"><span class="tok-num">255</span> <span class="tok-num">8</span> <span class="tok-num">31</span></code></pre></div>
+    </button></div></div><pre tabindex="0"><code class="language-text"><span class="tok-num">255</span> <span class="tok-num">8</span> <span class="tok-num">31</span></code></pre></div>
 <h2 id="topic-sec-5">The arithmetic command</h2>
 <p>When an arithmetic expression is the whole command, use double parentheses without the leading dollar sign. The command exits with status 0 when the result is nonzero, and with status 1 when the result is zero. That makes it a natural condition in an <code>if</code> statement or with <code>&amp;&amp;</code>. The arithmetic command can also assign variables and change them with increment operators, which avoids the dollar sign on the left side of an assignment.</p>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span><span class="tok-num">0</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">i<span class="tok-op">=</span><span class="tok-num">0</span>
 (( i<span class="tok-op">++</span> ))
 (( i <span class="tok-op">&lt;</span> <span class="tok-num">3</span> )) <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;still small: $i&quot;</span></code></pre></div>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">still small<span class="tok-op">:</span> <span class="tok-num">1</span></code></pre></div>
+    </button></div></div><pre tabindex="0"><code class="language-text">still small<span class="tok-op">:</span> <span class="tok-num">1</span></code></pre></div>
 <h2 id="topic-sec-6">Arithmetic in a loop</h2>
 <p>The most common use of arithmetic expansion is a counter or a running total inside a loop. Because the expansion is performed by the shell, the loop does not start any process for each addition. The example below adds three numbers from a list and prints the total, and it shows that the variables inside the expression are read by name without any dollar sign on the left side of the assignment.</p>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">total<span class="tok-op">=</span><span class="tok-num">0</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">total<span class="tok-op">=</span><span class="tok-num">0</span>
 <span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-num">1</span> <span class="tok-num">2</span> <span class="tok-num">3</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
   total<span class="tok-op">=</span>$(( total <span class="tok-op">+</span> n ))
 <span class="tok-kw">done</span>
@@ -1006,7 +1007,7 @@ n<span class="tok-op">=</span><span class="tok-num">4</span>
 <div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text"><span class="tok-num">6</span></code></pre></div>
+    </button></div></div><pre tabindex="0"><code class="language-text"><span class="tok-num">6</span></code></pre></div>
 <p>The line <code>total=$(( total + n ))</code> has the dollar sign only on the outside of the expansion. Inside the parentheses, both names refer to the current values. If you forget the outer assignment and write only the expression, nothing is stored and the total never changes, which is a quiet bug that the lab for this lesson can help you avoid.</p>
 <h2 id="topic-sec-7">Compared with expr and let</h2>
 <p>Older scripts often use the <code>expr</code> program for arithmetic. It is an external command, so each call starts a process, and it needs spaces around every operator and a backslash before the multiplication sign so that the shell does not expand the star as a glob. The equivalent of <code>expr 3 \* 4</code> is simply <code>$(( 3 * 4 ))</code>. The <code>let</code> builtin is a second option that evaluates an expression without the dollar sign, and it sets its exit status from the last value, which is 1 when that value is zero. Both forms are valid bash, but the arithmetic expansion is the one that reads most clearly in new code.</p>
@@ -1023,7 +1024,7 @@ n<span class="tok-op">=</span><span class="tok-num">4</span>
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">echo ~/&quot;$name&quot; $(date +%Y) *.txt</option><option value="1">Brace before parameter: echo {$x,$((x+1))}</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1461,7 +1462,7 @@ echo $(( 16#ff )) $(( 010 )) &gt; bases.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1524,12 +1525,12 @@ echo $(( 16#ff )) $(( 010 )) &gt; bases.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,11 +931,11 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two questions, four combinations</h2><p>Bash asks two separate questions when it starts. The first is whether it is a login shell, meaning it was started as the first shell of a session, usually because you signed in on a console or over SSH. The second is whether it is interactive, meaning it is connected to a person who types commands and sees a prompt. Each question has a yes or no answer, so the combinations are login interactive, login non-interactive, non-login interactive, and non-login non-interactive. Most of what you do in a terminal tab is non-login interactive. Most of what a script does is non-login non-interactive.</p><h2 id="topic-sec-2">How to tell which shell you are in</h2><p>Bash stores its option flags in the special variable <code>$-</code>. When the shell is interactive, the letter <code>i</code> appears in that string. The <code>login_shell</code> option tells you whether the shell is a login shell. The <code>shopt</code> builtin reads it with the <code>-q</code> flag, which means quiet, so the command only sets a status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;case $- in *i*) echo interactive;; *) echo batch;; esac&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;case $- in *i*) echo interactive;; *) echo batch;; esac&#039;</span>
 bash <span class="tok-op">-</span>c <span class="tok-str">&#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#039;</span></code></pre></div><p>The first command prints <code>batch</code>, because <code>bash -c</code> runs a command string and is not interactive. The second prints <code>not-login</code>. The <code>-l</code> option asks bash to act as a login shell, and <code>bash -l -c</code> with the same test prints <code>login</code>.</p><h2 id="topic-sec-3">What each kind of shell reads</h2><p>Login shells read the system profile and then one of the user profile files. Interactive non-login shells read <code>~/.bashrc</code>. Non-interactive shells read nothing by default, unless the <code>BASH_ENV</code> variable names a file, in which case bash reads that file before it runs the script. The next lesson lists the files in order. The key idea is that a file that is read only at login will not be read again when you open a new terminal tab.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A terminal application may start your shell as a login shell or as a plain interactive shell. Settings are often placed in the wrong file because the behavior depends on that choice. When a setting works in one tab and not another, check which kind of shell each tab is.</p></div><h2 id="topic-sec-4">Why scripts should not force interactivity</h2><p>When you need to put interactive-only code in a startup file, guard it with a test on the flags instead of a test on the terminal. The idiom <code>[[ $- == *i* ]] || return</code> near the top of <code>~/.bashrc</code> stops the rest of the file from running in a non-interactive shell. It is a reliable guard because it asks the shell about itself, and it works the same way in every setup that sources the file.</p><p>Scripts usually should not be interactive. If a script has no terminal on its input, an interactive shell prints warnings about job control and waits for input that never arrives. Only add <code>-i</code> when you have a specific reason, such as testing how your startup files behave. Scripts that need a setting should export it explicitly, so they do not depend on whether a particular file happened to be read.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>i <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;$-&quot;&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">&lt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null</code></pre></div><p>The command prints the flag string for an interactive shell, which contains <code>i</code>. Redirecting standard error hides the job control warnings that appear when no terminal is attached. Use this pattern for quick tests and never as a model for a real script.</p><h2 id="topic-sec-5">Where each kind shows up</h2><p>A tab opened from a desktop terminal is usually a non-login interactive shell. A console login, an SSH session, or a shell started with a login flag usually starts a login shell. Scripts started by cron, by a build tool, or by a service manager are usually non-interactive and often non-login. The same user can therefore run bash three different ways, and each way reads different files. That is why a setting that works in your terminal can be missing in a scheduled job, and why a deploy script can behave differently when a person runs it by hand.</p><p>The interactive flag also changes behavior inside the shell itself. Job control is on, so Ctrl-Z stops a job and the <code>bg</code> and <code>fg</code> builtins work. Aliases expand. Prompts are displayed, and history is saved. A script that depends on any of these will run differently in a batch context, so check the flags before you assume the behavior.</p><p>A quick way to see the consequences is to compare two tabs. Start a command that depends on a variable defined only in the login file, and run it in each tab. The tab that loads the login file has the variable, and the other tab does not. Nothing is broken in either tab. The two shells were simply started in different ways, and the difference is visible only when you ask each shell what kind it is.</p><p>The login flag matters less day to day, but it decides which profile file runs. If you change your default shell with <code>chsh</code>, remember that a new login session will start the shell as a login shell, while a terminal that a window manager opens often starts a plain interactive shell. Test both paths when a setting matters.</p><h2 id="topic-sec-6">Practical test for a new environment</h2><p>When you configure a new machine, check the shell kind before you check anything else. The three questions are simple. Did this shell start as a login shell? Is it interactive? Did the file you expected get read? Answering these first prevents long detours into the wrong file. A login shell is also the place where variables meant for every program should go, because every program started from that session inherits them.</p></div></article><div class="simulator-mount" id="topic-simulator-login-and-interactive-shells" data-sim="sim-startup-files"><section class="sh-sim" data-sim-id="sim-startup-files" aria-labelledby="sim-startup-files-title" tabindex="0">
+    </button></div></div><pre tabindex="0"><code class="language-bash">bash <span class="tok-op">-</span>i <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;$-&quot;&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">&lt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null</code></pre></div><p>The command prints the flag string for an interactive shell, which contains <code>i</code>. Redirecting standard error hides the job control warnings that appear when no terminal is attached. Use this pattern for quick tests and never as a model for a real script.</p><h2 id="topic-sec-5">Where each kind shows up</h2><p>A tab opened from a desktop terminal is usually a non-login interactive shell. A console login, an SSH session, or a shell started with a login flag usually starts a login shell. Scripts started by cron, by a build tool, or by a service manager are usually non-interactive and often non-login. The same user can therefore run bash three different ways, and each way reads different files. That is why a setting that works in your terminal can be missing in a scheduled job, and why a deploy script can behave differently when a person runs it by hand.</p><p>The interactive flag also changes behavior inside the shell itself. Job control is on, so Ctrl-Z stops a job and the <code>bg</code> and <code>fg</code> builtins work. Aliases expand. Prompts are displayed, and history is saved. A script that depends on any of these will run differently in a batch context, so check the flags before you assume the behavior.</p><p>A quick way to see the consequences is to compare two tabs. Start a command that depends on a variable defined only in the login file, and run it in each tab. The tab that loads the login file has the variable, and the other tab does not. Nothing is broken in either tab. The two shells were simply started in different ways, and the difference is visible only when you ask each shell what kind it is.</p><p>The login flag matters less day to day, but it decides which profile file runs. If you change your default shell with <code>chsh</code>, remember that a new login session will start the shell as a login shell, while a terminal that a window manager opens often starts a plain interactive shell. Test both paths when a setting matters.</p><h2 id="topic-sec-6">Practical test for a new environment</h2><p>When you configure a new machine, check the shell kind before you check anything else. The three questions are simple. Did this shell start as a login shell? Is it interactive? Did the file you expected get read? Answering these first prevents long detours into the wrong file. A login shell is also the place where variables meant for every program should go, because every program started from that session inherits them.</p></div></article><div class="simulator-mount" id="topic-simulator-login-and-interactive-shells" data-sim="sim-startup-files"><section class="sh-sim" data-sim-id="sim-startup-files" aria-labelledby="sim-startup-files-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-startup-files-title">Which startup files bash reads</h3>
           <span class="sh-sim__badge">Visualizer</span>
@@ -943,7 +944,7 @@ bash <span class="tok-op">-</span>c <span class="tok-str">&#039;shopt -q login_s
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Login shell: bash -l</option><option value="1">Interactive, not login: bash -i</option><option value="2">Non-interactive: bash -c, and BASH_ENV</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1353,7 +1354,7 @@ bash -l -c &#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#0
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1416,12 +1417,12 @@ bash -l -c &#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#0
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

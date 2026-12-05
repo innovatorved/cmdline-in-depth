@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,14 +931,14 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Exit and reap</h2><p>A process ends with the <code>_exit</code> system call, which releases its memory and file descriptors. The kernel keeps only one thing: the exit status, and a few accounting numbers. The process is now a zombie, which is the state Z in <code>ps</code>. The zombie holds a PID, so that the parent can find out how the child ended. The parent collects the status with <code>wait</code>, and the kernel then removes the entry. This removal is called reaping.</p><p>A zombie uses almost no memory and no CPU. It is an entry in the process table, and the process table has a fixed size, so a parent that never reaps its children can eventually block new processes from starting. That is the real reason zombies matter. A few are harmless, but thousands from one buggy program are a problem.</p><h2 id="topic-sec-2">Seeing a zombie</h2><p>A zombie shows up as a process with the state Z and a command name in brackets in some tools. The <code>ps</code> output below lists the states of all processes, so you can search for any process in state Z.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">ps <span class="tok-op">-</span>eo pid<span class="tok-op">,</span>ppid<span class="tok-op">,</span>stat<span class="tok-op">,</span>comm <span class="tok-op">|</span> grep <span class="tok-op">-</span>w Z</code></pre></div><p>On a healthy system this command often prints nothing, because shells and init systems reap their children promptly. The command is useful when a machine feels full of stale processes. The PPID column tells you which parent is failing to reap, and that parent is the program to fix or restart.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>You cannot kill a zombie with a signal, because it is already dead. Sending SIGKILL does nothing useful. The only ways to clear a zombie are for the parent to call wait, or for the parent itself to exit so that the zombie is passed to a new parent that reaps it.</p></div><h2 id="topic-sec-3">Orphans and reparenting</h2><p>An orphan is a process that is still running after its parent has exited. The kernel reparents it to a process that acts as a reaper, usually PID 1 or a process that has marked itself as a child subreaper. The new parent calls wait when the orphan finishes, so the orphan does not become a zombie for long. The change of PPID is visible in <code>ps</code>, so you can observe it directly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">ps <span class="tok-op">-</span>eo pid<span class="tok-op">,</span>ppid<span class="tok-op">,</span>stat<span class="tok-op">,</span>comm <span class="tok-op">|</span> grep <span class="tok-op">-</span>w Z</code></pre></div><p>On a healthy system this command often prints nothing, because shells and init systems reap their children promptly. The command is useful when a machine feels full of stale processes. The PPID column tells you which parent is failing to reap, and that parent is the program to fix or restart.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>You cannot kill a zombie with a signal, because it is already dead. Sending SIGKILL does nothing useful. The only ways to clear a zombie are for the parent to call wait, or for the parent itself to exit so that the zombie is passed to a new parent that reaps it.</p></div><h2 id="topic-sec-3">Orphans and reparenting</h2><p>An orphan is a process that is still running after its parent has exited. The kernel reparents it to a process that acts as a reaper, usually PID 1 or a process that has marked itself as a child subreaper. The new parent calls wait when the orphan finishes, so the orphan does not become a zombie for long. The change of PPID is visible in <code>ps</code>, so you can observe it directly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sh <span class="tok-op">-</span>c <span class="tok-str">&#039;sleep 300 &amp; echo $!&#039;</span> <span class="tok-op">&gt;</span> orphan<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">sh <span class="tok-op">-</span>c <span class="tok-str">&#039;sleep 300 &amp; echo $!&#039;</span> <span class="tok-op">&gt;</span> orphan<span class="tok-op">.</span>txt
 cat orphan<span class="tok-op">.</span>txt</code></pre></div><p>The outer shell starts a background sleep and exits right away, so the sleep becomes an orphan. The command writes the PID of the sleep to <code>orphan.txt</code>. Read that PID and look up the sleep with <code>ps -o pid,ppid,args -p</code>. Its PPID is no longer the shell that started it, but a process that the kernel chose to adopt it.</p><h2 id="topic-sec-4">Shells reap their children</h2><p>An interactive shell reaps background jobs when they finish, and it prints a notice such as <code>Done</code> at the next prompt. A script that starts background jobs also reaps them, but only through <code>wait</code>, or through the normal reaping that the shell performs on SIGCHLD. Bash handles SIGCHLD by reaping every child that has exited, so a zombie from a bash job is rare.</p><p>The situation that produces zombies is a program written in another language that forks children and never calls wait for them. Each child finishes, stays a zombie, and holds its PID until the parent dies. A process supervisor, which you will build later in this module, must reap the processes it starts, or it becomes a source of zombies itself.</p><h2 id="topic-sec-5">init and subreapers</h2><p>PID 1 has a special role. It is usually the init system, and it reaps all orphans that reach it. A container or a minimal system may use a different process as PID 1, and that process must reap orphans too, or zombies accumulate. Linux also lets a process mark itself as a child subreaper with the <code>prctl</code> call, so that orphans from its descendants are adopted by it, not by PID 1. Service managers use this to supervise trees of daemons.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>If a process shows Z in <code>ps</code> and its parent is the shell you are working in, the cause is usually a missing wait in a script you wrote. Check the parent before you restart anything.</p></div><p>A useful habit is to check for zombies whenever a machine behaves strangely. A zombie is not a resource problem by itself, so an unexplained count of zombies points to a bug in the parent. The fix is almost always in the parent program: it needs to call wait for each child, or to install a handler for SIGCHLD that reaps them. Restarting the parent also works, because the kernel then reparents the zombies to PID 1, which reaps them. Restarting is a workaround, not a cure, so find the parent that is failing to reap.</p><h2 id="topic-sec-6">Hands-on: record the states</h2><p>In the lab, record the state of your own shell and then record a list of every process with its state. The first file shows how a live shell looks. The second file is a snapshot of the whole table, which you can compare later.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">grep State <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status <span class="tok-op">&gt;</span> state<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">grep State <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status <span class="tok-op">&gt;</span> state<span class="tok-op">.</span>txt
 ps <span class="tok-op">-</span>eo pid<span class="tok-op">,</span>stat<span class="tok-op">,</span>comm <span class="tok-op">&gt;</span> procs<span class="tok-op">.</span>txt
 head <span class="tok-op">-</span>n <span class="tok-num">2</span> procs<span class="tok-op">.</span>txt</code></pre></div><p>The first line of <code>procs.txt</code> is the header with the column names, followed by one line per process. The state column is the same one you saw in the first unit. Zombies would appear with a Z in that column, and in a healthy lab you should see none.</p></div></article><div class="simulator-mount" id="topic-simulator-zombies-and-orphans" data-sim="sim-process-tree"><section class="sh-sim" data-sim-id="sim-process-tree" aria-labelledby="sim-process-tree-title" tabindex="0">
         <header class="sh-sim__head">
@@ -948,7 +949,7 @@ head <span class="tok-op">-</span>n <span class="tok-num">2</span> procs<span cl
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Fork, exec and wait: a child sh</option><option value="1">Zombie: exited, not yet reaped</option><option value="2">Orphan: the parent exits first</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1370,7 +1371,7 @@ ps -o ppid= -p &quot;$(cat orphan.txt)&quot; &gt; orphan-ppid.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1433,12 +1434,12 @@ ps -o ppid= -p &quot;$(cat orphan.txt)&quot; &gt; orphan-ppid.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

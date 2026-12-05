@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,24 +931,24 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Process groups and the terminal</h2><p>Every process belongs to a process group, and related processes are grouped together. A pipeline such as <code>ls | sort</code> is one group, and a shell job with several processes is one group. Each terminal has one foreground process group. Only that group receives the keyboard input and the terminal signals such as SIGINT and SIGTSTP. Any other group that tries to read from the terminal is stopped by the kernel with SIGTTIN, and one that writes with the right setting is stopped with SIGTTOU.</p><p>The shell uses process groups to implement job control. It puts each job in its own group, gives that group the terminal when the job is in the foreground, and takes the terminal back when the job is done or stopped.</p><h2 id="topic-sec-2">Starting a job in the background</h2><p>An ampersand at the end of a command starts it in the background, and the shell returns the prompt at once. The shell prints a job number in brackets and the PID of the job. The <code>jobs</code> builtin lists the jobs of the current shell, with their state and their command line.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span>
 jobs</code></pre></div><p>The output shows the job as <code>Running</code>, with a number such as <code>[1]+</code>. The plus sign marks the current job, which is the default target of <code>fg</code> and <code>bg</code>. A job that is still running keeps writing to the terminal unless you redirect its output, which is why long background jobs usually redirect to a file.</p><h2 id="topic-sec-3">Moving jobs with fg and bg</h2><p>The <code>fg</code> builtin brings a job to the foreground and gives it the terminal. The <code>bg</code> builtin resumes a stopped job in the background. Both take a job spec such as <code>%1</code>, which means job number 1, and <code>%%</code> or <code>%+</code> means the current job. <code>%-</code> means the previous job, and <code>%sleep</code> matches the job whose command starts with that word.</p><p>Ctrl-Z is the usual way to stop a foreground job. The shell reports that the job is stopped, and the job keeps its place in the job table. You can then resume it in the foreground with <code>fg</code> or in the background with <code>bg</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">200</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">200</span>
 <span class="tok-comment"># press Ctrl-Z, then:</span>
 jobs
 bg <span class="tok-op">%</span><span class="tok-num">1</span>
 fg <span class="tok-op">%</span><span class="tok-num">1</span></code></pre></div><p>Pressing Ctrl-Z stops the sleep, which then shows as <code>Stopped</code> in <code>jobs</code>. The <code>bg</code> command resumes it in the background, and <code>fg</code> brings it back. The comment line is there to remind you where the key press belongs, because a script cannot press a key.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Job control is a feature of interactive shells. A non-interactive bash, such as one that runs a script, does not print job messages unless you turn on monitor mode with <code>set -m</code>. The job commands still exist, but the scripts you run in the lab work without them.</p></div><h2 id="topic-sec-4">wait for background jobs</h2><p>The <code>wait</code> builtin is the script-friendly way to join background work. With no arguments it waits for every background child of the current shell. With a PID or a job spec it waits for that one job and returns its status. This is the same wait that the previous unit described at the system call level.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">1</span> <span class="tok-op">&amp;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">1</span> <span class="tok-op">&amp;</span>
 sleep <span class="tok-num">2</span> <span class="tok-op">&amp;</span>
 wait
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;all done&quot;</span></code></pre></div><p>The final message appears only after both sleeps finish, because <code>wait</code> with no arguments blocks until all background children have exited. The total time is about two seconds, not three, because the two sleeps overlap.</p><h2 id="topic-sec-5">Jobs and the terminal close</h2><p>A job runs under the shell that started it. When that shell exits, the job may be left running with the shell as its parent, or it may receive a SIGHUP, depending on how the shell was set up. The next unit covers the tools for keeping a job alive after you close the terminal, including <code>nohup</code> and <code>disown</code>.</p><p>Job control also changes how you should think about output. A job in the background that writes to the terminal interrupts whatever you are typing, so long jobs should write to a file. A job that tries to read from the terminal while it is in the background is stopped by the kernel, which is why a background command that expects input appears to hang. Redirect its input from a file or from /dev/null, and redirect its output to a log, and the job can run without holding the terminal at all.</p><p>The job table is local to one shell. A job started in one terminal is invisible to the shell in another terminal, even when both shells run as the same user. If you close the shell that owns a job, the job is no longer in any job table, and only ps can find it. Remember the PID of anything you start in the background, and write it to a file if you expect to come back to it later.</p><h2 id="topic-sec-6">Hands-on: start, stop, and collect a job</h2><p>In the lab, start a background sleep, record its PID, and confirm with <code>ps</code> that it is running. Then wait for it to finish, which here means sending it SIGTERM and collecting its status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span> <span class="tok-kw">echo</span> $<span class="tok-op">!</span> <span class="tok-op">&gt;</span> job<span class="tok-op">.</span>pid
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span> <span class="tok-kw">echo</span> $<span class="tok-op">!</span> <span class="tok-op">&gt;</span> job<span class="tok-op">.</span>pid
 ps <span class="tok-op">-</span>o pid<span class="tok-op">,</span>stat<span class="tok-op">,</span>args <span class="tok-op">-</span>p <span class="tok-str">&quot;$(cat job.pid)&quot;</span>
 kill <span class="tok-str">&quot;$(cat job.pid)&quot;</span>
 wait <span class="tok-str">&quot;$(cat job.pid)&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status $?&quot;</span></code></pre></div><p>The <code>ps</code> line shows the state <code>S</code> and the command <code>sleep 300</code>. After the kill, the status is 143. The job went through the same states that the foreground jobs go through, but it started in the background and was never stopped by a key.</p></div></article><div class="simulator-mount" id="topic-simulator-foreground-and-background-jobs" data-sim="sim-signals"><section class="sh-sim" data-sim-id="sim-signals" aria-labelledby="sim-signals-title" tabindex="0">
@@ -959,7 +960,7 @@ wait <span class="tok-str">&quot;$(cat job.pid)&quot;</span><span class="tok-op"
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Signals: TERM, KILL and wait status</option><option value="1">Job control: stop, list, resume, end</option><option value="2">Hangups: nohup and disown</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1371,7 +1372,7 @@ echo &quot;joined $?&quot; &gt; joined.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1434,12 +1435,12 @@ echo &quot;joined $?&quot; &gt; joined.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

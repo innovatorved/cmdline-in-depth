@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -945,11 +946,11 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The plan</h2><p>The mini container has three parts. The first is a root filesystem, a directory that contains everything the program needs, such as a shell and its libraries. The second is a set of namespaces that hide the host's process list, host name, and mounts from the program. The third is a launch command that enters the root with chroot and starts the shell. The lab builds the first part and writes the second and third as a script, and it checks the syntax without requiring the namespaces to be created.</p><h2 id="topic-sec-2">Build the root filesystem</h2><p>A root filesystem needs directories with standard names: bin for programs, etc for configuration, and proc as the mount point for the process filesystem. Create them under a directory called rootfs, and write a host name file so that the box identifies itself.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p rootfs<span class="tok-op">/</span>bin rootfs<span class="tok-op">/</span>proc rootfs<span class="tok-op">/</span>etc
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p rootfs<span class="tok-op">/</span>bin rootfs<span class="tok-op">/</span>proc rootfs<span class="tok-op">/</span>etc
 <span class="tok-kw">echo</span> mini <span class="tok-op">&gt;</span> rootfs<span class="tok-op">/</span>etc<span class="tok-op">/</span>hostname</code></pre></div><p>A real root filesystem also needs programs. A common choice is a static build of BusyBox, which packs a shell and the usual utilities into one binary that has no shared library dependencies. A static binary is the simplest choice for chroot, because the new root does not need copies of the libraries. The lab does not copy a binary, but the same layout works with one placed in rootfs/bin.</p><h2 id="topic-sec-3">Ask for namespaces</h2><p>The launcher calls unshare with the flags that create the isolation. <code>--uts</code> gives the box its own host name, <code>--mount</code> keeps mounts private to it, and <code>--pid --fork</code> gives it its own process numbering. The <code>--fork</code> flag matters, because the first process in a new PID namespace must be the one that becomes PID 1 inside it.</p><p>A hostname change inside the box should not affect the host. That is the simplest test of the UTS namespace, and it is cheap to run on a machine where you have the privilege.</p><h2 id="topic-sec-4">Enter the root</h2><p>After unshare, the launcher calls chroot to set the new root, and then runs the shell. The path /workspace/rootfs is the directory the shell sees as /. Inside, the shell can list bin and etc, and it cannot reach the host files above the root through an absolute path. Remember that chroot is not a full sandbox, so the namespaces and the directory layout do the isolation work together.</p><h2 id="topic-sec-5">The script</h2><p>A short script is easier to repeat than a long command. The script sets the strict options, calls unshare with the flags, and passes the chroot and shell at the end. Each line is one step, so a failure points at one step.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
 <span class="tok-kw">set</span> <span class="tok-op">-</span>eu
 unshare <span class="tok-op">--</span>uts <span class="tok-op">--</span>mount <span class="tok-op">--</span>pid <span class="tok-op">--</span>fork chroot <span class="tok-op">/</span>workspace<span class="tok-op">/</span>rootfs <span class="tok-op">/</span>bin<span class="tok-op">/</span>sh</code></pre></div><p>In the lab, running this script is optional. An unprivileged user usually cannot create these namespaces, and the error is a useful result. The step that matters is the syntax check, which bash -n performs without running any command.</p><h2 id="topic-sec-6">Check before you run</h2><p>bash -n reads a script, parses it, and reports syntax errors. It does not expand variables or run commands, so it is safe to use on a script that would fail or change the system. A clean result means the script is at least well formed, which catches missing quotes and unbalanced if statements early.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A syntax check does not prove the script works. It does not check that the binaries exist, that the paths are right, or that you have privilege. Those are runtime checks, and the step that follows the build is to run the script on a machine where the privilege exists.</p></div><h2 id="topic-sec-7">What you built</h2><p>The directory is the filesystem, the flags are the isolation, and the command is the process. Real container runtimes add cgroup limits, a pivot_root instead of chroot, dropped capabilities, and a seccomp filter. Each addition is one more kernel setting, and you now know where to look for each one.</p><h2 id="topic-sec-8">Testing the result</h2><p>Once the script runs on a machine that allows namespaces, test each feature separately. Inside the box, run hostname and compare it with the host. Run ps and check that the process list is short. List the proc directory and check that it is mounted. Each test looks at one kernel setting, so a failure points at one flag.</p><h2 id="topic-sec-9">Common failures</h2><p>An error that says operation not permitted means the namespace or the chroot needs privilege or a kernel setting. An error that says no such file or directory names a missing path, often a shell or a library inside the root. A shell that starts but prints nothing usually lacks the terminal device, because /dev was not populated. Naming the failure before you change the script saves time, and the list above covers most first attempts.</p></div></article><div class="simulator-mount" id="topic-simulator-build-mini-container" data-sim="sim-container-anatomy"><section class="sh-sim" data-sim-id="sim-container-anatomy" aria-labelledby="sim-container-anatomy-title" tabindex="0">
         <header class="sh-sim__head">
@@ -960,7 +961,7 @@ unshare <span class="tok-op">--</span>uts <span class="tok-op">--</span>mount <s
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Namespaces: one kind of isolation each</option><option value="1">cgroups v2: limits as plain files</option><option value="2">Root directory: chroot and pivot_root</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1407,7 +1408,7 @@ bash -n run-box.sh &amp;&amp; echo &quot;syntax ok&quot; &gt; syntax.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1470,12 +1471,12 @@ bash -n run-box.sh &amp;&amp; echo &quot;syntax ok&quot; &gt; syntax.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

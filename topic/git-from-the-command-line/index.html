@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -951,18 +952,18 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Objects, commits, and branches</h2><p>A git repository is a directory with a hidden .git folder inside it. That folder holds the objects: blobs for file contents, trees for directories, and commits, each of which names one tree and its parents. Every object is identified by a hash of its contents. Two commits with the same content and parents get the same identifier, which is why history cannot be changed silently.</p><p>A branch is a file that holds one commit identifier, and it moves forward when you commit on it. HEAD is the pointer that says which branch you have checked out. When you commit, git creates a new commit whose parent is the commit HEAD points to, and then moves the branch to the new commit.</p><h2 id="topic-sec-2">The three areas</h2><p>Your files live in three places. The working tree holds the files you edit. The index, also called the staging area, holds the content that will go into the next commit. The repository holds the committed history. git add copies changes from the working tree into the index, and git commit turns the index into a commit. git status compares the three and shows what differs.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">git init <span class="tok-op">-</span>q repo
+    </button></div></div><pre tabindex="0"><code class="language-bash">git init <span class="tok-op">-</span>q repo
 <span class="tok-kw">echo</span> hello <span class="tok-op">&gt;</span> repo<span class="tok-op">/</span>hello<span class="tok-op">.</span>txt
 git <span class="tok-op">-</span>C repo add hello<span class="tok-op">.</span>txt
 git <span class="tok-op">-</span>C repo status <span class="tok-op">--</span>short</code></pre></div><p>The -C option runs git as if you had changed into the directory first, which keeps scripts free of cd. The status output after an add shows a staged file marked with a letter in the first column. The short format prints one line per file, and the first column is the index state while the second is the working tree state.</p><h2 id="topic-sec-3">Identity and the first commit</h2><p>A commit records an author, so git needs a name and an email. Set them with git config, either globally or in one repository. A repository-level setting is the safer choice for a lab, because it does not change the account-wide configuration. Then commit with a message.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">git <span class="tok-op">-</span>C repo config user<span class="tok-op">.</span>name <span class="tok-str">&quot;Lab User&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">git <span class="tok-op">-</span>C repo config user<span class="tok-op">.</span>name <span class="tok-str">&quot;Lab User&quot;</span>
 git <span class="tok-op">-</span>C repo config user<span class="tok-op">.</span>email <span class="tok-str">&quot;lab@example.com&quot;</span>
 git <span class="tok-op">-</span>C repo commit <span class="tok-op">-</span>q <span class="tok-op">-</span>m <span class="tok-str">&quot;first commit&quot;</span></code></pre></div><p>The message is the subject line of the commit. Keep it short and describe the change, because the one-line log uses it as the only description. A commit without a message is not allowed, and an empty commit is refused unless you ask for it.</p><h2 id="topic-sec-4">Reading history</h2><p>git log lists commits from the newest to the oldest, starting at HEAD. The --oneline option prints one line per commit with a short identifier and the subject. git log --all includes every branch. git branch --list shows the branch names, with an asterisk on the one HEAD points to, and git switch -c creates a branch and moves to it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">git <span class="tok-op">-</span>C repo log <span class="tok-op">--</span>oneline
+    </button></div></div><pre tabindex="0"><code class="language-bash">git <span class="tok-op">-</span>C repo log <span class="tok-op">--</span>oneline
 git <span class="tok-op">-</span>C repo branch <span class="tok-op">--</span>list</code></pre></div><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a command is unclear, check its options with git help followed by the command name, or with the --help flag. The lab has no man pages, and git help prints the same reference in a shorter form.</p></div><h2 id="topic-sec-5">Committing changes to tracked files</h2><p>The -a option of commit stages every change to a file that git already tracks, and then commits. It does not add new files, which still need git add. For small edits to a project, commit -a is a quick way to make a commit, but it deserves care, because it also includes any change you forgot about.</p><h2 id="topic-sec-6">Recovering and checking</h2><p>git diff shows the changes in the working tree that are not yet staged, and git diff --cached shows the staged changes. git reflog lists where HEAD has pointed, which is the way back from a mistake such as a reset. Those commands are safe to run, because they only read. Commands that move branches or rewrite history are the ones to read about first.</p><p>For the reference, read the git book and the command documentation on the git-scm site. Both are free and both use the same terms as this lesson.</p><h2 id="topic-sec-7">Ignoring files you do not commit</h2><p>A file named .gitignore in the repository lists patterns for files that git should not track, such as build output, editor backups, and local secrets. Patterns that are already tracked stay tracked until you remove them from the index. Keep the ignore file in the repository so that every clone shares the same rules.</p><h2 id="topic-sec-8">Remotes and cloning</h2><p>A remote is another copy of the repository, usually on a server. git clone copies a repository and sets up its remote, and git push and git pull move commits between the copies. The lab has no network, so every exercise uses local repositories. The commands are the same when the remote is a server, which is why the local practice carries over directly.</p><h2 id="topic-sec-9">Why the commit identity is set in the repository</h2><p>A repository-level configuration stays with that repository, so a lab or a test does not change the identity used for other projects. The global configuration lives in a file in your home directory, and the local one lives inside .git. When both are set, the local value wins for that repository, which is what you want for an experiment.</p><h2 id="topic-sec-10">Stash and temporary work</h2><p>git stash saves the changes in the working tree and the index and returns the files to the last commit. A later git stash pop brings them back. It is a short-term holding area, so use it when you need a clean tree for a moment, and use a branch for anything that will last longer than an afternoon.</p><h2 id="topic-sec-11">Merges and conflicts</h2><p>Joining two branches with git merge creates a commit that has both branches as parents when the histories have diverged. When both branches changed the same lines, git marks the conflict in the file, and you choose the text to keep before you commit the resolution. The status command lists the files that still need attention, and the conflict markers are plain text you can read in any editor.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-git-from-the-command-line" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1407,7 +1408,7 @@ git -C repo branch --list &gt; branches.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1470,12 +1471,12 @@ git -C repo branch --list &gt; branches.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

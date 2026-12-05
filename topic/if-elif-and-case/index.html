@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,12 +927,12 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">if runs a command, not an expression</h2><p>An if statement runs a list of commands after the keyword <code>if</code>, and it uses the exit status of the last command in that list to decide what happens next. Zero selects the then branch. Any other value selects the else branch, if there is one. Any command works as the condition, including a test, a grep, or a program you wrote yourself. The syntax is <code>if</code>, <code>then</code>, optional <code>elif</code> and <code>else</code> clauses, and <code>fi</code>, which is <code>if</code> spelled backward.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">if</span> grep <span class="tok-op">-</span>q root <span class="tok-op">/</span>etc<span class="tok-op">/</span>passwd<span class="tok-op">;</span> <span class="tok-kw">then</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">if</span> grep <span class="tok-op">-</span>q root <span class="tok-op">/</span>etc<span class="tok-op">/</span>passwd<span class="tok-op">;</span> <span class="tok-kw">then</span>
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;root is listed&quot;</span>
 <span class="tok-kw">fi</span></code></pre></div><p>Read the condition as a command. The <code>-q</code> option makes grep quiet, so it prints nothing and returns 0 when it finds a match. That is the usual choice inside conditions, because the status is all you need. To invert a condition, put <code>!</code> in front of it, as in <code>if ! grep -q root /etc/passwd; then</code>.</p><p>The condition can also be a pipeline. The exit status of a pipeline is the status of its last command, unless pipefail is set. So <code>if ls | grep -q log</code> tests whether the listing contains a name with log in it. Keep that in mind when you use pipes in conditions, because a failure in an earlier stage can be hidden.</p><h2 id="topic-sec-2">Adding elif and else</h2><p>The <code>elif</code> keyword adds another condition to test when the earlier ones failed. Conditions are checked in order, and only the first true branch runs. The else branch runs when none of the conditions were true. Order matters, because a broad condition placed first hides the narrow ones that follow it.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">8 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash">score<span class="tok-op">=</span><span class="tok-num">85</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">score<span class="tok-op">=</span><span class="tok-num">85</span>
 <span class="tok-kw">if</span> [ <span class="tok-str">&quot;$score&quot;</span> <span class="tok-op">-</span>ge <span class="tok-num">90</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
   <span class="tok-kw">echo</span> A
 <span class="tok-kw">elif</span> [ <span class="tok-str">&quot;$score&quot;</span> <span class="tok-op">-</span>ge <span class="tok-num">80</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
@@ -941,19 +942,19 @@
 <span class="tok-kw">fi</span></code></pre></div><p>The output for a score of 85 is B. If the test for 80 came before the test for 90, every score of 90 or more would print B, because the broader range would match first. Put the most specific condition first, or write the ranges so that they cannot overlap.</p><p>A useful way to read a long if chain is to name each branch in your head before you read its body. The first branch handles the most specific case, the middle branches handle ranges or patterns, and the else branch catches everything else. If you cannot name a branch in a few words, the conditions are probably tangled, and it is worth rewriting them so that each test answers one question.</p><p>Every if needs its fi. A missing fi is a syntax error that bash reports at the end of the file, which can point far from the mistake. Indent the blocks, so that an unclosed statement is easy to spot.</p><h2 id="topic-sec-3">Testing with commands and their output</h2><p>Because the condition is a command, you can test for a result without storing the output. Use <code>grep -q</code> for a quiet match, or test a program by its status. The example below checks whether a program is installed, using the builtin <code>command -v</code>:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">if</span> command <span class="tok-op">-</span>v jq <span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span><span class="tok-op">;</span> <span class="tok-kw">then</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">if</span> command <span class="tok-op">-</span>v jq <span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span><span class="tok-op">;</span> <span class="tok-kw">then</span>
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;jq is installed&quot;</span>
 <span class="tok-kw">fi</span></code></pre></div><p>The command <code>command -v</code> prints the path of a command, and it prints nothing when the name is absent. Its status tells you which case you are in. The redirection silences both output streams, so the script prints only its own message. This pattern is a common way to check a dependency before a script relies on it.</p><h2 id="topic-sec-4">case matches patterns</h2><p>The case statement compares one value against a list of patterns. The value follows the word case, and each branch is a pattern followed by a closing parenthesis, the commands, and a double semicolon. The statement ends with <code>esac</code>, which is case spelled backward. Patterns are shell globs, so an asterisk matches any text, a question mark matches one character, and a bracket expression matches a set of characters.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">case</span> <span class="tok-str">&quot;$name&quot;</span> <span class="tok-kw">in</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">case</span> <span class="tok-str">&quot;$name&quot;</span> <span class="tok-kw">in</span>
   <span class="tok-op">*.</span>txt<span class="tok-op">|*.</span>md) <span class="tok-kw">echo</span> text <span class="tok-op">;;</span>
   <span class="tok-op">*.</span>sh) <span class="tok-kw">echo</span> script <span class="tok-op">;;</span>
   <span class="tok-op">*</span>) <span class="tok-kw">echo</span> unknown <span class="tok-op">;;</span>
 <span class="tok-kw">esac</span></code></pre></div><p>The vertical bar joins alternative patterns in one branch, so <code>*.txt|*.md</code> covers both extensions. Quote the subject as a habit, as in <code>case "$name"</code>, although the subject of case is not split into words. The patterns themselves are not quoted, because their wildcards are the point.</p><p>Case is better than a long if chain when you compare one value against many literal or pattern choices. It reads like a table, and it gives you one place to add a new choice. Use if when each condition tests something different, such as a numeric range, a file state, or a combination of checks.</p><h2 id="topic-sec-5">Order and the default branch</h2><p>Only the first matching pattern runs. After a branch runs, case skips the rest. Put the specific patterns first and the default pattern <code>*)</code> last. A catch-all placed at the top matches every value, and every later branch becomes unreachable.</p><p>The default branch works like else, and it is worth always including one. An unexpected value then reaches a visible message instead of falling through silently. For a command-line script, printing usage to standard error and exiting with status 2 is a good default.</p><p>Another useful habit is to keep the branch bodies short. When a branch grows past a few lines, move its work into a function and call it from the branch. The case statement then remains a clear table of choices, and each branch reads as one action, which makes the whole script easier to change later.</p><h2 id="topic-sec-6">Hands-on: classify files</h2><p>The block below writes a classifier with case. Run it with several names and check that each result matches the pattern it should match. Then add a branch for log files, placed before the default.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">10 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> classify<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat <span class="tok-op">&gt;</span> classify<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
 <span class="tok-kw">case</span> $<span class="tok-num">1</span> <span class="tok-kw">in</span>
   <span class="tok-op">*.</span>txt<span class="tok-op">|*.</span>md) <span class="tok-kw">echo</span> text <span class="tok-op">;;</span>
   <span class="tok-op">*.</span>sh) <span class="tok-kw">echo</span> script <span class="tok-op">;;</span>
@@ -1351,7 +1352,7 @@ bash classify<span class="tok-op">.</span>sh photo<span class="tok-op">.</span>p
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1414,12 +1415,12 @@ bash classify<span class="tok-op">.</span>sh photo<span class="tok-op">.</span>p
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

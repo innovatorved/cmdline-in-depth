@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,7 +936,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The program is a small pipeline</h2><p>The GNU <code>ls</code> program does four jobs in order. First it parses its options and its arguments. Then it opens each directory it must list. For every entry it reads, it may ask for the metadata. Finally it sorts the entries and writes them in the chosen format. Each job depends on the kernel for something different. The opening and reading depend on the directory operations of the filesystem. The metadata depends on the inode. The formatting depends only on the program, and it is the part most people look at.</p><p>The program is not a special case. Other directory tools, such as <code>find</code>, follow the same basic steps. What differs is how much of the metadata each one needs, and that difference is the main source of the performance gap between listing names and listing full details.</p><h2 id="topic-sec-2">Opening a directory</h2><p>The C library call <code>opendir</code> opens the directory with the <code>openat</code> system call and returns a handle. The kernel checks the read permission on the directory and returns a file descriptor. Notice that the check is on the directory itself. A directory with read permission but without execute permission lets you read the names but not follow them, which is the source of a subtle rule that the permissions module covers in detail.</p><h2 id="topic-sec-3">Reading the entries</h2><p>The library call <code>readdir</code> is built on the system call <code>getdents64</code>. The kernel fills a buffer with records, and each record holds an inode number, an offset, a type byte, and the name. The type byte is a hint that comes from the directory entry itself, which lets a program learn the type without a separate call on most filesystems. The names come back in the order the filesystem stores them, which is rarely alphabetical and is not stable across runs. That is why sorting must happen in the program.</p><p>A single call returns as many records as fit in the buffer, so a large directory takes several calls. The program repeats the call until the kernel returns zero bytes, which signals the end of the directory.</p><h2 id="topic-sec-4">Asking for metadata</h2><p>If the chosen format needs more than the name, the program calls <code>lstat</code> or the related <code>fstatat</code> for each entry. The "l" means that the call does not follow a symbolic link, so the program sees the link itself. For a long listing, this means one system call and one inode lookup per file. For a directory of ten thousand entries, that is ten thousand calls, and each one may read an inode from disk if it is not cached. This is the reason <code>ls -l</code> can feel slow on network filesystems and on very large directories.</p><p>The flag <code>-f</code> in GNU ls turns off sorting, implies <code>-a</code>, and skips the metadata calls when no long format is requested. The result is much faster for huge directories, and it is the right choice when you only need the names and their order does not matter.</p><h2 id="topic-sec-5">Sorting and formatting</h2><p>After the entries are collected, the program sorts them. The default comparison uses the collation rules of the current locale, which is why <code>ls</code> can produce a different order in different environments. Then it measures the widths of the columns, chooses how many columns fit the terminal width, and writes the output. When standard output is a terminal, colors are added by looking up file types and modes in a table that the environment can change.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Setting the variable <code>LS_COLORS</code> changes the colors that ls uses. Setting <code>TERM</code> or redirecting output changes whether colors are used at all. None of these settings change the files on disk.</p></div><h2 id="topic-sec-6">What the kernel does not know</h2><p>The directory read does not give the program a path. Names are relative to the directory handle, and the program combines them with the directory name to build a path for stat calls. A name that contains a slash cannot occur, because the kernel forbids it inside a directory record. A name can contain a newline, however, and that is the reason line-oriented parsers of ls output are unsafe.</p><h2 id="topic-sec-7">Lessons for your own tools</h2><p>If you write a script that needs the names in a directory, a glob is the simplest and safest choice, because the shell does the directory read and the sorting for you and passes the names as separate arguments. If you need metadata for each entry, <code>find</code> with an action such as <code>-printf</code> or a single <code>stat</code> call over many names is far more efficient than a loop that runs one command per file. The principle is the same one that governs ls: pay for metadata only when you use it.</p><p>You can watch this sequence with strace in the lab. Trace only the system calls you care about, and notice that the names arrive before the metadata calls begin.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat<span class="tok-op">,</span>getdents64 ls <span class="tok-op">/</span>workspace <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">|</span> tail <span class="tok-op">-</span>n <span class="tok-num">4</span></code></pre></div></div></article><div class="simulator-mount" id="topic-simulator-case-how-ls-reads-a-directory" data-sim="sim-inode-links"><section class="sh-sim" data-sim-id="sim-inode-links" aria-labelledby="sim-inode-links-title" tabindex="0">
+    </button></div></div><pre tabindex="0"><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat<span class="tok-op">,</span>getdents64 ls <span class="tok-op">/</span>workspace <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">|</span> tail <span class="tok-op">-</span>n <span class="tok-num">4</span></code></pre></div></div></article><div class="simulator-mount" id="topic-simulator-case-how-ls-reads-a-directory" data-sim="sim-inode-links"><section class="sh-sim" data-sim-id="sim-inode-links" aria-labelledby="sim-inode-links-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-inode-links-title">Names, inodes and links</h3>
           <span class="sh-sim__badge">Visualizer</span>
@@ -944,7 +945,7 @@
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Hard links: ln a b, then rm</option><option value="1">Symlinks: ln -s a s, then move a</option><option value="2">How ls -l reads a directory</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1271,7 +1272,7 @@
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1334,12 +1335,12 @@
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

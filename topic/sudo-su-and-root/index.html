@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,7 +927,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Root is UID 0, not a special login</h2><p>Root is an account with UID 0. It is not a separate kind of system, and it has no special login path that bypasses the kernel. Its power comes from the kernel rule that UID 0 bypasses the discretionary permission checks described in this module. A process running as UID 0 may read any file, write any file, and change ownership of any file, regardless of the mode bits.</p><p>Because the power comes from the UID, the danger comes from the UID as well. A shell that runs as root will carry out any command you type, including a mistyped one. A single wrong path in a recursive removal can delete a system. That is why most administrators avoid working as root, and why the tools in this unit exist.</p><h2 id="topic-sec-2">su: become another user</h2><p>The <code>su</code> command starts a shell as another user. Without arguments it asks for the password of root and starts a root shell. With a name, such as <code>su alice</code>, it asks for alice password. The option <code>-</code> starts a login shell with that account environment. The new shell has the full power of the target account until you exit it.</p><p>Because su asks for the target password, it is useful when no other method is available, such as on a minimal system where sudo is not installed. The drawback is that the shell lasts as long as you let it run, and everything you do in it runs with that identity. Typing exit returns you to your own account.</p><h2 id="topic-sec-3">sudo: run one command as root</h2><p>The <code>sudo</code> command runs a single command as another user, and by default that user is root. It asks for your own password, not the password of the target account. It checks a policy file that says whether your account may run that command, and it records the command in the system log. When the command finishes, you are back in your own account.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sudo systemctl restart ssh
+    </button></div></div><pre tabindex="0"><code class="language-bash">sudo systemctl restart ssh
 sudo <span class="tok-op">-</span>l</code></pre></div><p>The first line is an example of a single privileged action. The second, <code>sudo -l</code>, lists the commands that the policy allows your account to run, without running them. Checking that list before you need it saves time and avoids a surprise. Neither line is runnable in this lab, because sudo is not installed here. The point is the pattern, not the particular service.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Prefer sudo over su on a system that has it. Each sudo call is logged and limited to one command, so the audit trail shows exactly what was run with elevated rights.</p></div><h2 id="topic-sec-4">sudoers and visudo</h2><p>The sudo policy lives in a file called sudoers, usually at /etc/sudoers, plus optional files in a directory alongside it. Entries say which users or groups may run which commands, and whether a password is needed. The file is read by root only. Editing it with an ordinary text editor is risky, because a syntax error can lock every administrator out of sudo.</p><p>The <code>visudo</code> command edits the policy file safely. It locks the file during the edit and checks the syntax before saving. If the check fails, it warns you and lets you fix the mistake. Always use visudo for sudoers changes, and never write the file directly.</p><h2 id="topic-sec-5">Working safely</h2><p>A few habits prevent most damage. Run a single command with sudo instead of opening a root shell. Read the full command before you press Enter, and check every path in it, because a wrong path with sudo runs as root and cannot be undone by the permission system. Avoid giving broad access to make an error go away, such as recursive chmod 777, because that replaces one problem with a larger one.</p><p>Ask whether the task needs root at all. Many tasks that seem to require root, such as editing a file in your home directory, only need the correct owner or group. The earlier units give you the tools to check that. Root is for the few tasks that truly need it, and those are the tasks that deserve the extra care.</p><p>Setuid programs reach root in a controlled way. Programs such as passwd and sudo are setuid root, so they can perform a narrow job as root and then return control to you. The narrowness is the important part. A program that does one thing and checks its input is safer than a shell that does everything.</p><p>The sudo policy can also limit which environment variables a command receives and which directory it runs in. Those options matter for scripts that run as root, because a variable that a normal user controls can change how a tool behaves. The safest policy names exact commands and exact arguments, and it avoids granting a shell or an editor, since those can run any other command on request.</p><p>Some administrators put sudo rights on a group rather than on single accounts. Members of the group may run the allowed commands after entering their own password, and other users cannot. The grant lives in the policy file, so removing a user from the group takes the right away the next time that user runs sudo. Keep the membership list short, and review it when people change roles.</p><h2 id="topic-sec-6">Hands-on: check where you stand</h2><p>Run <code>id -u</code> to confirm that your process is not UID 0. Then check whether sudo is installed with <code>command -v sudo</code>. The lab for this unit asks you to record both results in files in your workspace. The checks read the actual state of the shell, so the answers match this environment, which has no sudo and no root access.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-sudo-su-and-root" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1316,7 +1317,7 @@ sudo <span class="tok-op">-</span>l</code></pre></div><p>The first line is an ex
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1379,12 +1380,12 @@ sudo <span class="tok-op">-</span>l</code></pre></div><p>The first line is an ex
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

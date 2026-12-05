@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -941,7 +942,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>Write a script named <code>/workspace/dupes.sh</code>. It takes one argument, a directory. It walks every regular file under that directory in sorted path order. For each file, it computes a checksum of the contents. The first file with a given checksum is the original and is not printed. Every later file with the same checksum is printed, one path per line, using the path as find reports it under the argument. If the number of arguments is wrong, it prints a usage line to standard error and exits with status 2.</p><p>For the sample directory that the lab creates, the expected output is two lines: the duplicate of a.txt in the top level, and the duplicate in a subdirectory. The checker compares the output exactly, so the paths and their order must match.</p><h2 id="topic-sec-2">Why a checksum and not a name</h2><p>Two files with the same name in different directories are not duplicates, and two files with different names can hold identical bytes. The only reliable way to decide that two files are the same is to compare their contents. Comparing every pair directly is slow for a large directory. A checksum reduces each file to a short fixed value, so you only compare values, and then you can confirm a match with cmp when the stakes are high. For this build, a checksum is accurate enough, because a collision between two different files is extremely unlikely with a strong digest.</p><h2 id="topic-sec-3">Collect the files safely</h2><p>Use find with -type f and -print0, and sort the NUL-separated list with sort -z, which GNU sort supports. Reading the list with read -d and an empty delimiter keeps names with spaces and newlines intact. The loop must never split a path on whitespace, which is the reason the NUL delimiter is essential.</p><h2 id="topic-sec-4">Track the first file of each checksum</h2><p>An associative array keyed by the checksum is the natural structure. Bash supports associative arrays with declare -A. When a checksum is new, store the path as the original. When it already exists, print the current path. The array must be declared before the loop, and it must be declared once, because re-declaring it would clear the map.</p><h2 id="topic-sec-5">Checking your work</h2><p>Create the sample tree in the first lab step. Run the script on the directory. If it prints the original as well as the duplicate, check the order of the first checksum test. If it prints nothing, check that find finds files and that the checksum field is correct. The checksum tool prints the digest and the name, so take only the first field.</p><h2 id="topic-sec-6">Design choices in the reference</h2><p>The reference reads the whole list before it prints anything, because sort -z is a separate stage in the pipeline. For a directory with millions of files, that means the sort holds the full list in memory or on disk, and the first duplicate appears late. A streaming design would print matches as they are found, but then it could not report the first file of a group in sorted order. The trade-off is visible in the code, and a good build report explains which side of it you chose.</p><p>The reference computes a checksum for every file, including files whose sizes are unique. A common optimization groups files by size first and checksums only the groups with two or more members. You can add that step as an extension, and the output must stay the same, which makes it a good test of understanding.</p><h2 id="topic-sec-7">Reference solution</h2><p>The reference solution is short. It validates its argument, walks the sorted list of files, and uses an associative array to recognize repeated checksums. Read it after your own attempt, and compare the choices for the NUL handling and for the checksum field.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">14 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
 <span class="tok-comment"># dupes.sh DIR: print each file whose content matches an earlier file</span>
 <span class="tok-kw">set</span> <span class="tok-op">-</span>eu
 [ $<span class="tok-comment"># -eq 1 ] || { echo &quot;usage: dupes.sh DIR&quot; &gt;&amp;2; exit 2; }</span>
@@ -1362,7 +1363,7 @@ printf &#039;other\n&#039; &gt; files/c.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1425,12 +1426,12 @@ printf &#039;other\n&#039; &gt; files/c.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

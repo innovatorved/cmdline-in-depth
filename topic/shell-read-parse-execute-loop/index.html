@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,24 +936,24 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The loop</h2><p>An interactive bash prints a prompt, reads a line, and performs the shell operation on it. The same steps happen to commands read from a script file and to commands passed with <code>bash -c</code>. The bash manual describes the operation in its Shell Operation section, and this unit follows that order: read the input, break it into words and operators, parse the words into commands, perform expansions, perform redirections, execute, and wait for the command to finish.</p><p>The steps are easier to follow when you keep one example in mind. Take the line <code>printf '[%s]\n' $x</code> with <code>x</code> set to two words. The rest of this unit explains why that line prints two lines and what the quotes change.</p><h2 id="topic-sec-2">Tokenizing: words and operators</h2><p>Bash breaks the line into <em>tokens</em>. Some tokens are <em>words</em>, and others are <em>operators</em>. The operators are the control operators <code>|</code>, <code>||</code>, <code>&amp;</code>, <code>&amp;&amp;</code>, <code>;</code>, <code>;;</code>, <code>(</code>, and <code>)</code>, plus the redirection operators such as <code>&lt;</code>, <code>&gt;</code>, and <code>&gt;&gt;</code>. Whitespace and the operator characters separate words, unless a character is quoted.</p><p>Quoting controls this step. A backslash makes the next character literal. Single quotes keep everything between them literal, so no expansion and no backslash escape happens inside them. Double quotes also keep the words together, but they still allow <code>$</code> expansion, command substitution, and backslash escapes for a few characters. The quote characters themselves are removed later, in the quote removal step.</p><p>The effect of quoting on file names is the easiest place to see the difference. The first command creates one file whose name contains a space. The second creates two files, one named <code>a</code> and one named <code>b</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">touch <span class="tok-str">&#039;a b&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">touch <span class="tok-str">&#039;a b&#039;</span>
 touch a b
 ls</code></pre></div><p>The first <code>touch</code> call receives one argument, <code>a b</code>, because the single quotes kept the space inside the word. The second receives two arguments, because the unquoted space ended the first word. Bash makes this decision in the tokenizing step, before any program sees the arguments.</p><h2 id="topic-sec-3">Parsing: from words to commands</h2><p>After tokenizing, bash parses the tokens into a structure. A <em>simple command</em> is an optional list of variable assignments, followed by words and redirections. The first word is the command name, and the rest are its arguments. A <em>pipeline</em> joins commands with <code>|</code>. A <em>list</em> joins pipelines with <code>;</code>, <code>&amp;</code>, <code>&amp;&amp;</code>, or <code>||</code>. A <em>compound command</em> is a construct such as <code>if</code>, <code>for</code>, <code>while</code>, <code>case</code>, a subshell in parentheses, or a group in braces.</p><p>Reserved words such as <code>if</code>, <code>then</code>, <code>do</code>, and <code>done</code> are recognized only where a command name could appear, and only when they are not quoted. So <code>echo if</code> prints the word <code>if</code>, because <code>if</code> is an argument there, not a keyword. This rule is why shell keywords do not interfere with ordinary words in most of your commands.</p><h2 id="topic-sec-4">Expansions, in the order bash performs them</h2><p>Expansion is the step that causes most surprises. Bash performs these expansions on each word, in the following order:</p><ol><li><strong>Brace expansion</strong> creates several words from a pattern such as <code>{a,b}</code> or <code>{1..3}</code>. It is purely textual and happens first.</li><li><strong>Tilde expansion</strong> replaces <code>~</code> with the home directory, and <code>~user</code> with that user home.</li><li><strong>Parameter and variable expansion</strong> replaces <code>$name</code> with its value.</li><li><strong>Arithmetic expansion</strong> replaces <code>$((...))</code> with a number.</li><li><strong>Command substitution</strong> replaces <code>$(...)</code> with the output of a command.</li><li><strong>Word splitting</strong> breaks the results of the unquoted expansions into separate words wherever characters in <code>IFS</code> appear, by default spaces, tabs, and newlines.</li><li><strong>Pathname expansion</strong> matches words that contain <code>*</code>, <code>?</code>, or <code>[</code> against existing file names.</li><li><strong>Quote removal</strong> deletes the remaining quote characters, so that the program receives the text without them.</li></ol><p>Redirections come after expansion. Bash opens the files named in <code>&gt;</code> and similar operators, and it does so before the command runs. Only then does the command execute.</p><h2 id="topic-sec-5">Quoting changes the words</h2><p>Word splitting and pathname expansion apply only to unquoted results of expansion. That is why the value of <code>x</code> in the next example behaves differently depending on the quotes around <code>$x</code>. The variable holds two words separated by two spaces.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span><span class="tok-str">&quot;a  b&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">x<span class="tok-op">=</span><span class="tok-str">&quot;a  b&quot;</span>
 printf <span class="tok-str">&#039;[%s]\n&#039;</span> $x
 printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$x&quot;</span></code></pre></div><p>The unquoted <code>$x</code> is split at the spaces, so <code>printf</code> receives two arguments, <code>a</code> and <code>b</code>, and it prints each one on its own line inside brackets. The quoted <code>"$x"</code> is one word, so <code>printf</code> prints <code>[a  b]</code> once. The format string is quoted with single quotes, so the <code>\n</code> is passed to <code>printf</code>, which interprets it as a newline.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>An unquoted variable is also subject to pathname expansion. If <code>x</code> is <code>*</code>, then <code>echo $x</code> lists the files in the current directory. Quote variables unless you want that behavior.</p></div><h2 id="topic-sec-6">Hands-on: watch the expansion with set -x</h2><p>The <code>set -x</code> option makes bash print each command after expansion, with a plus sign in front. This is the most direct way to see the words that a program actually receives. Run the block below and compare the trace with the output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span><span class="tok-str">&quot;a  b&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">x<span class="tok-op">=</span><span class="tok-str">&quot;a  b&quot;</span>
 <span class="tok-kw">set</span> <span class="tok-op">-</span>x
 printf <span class="tok-str">&#039;[%s]\n&#039;</span> $x
 printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$x&quot;</span>
 <span class="tok-kw">set</span> <span class="tok-op">+</span>x</code></pre></div><p>The trace for the unquoted call shows <code>+ printf '[%s]\n' a b</code>, which is the two-word list that <code>printf</code> received. The trace for the quoted call shows <code>+ printf '[%s]\n' 'a  b'</code>, with the value kept as one word. Bash adds the single quotes in the trace only to show you where word boundaries are. The program itself never sees them. The final <code>set +x</code> turns tracing off again.</p><h2 id="topic-sec-7">Execute and wait</h2><p>After the words and redirections are ready, bash executes the command. A builtin runs inside the shell process. An external program runs in a child process, as described in the first unit of this module. Bash then waits for the command to finish and stores its exit status in <code>$?</code>. The status is what makes <code>&amp;&amp;</code> and <code>||</code> work. In <code>false &amp;&amp; echo yes</code>, the <code>echo</code> never runs, because <code>false</code> reports 1.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">false<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">false<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span>
 true<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span></code></pre></div><p>The first line prints 1 and the second prints 0. Most programs use more than these two values, and a later lesson in this module covers the full range. Pipelines report the status of their last command in <code>$?</code>, and the array <code>PIPESTATUS</code> keeps the status of each stage.</p></div></article><div class="simulator-mount" id="topic-simulator-shell-read-parse-execute-loop" data-sim="sim-command-lifecycle"><section class="sh-sim" data-sim-id="sim-command-lifecycle" aria-labelledby="sim-command-lifecycle-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-command-lifecycle-title">From keystrokes to a running program</h3>
@@ -962,7 +963,7 @@ true<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class=
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">An external program: ls -l /tmp</option><option value="1">A builtin: cd /tmp</option><option value="2">A builtin with redirection: echo hi &gt; out.txt</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1392,7 +1393,7 @@ echo ~/{a,b} &gt; expanded.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1455,12 +1456,12 @@ echo ~/{a,b} &gt; expanded.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

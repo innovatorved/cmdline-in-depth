@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,20 +932,20 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A condition is just a command</h2><p>In shell, a condition is not a special expression. It is a command, and the if statement uses its exit status: 0 means true and anything else means false. The command <code>grep -q root /etc/passwd</code> is a condition in exactly this sense, because it exits with 0 when it finds a match. The most common condition command is <code>test</code>, which checks files, strings, and numbers.</p><h2 id="topic-sec-2">The bracket is a command too</h2><p>The <code>test</code> command has a second name. The bracket <code>[</code> is a builtin that behaves like test, except that it requires a closing argument, <code>]</code>. The two forms below do the same thing, and you will see both in real scripts:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">test <span class="tok-op">-</span>f notes<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">test <span class="tok-op">-</span>f notes<span class="tok-op">.</span>txt
 [ <span class="tok-op">-</span>f notes<span class="tok-op">.</span>txt ]</code></pre></div><p>The spaces after <code>[</code> and before <code>]</code> are required, because the bracket and the closing bracket are separate words. Written without spaces, <code>[-f notes.txt]</code> is a single unknown command name, and bash reports that it cannot find it.</p><p>Each test form is a single command, so the spacing and the operand count matter. A test with one operand checks whether that operand is non-empty. A test with two operands, such as a unary operator followed by a path, uses that operator. A test with three operands, such as a value, an operator, and a second value, compares them. Count the operands before you read the operator, and most test mistakes become obvious.</p><h2 id="topic-sec-3">Files, strings and numbers</h2><p>File tests take one operand. The option <code>-e</code> is true when the path exists, <code>-f</code> when it is a regular file, and <code>-d</code> when it is a directory. The options <code>-r</code>, <code>-w</code>, and <code>-x</code> check read, write, and execute permission for the current user. The option <code>-s</code> is true when the file exists and is not empty. Read the test names as short sentences: if the file exists, if it is a directory, and so on.</p><p>String tests compare text. The option <code>-z</code> is true when the string is empty, and <code>-n</code> is true when it is not empty. The equals sign compares two strings, and <code>!=</code> checks that they differ. Bash also accepts <code>==</code> in the single bracket form, but that spelling is not standard there, so use a single equals sign when you want a portable test.</p><p>Number tests use words, not symbols, in the single bracket form. The options <code>-eq</code>, <code>-ne</code>, <code>-lt</code>, <code>-le</code>, <code>-gt</code>, and <code>-ge</code> compare two integers. The test <code>[ 10 -lt 9 ]</code> is false, because it compares the numbers. Using the equals sign for numbers compares text instead, which gives the wrong answer for values such as 010 and 10.</p><h2 id="topic-sec-4">Why quoting still matters</h2><p>A test sees its operands after expansion, so an empty variable can remove an operand and change the meaning of the whole test. Consider the common mistake below. When name is empty, the test becomes <code>[ -n ]</code>, and a single operand that is not empty counts as true.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span>
 [ <span class="tok-op">-</span>n $name ] <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;has a name&quot;</span></code></pre></div><p>That command prints the message even though the variable is empty. Quoting the variable, as in <code>[ -n "$name" ]</code>, keeps the empty string as an operand, so the test returns false as intended. The rule is simple: quote every variable inside a test, and quote every operand that might contain a space.</p><h2 id="topic-sec-5">The double-bracket form</h2><p>The double-bracket form <code>[[ ... ]]</code> is a keyword rather than a command, and bash parses it with its own rules. Inside it, operands are not split into words and are not expanded as file names, so quotes around a variable are optional. It also accepts <code>&amp;&amp;</code> and <code>||</code> inside the brackets, and it can compare strings with <code>&lt;</code> and <code>&gt;</code> without escaping. In the single bracket form those symbols are redirections, so they must be escaped.</p><p>String comparison inside double brackets is lexical. The expression <code>[[ 10 &lt; 9 ]]</code> is true, because 10 sorts before 9 as text. For numbers, use arithmetic with double parentheses or the numeric options, which compare values. Mixing the two is a common source of wrong results in scripts. The double-bracket form is not part of POSIX sh, so use it only in scripts that start with a bash shebang.</p><p>The double-bracket form also has no special treatment for an empty operand on the left. The expression <code>[[ -z $name ]]</code> is correct even when name is unset, because the keyword sees a single operand that is replaced by nothing, and it reports the empty string correctly. This is the main practical reason to prefer double brackets in new bash scripts.</p><h2 id="topic-sec-6">Patterns and regular expressions</h2><p>On the right side of <code>==</code> inside double brackets, an unquoted word is a glob pattern. The test <code>[[ $file == *.log ]]</code> is true for any name that ends in .log. Quoting the pattern makes it a literal string. On the right side of <code>=~</code>, the operand is a POSIX extended regular expression. Store the expression in a variable first, and leave it unquoted in the test, because quotes would turn it into a literal string:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">re<span class="tok-op">=</span><span class="tok-str">&#039;^[0-9]+$&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">re<span class="tok-op">=</span><span class="tok-str">&#039;^[0-9]+$&#039;</span>
 n<span class="tok-op">=</span><span class="tok-num">42</span>
 [[ $n <span class="tok-op">=~</span> $re ]] <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;number&quot;</span></code></pre></div><p>Text captured by a regular expression appears in the BASH_REMATCH array, which a later module covers along with arrays.</p><h2 id="topic-sec-7">Hands-on: test your conditions</h2><p>Run the lines below one at a time and predict each result before you look. The first two lines use a quoted or double-bracket test, and they print a message only when the test is true. The third uses an unquoted operand, which breaks when the value is empty.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span>
 [ <span class="tok-op">-</span>z <span class="tok-str">&quot;$name&quot;</span> ] <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;empty, quoted&quot;</span>
 [[ <span class="tok-op">-</span>z $name ]] <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;empty, double bracket&quot;</span>
 [ <span class="tok-op">-</span>n $name ] <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;unquoted single bracket says non-empty&quot;</span></code></pre></div><p>The third line prints a message even though the variable is empty, which is the bug this unit warns about. When a test fails for no clear reason, run it with <code>set -x</code> first. Bash then prints each command with its expanded operands, and you can see exactly what the test received. Turn the trace off again with <code>set +x</code>.</p></div></article>
@@ -1340,7 +1341,7 @@ n<span class="tok-op">=</span><span class="tok-num">42</span>
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1403,12 +1404,12 @@ n<span class="tok-op">=</span><span class="tok-num">42</span>
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

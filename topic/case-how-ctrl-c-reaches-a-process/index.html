@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,15 +932,15 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem</h2><p>A user runs a long command, presses Ctrl-C, and expects the command to stop. Most of the time it does. Sometimes it does not, sometimes the shell keeps running, and sometimes a program prints a message and then keeps going. To explain those cases, you need to know exactly which component decides what Ctrl-C means. This case study traces the path one key press takes through the system, and then it looks at the three places where the result can differ.</p><h2 id="topic-sec-2">Step one: the emulator sends a byte</h2><p>The terminal emulator does not know what Ctrl-C means. It reads the key press and writes the byte 0x03 to the master side of the pseudo-terminal. The same byte is produced for every program, because the emulator is only a front end. The byte travels through the kernel to the slave side, which is the input that bash and the program read from.</p><h2 id="topic-sec-3">Step two: the line discipline decides</h2><p>The line discipline is kernel code between the two ends of the pseudo-terminal. It checks the byte against the control characters in the terminal settings. The <code>stty -a</code> command prints those settings, and the <code>intr</code> entry is the byte that means interrupt. In the lab that byte is <code>^C</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">stty <span class="tok-op">-</span>a <span class="tok-op">|</span> grep <span class="tok-op">-</span>o <span class="tok-str">&quot;intr = [^;]*&quot;</span></code></pre></div><p>When the line discipline sees the interrupt byte and the signal generation flag is on, it does not pass the byte to the reader. Instead it sends SIGINT to the foreground process group of the terminal. This decision is made in the kernel, which is why a program that is blocked, or that ignores its input, still receives the interrupt.</p><h2 id="topic-sec-4">Step three: the kernel delivers the signal</h2><p>SIGINT is delivered to every process in the foreground group. Each process has a signal disposition for SIGINT. The default action is to terminate, so a program that does nothing special exits at once, and the kernel records the signal as the reason for the exit. A process can instead install a handler, which runs when the signal arrives, or it can ignore SIGINT entirely.</p><p>The shell is a special case. Interactive bash ignores SIGINT while it waits for you, so that Ctrl-C at the prompt only cancels the current line. When bash starts a foreground job, it restores the default action for the child, so the child receives the interrupt and stops.</p><h2 id="topic-sec-5">Step four: the status the shell reports</h2><p>When the child is killed by SIGINT, the shell does not see an ordinary exit code. It reports 128 plus 2, which is 130, in the special parameter <code>$?</code>. A script can test for that value to tell an interrupted run apart from a normal failure.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">stty <span class="tok-op">-</span>a <span class="tok-op">|</span> grep <span class="tok-op">-</span>o <span class="tok-str">&quot;intr = [^;]*&quot;</span></code></pre></div><p>When the line discipline sees the interrupt byte and the signal generation flag is on, it does not pass the byte to the reader. Instead it sends SIGINT to the foreground process group of the terminal. This decision is made in the kernel, which is why a program that is blocked, or that ignores its input, still receives the interrupt.</p><h2 id="topic-sec-4">Step three: the kernel delivers the signal</h2><p>SIGINT is delivered to every process in the foreground group. Each process has a signal disposition for SIGINT. The default action is to terminate, so a program that does nothing special exits at once, and the kernel records the signal as the reason for the exit. A process can instead install a handler, which runs when the signal arrives, or it can ignore SIGINT entirely.</p><p>The shell is a special case. Interactive bash ignores SIGINT while it waits for you, so that Ctrl-C at the prompt only cancels the current line. When bash starts a foreground job, it restores the default action for the child, so the child receives the interrupt and stops.</p><h2 id="topic-sec-5">Step four: the status the shell reports</h2><p>When the child is killed by SIGINT, the shell does not see an ordinary exit code. It reports 128 plus 2, which is 130, in the special parameter <code>$?</code>. A script can test for that value to tell an interrupted run apart from a normal failure.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span>
 kill <span class="tok-op">-</span>INT $<span class="tok-op">!</span>
 wait $<span class="tok-op">!;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status $?&quot;</span></code></pre></div><p>The command sends SIGINT to a background sleep directly, which is the same signal Ctrl-C sends to the foreground group. The status printed is 130. The number follows the convention described in the signals lesson, and the value tells the caller that the job ended by a signal.</p><h2 id="topic-sec-6">Where the outcome can change</h2><p>The path has three places where the result can differ from what you expect. The first is the terminal state. A full-screen program such as vim switches the tty to raw mode, which turns off signal generation. Ctrl-C then arrives as an ordinary byte, and the program decides what to do. That is why Ctrl-C can cancel a pending command in vim without ending the editor.</p><p>The second is the program itself. A program can install a handler for SIGINT, which lets it finish a write, remove a temporary file, or ask the user to confirm. A program that catches SIGINT and keeps running does not stop when you press Ctrl-C a single time. Pressing it again usually works only if the program was written to handle a second press.</p><p>The third is the process group. The signal goes to the foreground group only. A background job started with an ampersand is in a different group, so Ctrl-C does not reach it. A pipeline is one group, so Ctrl-C stops every stage of the pipeline together.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A script started with bash in the foreground can ignore SIGINT with <code>trap "" INT</code>. Such a script continues to run after Ctrl-C, which surprises people who expect every script to stop when they press the key.</p></div><h2 id="topic-sec-7">What to check when Ctrl-C does nothing</h2><p>The steps above give a checklist. First, confirm the interrupt byte with <code>stty -a</code>. Then look at the program state with <code>ps</code>, because a process in state D cannot be interrupted until its I/O completes. Finally, check whether the program has a handler, which you can read from the <code>SigCgt</code> and <code>SigIgn</code> lines in <code>/proc/PID/status</code>. Each line is a bit mask of the signals with that disposition.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>E <span class="tok-str">&quot;Sig(Cgt|Ign)&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status</code></pre></div><p>The output shows the caught and ignored masks for your shell. Each one is a hexadecimal number in which each bit stands for one signal. A process that ignores or catches SIGINT has the matching bit set in one of those lines, which explains why it did not stop when you pressed the key.</p></div></article><div id="check-slider-case-how-ctrl-c-reaches-a-process">
+    </button></div></div><pre tabindex="0"><code class="language-bash">grep <span class="tok-op">-</span>E <span class="tok-str">&quot;Sig(Cgt|Ign)&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status</code></pre></div><p>The output shows the caught and ignored masks for your shell. Each one is a hexadecimal number in which each bit stands for one signal. A process that ignores or catches SIGINT has the matching bit set in one of those lines, which explains why it did not stop when you pressed the key.</p></div></article><div id="check-slider-case-how-ctrl-c-reaches-a-process">
       <section class="check-slider" data-slug="case-how-ctrl-c-reaches-a-process" data-total="4" aria-label="Check yourself">
         <div class="check-slider__head">
           <span class="check-slider__label">Check yourself</span>
@@ -1247,7 +1248,7 @@ wait $<span class="tok-op">!;</span> <span class="tok-kw">echo</span> <span clas
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1310,12 +1311,12 @@ wait $<span class="tok-op">!;</span> <span class="tok-kw">echo</span> <span clas
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

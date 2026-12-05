@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,7 +931,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The four forms with a colon</h2><p>Each form in this family has two variants. The version with a colon treats an empty value the same as an unset variable. The version without a colon treats only an unset variable as missing. Most scripts want the colon version, because an empty string is rarely a useful value for a path, a host, or a count.</p><table><thead><tr><th>Form</th><th>Result when unset or empty</th><th>Result when set and not empty</th></tr></thead><tbody><tr><td><code>${v:-word}</code></td><td>word</td><td>value of v</td></tr><tr><td><code>${v:=word}</code></td><td>word, and v is assigned word</td><td>value of v</td></tr><tr><td><code>${v:+word}</code></td><td>nothing</td><td>word</td></tr><tr><td><code>${v:?word}</code></td><td>prints word and exits</td><td>value of v</td></tr></tbody></table><p>The <code>:-</code> form does not change the variable. It only supplies a value for this one expansion. The <code>:=</code> form also assigns, which is convenient for setting a default that later code reads. The <code>:+</code> form is the reverse: it produces a word only when the variable has a value, which is useful for building optional command-line flags.</p><h2 id="topic-sec-2">Defaults with :-</h2><p>The default form is the one you will use most. It lets a script run with sensible settings and lets the caller override them from the environment.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">unset port
+    </button></div></div><pre tabindex="0"><code class="language-bash">unset port
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;port=${port:-8080}&quot;</span>
 port<span class="tok-op">=</span><span class="tok-num">9000</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;port=${port:-8080}&quot;</span>
@@ -938,21 +939,21 @@ port<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;port=${port:-8080}&quot;</span></code></pre></div><p>The output is <code>port=8080</code>, then <code>port=9000</code>, then <code>port=8080</code> again. The empty value falls back to the default because of the colon. Without the colon, the last line would print an empty port.</p><h2 id="topic-sec-3">Assigning a default with :=</h2><p>The assignment form sets the variable as well. It is useful in a script that wants every later line to see a value, for example a log directory that should exist even if the caller did not set one. The expansion itself is the same as the default form, so it returns the value it assigned.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">unset logdir
+    </button></div></div><pre tabindex="0"><code class="language-bash">unset logdir
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;using ${logdir:=/tmp/logs}&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;now logdir=$logdir&quot;</span></code></pre></div><p>The first line prints <code>using /tmp/logs</code>, and the second line shows that the variable now holds the same value. Positional parameters and special parameters cannot be assigned this way, so use it only for ordinary names.</p><h2 id="topic-sec-4">Alternates with :+</h2><p>The alternate form is a convenient way to add a flag only when a variable is set. The word after the plus sign is used when the variable has a non-empty value, and nothing is produced otherwise. This lets a command receive an option only when it is needed, without an <code>if</code> block around the call.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">verbose<span class="tok-op">=</span><span class="tok-num">1</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">verbose<span class="tok-op">=</span><span class="tok-num">1</span>
 unset quiet
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;[${verbose:+-v}] [${quiet:+-q}]&quot;</span></code></pre></div><p>The output is <code>[-v] []</code>. The verbose flag is included because the variable is set, and the quiet flag is absent. The brackets show the difference clearly, and in a real command the flag would be placed directly before the arguments.</p><h2 id="topic-sec-5">Required values with :?</h2><p>The error form stops the script when a variable is missing or empty. It prints the message after the question mark to standard error, prefixed by the script name and line, and exits with a non-zero status. This turns a silent misconfiguration into an immediate, explained failure. The usual idiom is to use it with the no-op command <code>:</code>, which accepts arguments and does nothing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-op">:</span> <span class="tok-str">&quot;${DEPLOY_ENV:?set DEPLOY_ENV first}&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-op">:</span> <span class="tok-str">&quot;${DEPLOY_ENV:?set DEPLOY_ENV first}&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;deploying to $DEPLOY_ENV&quot;</span></code></pre></div><p>If <code>DEPLOY_ENV</code> is set, the script prints the deploy message. If it is missing, the error appears and the <code>echo</code> never runs. Run this in a terminal and see the message, because when a script calls this check, the error is the only feedback the caller gets. In an interactive shell the error does not close the terminal, but in a script it ends the script.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Put the message in the expansion, such as <code>${1:?usage: script FILE}</code>. The text tells the next person exactly what the script expects, which is far more useful than a bare error about an unset variable.</p></div><h2 id="topic-sec-6">Hands-on: test all four forms</h2><p>Run the block below and predict each line before you read the output. The lab for this unit writes these forms into a script, so you can test them when the variables are set from outside the shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">unset a<span class="tok-op">;</span> b<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span><span class="tok-op">;</span> c<span class="tok-op">=</span><span class="tok-kw">set</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">unset a<span class="tok-op">;</span> b<span class="tok-op">=</span><span class="tok-str">&quot;&quot;</span><span class="tok-op">;</span> c<span class="tok-op">=</span><span class="tok-kw">set</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;[${a:-A}] [${b:-B}] [${c:-C}]&quot;</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;[${a:+yes}] [${c:+yes}]&quot;</span></code></pre></div><p>The output is <code>[A] [B] [set]</code> and then <code>[] [yes]</code>. The first line shows defaults for missing and empty values, and the value of the set variable is kept. The second line shows the alternate form, which produces nothing for missing and empty values.</p></div></article><div class="simulator-mount" id="topic-simulator-defaults-and-alternates" data-sim="sim-param-expansion"><section class="sh-sim" data-sim-id="sim-param-expansion" aria-labelledby="sim-param-expansion-title" tabindex="0">
         <header class="sh-sim__head">
@@ -963,7 +964,7 @@ unset quiet
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Trim, replace and slice /var/log/app.tar.gz</option><option value="1">Defaults and alternates</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1382,7 +1383,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1445,12 +1446,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -940,30 +941,30 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What an archive is</h2><p>A tar archive is a sequence of entries. Each entry starts with a header that records the name, the file type, the permissions, the owner, the size, and the modification time. The data for regular files follows the header, padded to a fixed block size. Directories and symbolic links have headers but no data. Because the whole tree is one stream, you can copy it, compress it, send it over a network, or store it on tape without losing the structure.</p><p>The format is simple on purpose. It does not compress anything, it does not index the contents, and it does not check integrity. Those jobs belong to other tools that work on the stream, and later lessons in this module use <code>gzip</code>, <code>xz</code>, and <code>sha256sum</code> for them.</p><h2 id="topic-sec-2">The three modes</h2><p>Every tar command needs one mode option. <code>-c</code> creates an archive from the paths you name. <code>-t</code> lists the entries in an archive without extracting them. <code>-x</code> extracts entries into the current directory or the directory you choose with <code>-C</code>. The <code>-f</code> option names the archive file, and <code>-v</code> prints each name as it is processed. A common mistake is leaving out <code>-f</code>, in which case tar reads from or writes to a default device.</p><p>Create a small tree and archive it. The learner in the lab creates files with plain redirection, so every step can be repeated exactly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p project
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p project
 <span class="tok-kw">echo</span> alpha <span class="tok-op">&gt;</span> project<span class="tok-op">/</span>a<span class="tok-op">.</span>txt
 <span class="tok-kw">echo</span> beta <span class="tok-op">&gt;</span> project<span class="tok-op">/</span>b<span class="tok-op">.</span>txt
 tar <span class="tok-op">-</span>cf project<span class="tok-op">.</span>tar project</code></pre></div><p>The archive contains the directory <code>project/</code> and both files. Notice that the paths in the archive are the paths you gave to tar. If you pass a relative path, the archive stores a relative path, and extraction recreates the same relative tree.</p><h2 id="topic-sec-3">Listing before you extract</h2><p>Listing an archive first is the safest habit. It shows what the archive will write, and it reveals absolute paths or unexpected top-level names before any file is created. Add <code>-v</code> to see the modes, owners, sizes, and dates as well.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>tf project<span class="tok-op">.</span>tar
+    </button></div></div><pre tabindex="0"><code class="language-bash">tar <span class="tok-op">-</span>tf project<span class="tok-op">.</span>tar
 tar <span class="tok-op">-</span>tvf project<span class="tok-op">.</span>tar</code></pre></div><p>The first form prints names only. The second prints a long listing like <code>ls -l</code>. Both read the archive without touching the disk tree, so they are the correct way to check an unknown archive from the internet.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>An archive can contain absolute paths or <code>../</code> entries. Modern GNU tar strips leading slashes and refuses to write outside the target directory by default, but a list command is still the way to be sure before you extract.</p></div><h2 id="topic-sec-4">Extracting into a directory</h2><p>Extraction writes files relative to the current directory unless you choose another with <code>-C</code>. Using <code>-C</code> keeps a restore separate from the original tree, which is what you want when you are testing a backup.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p restore
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p restore
 tar <span class="tok-op">-</span>xf project<span class="tok-op">.</span>tar <span class="tok-op">-</span>C restore
 diff <span class="tok-op">-</span>r project restore<span class="tok-op">/</span>project <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> same</code></pre></div><p>The <code>diff -r</code> command compares the two trees recursively. When it prints nothing and the message <code>same</code> appears, the restored tree matches the original byte for byte, names and directory structure included. A restore that you have not compared is a guess.</p><h2 id="topic-sec-5">Selecting members</h2><p>You can add only some entries to an archive. The <code>-C</code> option also works on create, and it changes directory before reading the next name. The archive then stores names relative to that directory, which keeps paths short and predictable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>cf only<span class="tok-op">-</span>a<span class="tok-op">.</span>tar <span class="tok-op">-</span>C project a<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">tar <span class="tok-op">-</span>cf only<span class="tok-op">-</span>a<span class="tok-op">.</span>tar <span class="tok-op">-</span>C project a<span class="tok-op">.</span>txt
 tar <span class="tok-op">-</span>tf only<span class="tok-op">-</span>a<span class="tok-op">.</span>tar</code></pre></div><p>The listing shows only <code>a.txt</code>. The name in the archive has no <code>project/</code> prefix, because the directory change happened before the entry was read. This is the form you will use in backup scripts that gather files from several places.</p><h2 id="topic-sec-6">Common mistakes with paths</h2><p>Most restore problems come from paths, not from tar itself. An archive that stores <code>project/a.txt</code> extracts under whatever directory you name with <code>-C</code>, so a restore into the wrong directory creates a second copy without any error. Listing the archive first shows the stored names, so you can decide where they belong before anything is written.</p><p>Absolute paths are the second source of surprises. When you archive a path that starts with a slash, GNU tar removes the leading slash by default, so the stored names are relative and extraction writes under the directory you choose. Keeping the slash would write over the live system when you restore, which is why the default is safe and why you should not override it casually.</p><p>The third mistake is archiving a directory that is still changing. Tar reads files one at a time, so a file that changes during the run can be captured in a mixed state. For a consistent copy, stop the writer or copy from a snapshot, and archive the snapshot.</p><h2 id="topic-sec-7">Reading one member without extracting</h2><p>Two forms are useful for peeking at an archive. The first lists entries with a pattern, which narrows the output to the names you care about. The second extracts one file to standard output, so you can read a single member without creating anything on disk.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>tf project<span class="tok-op">.</span>tar <span class="tok-str">&#039;*/a.txt&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">tar <span class="tok-op">-</span>tf project<span class="tok-op">.</span>tar <span class="tok-str">&#039;*/a.txt&#039;</span>
 tar <span class="tok-op">-</span>xOf project<span class="tok-op">.</span>tar project<span class="tok-op">/</span>a<span class="tok-op">.</span>txt</code></pre></div><p>The <code>-O</code> option sends the extracted data to standard output, so the second command prints <code>alpha</code> and creates no file. Both forms leave the working directory untouched, so they are safe to use on an archive you have not yet decided to trust. Extraction comes only after the listing looks right.</p><h2 id="topic-sec-8">Hands-on: create, list, and restore</h2><p>Combine the three modes. Create an archive of the <code>project</code> directory, list it, and restore it into a new directory. The final comparison is the test that the archive is complete.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>cf backup<span class="tok-op">.</span>tar project
+    </button></div></div><pre tabindex="0"><code class="language-bash">tar <span class="tok-op">-</span>cf backup<span class="tok-op">.</span>tar project
 tar <span class="tok-op">-</span>tf backup<span class="tok-op">.</span>tar
 mkdir check
 tar <span class="tok-op">-</span>xf backup<span class="tok-op">.</span>tar <span class="tok-op">-</span>C check
@@ -976,7 +977,7 @@ diff <span class="tok-op">-</span>r project check<span class="tok-op">/</span>pr
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">One file: h.txt containing hi</option><option value="1">gzip wraps the whole tar stream</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1432,7 +1433,7 @@ tar -tf only-a.tar
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1495,12 +1496,12 @@ tar -tf only-a.tar
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

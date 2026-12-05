@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,18 +931,18 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">From typed commands to a file</h2><p>Everything you type at the prompt can go into a file. The file is a script, and it is nothing more than plain text. Bash reads the file one line at a time, starting at the top, and runs each command the same way it would run a command typed by hand. Blank lines are ignored. A hash sign starts a comment that runs to the end of the line, so you can describe what the script does for the next reader. Comments cost nothing at run time, and they are the cheapest documentation a script can have.</p><p>Scripts are often saved with a <code>.sh</code> extension. The extension is a convention for people and editors, not a rule for the system. Linux does not care about the name, so a script called deploy with no extension works just as well. What matters is the content of the first line and the permission bits on the file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> hello<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat <span class="tok-op">&gt;</span> hello<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
 <span class="tok-comment">#!/bin/bash</span>
 <span class="tok-comment"># Print one sentence.</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello from a script&quot;</span>
 EOF</code></pre></div><h2 id="topic-sec-2">The shebang line</h2><p>The first unit of this module has one more practical point. When you write a script, you choose the interpreter, and that choice is part of the script behavior. A script that uses bash-only features such as double brackets must name bash in its shebang. A script that is meant to run under any POSIX shell should avoid those features, and should name sh. Writing the shebang deliberately makes that promise visible to the next reader.</p><p>The first two characters of a script can be <code>#!</code>. Together they are called the shebang, or hash-bang. When the kernel is asked to run a file, it looks at those two bytes. If they are present, the rest of the first line is treated as the path to an interpreter, and the kernel starts that interpreter with the script file as its argument. The line <code>#!/bin/bash</code> therefore means that bash should run the file.</p><p>Bash itself treats the shebang as an ordinary comment, because it begins with a hash sign. The line matters only to whoever starts the file. For the same reason, you can write a shebang for any language, such as <code>#!/usr/bin/env python3</code>, and the kernel will hand the file to Python.</p><p>The path in the shebang is absolute, so <code>/bin/bash</code> has to exist at that location, and most Linux systems put bash there. The form <code>#!/usr/bin/env bash</code> asks env to search PATH for bash instead. That form is more portable, because bash can live in a different place on some systems, such as a Homebrew install on macOS. The lab for this course puts bash at <code>/bin/bash</code>, so either form works there.</p><p>Two details trip people up. The first is line endings. A file edited on Windows may end each line with a carriage return followed by a line feed. The shebang then names <code>/bin/bash</code> followed by a carriage return, and the error says no such file or directory, even though bash exists. The fix is to save the file with Unix line endings. The second is length. The kernel reads only the first part of the file to find the interpreter, so keep the shebang short.</p><h2 id="topic-sec-3">Two ways to run a script</h2><p>Bash can run a script in two ways, and they behave differently. The first is to pass the file to bash as an argument, as in <code>bash hello.sh</code>. Here you name the interpreter yourself, so the shebang is ignored, and the file does not need the execute permission. Bash only needs to read the file. This form is useful for a quick test, and it works even on a file with no permission bits set.</p><p>The second way is to run the file by its path. The file must carry the execute permission for you, and the kernel then reads the shebang and starts the interpreter. You make a file executable with <code>chmod</code>. The usual pair of commands looks like this:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">chmod <span class="tok-op">+</span>x hello<span class="tok-op">.</span>sh
+    </button></div></div><pre tabindex="0"><code class="language-bash">chmod <span class="tok-op">+</span>x hello<span class="tok-op">.</span>sh
 <span class="tok-op">./</span>hello<span class="tok-op">.</span>sh</code></pre></div><p>The mode column of <code>ls -l</code> shows the permissions. A runnable file shows an x in the owner position, and after chmod you should see something like <code>-rwxr-xr-x</code>. The execute bit is not about the contents. A file without the bit set cannot be started by its path, however good its contents are, and a file with the bit set is still just text that the kernel hands to an interpreter.</p><p>If you forget chmod, the path form fails with a clear message. Bash prints a permission error and returns exit status 126, which means the command was found but could not be run. Status 126 and its neighbors are covered in the exit codes unit of this module.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The two forms can give different results for the same file. A file with the wrong shebang can still run with <code>bash file</code>, because the shebang is never read. Running it by path would then fail. When a script works one way and not the other, compare the shebang with the interpreter you expect.</p></div><h2 id="topic-sec-4">Why the ./ prefix matters</h2><p>Bash looks up a command name without a slash by searching the directories listed in PATH, and the current directory is usually not one of them. So typing <code>hello.sh</code> alone fails, even when the file is executable. The message is command not found, and the exit status is 127. The prefix <code>./</code> tells bash that the name is a path relative to the current directory. You can also type a full path, such as <code>/workspace/hello.sh</code>, which has the same effect.</p><p>Adding the current directory to PATH is possible, but it is a security risk. Anyone who can write to a directory in your PATH can place a program there that shadows a real command. Typing <code>./</code> is a small habit that avoids the risk and also makes it obvious which file runs.</p><h2 id="topic-sec-5">Where the script runs</h2><p>When you run a script, the kernel starts a new process for it. That process is a separate bash, and it has its own variables, its own working directory, and its own exit status. Variables set in the script do not appear in your shell afterward, and a <code>cd</code> inside the script does not move you. The script exit status becomes the status of the command you ran, which is what <code>$?</code> reports.</p><p>That isolation is useful. A script can change its variables freely without damaging the environment of the shell that started it. When you do want the variables to remain, you use the source command, which runs a file inside the current shell. A later module covers sourcing files in detail.</p><h2 id="topic-sec-6">Hands-on: write and run one script</h2><p>Create a script in <code>/workspace</code>, which is your home directory in the lab. The block below writes the file with a here-document, a way to put several lines into one command without opening an editor.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> hello<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat <span class="tok-op">&gt;</span> hello<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
 <span class="tok-comment">#!/bin/bash</span>
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello from a script&quot;</span>
 EOF</code></pre></div><p>Run it first with <code>bash hello.sh</code>. Then make it executable with <code>chmod +x hello.sh</code> and run it with <code>./hello.sh</code>. Both runs print the same sentence. Next, remove the execute bit with <code>chmod -x hello.sh</code> and try <code>./hello.sh</code> again. You should see the permission error. Run <code>echo $?</code> on the next line to confirm the status 126.</p><p>Most scripts need more than a fixed sentence. When a script receives values from the command line, it reads them as positional parameters, and the next unit covers those in detail.</p></div></article><div class="simulator-mount" id="topic-simulator-first-script-and-shebang" data-sim="sim-script-kernel-exec"><section class="sh-sim" data-sim-id="sim-script-kernel-exec" aria-labelledby="sim-script-kernel-exec-title" tabindex="0">
@@ -953,7 +954,7 @@ EOF</code></pre></div><p>Run it first with <code>bash hello.sh</code>. Then make
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">With #!/bin/bash</option><option value="1">No shebang: the shell takes over</option><option value="2">#!/usr/bin/env bash searches PATH</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1375,7 +1376,7 @@ chmod +x hello.sh
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1438,12 +1439,12 @@ chmod +x hello.sh
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

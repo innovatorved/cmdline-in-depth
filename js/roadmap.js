@@ -190,17 +190,17 @@
         var typeBadge = (n.type || 'concept').toUpperCase();
         var strokeColor = isSelected ? 'var(--fg)' : (status === 'done' ? 'var(--success)' : 'var(--border-strong)');
         var strokeW = isSelected ? '2' : '1.25';
-        var labelShort = n.label.length > 24 ? n.label.slice(0, 22) + '…' : n.label;
+        var labelShort = n.label.length > 24 ? n.label.slice(0, 23).replace(/[\s,&]+\S*$/, '') + '…' : n.label;
 
         return (
           '<g class="roadmap-node roadmap-node--' + status + (isSelected ? ' selected' : '') + '" ' +
              'data-node-id="' + escapeHtml(n.id) + '" ' +
              'data-node-status="' + status + '" ' +
              'transform="translate(' + n.x + ',' + (n.y + 8) + ')" ' +
-             'style="cursor:pointer;" role="button" tabindex="0" aria-label="' + escapeHtml(n.label) + '">' +
+             'style="cursor:pointer;" role="button" tabindex="0" aria-label="' + escapeHtml(typeBadge + ' ' + n.label) + '">' +
             '<rect width="165" height="62" rx="6" fill="var(--bg)" stroke="' + strokeColor + '" stroke-width="' + strokeW + '" />' +
             '<circle cx="15" cy="18" r="4" fill="' + statusColor + '" />' +
-            '<text x="25" y="21" fill="var(--fg-faint)" font-family="var(--font-mono)" font-size="9" font-weight="600" letter-spacing="0.05em">' + escapeHtml(typeBadge) + '</text>' +
+            '<text x="25" y="21" fill="var(--fg-faint)" font-family="var(--font-mono)" font-size="9" font-weight="600" letter-spacing="0.05em">' + escapeHtml(typeBadge) + ' </text>' +
             '<text x="14" y="42" fill="var(--fg)" font-family="var(--font-sans)" font-size="11.5" font-weight="600">' + escapeHtml(labelShort) + '</text>' +
           '</g>'
         );

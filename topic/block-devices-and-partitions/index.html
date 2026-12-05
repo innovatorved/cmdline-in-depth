@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,20 +932,20 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Storage as a list of blocks</h2><p>A block device is a device that the kernel reads and writes in units called blocks, usually 512 bytes or 4 KiB each. A solid-state drive, a USB stick, a virtual disk, and a loop device made from a file all look the same from user space once the kernel has registered them. Each one appears as a device node that you can name, read, and in some cases write. Reading a block device directly is possible, but almost nothing does it by hand, because the kernel and the filesystem layer normally sit between your program and the disk.</p><p>The important idea is that a block device has no names, no directories, and no file contents of its own. It is a flat sequence of numbered blocks. A filesystem such as ext4 or XFS is a structure written onto those blocks that gives them meaning: which blocks hold which file, where each directory entry lives, and which blocks are free. The disk does not know your files exist. The filesystem does.</p><h2 id="topic-sec-2">Where the kernel shows disks</h2><p>Two places expose block devices. The first is <code>/dev</code>, where each device has a node with a name such as <code>sda</code> or <code>wda</code>. The second is <code>/sys</code>, a virtual filesystem in which the kernel describes its devices as small text files. Each whole disk has a directory under <code>/sys/block</code>, and that directory holds attributes you can read with <code>cat</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>sys<span class="tok-op">/</span>block
+    </button></div></div><pre tabindex="0"><code class="language-bash">ls <span class="tok-op">/</span>sys<span class="tok-op">/</span>block
 cat <span class="tok-op">/</span>sys<span class="tok-op">/</span>block<span class="tok-op">/</span>wda<span class="tok-op">/</span>size
 cat <span class="tok-op">/</span>sys<span class="tok-op">/</span>block<span class="tok-op">/</span>wda<span class="tok-op">/</span>ro</code></pre></div><p>The <code>size</code> attribute counts 512-byte sectors, so multiply it by 512 to get bytes. The <code>ro</code> attribute is 1 when the kernel marks the device read-only and 0 when it is writable. These numbers are the kernel talking about the device, not the filesystem on it, which is why they are a reliable way to check the hardware layer first.</p><h2 id="topic-sec-3">Partitions and partition tables</h2><p>Most disks are divided into partitions. A partition is a contiguous range of blocks that the system treats as its own device, for example <code>/dev/sda1</code> for the first partition on <code>/dev/sda</code>. The division is recorded in a partition table written at the very start of the disk. The two common formats are the MBR, which is old and limited to small disks, and the GPT, which uses unique identifiers and supports very large disks. The partition table is only a map. It says where each partition starts and how long it is, and it says nothing about what is inside.</p><p>A disk does not have to be partitioned at all. A filesystem can occupy an entire disk, and a virtual disk image often contains a single filesystem with no table. This is one reason the lab disk is so simple: the whole device holds one image, and there is no partition table to read.</p><h2 id="topic-sec-4">Reading the layout with lsblk</h2><p><code>lsblk</code> lists block devices and their partitions as a tree. It reads the same information from <code>/sys</code> and prints it in columns. The <code>-d</code> flag hides partitions and shows only whole disks, and <code>-o</code> chooses the columns you want.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">lsblk
+    </button></div></div><pre tabindex="0"><code class="language-bash">lsblk
 lsblk <span class="tok-op">-</span>d <span class="tok-op">-</span>o NAME<span class="tok-op">,</span>SIZE<span class="tok-op">,</span>RO<span class="tok-op">,</span>TYPE</code></pre></div><p>In the lab, the output of the second command has one row for the disk <code>wda</code>, a size of about 24 MiB, the read-only flag set, and the type <code>disk</code>. The first column of the full <code>lsblk</code> output also lists the mount points of each device. Those mount points are where the disk is attached to the directory tree, which is the subject of the next lesson.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-text">NAME MAJ<span class="tok-op">:</span>MIN RM  SIZE RO TYPE MOUNTPOINTS
+    </button></div></div><pre tabindex="0"><code class="language-text">NAME MAJ<span class="tok-op">:</span>MIN RM  SIZE RO TYPE MOUNTPOINTS
 wda  <span class="tok-num">254</span><span class="tok-op">:</span><span class="tok-num">0</span>    <span class="tok-num">0</span> <span class="tok-num">24.</span>1M  <span class="tok-num">1</span> disk <span class="tok-op">/</span>run<span class="tok-op">/</span>kw<span class="tok-op">-</span>lower<span class="tok-op">/</span>kw<span class="tok-op">/</span>distro</code></pre></div><p>The columns are worth memorizing. <code>MAJ:MIN</code> is the major and minor number that the kernel uses internally to identify the device. <code>RM</code> is 1 for removable media. <code>RO</code> is the read-only flag. <code>TYPE</code> says whether the row is a disk, a partition, or a loop device. When something is wrong with a disk, these columns usually tell you the first thing to check.</p><h2 id="topic-sec-5">Why the layout matters</h2><p>Knowing the layout tells you what a tool is actually touching. If you run a command against <code>/dev/sda</code> instead of <code>/dev/sda1</code>, you are working on the whole disk, including the partition table. If a partition is marked read-only in <code>/sys</code>, no amount of permission changes on the files inside it will make them writable. The kernel checks the device before the filesystem is consulted.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Writing to a whole-disk device such as <code>/dev/sda</code> with a tool like <code>dd</code> overwrites the partition table and every filesystem on the disk. Read from block devices freely, but treat any write as a deliberate, root-only operation.</p></div><h2 id="topic-sec-6">Names are assigned, not promised</h2><p>Device names also follow a pattern. The prefix <code>sd</code> is used for SCSI and SATA disks, <code>nvme</code> for NVMe drives, and <code>vd</code> for virtio disks in virtual machines. The letters are assigned in the order the kernel discovers the devices, which can change between boots. Scripts that must refer to a specific disk should use a stable identifier such as a filesystem UUID or a label rather than the device name.</p><p>Hot plugging adds another wrinkle. A USB disk attached after boot appears in <code>/sys/block</code> at that moment and disappears when it is removed. A listing is therefore a snapshot of the kernel state at one instant, and a second listing taken later can differ from the first. When you see a surprising device, list again before you act on it.</p><h2 id="topic-sec-7">Hands-on: inventory the disk</h2><p>Start by listing the names the kernel knows, then compare the size that <code>lsblk</code> reports with the raw attribute in <code>/sys</code>. The raw attribute is a count of sectors, so the byte value is that number times 512. You can calculate it with shell arithmetic.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>sys<span class="tok-op">/</span>block
+    </button></div></div><pre tabindex="0"><code class="language-bash">ls <span class="tok-op">/</span>sys<span class="tok-op">/</span>block
 <span class="tok-kw">echo</span> $(( $(cat <span class="tok-op">/</span>sys<span class="tok-op">/</span>block<span class="tok-op">/</span>wda<span class="tok-op">/</span>size) <span class="tok-op">*</span> <span class="tok-num">512</span> ))</code></pre></div><p>The second command prints the size of the disk in bytes. It is a good habit to derive a number two ways before you trust it, because the tool you normally use may format the value for people and hide the raw figure.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-block-devices-and-partitions" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1366,7 +1367,7 @@ lsblk -d -n -o NAME,RO | awk &#039;$1 == &quot;wda&quot; { print $2 }&#039; &gt;
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1429,12 +1430,12 @@ lsblk -d -n -o NAME,RO | awk &#039;$1 == &quot;wda&quot; { print $2 }&#039; &gt;
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

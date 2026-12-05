@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -940,13 +941,13 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What wc counts</h2><p>By default <code>wc</code> prints three numbers: the number of newline characters, the number of words, and the number of bytes, followed by the file name if you gave one. Each option selects one count. The option <code>-l</code> counts lines, <code>-w</code> counts words, <code>-c</code> counts bytes, and <code>-m</code> counts characters. The option <code>-L</code> reports the length of the longest line.</p><p>A line, for <code>wc</code>, is the text terminated by a newline. This means a file whose last line lacks a newline has one fewer line than the number of lines a person would see. A word is a sequence of non-whitespace characters separated by whitespace, where whitespace includes spaces, tabs, and newlines. The definition is simple and practical, but it is not the same as a natural-language word, because punctuation and hyphens are ordinary characters.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 printf <span class="tok-str">&#039;one two\nthree\n&#039;</span> <span class="tok-op">&gt;</span> words<span class="tok-op">.</span>txt
 wc words<span class="tok-op">.</span>txt
 wc <span class="tok-op">-</span>l words<span class="tok-op">.</span>txt</code></pre></div><p>The first command prints the counts for the file, which are two lines, three words, and fourteen bytes, followed by the name. The second prints only the line count, with the name.</p><h2 id="topic-sec-2">Reading from standard input</h2><p>When <code>wc</code> reads a file by name, it prints the name after the counts. When it reads standard input, it prints only the counts. This matters in scripts. If you redirect the input with <code>&lt;</code> instead of naming the file, the output is just the number, which is convenient for capturing into a variable. The GNU version of wc may pad the numbers with spaces on some systems, so a script should strip spaces before comparing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> words<span class="tok-op">.</span>txt
 ls <span class="tok-op">|</span> wc <span class="tok-op">-</span>l</code></pre></div><p>The first command prints the number two with no file name. The second counts the entries in the current directory, which is a common idiom for quick counts.</p><h2 id="topic-sec-3">Bytes are not characters</h2><p>The option <code>-c</code> counts bytes, and <code>-m</code> counts characters. For ASCII text the two numbers are the same, because each character is one byte. For UTF-8 text they differ, because a character such as an accented letter takes two or more bytes. The option <code>-m</code> depends on the locale, so its result depends on the environment in which the command runs. Use <code>-c</code> when you need a stable number, and use <code>-m</code> when you truly want characters.</p><h2 id="topic-sec-4">Counting in a pipeline</h2><p>Most uses of <code>wc</code> are at the end of a pipeline. Filter the output with grep, then count the matches with <code>wc -l</code>. This pattern answers questions such as how many errors a log contains, or how many files match a pattern. Be aware that the count is only as good as the filter. A pattern that matches part of a word, or a case-sensitive search that misses a capital letter, gives a number that looks right and is wrong.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When you count matches, print a few of the matches as well. A count alone cannot show you that the pattern matched something unexpected.</p></div><h2 id="topic-sec-5">Verifying a copy</h2><p>Counting bytes is a quick way to check that a copy finished. Compare <code>wc -c</code> on the source and the destination. Equal byte counts are a good sign, but they are not proof, because two different files can have the same length. For a real comparison use a checksum or <code>cmp</code>, which the comparison unit covers. A byte count is a fast first check that catches truncated copies.</p><p>The same idea applies to line counts for logs. If a generator writes a fixed number of records, counting the lines verifies the number. If the count is short, the process probably stopped early, which is useful information during an incident.</p><h2 id="topic-sec-6">grep -c and the other counts</h2><p>To count matching lines, you can pipe grep into wc, or you can ask grep directly with <code>grep -c</code>. The two forms give the same number in the common case, and grep -c is simpler because it avoids a pipe. The difference appears when a pattern matches nothing: grep exits with status one, so a script that uses the count in a condition must consider the exit status as well as the printed number.</p><p>The option <code>-L</code> of wc prints the length of the longest line, which is a quick way to check whether a file has lines that might break a fixed-width consumer. It counts characters that are displayed, and it treats tabs as advancing to the next tab stop, so the number is a display width rather than a byte count.</p><p>Counting is an approximation of understanding. A count tells you how much there is, and the sample lines tell you what it is. Always look at a few lines of the input before you trust a number from a long pipeline, and keep the pipeline short enough that a reader can check each stage.</p><h2 id="topic-sec-7">Counting in a log review</h2><p>Suppose a service restarted during the night and you want to know how often it reported timeouts. A useful first pass is <code>grep -c timeout service.log</code>, which gives one number. A second pass uses <code>grep timeout service.log | tail -n 5</code> to see the last few matching lines and their times. Only then do you decide whether the count is high or whether a single burst accounts for it. Counts and samples answer different questions, and the sample is the one that explains the count.</p><p>When the file is compressed, counting still works through a decompressor. The command <code>zcat service.log.gz | wc -l</code> streams the decompressed text into wc without writing a temporary file. The same approach works for any filter whose output you can produce as a stream, and it keeps large archives manageable on a small machine.</p><h2 id="topic-sec-8">Practice in the lab</h2><p>The lab creates a small file with two lines and three words and asks you to count each thing separately. Each answer goes into its own file, and the checker reads the number. Pay attention to the difference between reading from a name and reading from standard input.</p></div></article><div class="simulator-mount" id="topic-simulator-counting-with-wc" data-sim="sim-wc-counter"><section class="sh-sim" data-sim-id="sim-wc-counter" aria-labelledby="sim-wc-counter-title" tabindex="0">
         <header class="sh-sim__head">
@@ -957,7 +958,7 @@ ls <span class="tok-op">|</span> wc <span class="tok-op">-</span>l</code></pre><
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">&quot;hi there\nok\n&quot;</option><option value="1">No trailing newline: &quot;a b&quot;</option><option value="2">Bytes vs characters: &quot;héllo\n&quot;</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1395,7 +1396,7 @@ wc -c &lt; words.txt &gt; bytes.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1458,12 +1459,12 @@ wc -c &lt; words.txt &gt; bytes.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

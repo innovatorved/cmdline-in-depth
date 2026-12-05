@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,10 +931,10 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The ten characters in ls -l</h2><p>When you run <code>ls -l</code>, each line begins with ten characters. The first character is the file type. A hyphen means a regular file, a letter d means a directory, and an l means a symbolic link. The remaining nine characters are three groups of three, and each group describes one class of user. The first group applies to the owner of the file, the second to the group, and the third to everyone else.</p><p>Inside each group, the letters stand for read, write, and execute, in that order. The letter r means read, w means write, and x means execute. A hyphen in the place of a letter means that permission is missing. So a mode such as <code>-rw-r-----</code> says that the owner can read and write, the group can only read, and everyone else has no access at all.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>workspace</code></pre></div><p>The listing shows the mode first, then the link count, the owner name, the group name, the size, the modification time, and the name. Only the first ten characters are the permission bits, but the owner and group columns tell you whose bits apply to you. The link count is a different matter and is covered in the filesystem module.</p><h2 id="topic-sec-2">Which class applies to you</h2><p>The kernel does not combine the three classes. It picks exactly one of them for each access. If your UID matches the file owner, only the owner triplet is checked, even when the group or the other triplet would allow the access. If your UID does not match but one of your group IDs matches the file group, only the group triplet is checked. Otherwise the other triplet decides.</p><p>This rule surprises people who expect permissions to add up. Take a file with mode <code>----rwx</code> that you own. The owner triplet is empty, so you cannot read, write, or run it, even though the other triplet would let everyone do all three. Being the owner does not borrow bits from the other classes. The owner triplet is the only one that applies to you.</p><h2 id="topic-sec-3">Octal notation</h2><p>The same nine bits can be written as one octal digit per triplet. Read permission is worth 4, write is worth 2, and execute is worth 1. You add the values inside each triplet. So <code>rwx</code> is 7, <code>r-x</code> is 5, <code>r--</code> is 4, and <code>---</code> is 0. A mode of <code>rw-r-----</code> becomes 6, 4, 0, which is written as 640.</p><p>Octal is shorter and easier to type, which is why it appears in scripts and in documentation. Symbolic notation is easier to read when you change one bit at a time. You will use both forms in the next unit. The important habit is to be able to translate between them in your head, because a command that changes the wrong digit is one of the most common ways to break a file.</p><h2 id="topic-sec-4">Reading stat output</h2><p>The <code>stat</code> command reports the mode directly, and you choose the format with <code>-c</code>. The <code>%A</code> format gives the symbolic mode, <code>%a</code> gives the octal mode, and <code>%n</code> gives the file name. Using <code>stat</code> is more reliable than counting characters in <code>ls</code> output, especially when you need the octal value for a script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>workspace</code></pre></div><p>The listing shows the mode first, then the link count, the owner name, the group name, the size, the modification time, and the name. Only the first ten characters are the permission bits, but the owner and group columns tell you whose bits apply to you. The link count is a different matter and is covered in the filesystem module.</p><h2 id="topic-sec-2">Which class applies to you</h2><p>The kernel does not combine the three classes. It picks exactly one of them for each access. If your UID matches the file owner, only the owner triplet is checked, even when the group or the other triplet would allow the access. If your UID does not match but one of your group IDs matches the file group, only the group triplet is checked. Otherwise the other triplet decides.</p><p>This rule surprises people who expect permissions to add up. Take a file with mode <code>----rwx</code> that you own. The owner triplet is empty, so you cannot read, write, or run it, even though the other triplet would let everyone do all three. Being the owner does not borrow bits from the other classes. The owner triplet is the only one that applies to you.</p><h2 id="topic-sec-3">Octal notation</h2><p>The same nine bits can be written as one octal digit per triplet. Read permission is worth 4, write is worth 2, and execute is worth 1. You add the values inside each triplet. So <code>rwx</code> is 7, <code>r-x</code> is 5, <code>r--</code> is 4, and <code>---</code> is 0. A mode of <code>rw-r-----</code> becomes 6, 4, 0, which is written as 640.</p><p>Octal is shorter and easier to type, which is why it appears in scripts and in documentation. Symbolic notation is easier to read when you change one bit at a time. You will use both forms in the next unit. The important habit is to be able to translate between them in your head, because a command that changes the wrong digit is one of the most common ways to break a file.</p><h2 id="topic-sec-4">Reading stat output</h2><p>The <code>stat</code> command reports the mode directly, and you choose the format with <code>-c</code>. The <code>%A</code> format gives the symbolic mode, <code>%a</code> gives the octal mode, and <code>%n</code> gives the file name. Using <code>stat</code> is more reliable than counting characters in <code>ls</code> output, especially when you need the octal value for a script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">touch notes<span class="tok-op">.</span>txt
+    </button></div></div><pre tabindex="0"><code class="language-bash">touch notes<span class="tok-op">.</span>txt
 chmod <span class="tok-num">640</span> notes<span class="tok-op">.</span>txt
 stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</span> notes<span class="tok-op">.</span>txt</code></pre></div><p>The output is one line with the symbolic mode, the octal mode, and the name. For a file set to 640, the line reads <code>-rw-r----- 640 notes.txt</code>. The command <code>chmod</code> is explained in the next unit, so for now you only need to recognize the result it prints.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a permission problem puzzles you, print the symbolic mode, the octal mode, and the owner and group. Then ask which triplet the kernel would use for your UID. Nine times out of ten the answer is visible in that output.</p></div><h2 id="topic-sec-5">Common mistakes when reading modes</h2><p>The most frequent mistake is reading the owner triplet as if it described your own access. The owner triplet describes what the owner can do, and it applies to you only when your UID matches the owner. Many people look at a file owned by someone else, see that the owner has no write bit, and conclude that nobody can write it. The group or other triplet may still allow the access, and the kernel uses whichever one matches your identity.</p><p>A second mistake is confusing the link count with a permission. In <code>ls -l</code> the column after the mode is the number of hard links, and a directory usually shows at least two. That number is not a permission, and it does not change how the kernel checks access. Keep the mode, owner, and group in mind when you read a listing, and treat the other columns as context.</p><p>The third mistake is applying file meanings to directories. On a directory, the x letter means search, not run. A directory with mode <code>rw-r--r--</code> is readable but not searchable, and that combination produces the strange behavior described in the directory unit. Read the letters in the same order for files and directories, but remember what each letter means for each type.</p><p>Symbolic links are a special case. On Linux a symbolic link always shows the mode <code>lrwxrwxrwx</code>, and that value is not used for any check. The permissions that matter belong to the target file, so you must read the target with stat to learn what you may do with it.</p><p>Practice reading modes on purpose. Create a few files with different modes, and for each one predict who may read and who may write before you check with stat. The prediction takes a few seconds, and it is the fastest way to build the habit that the later units rely on.</p><h2 id="topic-sec-6">Hands-on: read the bits of a file you own</h2><p>Create a file, set its mode to 640, and read the result with <code>stat</code>. Then read the same file with <code>ls -l</code> and check that the two views agree. The labs for this unit ask you to record the symbolic and octal forms in a file, and to split the mode of a script into its three triplets. Those are the two skills that every later unit depends on.</p></div></article><div class="simulator-mount" id="topic-simulator-reading-permission-bits" data-sim="sim-permission-bits"><section class="sh-sim" data-sim-id="sim-permission-bits" aria-labelledby="sim-permission-bits-title" tabindex="0">
         <header class="sh-sim__head">
@@ -944,7 +945,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Decode -rw-r----- (640)</option><option value="1">chmod: symbolic steps, then octal</option><option value="2">umask 022 gives 644 files and 755 directories</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1366,7 +1367,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1429,12 +1430,12 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

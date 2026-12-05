@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,16 +931,16 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two places a value can live</h2><p>When you type a line such as <code>greeting=hello</code> at the prompt, bash stores that value in its own memory. The name <code>greeting</code> is now a shell variable. Inside bash you can read it with <code>$greeting</code>, use it in an <code>if</code> statement or a loop, and change it at any time. None of the programs that bash starts can see it, because a shell variable is not part of anything that gets passed on.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">greeting<span class="tok-op">=</span>hello
+    </button></div></div><pre tabindex="0"><code class="language-bash">greeting<span class="tok-op">=</span>hello
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;$greeting&quot;</span>
 env <span class="tok-op">|</span> grep greeting</code></pre></div><p>The first line of output is <code>hello</code>, because bash can read its own variable. The second command prints nothing. <code>env</code> prints the environment, which is the list of <code>NAME=value</code> strings that bash gives to each new program. The name <code>greeting</code> is not on that list, so <code>grep</code> finds no match, prints nothing, and exits with status 1.</p><h2 id="topic-sec-2">The export attribute</h2><p>The <code>export</code> command marks a variable so that bash copies it into the environment of every program it starts from then on. The value does not have to be set again. <code>export greeting</code> changes only the attribute. The value stays exactly where it was.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">export</span> greeting
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">export</span> greeting
 env <span class="tok-op">|</span> grep greeting</code></pre></div><p>Now the second command prints <code>greeting=hello</code>. The <code>declare</code> builtin shows the attribute directly. An unexported variable prints as <code>declare -- greeting="hello"</code>, and an exported one has an <code>x</code> flag, as in <code>declare -x greeting="hello"</code>. The <code>printenv</code> command is a shortcut for reading the environment alone: <code>printenv greeting</code> prints the value only when the variable is exported, and prints nothing otherwise.</p><h2 id="topic-sec-3">Reading the two lists</h2><p><code>set</code> with no arguments prints every shell variable and every function that bash knows about. That is usually far more output than you need. When the question is what a child program will receive, use <code>env</code> or <code>printenv</code>, because they show only the exported variables. If a program behaves as though a setting is missing, the first check is <code>printenv NAME</code>, and the second check is <code>set | grep NAME</code> to see whether the variable exists in the shell at all.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>A variable can exist in the shell and be missing from the environment at the same time. That combination is the most common cause of "it works at the prompt but not in my script".</p></div><h2 id="topic-sec-4">Temporary values for one command</h2><p>An assignment placed directly in front of a command gives that one command its own environment value. The shell variable itself does not change. Bash removes the temporary value when the command ends.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">LANGUAGE_HINT<span class="tok-op">=</span>verbose env <span class="tok-op">|</span> grep LANGUAGE_HINT
+    </button></div></div><pre tabindex="0"><code class="language-bash">LANGUAGE_HINT<span class="tok-op">=</span>verbose env <span class="tok-op">|</span> grep LANGUAGE_HINT
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;[${LANGUAGE_HINT:-unset}]&quot;</span></code></pre></div><p>The first command prints <code>LANGUAGE_HINT=verbose</code>, because <code>env</code> received the value. The second command prints <code>[unset]</code>, because the shell never stored the value. This pattern is useful when you want to change one program's behavior without changing anything else.</p><h2 id="topic-sec-5">Removing a value or the export mark</h2><p><code>unset name</code> removes the variable from the shell entirely. <code>export -n name</code> is different: it keeps the value in the shell but removes the export attribute, so later programs stop receiving it. This is handy when you want to test a program with and without a setting while keeping the shell variable around for later use.</p><h3>Why the split exists</h3><p>The split is older than Linux and is shared by every POSIX shell. A shell needs private variables for its own logic, such as a loop counter or a path it is building, and it would be wasteful and risky to pass all of them to every program. Programs need a much smaller and more stable set of values, such as where the home directory is, which editor to use, and where to find commands. The environment is that smaller set. Exporting is how you say that a particular name belongs in it.</p><p>This also explains why a variable can look correct at the prompt and still be absent for a program. The shell is not hiding anything from you. It is doing what the design asks, and the program sees only the list it was given.</p><h3>A worked example</h3><p>Suppose a script named <code>build.sh</code> uses a variable called <code>BUILD_DIR</code>, and you set it at the prompt before running the script. Whether the script sees the value depends on one word. Without <code>export</code>, the script finds the variable unset and falls back to its default. With <code>export</code>, the script uses the directory you chose. The script does not change. Only the attribute of the variable at the prompt changed.</p><p>When you are unsure what a process received, do not guess from the shell. Ask the program. The <code>export -p</code> command lists every variable the shell would pass on, in a form that can be read back by bash, and <code>printenv</code> with no arguments prints the same information as plain lines. Comparing either list with the variables you think you exported usually reveals the gap in a few seconds.</p><p>When a value should reach one run and nothing else, the prefix form is the better tool, because the shell is left exactly as it was. Choosing between plain assignment, export, and prefix assignment is mostly a question of how long the value should live and who should be able to see it. Plain assignment lives in the shell, export lives in every later program, and a prefix lives for one command.</p><h2 id="topic-sec-6">Common mistakes</h2><p>Three mistakes account for most of the confusion. The first is setting a value in the shell and then running a script that expects it, without exporting it first. The second is writing spaces around the equals sign. In <code>name = value</code> bash treats <code>name</code> as a command and <code>=</code> and <code>value</code> as arguments to it. The third is assuming that a name in one case is the same as the name in another case. Variable names are case sensitive, so <code>Path</code> and <code>PATH</code> are different variables, and only <code>PATH</code> affects command lookup.</p></div></article><div class="simulator-mount" id="topic-simulator-shell-vs-environment-variables" data-sim="sim-env-inheritance"><section class="sh-sim" data-sim-id="sim-env-inheritance" aria-labelledby="sim-env-inheritance-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-env-inheritance-title">Shell variables, exports and exec</h3>
@@ -949,7 +950,7 @@ env <span class="tok-op">|</span> grep greeting</code></pre></div><p>Now the sec
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Shell variable vs exported variable</option><option value="1">Child changes never flow back</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1374,7 +1375,7 @@ printenv Y
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1437,12 +1438,12 @@ printenv Y
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

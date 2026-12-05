@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,7 +932,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem grep is solving</h2><p>Suppose you search a 2 GB log for one word. A naive program would read the file one line at a time, split each line into characters, and compare the pattern at every position. Each step costs a little, and a few billion small costs add up to minutes. GNU grep is written to avoid nearly all of that work. It is a useful case study because each speed-up is a general idea that you can apply in your own code.</p><p>The starting point is the operating system. Reading a file through a large buffer costs far less than reading it through many small calls, so grep asks the kernel for big chunks of data at a time. The cost of a system call is paid once per chunk, not once per line.</p><h2 id="topic-sec-2">Search the buffer, not each line</h2><p>Rather than handing one line at a time to the matcher, grep works on the buffer. It searches the whole chunk for the pattern, and only when it finds a candidate does it work out the line boundaries around that position. Most of a typical log contains no match, so most of the bytes are skipped in a single scan. The line structure is computed only where it is needed.</p><p>You can see the effect in the behavior of simple options. With <code>-q</code>, grep stops at the first match, so it never reads the rest of a file that already answered the question. That early exit is why <code>grep -q</code> in an <code>if</code> is cheap even on huge inputs.</p><h2 id="topic-sec-3">Fixed strings: a skip table</h2><p>When the pattern is a fixed string, grep can use an algorithm based on a skip table, in the family of Boyer-Moore searches. The matcher compares the last character of the pattern first. When it sees a mismatch, it can jump ahead by a distance taken from a table built from the pattern, rather than moving one position at a time. For long words, most positions are skipped without being examined. This is why <code>grep -F</code> on a plain word is often faster than a regex that means the same thing.</p><p>GNU grep keeps this logic in a module for keyword sets, which also handles several fixed strings at once. You can feel the difference by comparing a word search with the same search written as a regular expression on a large file.</p><h2 id="topic-sec-4">Regular expressions: a compiled state machine</h2><p>For a true regex, grep cannot skip characters in the same way. Instead it compiles the pattern into a deterministic finite automaton, sometimes called a DFA. The automaton is a table of states. Reading one byte moves the matcher to the next state with a single table lookup, so the cost per byte is constant and small. Building the table is the expensive part, and it happens once before the search starts.</p><p>Lazy construction helps further. States are built as they are first reached, so the matcher does not pay for combinations of characters that never appear in the input. For most patterns the search cost stays close to the input length, which is far more predictable than backtracking engines, although a DFA can use a lot of memory for unusual patterns.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Backreferences such as <code>\(a\)\1</code> cannot be expressed as a plain automaton. When a pattern uses them, grep falls back to a slower matcher, which is why they are noticeably slower than other regexes.</p></div><h2 id="topic-sec-5">Literal prefilters</h2><p>A clever shortcut is to look for a literal part of a pattern first. In a pattern such as <code>error.*timeout</code>, the word error is a required substring, so the search can use the fast fixed-string matcher to find lines that contain error, and only run the full automaton on those. Lines without the literal are rejected without any regex work. This is one of the main reasons that a pattern with a clear literal core is fast.</p><h2 id="topic-sec-6">Avoiding decoding work</h2><p>In a UTF-8 locale, the characters in a file have variable width, and matching must respect character boundaries. grep therefore checks whether the input is plain ASCII. For ASCII data the byte and character views are the same, and grep takes faster paths. Setting <code>LC_ALL=C</code> makes that explicit, which is a practical speed-up for large searches on data you know is ASCII. The trade-off is that character classes then follow bytes, not letters in other scripts.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">LC_ALL<span class="tok-op">=</span>C grep <span class="tok-op">-</span>c ERROR app<span class="tok-op">.</span>log</code></pre></div><p>On ASCII input this prints the same count as the default run, and it is the safe choice when speed matters. The lab input here is tiny, so you will not see a timing difference, but the habit is useful on big files.</p><h2 id="topic-sec-7">What to take from it</h2><p>The lessons generalize beyond grep. Read in large blocks. Skip work for data that cannot match. Compile a pattern once and reuse the compiled form. Stop as soon as the answer is known. When you write your own pipeline, these choices decide whether a tool takes a second or a minute, and when a command feels slow, the first question to ask is which of these steps it is doing.</p></div></article><div id="check-slider-case-why-grep-is-fast">
+    </button></div></div><pre tabindex="0"><code class="language-bash">LC_ALL<span class="tok-op">=</span>C grep <span class="tok-op">-</span>c ERROR app<span class="tok-op">.</span>log</code></pre></div><p>On ASCII input this prints the same count as the default run, and it is the safe choice when speed matters. The lab input here is tiny, so you will not see a timing difference, but the habit is useful on big files.</p><h2 id="topic-sec-7">What to take from it</h2><p>The lessons generalize beyond grep. Read in large blocks. Skip work for data that cannot match. Compile a pattern once and reuse the compiled form. Stop as soon as the answer is known. When you write your own pipeline, these choices decide whether a tool takes a second or a minute, and when a command feels slow, the first question to ask is which of these steps it is doing.</p></div></article><div id="check-slider-case-why-grep-is-fast">
       <section class="check-slider" data-slug="case-why-grep-is-fast" data-total="4" aria-label="Check yourself">
         <div class="check-slider__head">
           <span class="check-slider__label">Check yourself</span>
@@ -1239,7 +1240,7 @@
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1302,12 +1303,12 @@
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

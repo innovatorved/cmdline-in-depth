@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,19 +932,19 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What ShellCheck checks</h2><p>ShellCheck parses a script and flags constructs that are valid but risky. The most frequent findings concern unquoted variables, which split at spaces and expand globs, the use of backticks instead of <code>$(...)</code>, reads of unset variables, and <code>cd</code> without a failure check. It also flags bashisms when the script declares itself as POSIX sh. Each finding has a code, and the tool documentation explains the fix.</p><p>ShellCheck is a static tool. It does not run your script, so it cannot see the values that will be present at run time. That is why its warnings are suggestions to think about, not proof of a bug, and why you still need to test.</p><h2 id="topic-sec-2">An example of a finding</h2><p>Consider a script that copies a file whose name comes from an argument. The unquoted form works for simple names and fails for names with spaces, which is exactly the kind of case a linter is designed to catch.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cp $<span class="tok-num">1</span> <span class="tok-op">/</span>backup<span class="tok-op">/</span></code></pre></div><p>ShellCheck reports SC2086, which says the variable should be quoted to prevent word splitting and globbing. The corrected line, <code>cp "$1" /backup/</code>, passes the argument as one word. This is the single most common fix in shell code reviews.</p><h2 id="topic-sec-3">Running ShellCheck</h2><p>ShellCheck is usually installed as a separate package and run as <code>shellcheck script.sh</code>. It prints each warning with its line number and code. Many editors show the same warnings inline. You can silence a single finding with a comment such as <code># shellcheck disable=SC2086</code> placed directly above the line, but do that only after you have understood why the warning applies and decided that the code is correct.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab machine for this course does not include ShellCheck. The lab uses bash -n, which is part of bash itself, to check syntax. The habits in this unit still apply on any machine where ShellCheck is available.</p></div><h2 id="topic-sec-4">Checking syntax with bash -n</h2><p>The <code>-n</code> option tells bash to read a script and check its syntax without running any commands. It catches unbalanced quotes, a missing <code>fi</code>, and a missing <code>done</code>. It is a fast first check, and it is always available.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">cp $<span class="tok-num">1</span> <span class="tok-op">/</span>backup<span class="tok-op">/</span></code></pre></div><p>ShellCheck reports SC2086, which says the variable should be quoted to prevent word splitting and globbing. The corrected line, <code>cp "$1" /backup/</code>, passes the argument as one word. This is the single most common fix in shell code reviews.</p><h2 id="topic-sec-3">Running ShellCheck</h2><p>ShellCheck is usually installed as a separate package and run as <code>shellcheck script.sh</code>. It prints each warning with its line number and code. Many editors show the same warnings inline. You can silence a single finding with a comment such as <code># shellcheck disable=SC2086</code> placed directly above the line, but do that only after you have understood why the warning applies and decided that the code is correct.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab machine for this course does not include ShellCheck. The lab uses bash -n, which is part of bash itself, to check syntax. The habits in this unit still apply on any machine where ShellCheck is available.</p></div><h2 id="topic-sec-4">Checking syntax with bash -n</h2><p>The <code>-n</code> option tells bash to read a script and check its syntax without running any commands. It catches unbalanced quotes, a missing <code>fi</code>, and a missing <code>done</code>. It is a fast first check, and it is always available.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;if [ 1 -eq 1 ]; then&quot;</span> <span class="tok-str">&quot;  echo yes&quot;</span> <span class="tok-op">&gt;</span> broken<span class="tok-op">.</span>sh
+    </button></div></div><pre tabindex="0"><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;if [ 1 -eq 1 ]; then&quot;</span> <span class="tok-str">&quot;  echo yes&quot;</span> <span class="tok-op">&gt;</span> broken<span class="tok-op">.</span>sh
 bash <span class="tok-op">-</span>n broken<span class="tok-op">.</span>sh<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The check reports a syntax error about unexpected end of file, because the <code>if</code> was never closed, and the status is 2. A script with correct syntax returns status 0 from <code>bash -n</code>, but that does not prove it does the right thing.</p><h2 id="topic-sec-5">Fixing a quoting warning</h2><p>Use the same mindset as ShellCheck when you write code. Quote every expansion unless you want word splitting, and prefer the <code>$(...)</code> form for command substitution. The next block shows a line that is correct for a name with a space and that a linter would accept.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;my notes.txt&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;my notes.txt&quot;</span>
 touch <span class="tok-str">&quot;$name&quot;</span>
 ls <span class="tok-op">-</span>l <span class="tok-str">&quot;$name&quot;</span></code></pre></div><p>The file has one name with a space, which the quotes preserved. If the quotes were missing, <code>touch</code> would create two files.</p><h2 id="topic-sec-6">A review checklist</h2><p>When you review a script without a linter, check the common items in order. Is every expansion quoted? Does every <code>cd</code> and <code>rm</code> have a failure check? Are temporary files created with mktemp and removed in a trap? Does the script start with strict mode? Each question maps to a ShellCheck category, and asking them by hand catches much of what the tool would report.</p><h2 id="topic-sec-7">Hands-on: find the bug by hand</h2><p>Run the syntax check on a deliberately broken script, and read the error. The lab for this unit asks you to write one broken script, record its syntax error, and then write a corrected script that quotes its variable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;echo \&quot;unterminated&quot;</span> <span class="tok-op">&gt;</span> bad<span class="tok-op">.</span>sh
+    </button></div></div><pre tabindex="0"><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;echo \&quot;unterminated&quot;</span> <span class="tok-op">&gt;</span> bad<span class="tok-op">.</span>sh
 bash <span class="tok-op">-</span>n bad<span class="tok-op">.</span>sh<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The check reports an unexpected end of file, because the double quote is never closed, and the status is 2.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-linting-with-shellcheck" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1346,7 +1347,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1409,12 +1410,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

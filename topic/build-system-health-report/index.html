@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -941,11 +942,11 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The plan</h2><p>The report has three sections. The memory section comes from free, the disk section from df, and the load section from the load file in /proc. Each section starts with a heading line, so the output can be read by a person and searched by a script. The tool takes an optional output file, and without one it prints to standard output. Each step in the lab adds one property to this basic design.</p><h2 id="topic-sec-2">Sources and headings</h2><p>free -m prints the memory table in megabytes. df -h /workspace prints the disk usage of the file system that holds the workspace, in human-readable units. cat /proc/loadavg prints the three load averages and the running process counts. A heading is one echo line before each source, written in a fixed pattern such as two equals signs, the title, and two equals signs. A fixed pattern lets a later script split the report by section without guessing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&quot;== Memory ==&quot;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&quot;== Memory ==&quot;</span>
 free <span class="tok-op">-</span>m</code></pre></div><p>The report should be read by people first. Keep the headings short, and use the tools default output rather than reformatting it, so that anyone who knows the command recognizes the numbers.</p><h2 id="topic-sec-3">Strict mode and failures</h2><p>A report that silently skips a section is worse than no report, because it looks complete. Strict mode makes a missing command or an unset variable stop the script with a message. set -euo pipefail after the shebang gives that behavior, and pipefail matters because a report that pipes its output through a filter should fail when the source fails. The script should exit with a non-zero status when any section fails, so that a scheduler can notice.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>With set -e, a command whose failure you expect must be written so that the failure does not stop the script, for example with an || true at the end of the line. Use that form sparingly, and only when the failure is harmless.</p></div><h2 id="topic-sec-4">An output option</h2><p>A tool that always prints to standard output is hard to schedule, because a scheduler wants a file. An option such as -o FILE solves that while keeping the default. The script checks its first argument, and if it is -o, it sends the output to the next argument. Otherwise it keeps standard output. A brace group around the three sections means one redirection covers them all.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">out<span class="tok-op">=/</span>dev<span class="tok-op">/</span>stdout
+    </button></div></div><pre tabindex="0"><code class="language-bash">out<span class="tok-op">=/</span>dev<span class="tok-op">/</span>stdout
 <span class="tok-kw">if</span> [ <span class="tok-str">&quot;${1:-}&quot;</span> <span class="tok-op">=</span> <span class="tok-str">&quot;-o&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span> out<span class="tok-op">=</span><span class="tok-str">&quot;$2&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
 {
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;== Disk ==&quot;</span>
@@ -1398,7 +1399,7 @@ if [ &quot;${1:-}&quot; = &quot;-o&quot; ]; then out=&quot;$2&quot;; fi
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1461,12 +1462,12 @@ if [ &quot;${1:-}&quot; = &quot;-o&quot; ]; then out=&quot;$2&quot;; fi
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

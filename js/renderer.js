@@ -315,7 +315,7 @@ window.Renderer = (() => {
             toggleBtn +
           '</div>' +
         '</div>' +
-        '<pre><code class="language-' + escapeHtml(cleanLang) + '">' + highlighted + '</code></pre>' +
+        '<pre tabindex="0"><code class="language-' + escapeHtml(cleanLang) + '">' + highlighted + '</code></pre>' +
       '</div>'
     );
   }

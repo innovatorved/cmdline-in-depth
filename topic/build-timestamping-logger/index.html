@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,10 +927,10 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What you will build</h2><p>Write a script named <code>stamp.sh</code> in your lab home directory. It reads standard input one line at a time. For each line it writes the current time in the form <code>HH:MM:SS</code>, a space, and then the line itself, all to standard output. The script must keep the line exactly as it was, including leading spaces and backslashes, so it does not split or trim the text.</p><p>The script should accept an optional file name. When a file is given, it reads that file instead of standard input. If the file cannot be read, it prints an error to standard error and exits with status 1. With no argument and nothing on standard input, it exits with status 0 and prints nothing.</p><h2 id="topic-sec-2">Test cases</h2><p>A good logger is defined by its edge cases, so write the tests before the script. The first test is a normal three-line input, where each output line should begin with a timestamp followed by the original text. The second test is a line with leading spaces, which must keep them after the timestamp. The third test is a missing file, where the status must be 1 and the error must go to standard error, not to the output.</p><p>Run each test in a pipeline and check the result. Use <code>printf</code> to generate the input, because it gives exact control over every byte, including tabs and newlines.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;first\n  indented\nlast\n&#039;</span> <span class="tok-op">|</span> bash stamp<span class="tok-op">.</span>sh</code></pre></div><p>A correct run prints three lines, each starting with a time such as <code>10:04:05</code>. The second line still begins with two spaces after the timestamp, which proves that the script did not trim the input.</p><h2 id="topic-sec-3">Design notes</h2><p>The core of the script is a loop that reads lines. Use <code>while IFS= read -r line</code>. The empty <code>IFS</code> keeps leading and trailing spaces, and <code>-r</code> stops read from treating backslashes as escapes. Without these two details the logger silently changes the data it is supposed to record.</p><p>For the timestamp, use <code>date +%H:%M:%S</code>. Call date once per line, which is simple and fast enough for a learning build. Print the line with <code>printf</code> rather than <code>echo</code>, because echo handles backslashes differently across shells, and printf with an explicit format is predictable.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Send the usage and file errors to standard error with <code>&gt;&amp;2</code>. The data stream must stay clean, because the logger may be placed in the middle of a pipeline.</p></div><h2 id="topic-sec-4">Handling standard input and a file argument</h2><p>The logger has two sources of data, standard input and an optional file. The cleanest design chooses the source once, at the top of the script, and then runs one loop that reads from it. Using the path /dev/stdin as the default source keeps the loop identical in both cases, because the redirection at the end of the loop works for a file name as well.</p><p>Keep the argument check simple. Test that the file is readable before the loop starts, so a bad name fails with a clear message and status 1 rather than producing half an output stream. A pipeline that reads from the logger expects complete lines, and a partial run would be worse than none.</p><h2 id="topic-sec-5">A reference solution</h2><p>The reference below is one correct version. Try your own before reading it, and compare the output on the three test cases.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">12 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+    </button></div></div><pre tabindex="0"><code class="language-bash">printf <span class="tok-str">&#039;first\n  indented\nlast\n&#039;</span> <span class="tok-op">|</span> bash stamp<span class="tok-op">.</span>sh</code></pre></div><p>A correct run prints three lines, each starting with a time such as <code>10:04:05</code>. The second line still begins with two spaces after the timestamp, which proves that the script did not trim the input.</p><h2 id="topic-sec-3">Design notes</h2><p>The core of the script is a loop that reads lines. Use <code>while IFS= read -r line</code>. The empty <code>IFS</code> keeps leading and trailing spaces, and <code>-r</code> stops read from treating backslashes as escapes. Without these two details the logger silently changes the data it is supposed to record.</p><p>For the timestamp, use <code>date +%H:%M:%S</code>. Call date once per line, which is simple and fast enough for a learning build. Print the line with <code>printf</code> rather than <code>echo</code>, because echo handles backslashes differently across shells, and printf with an explicit format is predictable.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Send the usage and file errors to standard error with <code>&gt;&amp;2</code>. The data stream must stay clean, because the logger may be placed in the middle of a pipeline.</p></div><h2 id="topic-sec-4">Handling standard input and a file argument</h2><p>The logger has two sources of data, standard input and an optional file. The cleanest design chooses the source once, at the top of the script, and then runs one loop that reads from it. Using the path /dev/stdin as the default source keeps the loop identical in both cases, because the redirection at the end of the loop works for a file name as well.</p><p>Keep the argument check simple. Test that the file is readable before the loop starts, so a bad name fails with a clear message and status 1 rather than producing half an output stream. A pipeline that reads from the logger expects complete lines, and a partial run would be worse than none.</p><h2 id="topic-sec-5">A reference solution</h2><p>The reference below is one correct version. Try your own before reading it, and compare the output on the three test cases.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">12 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
 <span class="tok-kw">in</span><span class="tok-op">=/</span>dev<span class="tok-op">/</span>stdin
 <span class="tok-kw">if</span> [ $<span class="tok-comment"># -ge 1 ]; then</span>
   <span class="tok-kw">if</span> [ <span class="tok-op">!</span> <span class="tok-op">-</span>r <span class="tok-str">&quot;$1&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
@@ -1334,7 +1335,7 @@ echo $? &gt; m.status
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1397,12 +1398,12 @@ echo $? &gt; m.status
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

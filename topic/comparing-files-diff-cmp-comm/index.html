@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -945,17 +946,17 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Exit status first</h2><p>All three tools return an exit status that a script can test. The convention is zero when the files are the same, one when they differ, and a value greater than one when the tool itself has a problem, such as a missing file. That convention is why <code>if cmp -s a b</code> is a clean test for identical contents. The option <code>-s</code> suppresses the output so only the status remains.</p><p>The exit status is what a script uses. The printed output is for people. When you write a script, decide first whether you need a yes or no answer, a list of changes, or a set relationship, and then choose the tool.</p><h2 id="topic-sec-2">cmp: the first byte that differs</h2><p>The command <code>cmp</code> compares two files byte by byte and stops at the first difference. It prints the byte offset and the line number where that difference occurs. It does not show the rest of the changes, so it is the fastest way to answer whether two files match and where they first diverge. For binary files it is the right tool, because a line-based diff makes little sense for data that has no lines.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 printf <span class="tok-str">&#039;a\nb\nc\n&#039;</span> <span class="tok-op">&gt;</span> old<span class="tok-op">.</span>txt
 printf <span class="tok-str">&#039;a\nB\nc\nd\n&#039;</span> <span class="tok-op">&gt;</span> new<span class="tok-op">.</span>txt
 cmp old<span class="tok-op">.</span>txt new<span class="tok-op">.</span>txt</code></pre></div><p>The output reports that the files differ at character 3, on line 2, where the lowercase b in the old file meets the uppercase B in the new one.</p><h2 id="topic-sec-3">diff: the changes between two files</h2><p>The command <code>diff</code> prints the changes needed to turn the first file into the second. The default format is the normal diff format, which uses commands such as <code>2c2</code>, meaning line two of the first file is changed into line two of the second, and <code>3a4</code>, meaning after line three of the first file, line four of the second file is added. Each change lists the old lines with a less-than sign and the new lines with a greater-than sign.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 diff old<span class="tok-op">.</span>txt new<span class="tok-op">.</span>txt</code></pre></div><p>The output shows the changed line and the appended line. The unified format, which the option <code>-u</code> selects, is easier for people to read in a patch. It shows a few lines of context around each change, with a plus sign for additions and a minus sign for removals. Patches for software use the unified format, because tools such as patch apply it reliably.</p><h2 id="topic-sec-4">Directories and recursive comparison</h2><p>The option <code>-r</code> compares two directories recursively, which is a way to see every change between a project and its copy. The option <code>-q</code> reports only which files differ, without the content. For very large trees, the combination of recursive comparison and a checksum tool is often faster, but diff gives the most readable result.</p><h2 id="topic-sec-5">comm: sets from sorted lists</h2><p>The command <code>comm</code> reads two files that are sorted in the same order and prints three columns. The first column holds the lines unique to the first file, the second holds the lines unique to the second, and the third holds the lines common to both. The options <code>-1</code>, <code>-2</code>, and <code>-3</code> suppress columns. For example, <code>comm -23</code> prints only the lines unique to the first file, which is a set difference.</p><p>The sorting requirement is strict. If the inputs are not sorted with the same collation, comm gives wrong results without any error. Use sort on both files first, and use the same sort options for both, as the lab does.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 sort old<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> old<span class="tok-op">.</span>sorted
 sort new<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> new<span class="tok-op">.</span>sorted
 comm <span class="tok-op">-</span><span class="tok-num">23</span> old<span class="tok-op">.</span>sorted new<span class="tok-op">.</span>sorted</code></pre></div><p>The output is the line b, which appears in the old file and not in the new sorted list.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>cmp -s</code> in a script that only needs a yes or no answer. Use diff when you need to show a person what changed, and use comm when the question is about membership in two lists.</p></div><h2 id="topic-sec-6">Comparing output without temporary files</h2><p>Many shells let you compare the output of two commands directly, using a process substitution such as <code>diff &lt;(command1) &lt;(command2)</code>. The shell gives each command a file-like name, so diff reads them as if they were files. This avoids temporary files, but it is a bash feature, not a POSIX one, so it belongs in bash scripts rather than in portable ones.</p><h2 id="topic-sec-7">Comparing whole directories</h2><p>To compare two trees, the recursive option of diff prints the changed files along with their differences. Adding <code>-q</code> reduces the output to the names of the files that differ, and a single line for each file that exists in only one tree. This is the right view when you want to know what changed rather than how. A common command is <code>diff -rq old new</code>, which lists the differences without printing each line.</p><p>Read the exit status of the directory comparison the same way as for a file: zero means identical trees, and one means at least one difference. Because the comparison is by content, a file that changed only its timestamp is not reported, which is the behavior you want for a backup check.</p><p>When the trees are large, a checksum of every file is often faster than a full textual diff, but a diff gives the detail that a checksum cannot. Choose the tool according to the question you are asking.</p><h2 id="topic-sec-8">Reading a diff you did not write</h2><p>When you review a change someone else made, start with the summary, then read the hunks in order. Each hunk begins with a header that gives the line ranges in the old and new files. A line that starts with a minus sign existed only in the old file, a line with a plus sign exists only in the new file, and an unmarked line is context that is the same in both. Reading the context tells you what the change is attached to, which is often more important than the change itself.</p><p>Be wary of whitespace-only changes, which create large diffs that hide the real edit. diff has options that ignore whitespace, and they are useful for review, although the final file must still be checked in its exact form before it is used.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab creates two versions of a small file, then asks you to save the diff, the first byte difference reported by cmp, and the lines unique to the first file using comm. Each answer is written to a file for the checker.</p></div></article><div class="simulator-mount" id="topic-simulator-comparing-files-diff-cmp-comm" data-sim="sim-utf8-bytes"><section class="sh-sim" data-sim-id="sim-utf8-bytes" aria-labelledby="sim-utf8-bytes-title" tabindex="0">
@@ -967,7 +968,7 @@ comm <span class="tok-op">-</span><span class="tok-num">23</span> old<span class
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Encode é (U+00E9)</option><option value="1">Encode € (U+20AC)</option><option value="2">CRLF: why a script fails with $&#039;\r&#039;</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1423,7 +1424,7 @@ comm -23 old.sorted new.sorted &gt; only-old.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1486,12 +1487,12 @@ comm -23 old.sorted new.sorted &gt; only-old.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

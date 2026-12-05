@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -940,7 +941,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The option string</h2><p>The getopts builtin parses the arguments of a script according to an option string. Each letter in the string is a flag that the script accepts. A letter followed by a colon takes a value. The string <code>vn:</code> means the script accepts <code>-v</code> as a flag and <code>-n</code> with a value. Option names are single characters, so long options such as <code>--verbose</code> are outside what getopts handles.</p><p>The getopts command is a shell builtin, so it is available in every bash script without installing anything. The separate getopt program from util-linux can handle long options, but it is not portable, and scripts that need only short options usually choose getopts. The getopt(3) manual page describes the C function that these conventions come from.</p><h2 id="topic-sec-2">A loop with getopts</h2><p>The usual pattern is a while loop around getopts, with a case statement on the option letter. The getopts command stores the current letter in the variable you name. It returns status 0 while options remain, and status 1 when it runs out of them.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">7 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash">verbose<span class="tok-op">=</span><span class="tok-num">0</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">verbose<span class="tok-op">=</span><span class="tok-num">0</span>
 <span class="tok-kw">while</span> getopts <span class="tok-str">&quot;vn:&quot;</span> opt<span class="tok-op">;</span> <span class="tok-kw">do</span>
   <span class="tok-kw">case</span> $opt <span class="tok-kw">in</span>
     v) verbose<span class="tok-op">=</span><span class="tok-num">1</span> <span class="tok-op">;;</span>
@@ -949,13 +950,13 @@
 <span class="tok-kw">done</span></code></pre></div><p>Set the defaults before the loop, so that options the caller leaves out keep their values. Each letter in the case must match the option string exactly. A flag sets a variable, and a value option copies the value from OPTARG into a variable. Quoting the option string is a good habit, even though it contains no characters that the shell would expand.</p><h2 id="topic-sec-3">Values, OPTARG and OPTIND</h2><p>For an option that takes a value, getopts stores the value in <code>OPTARG</code>. Both <code>-n ana</code> and <code>-nana</code> work, because getopts accepts the value attached to the letter as well as the value in the next word. The variable <code>OPTIND</code> holds the index of the next argument to process. It starts at 1 and advances as options are consumed.</p><p>Every option that takes a value must consume it, and getopts does that for you. The value after <code>-n</code> is never mistaken for a file name, even when it looks like an option. For instance, <code>-n -v</code> stores the text -v as the name, because the colon in the option string tells getopts that the next word belongs to <code>-n</code>. A script that wants to reject values that start with a hyphen has to check OPTARG itself after the loop.</p><p>Bundled flags work too. The input <code>-vn ana</code> is read as <code>-v</code> followed by <code>-n</code> with the value ana. This is the same convention that tar and ls follow. Each letter in a bundle is a separate option, and the loop visits them in order.</p><h2 id="topic-sec-4">Removing the options</h2><p>When the loop ends, the options are still among the positional parameters. Remove them with <code>shift $((OPTIND - 1))</code>, which drops everything getopts consumed. After that, <code>$1</code> is the first file name or other plain argument, and <code>$#</code> counts only those. The value of OPTIND tells you how many words to skip, which is why the line is written this way.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">shift $((OPTIND <span class="tok-op">-</span> <span class="tok-num">1</span>))
+    </button></div></div><pre tabindex="0"><code class="language-bash">shift $((OPTIND <span class="tok-op">-</span> <span class="tok-num">1</span>))
 <span class="tok-kw">for</span> file <span class="tok-kw">in</span> <span class="tok-str">&quot;$@&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;$file&quot;</span>
 <span class="tok-kw">done</span></code></pre></div><h2 id="topic-sec-5">Errors and the leading colon</h2><p>An unknown option makes getopts set <code>opt</code> to a question mark, and it stores the offending letter in OPTARG. A missing value makes <code>opt</code> a colon, with the option letter in OPTARG. By default bash also prints its own message to standard error. A case branch for the question mark and the colon lets you print your usage text and exit with status 2 instead.</p><p>If the option string starts with a colon, as in <code>:vn:</code>, getopts runs in silent mode. It stops printing its own messages, and it reports a missing value with the colon. Silent mode gives the script full control of the message, which is the reason to choose it for tools that have a fixed usage format.</p><h2 id="topic-sec-6">The end of options</h2><p>A double dash, <code>--</code>, ends the options explicitly. Anything after it is a plain argument, even if it starts with a hyphen. This is how you pass a file named <code>-notes</code> to a script. The getopts command stops at the double dash and consumes it, so the shift removes it too.</p><h2 id="topic-sec-7">Designing the flags of a tool</h2><p>Choosing which options to add is a design decision, and getopts makes the mechanics easy. Keep flags for choices that are on or off, such as verbose output. Use a value option when the caller must supply information, such as a name or a path. Give every option a single letter that matches the first letter of its meaning, when you can, so that the script is easy to remember. Document the options in the usage line, because the usage line is the first thing a user reads when a call goes wrong.</p><p>Defaults belong before the loop, and they should be the safest values. A verbose flag that defaults to off keeps normal output quiet. A name that defaults to a neutral value is easier to test than one that reads the current user. When a default could cause harm, such as deleting files, make the caller ask for it explicitly.</p><p>Order of options is not important to getopts. The script sees -v -n ana and -n ana -v as the same request, and it can treat the remaining words as its input in either case. This flexibility is one reason getopts is preferred over reading $1 directly, which would force a fixed order on callers.</p><h2 id="topic-sec-8">Hands-on: a small greeter</h2><p>The block below shows the pattern on a small scale, with a usage branch for unknown options. Use it as a starting point rather than a finished tool.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">16 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> greet<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash">cat <span class="tok-op">&gt;</span> greet<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
 verbose<span class="tok-op">=</span><span class="tok-num">0</span>
 name<span class="tok-op">=</span>anon
 <span class="tok-kw">while</span> getopts <span class="tok-str">&quot;vn:&quot;</span> opt<span class="tok-op">;</span> <span class="tok-kw">do</span>
@@ -979,7 +980,7 @@ bash greet<span class="tok-op">.</span>sh <span class="tok-op">-</span>x</code><
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Normal run: -v -o out.txt -- file</option><option value="1">Errors with a leading colon</option><option value="2">Without the colon: bash reports it</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1389,7 +1390,7 @@ bash greet<span class="tok-op">.</span>sh <span class="tok-op">-</span>x</code><
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1452,12 +1453,12 @@ bash greet<span class="tok-op">.</span>sh <span class="tok-op">-</span>x</code><
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

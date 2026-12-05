@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,7 +927,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The job</h2><p>A world-writable file has the other-write bit set, which is the value 2 in the last octal digit of its mode. Any account on the system may change such a file, regardless of its owner or group. Some are intentional, such as a shared scratch area, and most are mistakes. An auditor finds them so that a person can decide which ones are wrong.</p><p>The auditor you build accepts a directory argument and prints one path per line for each regular file under that directory whose mode includes the other-write bit. It should print nothing for a clean tree, and it should exit with a clear status when the argument is missing or is not a directory. The second version adds a fix mode that prints the chmod command for each file, so a reviewer can read the change before anything is modified.</p><h2 id="topic-sec-2">Requirements</h2><ul><li>Accept one directory argument, and print matching paths relative to that argument, one per line.</li><li>Match regular files only, so directories with the write bit are not reported.</li><li>Print the paths in sorted order, so that two runs give identical output.</li><li>With the --fix option, print one chmod o-w command per file, and do not change any mode.</li><li>Exit with status 2 and a usage message when the directory is missing.</li></ul><h2 id="topic-sec-3">Finding the other-write bit</h2><p>The <code>find</code> command can match on mode. The expression <code>-perm -002</code> matches files where the other-write bit is set, and the minus sign means at least this bit, so the owner and group bits do not matter. Adding <code>-type f</code> restricts the match to regular files. The output is not guaranteed to be in any particular order, so pipe it through <code>sort</code> before printing.</p><p>Use the directory argument as the starting point of the search, and print paths exactly as find returns them. That way the output is relative to the argument you gave, which makes the results easy to compare in a test.</p><h2 id="topic-sec-4">Reference solution</h2><p>The script below meets every requirement. It parses the optional flag, checks the directory, runs find, and prints either the path or the chmod line for each match. It fits in one short file that you can keep in a repository.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">20 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Expand</span>
       <span class="code-block__chevron">▼</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
 <span class="tok-comment"># audit.sh: list world-writable regular files under a directory.</span>
 <span class="tok-comment"># Usage: audit.sh [--fix] DIR</span>
 fix<span class="tok-op">=</span><span class="tok-num">0</span>
@@ -948,7 +949,7 @@ find <span class="tok-str">&quot;$dir&quot;</span> <span class="tok-op">-</span>
 <span class="tok-kw">done</span></code></pre></div><p>Look at the structure first. The flag is consumed by a shift, so the directory is always in <code>$1</code> afterward. The find output is piped through sort, and the loop reads each path with <code>IFS= read -r</code>, which keeps spaces and backslashes intact in the names.</p><h2 id="topic-sec-5">Testing it</h2><p>Build a small tree with a known set of modes, then run the script on it. Expected output is the list of paths you set to world-writable, and nothing for files with a clean mode. The exit status for a missing argument should be 2. Testing the boundary cases is more important than testing the happy path, because a tool that silently prints nothing on a typo gives false comfort.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p proj<span class="tok-op">/</span>src
+    </button></div></div><pre tabindex="0"><code class="language-bash">mkdir <span class="tok-op">-</span>p proj<span class="tok-op">/</span>src
 <span class="tok-kw">echo</span> a <span class="tok-op">&gt;</span> proj<span class="tok-op">/</span>src<span class="tok-op">/</span>open<span class="tok-op">.</span>sh
 chmod <span class="tok-num">777</span> proj<span class="tok-op">/</span>src<span class="tok-op">/</span>open<span class="tok-op">.</span>sh
 bash audit<span class="tok-op">.</span>sh proj
@@ -1341,7 +1342,7 @@ bash audit<span class="tok-op">.</span>sh <span class="tok-op">--</span>fix proj
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1404,12 +1405,12 @@ bash audit<span class="tok-op">.</span>sh <span class="tok-op">--</span>fix proj
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

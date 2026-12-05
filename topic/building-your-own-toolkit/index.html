@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -941,19 +942,19 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Start with a small script</h2><p>A script is a text file that bash runs line by line. Its first line, called the shebang, names the interpreter, such as /bin/bash. Arguments arrive in numbered parameters: $1 is the first argument, and $@ holds all of them. The count of arguments is in $#. A script that does one thing well is easier to trust than one that tries to do everything, so start with a single task and grow the script only when you need to.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
 <span class="tok-kw">for</span> f <span class="tok-kw">in</span> <span class="tok-str">&quot;$@&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
   printf <span class="tok-str">&quot;%s %s\n&quot;</span> <span class="tok-str">&quot;$(wc -l &lt; &quot;</span>$f<span class="tok-str">&quot;)&quot;</span> <span class="tok-str">&quot;$f&quot;</span>
 <span class="tok-kw">done</span></code></pre></div><p>This tool counts the lines in each file it is given. Quoting "$@" keeps each argument intact, even when a file name has spaces, which is the detail that breaks most first versions.</p><h2 id="topic-sec-2">Usage and exit status</h2><p>A tool should handle misuse politely. If it is run with no arguments, print a usage line to standard error, not standard output, so that a pipeline does not receive the message as data. Then exit with a non-zero status. The convention is status 2 for a usage error and 1 for other failures, and 0 only when the job is done. Scripts that call your tool depend on that status, so it matters as much as the output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-kw">if</span> [ <span class="tok-str">&quot;$#&quot;</span> <span class="tok-op">-</span>eq <span class="tok-num">0</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-kw">if</span> [ <span class="tok-str">&quot;$#&quot;</span> <span class="tok-op">-</span>eq <span class="tok-num">0</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;usage: tool FILE...&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span>
   <span class="tok-kw">exit</span> <span class="tok-num">2</span>
 <span class="tok-kw">fi</span></code></pre></div><p>The test command compares the argument count, and the redirection sends the message to standard error. The exit statement sets the status of the whole script.</p><h2 id="topic-sec-3">Make it executable and findable</h2><p>A script becomes a command when it has the execute bit and it lives in a directory on PATH. chmod +x sets the bit. Running ./tool executes a script in the current directory, and a script in a directory on PATH runs by name from anywhere. A common home for personal tools is a bin directory in your home folder, added to PATH in a startup file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">chmod <span class="tok-op">+</span>x wc<span class="tok-op">-</span>lines<span class="tok-op">.</span>sh
+    </button></div></div><pre tabindex="0"><code class="language-bash">chmod <span class="tok-op">+</span>x wc<span class="tok-op">-</span>lines<span class="tok-op">.</span>sh
 <span class="tok-op">./</span>wc<span class="tok-op">-</span>lines<span class="tok-op">.</span>sh notes<span class="tok-op">.</span>txt</code></pre></div><p>The ./ prefix matters. Without it, bash searches PATH for the name, and a script in the current directory is not on PATH by default. The prefix tells bash exactly which file to run.</p><h2 id="topic-sec-4">Strict mode</h2><p>Strict mode makes a script stop when something goes wrong. set -e exits on the first failed command, set -u treats an unset variable as an error, and set -o pipefail makes a pipeline fail when any stage fails. Together they are written set -euo pipefail, and placing that line after the shebang protects every later line. Strict mode is not a complete safety net, because a failed command inside a condition does not stop the script, but it catches most silent failures.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>set -e does not stop a script when a failing command is the left side of an &amp;&amp; or || list, or when it is inside an if condition. Check such commands yourself when the result matters.</p></div><h2 id="topic-sec-5">Options with getopts</h2><p>When a tool needs flags, the built-in getopts command parses them in a loop. It reads options such as -o with a value, sets a variable for each one, and leaves the remaining arguments in place. The GNU and POSIX conventions for option names are described in the utility guidelines, and following them makes a tool feel familiar to anyone who uses the standard utilities.</p><h2 id="topic-sec-6">Temporary files and cleanup</h2><p>A tool that needs a scratch file should create it with mktemp, which picks a unique name in the temporary directory. A trap on EXIT removes the file when the script ends, even after an error. That pattern keeps the temporary directory clean, and it avoids clashes when two copies of the tool run at once.</p><p>Keep the toolkit small, test each tool on the lab machine, and read the usage text of the standard utilities for the flags you copy. The next lesson applies the same habits to a health report.</p><h2 id="topic-sec-7">Where tools belong</h2><p>A personal tool is easiest to use when it lives in a directory on PATH, such as a bin folder in your home directory. The type command with the -a option shows where a name resolves, and command -v prints the path of a command, which is useful for checking that a new tool is found before the old one. If a name is already taken by a builtin or an alias, the new script is shadowed, so check the lookup order before you wonder why a change has no effect.</p><h2 id="topic-sec-8">Testing a tool before you trust it</h2><p>Test a tool with small inputs whose answers you know, such as a file with three lines, and an empty file. Test the usage path and the exit status along with the output. Run bash -n on the script after each change, which catches a missing quote or an unbalanced block before any command runs. Keep the test inputs in a folder next to the script, so that a later change can be checked against the same cases.</p><h2 id="topic-sec-9">Documenting usage in the script</h2><p>A comment block at the top of the script should say what the tool does, what it takes, and what it returns. The usage line printed on error should match the comment, so that the two never disagree. A short example in the comment is often the fastest way for a future reader to understand the tool, and it doubles as a test case.</p><p>Good tools share a few habits. They read from standard input when no file is given, so that they fit in a pipeline. They write results to standard output and errors to standard error, so their output can be captured. They exit with a clear status, and they do nothing destructive without an explicit flag. A tool that follows these habits can be combined with the standard utilities and tested like any of them.</p><p>When a tool grows past a few screens, split the shared steps into functions defined at the top of the script, and keep the main flow short. The function names then read as a table of contents, which is easier to maintain than one long block.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-building-your-own-toolkit" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1393,7 +1394,7 @@ chmod +x wc-lines.sh
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1456,12 +1457,12 @@ chmod +x wc-lines.sh
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

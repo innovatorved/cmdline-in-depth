@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -926,28 +927,28 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two ways to write a function</h2><p>The portable form of a function definition is a name followed by empty parentheses and a compound command, usually a group in braces. Bash also accepts the keyword form, <code>function name</code>. Both define the same thing, but the parenthesis form works in every POSIX shell, so it is the one to prefer in scripts you plan to share. The braces need a space after the opening brace, and the last command needs a semicolon or a newline before the closing brace.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">greet</span>() {
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">greet</span>() {
   <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $1&quot;</span>
 }
 greet World</code></pre></div><p>Running that block prints <code>hello World</code>. The definition itself prints nothing. It only records the function under the name <code>greet</code>, and the call on the last line runs it. The body is ordinary shell code, so every feature in the earlier modules, including pipelines, redirections, and expansions, works inside it.</p><h2 id="topic-sec-2">Arguments belong to the function</h2><p>Inside a function, the positional parameters <code>$1</code> through <code>$9</code>, <code>${10}</code> and higher, <code>$#</code>, and <code>"$@"</code> describe the arguments of the function call. They do not describe the arguments of the script that contains it. The script name in <code>$0</code> is unchanged, but the numbered parameters are replaced for the duration of the call and restored when the function returns.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">show</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$# first=$1&quot;</span><span class="tok-op">;</span> }
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">show</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$# first=$1&quot;</span><span class="tok-op">;</span> }
 show alpha beta
 show</code></pre></div><p>The first call prints <code>count=2 first=alpha</code>. The second call prints <code>count=0 first=</code>, because <code>$1</code> is unset and expands to nothing. Quote <code>"$@"</code> when you pass arguments along, because it keeps every argument as its own word, including arguments that contain spaces. The unquoted form splits them again.</p><h2 id="topic-sec-3">return sets a status, not a value</h2><p><code>return N</code> ends the function and sets its exit status to N. Only the values 0 to 255 are meaningful, because the status is one byte. Without an argument, <code>return</code> uses the status of the last command that ran. A function that makes a decision is written as a test that returns zero for yes and non-zero for no, and the caller uses the function directly in an <code>if</code> or with <code>&amp;&amp;</code> and <code>||</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">is_even</span>() { (( $<span class="tok-num">1</span> <span class="tok-op">%</span> <span class="tok-num">2</span> <span class="tok-op">==</span> <span class="tok-num">0</span> ))<span class="tok-op">;</span> }
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">is_even</span>() { (( $<span class="tok-num">1</span> <span class="tok-op">%</span> <span class="tok-num">2</span> <span class="tok-op">==</span> <span class="tok-num">0</span> ))<span class="tok-op">;</span> }
 is_even <span class="tok-num">4</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;4 is even&quot;</span>
 is_even <span class="tok-num">3</span> <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;3 is not even&quot;</span></code></pre></div><p>Both lines print a message. The first <code>is_even</code> call returns zero, so the <code>echo</code> runs. The second returns one, so the <code>||</code> branch runs. The arithmetic command <code>(( ))</code> already sets the status from its result, so the function needs no extra <code>return</code>.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p><code>exit</code> inside a function ends the whole shell, or the whole script, not just the function. Use <code>return</code> when you only want to leave the function. In an interactive terminal, a stray <code>exit</code> in a function closes the terminal session.</p></div><h2 id="topic-sec-4">Functions print text, they do not return it</h2><p>A function cannot return a string. It can only set a number through <code>return</code>. To give text back, it prints the text to standard output, and the caller captures that output with command substitution. Command substitution removes trailing newlines, so the value you get back has no final newline.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">shout</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;${1^^}&quot;</span><span class="tok-op">;</span> }
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">shout</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;${1^^}&quot;</span><span class="tok-op">;</span> }
 loud<span class="tok-op">=</span>$(shout hello)
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;$loud&quot;</span></code></pre></div><p>The function prints <code>HELLO</code>, the substitution captures it into <code>loud</code>, and the last line prints it again. Because the function writes to standard output, anything else it prints, such as a progress message, also ends up in the captured value. Send diagnostic messages to standard error with <code>&gt;&amp;2</code> so that they do not mix with the result.</p><h2 id="topic-sec-5">Functions run in the current shell</h2><p>Unlike an external program, a function runs in the shell that defines it. It does not get its own process, so it can read and change ordinary shell variables, and it can change the working directory with <code>cd</code>. The effect stays after the function returns. This is useful and dangerous in equal measure, which is why later units cover <code>local</code> variables.</p><p>A function also lives only in the shell that defined it. A child bash process does not see it unless you export it, so a function in your terminal is not available to a script that you run from the same terminal. Put the definition in a file and source it with <code>.</code> when you need it in more than one place.</p><h2 id="topic-sec-6">Inspecting and removing functions</h2><p>Three tools help you inspect a function. <code>type greet</code> reports that the name is a function. <code>declare -f greet</code> prints its full definition, which is useful when you forget what a function does. <code>unset -f greet</code> removes it. The lab for this unit asks you to write a small file of functions and test them in a fresh shell, so that you practice defining and calling them without relying on your interactive session.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash"><span class="tok-fn">greet</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $1&quot;</span><span class="tok-op">;</span> }
+    </button></div></div><pre tabindex="0"><code class="language-bash"><span class="tok-fn">greet</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $1&quot;</span><span class="tok-op">;</span> }
 type greet
 declare <span class="tok-op">-</span>f greet
 unset <span class="tok-op">-</span>f greet
@@ -1353,7 +1354,7 @@ EOF
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1416,12 +1417,12 @@ EOF
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

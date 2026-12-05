@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -941,13 +942,13 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Lookup order inside bash</h2><p>When bash reads a simple command, it checks the name against a series of tables in order. In an interactive shell, aliases come first. Next come functions, then builtins, and then the program search along the directories in the PATH variable. Reserved words such as if and while are recognized earlier, when the parser reads the command. A name can exist in several tables, and the first match wins, which is why a function named ls changes the behavior of ls in your shell without changing the program on disk.</p><p>The search through PATH is cached in a hash table. The first time you run a program, bash remembers its full path. If you later install a new version in an earlier directory, the old path stays cached until you run hash -r or start a new shell.</p><h2 id="topic-sec-2">command -v: the name the shell would run</h2><p>The builtin <code>command -v</code> prints how a name would be interpreted. For an external program it prints the full path. For a builtin, a keyword, an alias, or a function, it prints the bare name or the definition. Its exit status is zero when the name is found, which makes it the right tool for an if test in a script. Use it in place of which, which may be missing on a minimal system.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 command <span class="tok-op">-</span>v printf
 command <span class="tok-op">-</span>v ls
 command <span class="tok-op">-</span>v no<span class="tok-op">-</span>such<span class="tok-op">-</span>command<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status: $?&quot;</span></code></pre></div><p>The first command prints printf, because it is a builtin. The second prints the path of the ls program. The third prints nothing and reports a status of one.</p><h2 id="topic-sec-3">type: the kind and the detail</h2><p>The builtin <code>type</code> tells you more. It names the kind of each word, such as builtin, keyword, alias, function, or file. The option <code>-t</code> prints only the kind, which is convenient in a script. The option <code>-a</code> lists every match in lookup order, so you can see that a name exists as a builtin and as a program at the same time. The shell echo command is the classic example, and it is one of the most useful things to check when output looks odd.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">type <span class="tok-op">-</span>t cd
+    </button></div></div><pre tabindex="0"><code class="language-bash">type <span class="tok-op">-</span>t cd
 type <span class="tok-op">-</span>a <span class="tok-kw">echo</span></code></pre></div><p>The first command prints builtin. The second prints a line saying echo is a shell builtin and a line with the path of the external echo program, which shows that both exist.</p><h2 id="topic-sec-4">which: useful, but not always present</h2><p>The external program <code>which</code> searches the PATH and prints the first match. It does not know about aliases, functions, or builtins, so it can be misleading. It is also not part of the POSIX standard, and some minimal systems do not install it. For scripts, command -v is more reliable. For a quick human check on a system that has which, it is fine, provided you remember what it does not report.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab does not include man pages. When you want to know what a builtin does, use help name, such as help cd. For external programs, use the --help option.</p></div><h2 id="topic-sec-5">Finding files, not commands</h2><p>To locate a file by name rather than a command, use find. The command <code>find / -name passwd</code> is slow and noisy on a real system, so restrict the starting point and the type. A search of the PATH for a program is quicker with command -v. The two tools answer different questions: command -v asks what the shell will run, while find asks where a file with a given name exists.</p><h2 id="topic-sec-6">Debugging a wrong program</h2><p>When a command behaves unexpectedly, run type -a on its name. If you see an alias or a function that you forgot, the cause is in your shell configuration. If you see two programs, the first one in PATH is the one that runs. A common fix is to reorder PATH in the shell profile, and a second fix is to call the program by its full path, which bypasses every table.</p><h2 id="topic-sec-7">Hash tables and command caching</h2><p>The cache of program paths is a practical source of confusion. When you install a new version of a program in a directory that comes earlier in PATH, bash keeps using the old path until the cache is cleared. The builtin <code>hash</code> lists the cached paths, and <code>hash -r</code> clears them. Starting a new shell does the same thing. When a program seems to run an old version after an update, check hash before you change anything else.</p><p>The cache is only for external programs. Aliases, functions, and builtins are never cached in this way, because the shell looks them up each time from its own tables. This is why a function that replaces a program takes effect at once, while an updated program on disk may need a cache clear.</p><h2 id="topic-sec-8">Asking the shell about a name in a script</h2><p>A script that needs a tool should check for it before it uses it. The pattern <code>command -v tool &gt;/dev/null 2&gt;&amp;1 || { echo "tool is required" &gt;&amp;2; exit 1; }</code> fails early with a clear message. A check that uses type is also valid, but command -v is the form designed for tests, because it prints only the name or path and returns a clean status.</p><p>A quick way to see the whole lookup at once is to give the name to type with the -a option and read the list from top to bottom. The first line is the one that runs. If the first line is an alias, the program on PATH is ignored in your interactive shell, but a script that starts bash without your profile will still find the program. That difference explains many bugs that appear only in cron jobs or only in one terminal.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab uses command -v and type to answer three questions about names: whether printf is a builtin, whether cd is a builtin, and where echo lives. Each answer goes into a file so the checker can compare the text.</p></div></article>
       <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-locating-commands-and-files" aria-label="Terminal lab">
         <div class="build-lab-card__top">
@@ -1377,7 +1378,7 @@ type -a echo &gt; echo-kinds.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1440,12 +1441,12 @@ type -a echo &gt; echo-kinds.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

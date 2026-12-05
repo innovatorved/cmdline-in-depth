@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -935,13 +936,13 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">cat copies bytes, nothing more</h2><p>The GNU version of <code>cat</code> reads each named file in order and writes its bytes to standard output. It does not interpret the text. It does not know what a line is, what encoding the file uses, or whether the bytes form a valid document. For that reason it is safe to use on any file, including binary files, and it never changes the content unless you ask it to with an option. When you give no file names, or the single name <code>-</code>, it reads standard input instead, which is how <code>cat</code> is used at the end of a pipeline.</p><p>The usual reason to run <code>cat</code> on a single file is to see it on the screen. The usual reason to give it several files is to join them. Each file is copied in the order you name it, and nothing is added between the files, so a file that lacks a final newline will run into the start of the next one. That detail causes more surprises than any other part of <code>cat</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 printf <span class="tok-str">&#039;alpha\nbeta&#039;</span> <span class="tok-op">&gt;</span> no<span class="tok-op">-</span>newline<span class="tok-op">.</span>txt
 printf <span class="tok-str">&#039;gamma\n&#039;</span> <span class="tok-op">&gt;</span> tail<span class="tok-op">.</span>txt
 cat no<span class="tok-op">-</span>newline<span class="tok-op">.</span>txt tail<span class="tok-op">.</span>txt</code></pre></div><p>The output joins the two files onto one line, so <code>betagamma</code> appears where you might expect two lines. The bytes are correct, and the missing newline is the only cause. Adding a newline to the first file, or running a separate tool that normalizes the text, fixes the joined output.</p><h2 id="topic-sec-2">Concatenation as a building block</h2><p>Concatenating files is the basic operation behind many larger tasks. You can build one log from several rotated logs, one configuration from fragments, or one list of names from several lists. The command <code>cat a b c &gt; all</code> creates a new file from the three inputs. The command <code>cat a b &gt;&gt; c</code> appends them to the end of an existing file. The operator <code>&gt;</code> truncates the target before the command starts, so use it only when you intend to replace the file.</p><p>A common idiom reads a file and writes it somewhere else through a pipe. The command <code>cat file | wc -l</code> uses <code>cat</code> to feed standard input to <code>wc</code>. It is not needed for that job, because <code>wc -l file</code> reads the file directly, and the difference matters when the file is large because the extra process adds cost. Useful <code>cat</code> is the one that does the joining.</p><h2 id="topic-sec-3">Numbering lines with cat -n</h2><p>The option <code>-n</code> adds a line number to every line of output. The number is right-aligned in a field six characters wide, followed by a tab, and then the original line. The option <code>-b</code> numbers only nonblank lines. These options are handy for pointing a colleague at a specific line in a config file, and they show that <code>cat</code> does have a notion of lines even though it copies bytes.</p><p>The option <code>-A</code> makes invisible characters visible. Tabs show as <code>^I</code>, the end of each line shows as a dollar sign, and carriage returns show as <code>^M</code>. This is one of the fastest ways to find out whether a file has Windows line endings, which the encodings unit covers in more detail.</p><h2 id="topic-sec-4">tac reverses the lines</h2><p>The name <code>tac</code> is <code>cat</code> spelled backward. It reads its input, splits it into lines at each newline character, and writes the lines in reverse order. The last line of the file comes out first. This is useful for reading a log from the newest entry backward, or for finding the last occurrence of a value when you do not want to write a program to search.</p><p><code>tac</code> must hold the whole input in memory, because it cannot print the first line until it has read the last one. For a small file that is trivial. For a multigigabyte log it is a poor choice, and <code>tail</code> with a line count is better. The next unit covers that tool.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 printf <span class="tok-str">&#039;one\ntwo\nthree\n&#039;</span> <span class="tok-op">|</span> tac</code></pre></div><p>The output is <code>three</code>, <code>two</code>, <code>one</code>, each on its own line.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>cat -n</code> to refer to a line in a message to someone else. Use <code>cat -A</code> when a file behaves oddly and you suspect hidden characters. Both options print to standard output, so you can redirect the result into a file for later.</p></div><h2 id="topic-sec-5">Standard input and the dash</h2><p>A program that reads standard input treats a file name as an optional convenience. The dash argument tells <code>cat</code> to read standard input at that point in the argument list, so <code>cat header.txt - footer.txt</code> wraps whatever is typed or piped between the two files. This is a clean way to add a banner to generated output. Many GNU tools accept the dash in the same way, and it is worth remembering because it lets you build command lines from pieces.</p><h2 id="topic-sec-6">File names with spaces and exit status</h2><p>File names with spaces need care. Quote the name, as in <code>cat "my notes.txt"</code>, or escape the space with a backslash. The shell removes the quotes before cat starts, so cat receives one argument that contains a space. Without the quotes, cat receives two arguments and reports that the first one does not exist. That message is confusing when the file plainly exists, and it is the first thing to check when a name seems to be missing.</p><p>In scripts, build lists of names with a glob or with find and a null delimiter, and pass them as separate quoted arguments. Never build a command line by pasting names into a string and parsing it again. The shell sorts glob matches according to the locale, so the order cat prints may not match the order you expect when names mix uppercase and lowercase letters or punctuation.</p><p>The exit status of cat is zero when every file was copied. If any file cannot be read, cat reports the error on standard error, keeps going, and exits with a nonzero status at the end. Running cat missing.txt existing.txt prints the contents of the second file and shows the error for the first. A script that depends on complete output must test the status, not only the text on the screen.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab creates two small files and asks you to join them, reverse the joined result, and number the lines. Each output goes to a file in <code>/workspace</code>, and the checker compares the bytes exactly. Watch the newline at the end of each file, because the comparison is strict about it.</p></div></article><div class="simulator-mount" id="topic-simulator-cat-tac-and-concatenation" data-sim="sim-wc-counter"><section class="sh-sim" data-sim-id="sim-wc-counter" aria-labelledby="sim-wc-counter-title" tabindex="0">
         <header class="sh-sim__head">
           <h3 class="sh-sim__title" id="sim-wc-counter-title">How wc counts lines, words and bytes</h3>
@@ -951,7 +952,7 @@ printf <span class="tok-str">&#039;one\ntwo\nthree\n&#039;</span> <span class="t
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">&quot;hi there\nok\n&quot;</option><option value="1">No trailing newline: &quot;a b&quot;</option><option value="2">Bytes vs characters: &quot;héllo\n&quot;</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1385,7 +1386,7 @@ cat -n joined.txt &gt; numbered.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1448,12 +1449,12 @@ cat -n joined.txt &gt; numbered.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

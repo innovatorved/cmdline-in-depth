@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -930,25 +931,25 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Hard links: two names for one inode</h2><p>A hard link is created with <code>ln</code> and no option. It adds a directory entry that points at an existing inode. Nothing is copied. Both names have the same inode number, the same permissions, the same size, and the same data, and each name is equally valid. The link count in the inode becomes two. Removing one name leaves the other working, and the data is freed only after the last name goes away and the last open descriptor closes.</p><p>There are limits. A hard link cannot cross a filesystem boundary, because an inode number is meaningful only on one filesystem and the directory entry must refer to an inode that lives there. Ordinary users cannot hard link a directory, because it would create cycles in the tree. The kernel keeps the single special case of <code>.</code> and <code>..</code>, which are hard links that the filesystem maintains.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 <span class="tok-kw">echo</span> <span class="tok-str">&quot;shared data&quot;</span> <span class="tok-op">&gt;</span> original<span class="tok-op">.</span>txt
 ln original<span class="tok-op">.</span>txt second<span class="tok-op">-</span>name<span class="tok-op">.</span>txt
 ls <span class="tok-op">-</span>li original<span class="tok-op">.</span>txt second<span class="tok-op">-</span>name<span class="tok-op">.</span>txt</code></pre></div><p>Both lines show the same inode number, and the link count printed by <code>ls -l</code> is two. If you edit either file, you edit the single copy of the data. If you rename one, the other is unaffected.</p><h2 id="topic-sec-2">Symbolic links: a path stored as data</h2><p>A symbolic link is created with <code>ln -s</code>. It has its own inode, with the file type set to a link, and its data is the text of a path. When the kernel resolves a path that passes through the link, it substitutes the stored text and continues the walk. The link has no knowledge of the target inode, so the target can be on another filesystem, can be a directory, or can be deleted and replaced without the link noticing.</p><p>The stored text can be absolute or relative. A relative target is interpreted relative to the directory that contains the link, not relative to your current directory when you run a command. This rule causes many broken links, because the link works when you test it from one place and fails when a script runs from another.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 ln <span class="tok-op">-</span>s original<span class="tok-op">.</span>txt soft<span class="tok-op">-</span>name<span class="tok-op">.</span>txt
 ls <span class="tok-op">-</span>l soft<span class="tok-op">-</span>name<span class="tok-op">.</span>txt
 readlink soft<span class="tok-op">-</span>name<span class="tok-op">.</span>txt</code></pre></div><p>The long listing shows the type <code>l</code> and an arrow to the target text. The <code>readlink</code> command prints the stored text without following it.</p><h2 id="topic-sec-3">Dangling links and what they reveal</h2><p>A symbolic link whose target does not exist is called dangling. The link still exists, and <code>ls -l</code> still shows it, but reading through it fails with "No such file or directory". You can test the difference between a dangling link and a missing name with <code>-L</code>, which is true for a symbolic link even when its target is missing, and <code>-e</code>, which follows the link and is false when the target is absent.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 ln <span class="tok-op">-</span>s missing<span class="tok-op">-</span>target<span class="tok-op">.</span>txt broken<span class="tok-op">.</span>txt
 test <span class="tok-op">-</span>L broken<span class="tok-op">.</span>txt <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;link exists&quot;</span>
 test <span class="tok-op">-</span>e broken<span class="tok-op">.</span>txt <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;target is missing&quot;</span></code></pre></div><p>Dangling links often appear after a directory is moved or a package is removed. The fix is to recreate the target or to remove the link. Do not assume that a link is valid just because <code>ls</code> shows it.</p><h2 id="topic-sec-4">What a copy does and does not share</h2><p>A copy with <code>cp</code> creates a new inode with its own data blocks. Changing the copy never changes the original, and the two files can later diverge. A hard link is different, because it shares the inode, so there is only one file and two names. The option <code>cp -l</code> creates hard links instead of copies for each file it would have copied, which is the trick behind many fast snapshot schemes. The option <code>cp -s</code> creates symbolic links instead.</p><p>Editors make the difference visible. Some editors write a new file and rename it over the old name, which breaks a hard link because the old inode is no longer reachable from that name. Others write into the existing inode, which keeps the link intact. If a file must stay linked to another name, check how the editor saves before you rely on the link.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 <span class="tok-kw">echo</span> one <span class="tok-op">&gt;</span> base<span class="tok-op">.</span>txt
 cp base<span class="tok-op">.</span>txt copied<span class="tok-op">.</span>txt
 ln base<span class="tok-op">.</span>txt linked<span class="tok-op">.</span>txt
@@ -962,7 +963,7 @@ cat copied<span class="tok-op">.</span>txt linked<span class="tok-op">.</span>tx
         <div class="sh-sim__controls">
           <label class="sh-sim__preset">Example <select data-role="preset"><option value="0">Hard links: ln a b, then rm</option><option value="1">Symlinks: ln -s a s, then move a</option><option value="2">How ls -l reads a directory</option></select></label>
           <div class="sh-sim__buttons">
-            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Previous step">Prev</button>
+            <button type="button" class="btn btn--secondary btn--sm" data-role="prev" aria-label="Prev step">Prev</button>
             <button type="button" class="btn btn--primary btn--sm" data-role="next" aria-label="Next step">Next</button>
             <button type="button" class="btn btn--secondary btn--sm" data-role="play" aria-pressed="false">Play</button>
             <button type="button" class="btn btn--sm" data-role="reset">Reset</button>
@@ -1412,7 +1413,7 @@ ln -s missing.txt links/dangling.txt
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1475,12 +1476,12 @@ ln -s missing.txt links/dangling.txt
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>

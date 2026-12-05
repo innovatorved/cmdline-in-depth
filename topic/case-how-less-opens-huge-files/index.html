@@ -34,15 +34,15 @@
   <link rel="stylesheet" href="design-system/tokens.css?v=019d63c431">
   <link rel="stylesheet" href="design-system/components.css?v=751aa6693e">
   <link rel="stylesheet" href="css/variables.css?v=58074e99d7">
-  <link rel="stylesheet" href="css/layout.css?v=6bbf5d9cb7">
-  <link rel="stylesheet" href="css/components.css?v=9f33504afc">
+  <link rel="stylesheet" href="css/layout.css?v=118940f2c3">
+  <link rel="stylesheet" href="css/components.css?v=48c7dce911">
   <link rel="stylesheet" href="css/content.css?v=c40a7aea42" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/landing.css?v=539c3eb3ce">
   <link rel="stylesheet" href="css/simulators.css?v=bdabbf6844" media="print" onload="this.media='all'">
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=71dafdcf65"></script>
+  <script src="js/manifest.js?v=c5db275e43"></script>
 
   <script type="application/ld+json">
 {
@@ -78,10 +78,10 @@
     </a>
 
     <div class="topbar__search">
-      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search topics">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <button class="topbar__search-trigger" id="search-trigger" aria-label="Search 180 topics &amp; labs" aria-keyshortcuts="Meta+K">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <span>Search 180 topics &amp; labs…</span>
-        <span class="topbar__search-kbd">⌘K</span>
+        <span class="topbar__search-kbd" data-kbd="⌘K" aria-hidden="true"></span>
       </button>
     </div>
 
@@ -93,8 +93,9 @@
         <a href="/glossary/" class="topbar__nav-link" data-nav="glossary">Glossary</a>
       </nav>
 
-      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress" aria-label="Your learning progress">
-        <svg class="topbar__progress-ring" viewBox="0 0 20 20">
+      <a href="/dashboard/" class="topbar__progress-pill" id="progress-pill" data-nav="dashboard" title="Your learning progress">
+        <span class="sr-only">Learning progress</span>
+        <svg class="topbar__progress-ring" viewBox="0 0 20 20" aria-hidden="true">
           <circle class="track" cx="10" cy="10" r="8"/>
           <circle class="fill" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27" id="progress-ring-fill"/>
         </svg>
@@ -931,7 +932,7 @@
     <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What less must know to draw one screen</h2><p>To draw the first screen, less needs the first lines of the file, enough to fill the terminal rows. It needs to know where each of those lines starts and ends, and it needs the file size so it can display the position indicator. It does not need the last line, the middle of the file, or any line beyond the screen. The design of less follows directly from that requirement. It reads on demand, and it remembers the byte offsets of the lines it has seen.</p><p>The pager keeps a small index of line starts, which grows as you scroll. Each entry is a byte offset, so the index is far smaller than the file. Because the offset is a number, less can jump to a line whose offset it knows, and it can reach the end by seeking to the size of the file.</p><h2 id="topic-sec-2">The system calls behind the first screen</h2><p>When less opens a regular file, it calls the open system call and asks for the file size with fstat. It then reads a block of data with read, which the kernel satisfies from the page cache or from disk. The size tells the pager where the end is. If you press G to jump to the end, less seeks near the end with lseek and reads backward to find a line boundary. It does not need to read the file from the beginning to reach the last line.</p><p>A call such as lseek moves the file position without reading any data. That cost is constant, regardless of how large the file is. A read of one block costs roughly the same whether the file is a megabyte or a terabyte. These two operations together are the reason the first screen is immediate.</p><h2 id="topic-sec-3">Why a pipe behaves differently</h2><p>When the input is a pipe, less cannot seek, because a pipe has no size and no position that can be set. The program must read the stream from the beginning and keep what it has read if you want to go back. For a large stream, this means it buffers as much as it needs in memory and possibly on disk. A command that produces output slowly will also make the pager wait, because the screen cannot be filled until enough data arrives.</p><p>This explains a practical difference. less on a file is instant, while the same content piped in may need a moment, and jumping to the end of a stream requires reading all of it first.</p><h2 id="topic-sec-4">The page cache makes repeat reads cheap</h2><p>The kernel keeps recently read file data in memory, in the page cache. When less reads a block that was read recently, the kernel copies it from memory instead of from disk. That is why scrolling back to a part you just read is quick, and why opening the same log twice is faster the second time. The cache is shared among all processes, so another program that reads the file also benefits.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The page cache is managed by the kernel, not by less. A program cannot delete it, and the kernel reclaims memory from it when another program needs the space. This is why memory use looks high on a busy system even when no program seems to be using much.</p></div><h2 id="topic-sec-5">Searching a huge file</h2><p>Searching is also lazy. less reads blocks in sequence from the current position and stops at the first match. A search that hits the first screen is fast, and a search that must scan the whole file takes time proportional to the size of the file. The cost is in reading, not in the search itself, which is why patterns that match early feel instant.</p><h2 id="topic-sec-6">What to take from this</h2><p>A pager is fast on files because it reads only what the screen needs and seeks to what you ask for. When you work with a large file, prefer tools that seek, such as tail and head, for a fixed part of the file, and use less when you want to browse. If a file lives on a slow network filesystem, the same design still helps, because less reads only the blocks it shows.</p><p>You can see the system calls yourself with strace. Trace only the calls related to opening and seeking, and notice how few reads happen before the first screen is ready.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+    </button></div></div><pre tabindex="0"><code class="language-bash">cd <span class="tok-op">/</span>workspace
 seq <span class="tok-num">1</span> <span class="tok-num">100000</span> <span class="tok-op">&gt;</span> big<span class="tok-op">.</span>txt
 strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat<span class="tok-op">,</span>lseek<span class="tok-op">,</span>read <span class="tok-op">-</span>o trace<span class="tok-op">.</span>txt less <span class="tok-op">-</span>F big<span class="tok-op">.</span>txt <span class="tok-op">&lt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null
 wc <span class="tok-op">-</span>l trace<span class="tok-op">.</span>txt</code></pre></div><p>The trace file lists the calls. The exact count depends on the environment, but the number of reads is small compared with the size of the file.</p><h2 id="topic-sec-7">What to check when a large file is slow</h2><p>A pager is fast for opening a file, but some operations take time. Asking for line numbers in the display can require less to count newlines from the start of the file, which means reading the file. Searching for a pattern that does not appear reads to the end. Jumping to the end with G reads backward from the last block, which is quick, while a search with a pattern that matches rarely is slow because it must examine almost everything.</p><p>When something is slow, ask which operation you requested. If you only need the last part of a log, tail is faster than less, because it never needs the start of the file. If you need one matching region, grep with a few lines of context often answers the question before a pager is opened at all. Match the tool to the question, and the file size stops being a problem.</p><p>Files on network filesystems behave differently from local disks, because every block read may cross the network. In that case, reading fewer blocks matters more, and a pager that reads only what it displays is still the better choice than a tool that loads the whole file into memory.</p></div></article><div id="check-slider-case-how-less-opens-huge-files">
@@ -1242,7 +1243,7 @@ wc <span class="tok-op">-</span>l trace<span class="tok-op">.</span>txt</code></
     <div class="search-modal__dialog">
       <div class="search-modal__input-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, complexities, and build labs" placeholder="Search 180 topics, complexities, and build labs…" autocomplete="off" spellcheck="false">
+        <input class="search-modal__input" id="search-input" type="text" aria-label="Search 180 topics, builds and challenges" placeholder="Search 180 topics, builds and challenges…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-modal__results" id="search-results"></div>
       <div class="search-modal__footer">
@@ -1305,12 +1306,12 @@ wc <span class="tok-op">-</span>l trace<span class="tok-op">.</span>txt</code></
   <script type="text/plain" data-defer src="js/progress.js?v=20e4822556"></script>
   <script type="text/plain" data-defer src="js/search.js?v=ec2722b51c"></script>
   <script type="text/plain" data-defer src="js/exercises.js?v=f51329a641"></script>
-  <script type="text/plain" data-defer src="js/simulators.js?v=89920001d2"></script>
-  <script type="text/plain" data-defer src="js/renderer.js?v=0340c4f1b5"></script>
-  <script type="text/plain" data-defer src="js/landing.js?v=3d24113302"></script>
+  <script type="text/plain" data-defer src="js/simulators.js?v=1e22995d5d"></script>
+  <script type="text/plain" data-defer src="js/renderer.js?v=ef68d6fe0c"></script>
+  <script type="text/plain" data-defer src="js/landing.js?v=9c4e908c79"></script>
   
   <script type="text/plain" data-defer src="js/quiz.js?v=81225a727d"></script>
-  <script type="text/plain" data-defer src="js/roadmap.js?v=304234abca"></script>
+  <script type="text/plain" data-defer src="js/roadmap.js?v=59d5d2fe01"></script>
   <script type="text/plain" data-defer src="js/challenges.js?v=90c55011ec"></script>
   <script type="text/plain" data-defer src="js/dashboard.js?v=ddba7b8869"></script>
   <script type="text/plain" data-defer src="js/sandbox.js?v=55724c8c08"></script>
