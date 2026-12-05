@@ -1790,7 +1790,7 @@ window.App = (() => {
       const shareBtn = target.closest('[data-action="share-page"]');
       if (shareBtn) {
         e.preventDefault();
-        sharePageUrl(shareBtn.getAttribute('data-url'), shareBtn.getAttribute('data-title'), shareBtn);
+        sharePageUrl(shareBtn.getAttribute('data-share-url'), shareBtn.getAttribute('data-share-title'), shareBtn);
         return;
       }
 

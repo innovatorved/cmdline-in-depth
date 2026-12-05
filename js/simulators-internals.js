@@ -42,7 +42,7 @@
     presets: [
       {
         label: 'Handshake: connect() to a listener',
-        live: 'nc -l 127.0.0.1 9000 & pid=$!; sleep 0.3; ss -tlnp | grep 9000; kill $pid',
+        live: 'nc -l -s 127.0.0.1 -p 9000 & pid=$!; sleep 0.3; ss -tlnp | grep 9000; kill $pid',
         frames: [
           F(flow(['socket()', 'bind(127.0.0.1:9000)', { label: 'listen(backlog)', state: 'on' }, 'accept() waits']) + hs(1),
             'The server calls `socket()`, then `bind()` to pick the address and port, then `listen()`. `listen()` makes the socket a passive listener with a queue for finished connections. Only the listener exists so far.'),
@@ -58,7 +58,7 @@
       },
       {
         label: 'Close: who ends up in TIME-WAIT',
-        live: 'nc -l 127.0.0.1 9002 & pid=$!; sleep 0.3; printf x | nc -w 1 127.0.0.1 9002; ss -tan | grep 9002; kill $pid 2>/dev/null',
+        live: 'nc -l -s 127.0.0.1 -p 9002 & pid=$!; sleep 0.3; printf x | nc -w 1 127.0.0.1 9002; ss -tan | grep 9002; kill $pid 2>/dev/null',
         frames: [
           F(closeTable(0), 'Both ends are ESTAB. The client will close first. This is the textbook order; the live command shows whatever states remain when it finishes.'),
           F(closeTable(1), 'The client calls `close()`, which sends a FIN. The client is FIN-WAIT-1, waiting for an ACK. The server has not closed yet, so it is still ESTAB.'),
