@@ -68,7 +68,7 @@ function generateManifest() {
     }
   }
   const simScripts = ['js/simulators.js', ...fs.readdirSync(path.join(root, 'js')).filter(f => /^simulators-.*\.js$/.test(f)).sort().map(f => `js/${f}`)];
-  for (const extra of ['data/implementations_code.js', 'data/guided_labs.js', 'data/topic_guided_labs.js', 'js/vendor/code-lab.js', 'js/vendor/code-lab-linux.js', 'css/vendor/code-lab.css', ...simScripts]) {
+  for (const extra of ['data/implementations_code.js', 'data/guided_labs.js', 'data/topic_guided_labs.js', 'data/srs-cards.js', 'data/glossary.js', 'js/vendor/code-lab.js', 'js/vendor/code-lab-linux.js', 'css/vendor/code-lab.css', ...simScripts]) {
     const abs = path.join(root, extra);
     if (fs.existsSync(abs)) {
       manifest[extra] = hashOf(fs.readFileSync(abs));

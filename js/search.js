@@ -111,23 +111,6 @@ window.Search = (() => {
         });
       }
     }
-
-    // Whiteboard Blueprints
-    if (window.WHITEBOARD_DATA && Array.isArray(window.WHITEBOARD_DATA.blueprints)) {
-      for (const bp of window.WHITEBOARD_DATA.blueprints) {
-        index.push({
-          slug: bp.id,
-          title: `Whiteboard Blueprint: ${bp.title}`,
-          kind: 'sandbox',
-          moduleTitle: 'Architecture Sandbox & Capacity Estimator',
-          moduleNumber: 'Blueprint',
-          partTitle: 'Sandbox',
-          tags: ['sandbox', 'whiteboard', 'blueprint', bp.id],
-          excerpt: bp.description || '',
-          searchText: [bp.title, bp.description, bp.id, 'whiteboard sandbox blueprint capacity'].join(' ').toLowerCase()
-        });
-      }
-    }
   }
 
   function search(query) {

@@ -176,7 +176,7 @@ window.Renderer = (() => {
 
   function highlightSyntax(code, lang) {
     if (!code) return '';
-    const cleanLang = (lang || 'cpp').toLowerCase();
+    const cleanLang = (lang || 'bash').toLowerCase();
 
     const CPP_KEYWORDS = new Set([
       'auto', 'bool', 'break', 'case', 'catch', 'class', 'const', 'constexpr', 'continue',
@@ -280,7 +280,7 @@ window.Renderer = (() => {
   }
 
   function renderTopicCodeBlock(rawCode, lang) {
-    const cleanLang = (lang || 'cpp').toLowerCase();
+    const cleanLang = (lang || 'bash').toLowerCase();
     const isRunnable = ['sh', 'bash', 'shell', 'console'].includes(cleanLang);
     const displayLang = (cleanLang === 'cpp' || cleanLang === 'c++' || cleanLang === 'cc') ? 'C++20' : cleanLang.toUpperCase();
     const unescaped = unescapeHtml(rawCode).trim();
@@ -350,9 +350,11 @@ window.Renderer = (() => {
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
             <span class="topic-quick-jump__label">Jump to:</span>
-            <a class="topic-quick-jump__pill topic-quick-jump__pill--primary" href="#guided-coding-practice-${safeSlug}" data-action="quick-jump" data-target="guided-coding-practice-${safeSlug}">
-              <span>C++20 coding lab</span>
-            </a>
+            ${opts.hasLab ? `
+              <a class="topic-quick-jump__pill topic-quick-jump__pill--primary" href="#guided-coding-practice-${safeSlug}" data-action="quick-jump" data-target="guided-coding-practice-${safeSlug}">
+                <span>Terminal lab</span>
+              </a>
+            ` : ''}
             ${opts.hasSim ? `
               <a class="topic-quick-jump__pill" href="#topic-simulator-${safeSlug}" data-action="quick-jump" data-target="topic-simulator-${safeSlug}">
                 <span>Simulator</span>
@@ -645,13 +647,14 @@ window.Renderer = (() => {
     const hasSim = Boolean(hasInlineSim || simHtml);
     const hasQuiz = Boolean(quizHtml && quizHtml.trim());
     const hasTakeaways = Boolean(moduleContent?.keyTakeaways?.length);
+    const labCardHtml = renderTopicCodeLabCard(slug, unit);
+    const hasLab = Boolean(labCardHtml && labCardHtml.trim());
 
-    articleCol += renderTopicQuickJump(slug, headings, { hasSim, hasQuiz, hasTakeaways });
+    articleCol += renderTopicQuickJump(slug, headings, { hasLab, hasSim, hasQuiz, hasTakeaways });
     articleCol += '<article class="prose">' + htmlWithIds + '</article>';
 
     if (simHtml) articleCol += simHtml;
 
-    const labCardHtml = renderTopicCodeLabCard(slug, unit);
     articleCol += labCardHtml;
 
     if (hasQuiz) articleCol += `<div id="check-slider-${slug}">${quizHtml}</div>`;
@@ -668,7 +671,6 @@ window.Renderer = (() => {
 
     articleCol += renderLessonBuilds(slug);
     articleCol += renderLessonChallenges(slug);
-    articleCol += renderLessonBlueprints(slug);
 
     if (moduleContent?.furtherReading?.length) {
       articleCol += `
@@ -765,7 +767,7 @@ window.Renderer = (() => {
     if (!builds.length) return '';
     return `
       <div class="lesson-builds">
-        <h2 class="lesson-builds__title">${icons.code} Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        <h2 class="lesson-builds__title">${icons.code} Module Capstone Build — Guided Terminal Lab</h2>
         ${builds.map(([id, b]) => {
           const prog = window.Progress?.getBuildProgress ? window.Progress.getBuildProgress(id) : null;
           const stepCount = prog?.completedSteps?.length || 0;
@@ -781,7 +783,7 @@ window.Renderer = (() => {
               ${badgeHtml}
             </div>
             ${b.summary ? `<span class="lesson-builds__summary">${escapeHtml(b.summary)}</span>` : ''}
-            <span class="lesson-builds__cta">${icons.terminal} Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+            <span class="lesson-builds__cta">${icons.terminal} Open Guided Terminal Build →</span>
           </a>`;
         }).join('')}
       </div>`;
@@ -798,37 +800,15 @@ window.Renderer = (() => {
     if (!challenges.length) return '';
     return `
       <div class="lesson-builds lesson-challenges">
-        <h2 class="lesson-builds__title">${icons.target} Debug This in Production — Incident Simulator &amp; Code Hotfix</h2>
+        <h2 class="lesson-builds__title">${icons.target} Debug This in Production — Incident Challenge</h2>
         ${challenges.map(c => `
           <a class="lesson-builds__item" href="/challenges/${c.id}/" data-nav="challenges" data-challenge="${c.id}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <span class="lesson-builds__name">${escapeHtml(c.title)}</span>
-              <span class="badge">${escapeHtml(c.severity || 'SEV-1')} · ${escapeHtml(c.difficulty || 'Senior')}</span>
+              <span class="badge">${escapeHtml(c.severity || 'SEV-1')} · ${escapeHtml(c.difficulty || 'medium')}</span>
             </div>
             ${c.subtitle ? `<span class="lesson-builds__summary">${escapeHtml(c.subtitle)}</span>` : ''}
-            <span class="lesson-builds__cta">${icons.terminal} Launch Production Incident &amp; CodeLab Hotfix →</span>
-          </a>`).join('')}
-      </div>`;
-  }
-
-  function blueprintsForLesson(slug) {
-    return (window.WHITEBOARD_DATA?.blueprints || []).filter(bp => bp.id === slug.replace(/^case-/, '') || (bp.relatedSlugs || []).includes(slug));
-  }
-
-  function renderLessonBlueprints(slug) {
-    const bps = blueprintsForLesson(slug);
-    if (!bps.length) return '';
-    return `
-      <div class="lesson-builds lesson-blueprints">
-        <h2 class="lesson-builds__title">${icons.globe} Interactive Architecture Blueprint — Capacity Sandbox</h2>
-        ${bps.map(bp => `
-          <a class="lesson-builds__item" href="/sandbox/?blueprint=${bp.id}" data-nav="sandbox" data-blueprint="${bp.id}">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span class="lesson-builds__name">${escapeHtml(bp.title)}</span>
-              ${bp.targetQps ? `<span class="badge">${escapeHtml(String(bp.targetQps))} QPS</span>` : ''}
-            </div>
-            ${bp.description ? `<span class="lesson-builds__summary">${escapeHtml(bp.description)}</span>` : ''}
-            <span class="lesson-builds__cta">${icons.target} Open Topology &amp; Stress-Test in Architecture Sandbox →</span>
+            <span class="lesson-builds__cta">${icons.terminal} Open Broken Machine →</span>
           </a>`).join('')}
       </div>`;
   }
@@ -1593,7 +1573,7 @@ window.Renderer = (() => {
 
     for (const item of glossary) {
       const defText = item.definition || item.def || '';
-      const catText = item.category || item.cat || 'Algorithms';
+      const catText = item.category || item.cat || 'Command Line';
       const compText = item.complexity ? ` · <code>${escapeHtml(item.complexity)}</code>` : '';
       html += `
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">

@@ -271,7 +271,7 @@
       var statusLabel = status === 'done' ? 'Completed' : (status === 'in-progress' ? 'In Progress' : 'Not Started');
       var actionLabel = 'Open Topic Lesson';
       if (node.type === 'challenge') actionLabel = 'Enter Incident Challenge';
-      else if (node.type === 'sandbox') actionLabel = 'Launch Architecture Blueprint';
+      else if (node.type === 'sandbox') actionLabel = 'Open Linux Terminal';
       else if (node.type === 'build') actionLabel = 'Open Interactive Build Lab';
       else if (node.type === 'simulator') actionLabel = 'Launch Interactive Simulator';
 

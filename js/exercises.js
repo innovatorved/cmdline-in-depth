@@ -4,33 +4,33 @@
 
 window.Exercises = (() => {
   const exerciseBank = {
-    "computational-models-ram-word-ram": {
-      title: "Word-RAM vs Pointer-Machine Complexity",
+    "pipes-and-pipelines": {
+      title: "Exit Status in a Pipeline",
       difficulty: "Foundational",
-      prompt: "In the Word-RAM model with word size w >= log2(n), why can radix sort sort n 64-bit integers in O(n) time without violating the Omega(n log n) comparison-tree lower bound?",
-      scenario: "Sorting 10,000,000 64-bit unsigned integer keys in memory.",
+      prompt: "Without set -o pipefail, what is the exit status of `false | true` in bash?",
+      scenario: "A backup script runs `tar -czf - /data | gzip > out.tgz` and checks `$?`.",
       options: [
-        "Because Radix Sort uses hardware branch prediction to skip comparisons.",
-        "Because the Omega(n log n) bound applies only to decision trees that branch on pairwise comparisons (ai < aj), whereas Word-RAM bit-extraction indexes directly into 2^r buckets per pass.",
-        "Because 64-bit integers are always already partially sorted in RAM.",
-        "Because Big-O notation ignores logarithmic factors in the Word-RAM model."
+        "1, because the first command failed.",
+        "0, because bash reports the exit status of the last command in the pipeline by default.",
+        "141, because SIGPIPE is always raised.",
+        "The bitwise OR of all commands in the pipeline."
       ],
       answer: 1,
-      explanation: "The information-theoretic Omega(n log n) lower bound counts binary comparisons in a decision tree with n! leaves. Word-RAM array indexing by an r-bit digit branches 2^r ways in O(1) time, yielding log_{2^r}(n!) = O(n · w/r) operations."
+      explanation: "By default, a pipeline's exit status is the exit status of its rightmost command. Enabling `set -o pipefail` makes it return the rightmost non-zero status instead."
     },
-    "cpu-cache-hierarchy-locality": {
-      title: "Cache-Line Spatial Locality: B-Tree vs Pointer BST",
-      difficulty: "Staff Level",
-      prompt: "Why does an in-memory B-Tree (such as Rust's std::collections::BTreeMap with node factor B=6..16) outperform a standard pointer-based Red-Black tree on modern CPUs?",
-      scenario: "Lookup-heavy workload over 50 million 64-bit keys in L3/DRAM.",
+    "inodes-and-directory-entries": {
+      title: "Unlinking an Open Log File",
+      difficulty: "Intermediate",
+      prompt: "Why does `df` still report 100% disk usage after you run `rm /var/log/app.log` while the service is still running?",
+      scenario: "Production disk alert after deleting a 20 GB log file.",
       options: [
-        "B-Trees perform fewer total key comparisons than binary search trees.",
-        "Each pointer chase in a binary tree stalls ~50-100ns on a DRAM cache miss for just 1 comparison, whereas a B-Tree node packs 8-15 keys inside 1-2 contiguous 64-byte cache lines, amortizing each cache miss across log2(B) comparisons.",
-        "Red-Black trees require O(n) rotations on every read lookup.",
-        "B-Trees do not use pointers at all."
+        "`rm` only moves files into a hidden trash directory until reboot.",
+        "`rm` removes the directory entry, but the kernel does not free the inode's data blocks until every open file descriptor pointing to it is closed.",
+        "`df` caches its output for 10 minutes before refreshing.",
+        "Only root can reclaim space from files larger than 4 GB."
       ],
       answer: 1,
-      explanation: "Modern CPUs fetch memory in 64-byte cache lines. A pointer-based BST node wastes most of the cache line and triggers a dependent pointer-chase stall at every level (log2 N misses). Packing B keys per node reduces DRAM stalls to log_B(N)."
+      explanation: "A file's blocks stay allocated while either its link count or its open file descriptor count is non-zero. Truncating (`: > file`) or restarting/reloading the process releases the space."
     }
   };
 
