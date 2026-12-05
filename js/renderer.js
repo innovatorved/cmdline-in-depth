@@ -574,9 +574,9 @@ window.Renderer = (() => {
         </aside>`;
     }
 
-    // Audio player (only when a narration track exists)
+    // Audio player (narration track exists for all 180 lessons; src is wired on first play)
     const initialDuration = unit.archive?.audioDuration || unit.audioDuration || '--:--';
-    if (initialDuration !== '--:--') articleCol += `
+    articleCol += `
       <div class="audio-player" id="audio-player-${slug}">
         <button class="audio-player__play-btn" id="audio-btn-${slug}" data-action="toggle-audio" data-slug="${slug}" aria-label="Play audio" title="Play audio">
           <svg id="audio-play-icon-${slug}" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -1329,6 +1329,9 @@ window.Renderer = (() => {
         }
       });
       window.setupAudioListeners(slug);
+      if (!audio.getAttribute('src') && audio.dataset.src) {
+        audio.src = audio.dataset.src;
+      }
       audio.play().then(() => {
         if (playIcon) playIcon.style.display = 'none';
         if (pauseIcon) pauseIcon.style.display = 'block';
