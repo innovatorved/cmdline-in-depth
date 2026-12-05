@@ -36,8 +36,7 @@
   } catch {}
 
   // 4. Google Analytics 4 & Consent Mode v2 (GDPR / DPDP compliant)
-  // Empty until this site has its own GA4 property; analytics stays fully off while empty.
-  window.GA_MEASUREMENT_ID = '';
+  window.GA_MEASUREMENT_ID = 'G-2FNW1QBMLV';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;

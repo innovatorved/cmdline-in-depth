@@ -5,7 +5,7 @@
 
 window.Analytics = (() => {
   // Config: Active GA4 Measurement ID
-  const DEFAULT_ID = '';
+  const DEFAULT_ID = 'G-2FNW1QBMLV';
 
   // State
   let activeTopicSlug = null;
