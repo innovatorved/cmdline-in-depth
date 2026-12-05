@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Aliases vs Functions — Command Line In Depth</title>
-  <meta name="description" content="Aliases vs Functions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="An alias and a function both give a short name to a longer command, but they work in different ways. An alias is a text substitution that bash performs while.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aliases vs Functions — Command Line In Depth">
-  <meta property="og:description" content="Aliases vs Functions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="An alias and a function both give a short name to a longer command, but they work in different ways. An alias is a text substitution that bash performs while.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/aliases-vs-functions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/aliases-vs-functions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aliases vs Functions — Command Line In Depth">
-  <meta name="twitter:description" content="Aliases vs Functions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="An alias and a function both give a short name to a longer command, but they work in different ways. An alias is a text substitution that bash performs while.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/aliases-vs-functions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=26a3ae9f97"></script>
+  <script src="js/manifest.js?v=1f1ea411ac"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Aliases vs Functions",
-  "description": "Aliases vs Functions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "An alias and a function both give a short name to a longer command, but they work in different ways. An alias is a text substitution that bash performs while.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/aliases-vs-functions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/aliases-vs-functions/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="aliases-vs-functions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="aliases-vs-functions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>An alias and a function both give a short name to a longer command, but they work in different ways. An alias is a text substitution that bash performs while it reads a line, and it is only active in interactive shells by default. A function is a named block of commands that runs in the current shell and receives its own arguments. Aliases are good for a short typed shortcut. Functions are the right tool for anything with logic, parameters, or a need to be used in scripts.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,335 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-aliases-vs-functions" data-action="quick-jump" data-target="check-slider-aliases-vs-functions">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-aliases-vs-functions" data-action="quick-jump" data-target="topic-takeaways-aliases-vs-functions">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What an alias really does</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>When aliases are active</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Bypassing an alias</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>What a function is</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Checking which one you have</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Choosing between them</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 9: Environment, PATH & Dotfiles.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What an alias really does</h2><p>An alias replaces the first word of a command with the text you defined. The replacement happens at the time bash reads the line, before it parses the rest of the command. Because it is plain text substitution, an alias cannot take arguments in the middle of its definition. Any arguments you type after the alias name are appended to the replacement text.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">alias</span> ll<span class="tok-op">=</span><span class="tok-str">&quot;ls -l&quot;</span>
+ll <span class="tok-op">/</span>workspace</code></pre></div><p>Bash expands <code>ll</code> into <code>ls -l</code> and then runs <code>ls -l /workspace</code>. The alias name is not a command on its own. You can see the definition with <code>alias ll</code>, and you can remove it with <code>unalias ll</code>.</p><h2 id="topic-sec-2">When aliases are active</h2><p>Alias expansion is turned on for interactive shells and turned off for scripts. This is a deliberate safety choice. A script should behave the same way regardless of what its author put in a personal file. If you need expansion in a script, you must turn it on with <code>shopt -s expand_aliases</code>, and the alias must be defined on an earlier line than the one that uses it, because bash reads a script one command at a time.</p><p>An alias whose text ends in a space also causes the next word to be checked for alias expansion. This is a small rule, but it explains why some chained aliases work and others do not.</p><h2 id="topic-sec-3">Bypassing an alias</h2><p>Sometimes you want the real command rather than the alias. Prefix the name with a backslash, as in <code>\ls</code>, to skip the alias. The <code>command</code> builtin also skips aliases and functions, so <code>command ls</code> runs the external program. Both forms are useful when you are debugging a shortcut that does something unexpected.</p><h2 id="topic-sec-4">What a function is</h2><p>A function is a named compound command. It has its own positional parameters, so <code>$1</code> inside the function refers to the first argument of the call, not the first argument of the script. It runs in the current shell, so variables it changes stay changed after it returns. The <code>return</code> command ends the function and sets its exit status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">shout</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;$1!&quot;</span><span class="tok-op">;</span> }
+shout hello</code></pre></div><p>The output is <code>hello!</code>. The function works in scripts and in interactive shells, and it does not depend on alias expansion being turned on.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Declare variables that belong to a function with <code>local</code>. Without it, a variable assigned inside a function changes the variable of the same name in the caller.</p></div><h2 id="topic-sec-5">Checking which one you have</h2><p><code>type</code> tells you what a name refers to. It prints a line such as <code>shout is a function</code> when the name is a function, and it prints the alias definition when the name is an alias. The <code>-t</code> option prints just one word, which is convenient in scripts. The <code>unset -f</code> command removes a function, and it is the function equivalent of <code>unalias</code>.</p><h3>Scope and lifetime</h3><p>An alias lives in the shell that defines it, and it is gone when that shell exits. Put it in <code>~/.bashrc</code> to make it available in every interactive shell. A function has the same lifetime, but a wider reach: it can read and change variables of the calling shell, it takes arguments, and a script that sources the file that defines it can call it. A change to <code>~/.bashrc</code> does not reach a shell that is already open until you read the file again.</p><p>When you read a function that someone else wrote, first find its definition, then find every place that calls it. The call sites show what the function is expected to receive, and they often reveal that a function is really a short script with a clearer name. That reading habit is the fastest way to understand a large dotfile.</p><p>A function is local to the shell that defines it, but you can make it visible to child bash processes with <code>export -f</code>. The child then inherits the definition through the environment, which is useful when a script started from your shell must call the same helper. Use it sparingly, because an exported function is one more name that a program can find without a file on disk.</p><p>Defining a function with the name of one you already have replaces the old definition without a warning. This is convenient while you experiment, and it is a risk in a large startup file where two parts of the file define the same name.</p><h3>Arguments and return values</h3><p>Inside a function, <code>$1</code>, <code>$2</code>, and <code>$@</code> refer to the arguments passed to that function, and <code>$#</code> gives their count. The <code>return</code> command sets a status, which is an integer from 0 to 255. It does not return text. To pass text back, the function writes to standard output, and the caller captures that output with command substitution. Keeping this rule in mind avoids the common mistake of expecting <code>return</code> to work like a value in a programming language.</p><h2 id="topic-sec-6">Choosing between them</h2><p>Use an alias for a short typed form of a command that already works well with no arguments of its own, such as <code>ll</code> or a flag you always want. Use a function when the shortcut needs arguments in the middle, a loop, a condition, or a value that must be used later. Use a script when the code needs to be shared with other users or run by other tools. The rule of thumb is simple. A shortcut that you type is an alias. A small program that you call is a function.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-aliases-vs-functions" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Aliases and functions in practice</h2>
+            <p class="build-lab-card__desc">Call a function with an argument, and see why an alias in a script needs shopt -s expand_aliases.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="aliases-vs-functions" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Call a function with an argument</div>
+                <div class="build-lab-step-card__concept">Create <code>fn-demo.sh</code> in <code>/workspace</code>. It defines <code>shout</code>, calls it with <code>hello</code>, and then prints what kind of name <code>shout</code> is: ``<code>bash
+#!/bin/bash
+shout() { echo &quot;$1!&quot;; }
+shout hello
+type -t shout
+</code>`<code> Run </code>bash fn-demo.sh<code>. The output is </code>hello!<code> and then </code>function`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Inside the function, $1 is the first argument of this call.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="aliases-vs-functions" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Make an alias work in a script</div>
+                <div class="build-lab-step-card__concept">Create <code>alias-demo.sh</code> in <code>/workspace</code>. It defines an alias, calls it once before turning on alias expansion, and calls it again after: ``<code>bash
+#!/bin/bash
+alias greet=&quot;echo from-alias&quot;
+greet
+shopt -s expand_aliases
+greet
+</code>`<code> Run </code>bash alias-demo.sh<code>. The first call prints an error on standard error and nothing on standard output. The second call prints </code>from-alias`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Alias expansion is off in scripts by default. shopt -s expand_aliases turns it on for the lines after it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="aliases-vs-functions" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-aliases-vs-functions">
+      <section class="check-slider" data-slug="aliases-vs-functions" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Bypassing an alias" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Alias in a script" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Function arguments" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Variable leaking from a function" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-aliases-vs-functions-q1" data-type="mcq" data-slug="aliases-vs-functions" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Bypassing an alias</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which form runs the real ls command when an alias named ls exists?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-aliases-vs-functions-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q1" value="0" />
+            <span>unalias ls</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q1" value="1" />
+            <span>\ls</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q1" value="2" />
+            <span>type ls</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q1" value="3" />
+            <span>ls --no-alias</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="aliases-vs-functions-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-aliases-vs-functions-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Prefixing a name with a backslash prevents alias expansion for that word. unalias removes the alias for the whole session, and type only reports what the name refers to.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-aliases-vs-functions-q2" data-type="mcq" data-slug="aliases-vs-functions" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Alias in a script</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script defines alias greet=&#039;echo hi&#039; on line 2 and calls greet on line 3, without shopt -s expand_aliases. What happens on line 3?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-aliases-vs-functions-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q2" value="0" />
+            <span>It prints hi</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q2" value="1" />
+            <span>It prints greet</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q2" value="2" />
+            <span>greet: command not found is reported for that line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q2" value="3" />
+            <span>The whole script fails to parse before it runs</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="aliases-vs-functions-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-aliases-vs-functions-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Alias expansion is off by default in non-interactive shells, so greet is treated as an unknown command and the error appears on that line. The script keeps running unless set -e is on.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-aliases-vs-functions-q3" data-type="mcq" data-slug="aliases-vs-functions" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Function arguments</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The function shout() { echo &quot;$1!&quot;; } is defined, and then you run shout hi there. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-aliases-vs-functions-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q3" value="0" />
+            <span>hi there!</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q3" value="1" />
+            <span>hi!</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q3" value="2" />
+            <span>there!</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q3" value="3" />
+            <span>shout!</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="aliases-vs-functions-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-aliases-vs-functions-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Inside the function $1 is the first argument of this call, which is hi. The second argument is not used by the body, so there is no output for it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-aliases-vs-functions-q4" data-type="mcq" data-slug="aliases-vs-functions" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Variable leaking from a function</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A function sets x=5 and does not use local. After the function returns, what is x in the calling shell?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-aliases-vs-functions-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q4" value="0" />
+            <span>unset</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q4" value="1" />
+            <span>The previous value, unchanged</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q4" value="2" />
+            <span>5, because the function runs in the same shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-aliases-vs-functions-q4" value="3" />
+            <span>5, but only inside a subshell</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="aliases-vs-functions-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-aliases-vs-functions-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A function runs in the current shell, so an assignment without local changes the caller&#039;s variable. Declaring the variable with local would keep the caller&#039;s value unchanged.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-aliases-vs-functions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">An alias is a text substitution that is active in interactive shells and off in scripts by default.</div><div class="takeaways__item">A function receives its own positional parameters and runs in the current shell.</div><div class="takeaways__item">Use \name or command name to bypass an alias, and use type to see what a name refers to.</div><div class="takeaways__item">Use local inside a function to keep variables from leaking into the caller.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/environ.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> environ(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/locale.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> locale(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Aliases</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Shell Functions</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-aliases-vs-functions">
@@ -896,6 +1214,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What an alias really does</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">When aliases are active</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Bypassing an alias</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">What a function is</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Checking which one you have</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Choosing between them</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-aliases-vs-functions">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-aliases-vs-functions">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-aliases-vs-functions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1358,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

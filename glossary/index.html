@@ -42,7 +42,7 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=26a3ae9f97"></script>
+  <script src="js/manifest.js?v=1f1ea411ac"></script>
 
   <script type="application/ld+json">
 {
@@ -807,7 +807,7 @@
       <div class="lesson-header">
         <div class="lesson-header__badge">
           <span class="lesson-header__kind lesson-header__kind--lesson">Reference</span>
-          <span class="tag">541 Terms</span>
+          <span class="tag">574 Terms</span>
         </div>
         <h1 class="lesson-header__title">Command Line Glossary</h1>
         <p class="hero__subtitle" style="margin-top:0.5rem;">Rigorous mathematical, asymptotic, and mechanical definitions across all 18 modules.</p>
@@ -818,6 +818,14 @@
 
       <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
     
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">--rcfile</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The bash option that makes an interactive shell read a named file instead of ~/.bashrc, which is useful for testing a startup file safely.</p>
+        </div>
+      
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">/dev/null</strong>
@@ -836,10 +844,34 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">/proc/PID/environ</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A file in the proc filesystem that holds the environment block a process was started with, separated by null bytes.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">/proc/self</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Syscalls, Namespaces &amp; cgroups · Module 17.2</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A link inside /proc that points at the directory of the process that opens it, so a program can read its own state without knowing its PID.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">~/.bash_profile</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The user startup file that a login shell reads. It is often written to load ~/.bashrc so that both shell kinds get the same settings.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">~/.bashrc</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The startup file that a non-login interactive bash reads. Settings for aliases, functions, options, and the prompt usually belong here.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -1132,6 +1164,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Backup directory</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A directory inside the destination, here named .dotfiles-backup, that holds the original files an installer moved aside before linking.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Base prefix</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Expansion, Quoting &amp; Word Splitting · Module 8.4</span>
           </div>
@@ -1152,6 +1192,14 @@
             <span class="badge badge--secondary" style="font-size:11px;">Robust Scripts, Traps &amp; Debugging · Module 15.6</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The option that makes bash read a script and check its syntax without executing any of its commands.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">BASH_ENV</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A variable that names a file for bash to read before running a non-interactive script.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -1396,6 +1444,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Child process</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.2</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A process created by another process. It starts with a copy of the parent&#039;s memory, environment, working directory, and file descriptors.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">chmod</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Users, Permissions &amp; sudo · Module 5.3</span>
           </div>
@@ -1440,6 +1496,14 @@
             <span class="badge badge--secondary" style="font-size:11px;">Syscalls, Namespaces &amp; cgroups · Module 17.2</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The file /proc/PID/cmdline, which holds the arguments a process was started with, separated by NUL bytes.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Collation</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The rules that decide the order of strings in sort. The C locale uses byte order, while language locales may interleave upper and lower case.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -1836,6 +1900,22 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Dot command</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.5</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The builtin written as a single period, which runs a file in the current shell so that its variables, aliases, and functions remain afterward.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Dotfile</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A file whose name starts with a dot, such as .bashrc or .vimrc, which programs usually keep in the home directory.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">dotglob</strong>
             <span class="badge badge--secondary" style="font-size:11px;">File Manipulation, Globbing &amp; find · Module 4.5</span>
           </div>
@@ -1908,6 +1988,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">E2BIG</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The error that execve returns when the arguments and environment together are too large for the kernel to place on the new stack.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Effective UID</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Users, Permissions &amp; sudo · Module 5.7</span>
           </div>
@@ -1968,6 +2056,30 @@
             <span class="badge badge--secondary" style="font-size:11px;">Scripting Basics &amp; Exit Codes · Module 13.9</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The error that execve returns when a file has no recognized format, such as a file with no shebang. Bash then runs the file as a shell script.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">environ</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The C library array of environment strings in a running process. Functions such as getenv search it, and the kernel fills it at exec time.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Environment</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The list of NAME=value strings that bash passes to each new program. It contains only the exported variables.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">envp</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.9</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The array of environment strings that the kernel receives in execve and copies into the new process.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -2100,6 +2212,22 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Exit status 126</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The status a command returns when bash finds a file but cannot execute it, usually because the execute permission is missing.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Exit status 127</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The status a command returns when bash cannot find the name in any place it searches, which includes the directories listed in PATH.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Exit status 128 plus N</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Processes, Signals &amp; Job Control · Module 10.4</span>
           </div>
@@ -2152,6 +2280,14 @@
             <span class="badge badge--secondary" style="font-size:11px;">Processes, Signals &amp; Job Control · Module 10.10</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A pause that doubles after each failed restart, so a crashing program does not consume the CPU while it keeps failing.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">export</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The bash builtin that marks a variable so that it is copied into the environment of programs started afterward.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -2524,6 +2660,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Idempotent</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.10</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A property of an operation that gives the same result when repeated. A safe installer is idempotent because a second run leaves correct links alone.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">IdentitiesOnly</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Networking Tools · Module 16.6</span>
           </div>
@@ -2628,6 +2772,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Interactive shell</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A shell with a person at the prompt. Its option flags in $- include the letter i, and it reads ~/.bashrc when it is not a login shell.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Interface</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Networking Tools · Module 16.1</span>
           </div>
@@ -2688,6 +2840,30 @@
             <span class="badge badge--secondary" style="font-size:11px;">Functions, Arrays &amp; Parameter Expansion · Module 14.4</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The string in the subscript of an associative array, such as apple in m[apple]. Keys with spaces must be quoted.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">LANG</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The default locale variable. It applies to every category that is not overridden by LC_ALL or by a specific LC_* variable.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">LC_ALL</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The locale variable with the highest priority. When it is set and not empty, it overrides every LC_* category variable and LANG.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">LC_CTYPE</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The locale category that decides how bytes are read as characters, including whether a multibyte sequence counts as one character.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -2796,10 +2972,26 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">local</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.6</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A bash builtin used inside a function to create a variable that is visible only inside that function and its calls.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">local variable</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Functions, Arrays &amp; Parameter Expansion · Module 14.2</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A variable declared with the local builtin that exists only during one function call and is visible to functions that function calls.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Locale</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.8</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The set of language and region rules a program uses for character classes, collation, number formats, and messages. It is chosen through environment variables.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -2844,6 +3036,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Login shell</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A shell that is the first shell of a session, such as one started by a console login or an SSH session. It reads the profile files.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Long listing format</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Filesystem Navigation &amp; Inodes · Module 2.4</span>
           </div>
@@ -2856,6 +3056,14 @@
             <span class="badge badge--secondary" style="font-size:11px;">Terminal, Shell &amp; Kernel · Module 1.5</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A GNU-style option written with two hyphens and a word, such as --color=never. A required value can follow an equals sign or the next word; scripts should use the equals form.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Lookup cache</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.3</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The hash table in which bash remembers the full path of commands it has already found. The hash builtin lists it and hash -r clears it.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -3088,6 +3296,22 @@
             <span class="badge badge--secondary" style="font-size:11px;">Robust Scripts, Traps &amp; Debugging · Module 15.7</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A lock attempt that fails at once when the lock is held, as with flock -n, instead of waiting.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Non-interactive shell</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.4</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A shell that runs commands from a string or a file without a person at the prompt, such as bash script.sh or bash -c.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Non-printing sequence</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A control sequence, such as a color code, that takes no space on screen. PS1 marks these with \[ and \] so line editing counts the correct width.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -3580,6 +3804,14 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Prefix assignment</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A NAME=value written directly before a command, which gives that one command the value without changing the shell variable.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Prefix key</strong>
             <span class="badge badge--secondary" style="font-size:11px;">Performance, Debugging &amp; Power Tools · Module 18.3</span>
           </div>
@@ -3692,10 +3924,34 @@
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Prompt escape</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A backslash sequence in PS1, such as \u or \w, that bash expands to a user name, host name, directory, or other value when it draws the prompt.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">PROMPT_COMMAND</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A bash variable that holds a command to run each time bash is about to draw the prompt, useful for work that must refresh before every prompt.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
             <strong style="font-size:15px; color:var(--fg);">Pruning</strong>
             <span class="badge badge--secondary" style="font-size:11px;">File Manipulation, Globbing &amp; find · Module 4.6</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The find action -prune, which stops the walk from descending into a directory that matched the test before it.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">PS1</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.7</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">The shell variable that holds the prompt template. Bash expands its backslash escapes each time it draws the prompt.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -4232,6 +4488,14 @@
             <span class="badge badge--secondary" style="font-size:11px;">Functions, Arrays &amp; Parameter Expansion · Module 14.6</span>
           </div>
           <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A wildcard pattern made of star, question mark, and brackets, as used in file name matching and in parameter trimming. It is not a regular expression.</p>
+        </div>
+      
+        <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:var(--fg);">Shell variable</strong>
+            <span class="badge badge--secondary" style="font-size:11px;">Environment, PATH &amp; Dotfiles · Module 9.1</span>
+          </div>
+          <p style="margin:0.25rem 0 0; font-size:13px; color:var(--fg-muted); line-height:1.5;">A name and value that bash keeps in its own memory. Programs that bash starts cannot see it unless it is exported.</p>
         </div>
       
         <div class="glossary-item" style="padding:1rem; border:1px solid var(--border); border-radius:6px; background:var(--surface);">
@@ -5232,10 +5496,10 @@
   <script type="text/plain" data-defer src="data/challenges.js?v=31af251a07"></script>
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/implementations_code.js?v=6314d1ffc4"></script>
-  <script type="text/plain" data-defer src="data/guided_labs.js?v=6d1b57deb1"></script>
+  <script type="text/plain" data-defer src="data/guided_labs.js?v=b850f16b82"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

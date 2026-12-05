@@ -2541,6 +2541,292 @@ window.GUIDED_LABS = window.GUIDED_LABS_DATA = {
     ]
   },
 
+  "shell-vs-environment-variables": {
+    "title": "Shell variables and the environment",
+    "summary": "Show that a plain shell variable stays in bash, that an exported one reaches a child, and that printenv lists only exported names.",
+    "steps": [
+      {
+        "id": "plain-vs-exported",
+        "title": "A plain variable does not reach a child",
+        "instructions": [
+          "Create `vars-demo.sh` in `/workspace`. It sets one plain variable and one exported variable, then starts a child bash that prints both:",
+          "```bash\n#!/bin/bash\nPLAIN=one\nexport SHARED=two\nbash -c 'echo \"PLAIN=${PLAIN:-unset}\"; echo \"SHARED=${SHARED:-unset}\"'\n```",
+          "Run `bash vars-demo.sh`. You should see `PLAIN=unset` and `SHARED=two`."
+        ],
+        "hint": "Only the exported variable is copied into the environment that the child bash receives.",
+        "check": "[ -f /workspace/vars-demo.sh ] || { echo \"vars-demo.sh does not exist\"; exit 1; }\nout=$(bash /workspace/vars-demo.sh 2>&1) || { echo \"vars-demo.sh failed\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"PLAIN=unset\" || { echo \"expected the line PLAIN=unset\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"SHARED=two\" || { echo \"expected the line SHARED=two\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "printenv-lists-exports",
+        "title": "Use printenv to test a variable",
+        "instructions": [
+          "Create `printenv-demo.sh` in `/workspace`. It checks whether a plain variable is in the environment, then prints an exported one:",
+          "```bash\n#!/bin/bash\nX=local\nexport Y=exported\nif printenv X >/dev/null; then echo \"X is in the environment\"; else echo \"X is not in the environment\"; fi\nprintenv Y\n```",
+          "Run `bash printenv-demo.sh`. The first line says X is not in the environment, and the second line is exported."
+        ],
+        "hint": "printenv prints a variable only when it is in the environment, so it is the right test for export.",
+        "check": "[ -f /workspace/printenv-demo.sh ] || { echo \"printenv-demo.sh does not exist\"; exit 1; }\nout=$(bash /workspace/printenv-demo.sh 2>&1) || { echo \"printenv-demo.sh failed\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"X is not in the environment\" || { echo \"expected X is not in the environment\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"exported\" || { echo \"expected the value exported on its own line\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "export-and-inheritance": {
+    "title": "export and what children inherit",
+    "summary": "Prove that a child process changes only its own copy, and that a prefix assignment reaches one command only.",
+    "steps": [
+      {
+        "id": "child-copy-not-link",
+        "title": "A child cannot change its parent",
+        "instructions": [
+          "Create `child-changes.sh` in `/workspace`. The parent exports `STATE`, a child changes its copy of `STATE` and moves to `/tmp`, and then the parent prints what it still has:",
+          "```bash\n#!/bin/bash\nexport STATE=start\nbash -c 'export STATE=changed; cd /tmp; echo \"child dir=$(pwd)\"'\necho \"parent STATE=$STATE\"\necho \"parent dir=$(pwd)\"\n```",
+          "Run `bash child-changes.sh`. The parent still shows `STATE=start` and stays in `/workspace`."
+        ],
+        "hint": "The child receives a copy of the environment and its own working directory. Its changes stop when it exits.",
+        "check": "[ -f /workspace/child-changes.sh ] || { echo \"child-changes.sh does not exist\"; exit 1; }\ncd /workspace\nout=$(bash /workspace/child-changes.sh 2>&1) || { echo \"child-changes.sh failed\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"child dir=/tmp\" || { echo \"expected the child to report child dir=/tmp\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"parent STATE=start\" || { echo \"the parent should still have STATE=start\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"parent dir=/workspace\" || { echo \"the parent should still be in /workspace\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "prefix-for-one-command",
+        "title": "Give one command a value",
+        "instructions": [
+          "Create `prefix-demo.sh` in `/workspace`. It runs one child with `MODE=fast` as a prefix assignment, then prints the parent's value:",
+          "```bash\n#!/bin/bash\nMODE=fast bash -c 'echo \"child MODE=$MODE\"'\necho \"parent MODE=${MODE:-unset}\"\n```",
+          "Run `bash prefix-demo.sh`. The child prints `child MODE=fast` and the parent prints `parent MODE=unset`."
+        ],
+        "hint": "A prefix assignment is visible only to the command that follows it.",
+        "check": "[ -f /workspace/prefix-demo.sh ] || { echo \"prefix-demo.sh does not exist\"; exit 1; }\nout=$(bash /workspace/prefix-demo.sh 2>&1) || { echo \"prefix-demo.sh failed\"; exit 1; }\n[ \"$out\" = \"$(printf 'child MODE=fast\\nparent MODE=unset')\" ] || { echo \"expected child MODE=fast then parent MODE=unset\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "how-path-lookup-works": {
+    "title": "How PATH lookup works",
+    "summary": "Show that the first PATH directory wins, classify names with type -t, and read the exit statuses for not found and not executable.",
+    "steps": [
+      {
+        "id": "first-directory-wins",
+        "title": "The first PATH directory wins",
+        "instructions": [
+          "Create `path-order.sh` in `/workspace`. It makes two directories, each with a `greet` program, then puts `second` first in PATH and runs `greet`, saving the output:",
+          "```bash\n#!/bin/bash\nmkdir -p /workspace/tools/first /workspace/tools/second\nprintf '#!/bin/bash\\necho first\\n' > /workspace/tools/first/greet\nprintf '#!/bin/bash\\necho second\\n' > /workspace/tools/second/greet\nchmod +x /workspace/tools/first/greet /workspace/tools/second/greet\nPATH=/workspace/tools/second:/workspace/tools/first:$PATH\ngreet > /workspace/which-greet.txt\n```",
+          "Run `bash path-order.sh`, then read `which-greet.txt`. It should say `second`."
+        ],
+        "hint": "The search goes left to right and stops at the first executable match.",
+        "check": "[ -f /workspace/path-order.sh ] || { echo \"path-order.sh does not exist\"; exit 1; }\nbash /workspace/path-order.sh >/dev/null 2>&1 || { echo \"path-order.sh failed\"; exit 1; }\n[ \"$(cat /workspace/which-greet.txt)\" = \"second\" ] || { echo \"which-greet.txt should contain second\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "type-kinds",
+        "title": "Classify names with type -t",
+        "instructions": [
+          "Create `kinds.sh` in `/workspace`. It writes the kind of three names to `kinds.txt`, one per line, in this order: `printf`, `time`, and `ls`:",
+          "```bash\n#!/bin/bash\n{ type -t printf; type -t time; type -t ls; } > /workspace/kinds.txt\n```",
+          "Run `bash kinds.sh`. The file should contain `builtin`, `keyword`, and `file`, one per line."
+        ],
+        "hint": "type -t prints one word: builtin, keyword, file, alias, or function.",
+        "check": "[ -f /workspace/kinds.sh ] || { echo \"kinds.sh does not exist\"; exit 1; }\nbash /workspace/kinds.sh >/dev/null 2>&1 || { echo \"kinds.sh failed\"; exit 1; }\nprintf 'builtin\\nkeyword\\nfile\\n' | cmp -s - /workspace/kinds.txt || { echo \"kinds.txt should hold builtin, keyword, file on separate lines\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "exit-statuses",
+        "title": "Read the not-found and not-executable statuses",
+        "instructions": [
+          "Create `status.sh` in `/workspace`. It runs a name that does not exist, then runs a text file that has no execute bit. Each status goes into `status.txt`:",
+          "```bash\n#!/bin/bash\ncd /workspace\nnosuch-tool-xyz 2>/dev/null\necho \"missing=$?\" > /workspace/status.txt\nprintf 'hello\\n' > /workspace/notexec\n./notexec 2>/dev/null\necho \"noexec=$?\" >> /workspace/status.txt\n```",
+          "Run `bash status.sh` and read `status.txt`. You should see `missing=127` and `noexec=126`."
+        ],
+        "hint": "127 means bash could not find the name. 126 means bash found the file but could not run it.",
+        "check": "[ -f /workspace/status.sh ] || { echo \"status.sh does not exist\"; exit 1; }\nbash /workspace/status.sh >/dev/null 2>&1 || true\ngrep -qx \"missing=127\" /workspace/status.txt 2>/dev/null || { echo \"status.txt should contain missing=127\"; exit 1; }\ngrep -qx \"noexec=126\" /workspace/status.txt 2>/dev/null || { echo \"status.txt should contain noexec=126\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "login-and-interactive-shells": {
+    "title": "Login and interactive shells",
+    "summary": "Tell interactive from batch shells with $-, and login from non-login shells with shopt login_shell.",
+    "steps": [
+      {
+        "id": "interactive-flag",
+        "title": "Read the interactive flag",
+        "instructions": [
+          "Create `flags.sh` in `/workspace`. It runs the same test once as a batch command and once as an interactive shell with `-i`, and reads the letter `i` from `$-` each time:",
+          "```bash\n#!/bin/bash\nbash -c 'case $- in *i*) echo interactive;; *) echo batch;; esac'\nbash -i -c 'case $- in *i*) echo interactive;; *) echo batch;; esac' 2>/dev/null </dev/null\n```",
+          "Run `bash flags.sh`. The first line is `batch` and the second is `interactive`."
+        ],
+        "hint": "The letter i appears in $- only for an interactive shell.",
+        "check": "[ -f /workspace/flags.sh ] || { echo \"flags.sh does not exist\"; exit 1; }\nout=$(bash /workspace/flags.sh 2>/dev/null </dev/null) || { echo \"flags.sh failed\"; exit 1; }\n[ \"$out\" = \"$(printf 'batch\\ninteractive')\" ] || { echo \"expected batch on one line and interactive on the next\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "login-flag",
+        "title": "Read the login flag",
+        "instructions": [
+          "Create `login-check.sh` in `/workspace`. It asks bash whether the shell is a login shell, first without `-l` and then with `-l`:",
+          "```bash\n#!/bin/bash\nbash -c 'shopt -q login_shell && echo login || echo not-login'\nbash -l -c 'shopt -q login_shell && echo login || echo not-login' 2>/dev/null </dev/null\n```",
+          "Run `bash login-check.sh`. You should see `not-login`, and then `login`. Startup messages from the profile may appear too."
+        ],
+        "hint": "The -l option makes bash act as a login shell, which reads the profile files.",
+        "check": "[ -f /workspace/login-check.sh ] || { echo \"login-check.sh does not exist\"; exit 1; }\nout=$(bash /workspace/login-check.sh 2>/dev/null </dev/null) || { echo \"login-check.sh failed\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"not-login\" || { echo \"expected a not-login line\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"login\" || { echo \"expected a login line\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "startup-files-bashrc-profile": {
+    "title": "Startup files and --rcfile",
+    "summary": "Test a startup file with --rcfile, then build a login-profile chain in a throwaway home directory.",
+    "steps": [
+      {
+        "id": "rcfile-test",
+        "title": "Test a startup file with --rcfile",
+        "instructions": [
+          "Create `rc-test.sh` in `/workspace`. It writes a small rc file named `demo.bashrc`, then starts an interactive shell that reads only that file and prints one variable:",
+          "```bash\n#!/bin/bash\ncat > /workspace/demo.bashrc <<'RC'\nDEMO_GREETING=from-rc\nRC\nbash --rcfile /workspace/demo.bashrc -i -c 'echo \"$DEMO_GREETING\"' 2>/dev/null </dev/null\n```",
+          "Run `bash rc-test.sh`. The output is `from-rc`."
+        ],
+        "hint": "--rcfile replaces ~/.bashrc for that interactive shell only, so your real startup files stay untouched.",
+        "check": "[ -f /workspace/rc-test.sh ] || { echo \"rc-test.sh does not exist\"; exit 1; }\nout=$(bash /workspace/rc-test.sh 2>/dev/null </dev/null) || { echo \"rc-test.sh failed\"; exit 1; }\n[ \"$out\" = \"from-rc\" ] || { echo \"expected the output from-rc, got: $out\"; exit 1; }\ngrep -q \"DEMO_GREETING=from-rc\" /workspace/demo.bashrc 2>/dev/null || { echo \"demo.bashrc should define DEMO_GREETING\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "profile-chain",
+        "title": "Chain the login profile to bashrc",
+        "instructions": [
+          "Create `profile-chain.sh` in `/workspace`. It builds a fake home directory in `/workspace/fakehome` with a `.bash_profile` that loads a `.bashrc`, then starts a login shell with a clean environment that uses that home:",
+          "```bash\n#!/bin/bash\nmkdir -p /workspace/fakehome\nprintf 'FROM_RC=rc\\n' > /workspace/fakehome/.bashrc\nprintf 'FROM_PROFILE=profile\\n. \"$HOME/.bashrc\"\\n' > /workspace/fakehome/.bash_profile\nenv -i HOME=/workspace/fakehome PATH=/usr/bin:/bin:/usr/local/bin bash -l -c 'echo \"$FROM_PROFILE $FROM_RC\"' 2>/dev/null </dev/null\n```",
+          "Run `bash profile-chain.sh`. The output line is `profile rc`, which means the login profile ran and loaded the bashrc."
+        ],
+        "hint": "A login shell reads .bash_profile, and the dot command runs .bashrc in that same shell.",
+        "check": "[ -f /workspace/profile-chain.sh ] || { echo \"profile-chain.sh does not exist\"; exit 1; }\nout=$(bash /workspace/profile-chain.sh 2>/dev/null </dev/null) || { echo \"profile-chain.sh failed\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"profile rc\" || { echo \"expected the output line: profile rc\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "aliases-vs-functions": {
+    "title": "Aliases and functions in practice",
+    "summary": "Call a function with an argument, and see why an alias in a script needs shopt -s expand_aliases.",
+    "steps": [
+      {
+        "id": "function-in-script",
+        "title": "Call a function with an argument",
+        "instructions": [
+          "Create `fn-demo.sh` in `/workspace`. It defines `shout`, calls it with `hello`, and then prints what kind of name `shout` is:",
+          "```bash\n#!/bin/bash\nshout() { echo \"$1!\"; }\nshout hello\ntype -t shout\n```",
+          "Run `bash fn-demo.sh`. The output is `hello!` and then `function`."
+        ],
+        "hint": "Inside the function, $1 is the first argument of this call.",
+        "check": "[ -f /workspace/fn-demo.sh ] || { echo \"fn-demo.sh does not exist\"; exit 1; }\nout=$(bash /workspace/fn-demo.sh 2>&1) || { echo \"fn-demo.sh failed\"; exit 1; }\n[ \"$out\" = \"$(printf 'hello!\\nfunction')\" ] || { echo \"expected hello! and then function\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "alias-needs-expand-aliases",
+        "title": "Make an alias work in a script",
+        "instructions": [
+          "Create `alias-demo.sh` in `/workspace`. It defines an alias, calls it once before turning on alias expansion, and calls it again after:",
+          "```bash\n#!/bin/bash\nalias greet=\"echo from-alias\"\ngreet\nshopt -s expand_aliases\ngreet\n```",
+          "Run `bash alias-demo.sh`. The first call prints an error on standard error and nothing on standard output. The second call prints `from-alias`."
+        ],
+        "hint": "Alias expansion is off in scripts by default. shopt -s expand_aliases turns it on for the lines after it.",
+        "check": "[ -f /workspace/alias-demo.sh ] || { echo \"alias-demo.sh does not exist\"; exit 1; }\nout=$(bash /workspace/alias-demo.sh 2>/dev/null) || { echo \"alias-demo.sh failed\"; exit 1; }\n[ \"$out\" = \"from-alias\" ] || { echo \"stdout should be exactly from-alias, got: $out\"; exit 1; }\ngrep -q \"expand_aliases\" /workspace/alias-demo.sh || { echo \"alias-demo.sh should turn on expand_aliases\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "customising-the-prompt-ps1": {
+    "title": "Customising the prompt",
+    "summary": "Set PS1 in a test rc file, print its expanded form, and see PS4 change the trace prefix.",
+    "steps": [
+      {
+        "id": "expanded-prompt",
+        "title": "Print the expanded prompt",
+        "instructions": [
+          "Create `prompt-demo.sh` in `/workspace`. It writes a PS1 with the user name, the working directory, and the prompt marker into `prompt.rc`, then prints the expanded prompt from an interactive shell:",
+          "```bash\n#!/bin/bash\ncat > /workspace/prompt.rc <<'RC'\nPS1='\\u in \\w \\$ '\nRC\nbash --rcfile /workspace/prompt.rc -i -c 'printf \"[%s]\\n\" \"${PS1@P}\"' 2>/dev/null </dev/null\n```",
+          "Run `bash prompt-demo.sh`. The output is in square brackets: your user name, then `in`, then the working directory (`/workspace`, or `~` if your home is that directory), then `$`."
+        ],
+        "hint": "Assigning PS1 stores the template. The @P expansion shows what bash would draw.",
+        "check": "[ -f /workspace/prompt-demo.sh ] || { echo \"prompt-demo.sh does not exist\"; exit 1; }\ncd /workspace\nout=$(bash /workspace/prompt-demo.sh 2>/dev/null </dev/null) || { echo \"prompt-demo.sh failed\"; exit 1; }\n[ \"$out\" = \"[$(id -un) in /workspace \\$ ]\" ] || [ \"$out\" = \"[$(id -un) in ~ \\$ ]\" ] || { echo \"expected your user name, in, the working directory, then dollar sign\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "ps4-trace",
+        "title": "Change the trace prefix with PS4",
+        "instructions": [
+          "Create `trace-demo.sh` in `/workspace`. It sets PS4 to `+trace: ` and turns on tracing around one echo:",
+          "```bash\n#!/bin/bash\nPS4='+trace: '\nset -x\necho hi\nset +x\n```",
+          "Run `bash trace-demo.sh 2>&1`. The trace lines on standard error start with `+trace: `, and the echo output is `hi`."
+        ],
+        "hint": "set -x writes each command to standard error, prefixed with the value of PS4.",
+        "check": "[ -f /workspace/trace-demo.sh ] || { echo \"trace-demo.sh does not exist\"; exit 1; }\nout=$(bash /workspace/trace-demo.sh 2>&1) || { echo \"trace-demo.sh failed\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"+trace: echo hi\" || { echo \"expected the trace line: +trace: echo hi\"; exit 1; }\nprintf '%s\\n' \"$out\" | grep -qx \"hi\" || { echo \"expected the output line hi\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "locale-lang-and-lc-all": {
+    "title": "Locale, LANG and LC_ALL",
+    "summary": "Force byte-order sorting with LC_ALL=C, then build a clean environment that sets the locale variables explicitly.",
+    "steps": [
+      {
+        "id": "byte-order-sort",
+        "title": "Sort in byte order",
+        "instructions": [
+          "Create `sort-demo.sh` in `/workspace`. It writes four words with mixed case to `words.txt`, then sorts them with `LC_ALL=C` into `sorted-c.txt`:",
+          "```bash\n#!/bin/bash\nprintf 'b\\nA\\na\\nB\\n' > /workspace/words.txt\nLC_ALL=C sort /workspace/words.txt > /workspace/sorted-c.txt\n```",
+          "Run `bash sort-demo.sh` and read `sorted-c.txt`. The order is `A`, `B`, `a`, `b`."
+        ],
+        "hint": "The C locale sorts by byte value, so every uppercase letter comes before every lowercase letter.",
+        "check": "[ -f /workspace/sort-demo.sh ] || { echo \"sort-demo.sh does not exist\"; exit 1; }\nbash /workspace/sort-demo.sh >/dev/null 2>&1 || { echo \"sort-demo.sh failed\"; exit 1; }\nprintf 'A\\nB\\na\\nb\\n' | cmp -s - /workspace/sorted-c.txt || { echo \"sorted-c.txt should hold A, B, a, b on separate lines\"; exit 1; }\nexit 0\n"
+      },
+      {
+        "id": "clean-locale-environment",
+        "title": "Set locale variables in a clean environment",
+        "instructions": [
+          "Create `locale-env.sh` in `/workspace`. It starts a bash with a cleared environment, sets `LANG` and `LC_ALL` for that bash only, and saves the two values to `locale-env.txt`:",
+          "```bash\n#!/bin/bash\nenv -i LANG=C.UTF-8 LC_ALL=C bash -c 'printf \"%s\\n\" \"LC_ALL=$LC_ALL\" \"LANG=$LANG\"' > /workspace/locale-env.txt\n```",
+          "Run `bash locale-env.sh` and read `locale-env.txt`. It should contain `LC_ALL=C` and then `LANG=C.UTF-8`."
+        ],
+        "hint": "env -i gives the child an empty environment, so only the variables you name are present.",
+        "check": "[ -f /workspace/locale-env.sh ] || { echo \"locale-env.sh does not exist\"; exit 1; }\nbash /workspace/locale-env.sh >/dev/null 2>&1 || { echo \"locale-env.sh failed\"; exit 1; }\nprintf 'LC_ALL=C\\nLANG=C.UTF-8\\n' | cmp -s - /workspace/locale-env.txt || { echo \"locale-env.txt should hold LC_ALL=C and LANG=C.UTF-8 on separate lines\"; exit 1; }\nexit 0\n"
+      }
+    ]
+  },
+
+  "build-dotfiles-installer": {
+    "title": "Dotfiles installer with backups",
+    "summary": "Build install.sh in three steps: link dotfiles, move conflicting files into a backup, and refuse a missing source.",
+    "steps": [
+      {
+        "id": "link-dotfiles",
+        "title": "Link every dotfile",
+        "instructions": [
+          "Create `install.sh` in `/workspace`. It takes a source directory and a destination directory, and it links every dotfile from the source into the destination:",
+          "```bash\ncat > /workspace/install.sh <<'EOF'\n#!/bin/bash\nset -eu\nsrc=$1\ndest=$2\nmkdir -p \"$dest\"\nfor f in \"$src\"/.[!.]*; do\n  name=$(basename \"$f\")\n  ln -sfn \"$(readlink -f \"$f\")\" \"$dest/$name\"\n  echo \"linked $name\"\ndone\nEOF\n```",
+          "Run `bash install.sh /workspace/src /workspace/home`. Then `/workspace/home/.bashrc` and `/workspace/home/.vimrc` should be symbolic links."
+        ],
+        "hint": "Use readlink -f on the source so that the link points at the real file.",
+        "check": "[ -f /workspace/install.sh ] || { echo \"install.sh does not exist\"; exit 1; }\nbash /workspace/install.sh /workspace/src /workspace/home >/dev/null 2>&1 || { echo \"install.sh failed on the source and destination\"; exit 1; }\n[ -L /workspace/home/.bashrc ] || { echo \".bashrc in home should be a symbolic link\"; exit 1; }\n[ \"$(readlink -f /workspace/home/.bashrc)\" = /workspace/src/.bashrc ] || { echo \".bashrc should point at the source file\"; exit 1; }\n[ \"$(readlink -f /workspace/home/.vimrc)\" = /workspace/src/.vimrc ] || { echo \".vimrc should point at the source file\"; exit 1; }\nexit 0\n",
+        "setup": "rm -rf /workspace/src /workspace/home /workspace/home-x\nmkdir -p /workspace/src /workspace/home\nprintf 'export NEW=1\\n' > /workspace/src/.bashrc\nprintf 'set -o vi\\n' > /workspace/src/.vimrc\n"
+      },
+      {
+        "id": "back-up-existing",
+        "title": "Move conflicting files into a backup",
+        "instructions": [
+          "Replace `install.sh` with a version that moves any existing entry that does not already link to the source into `.dotfiles-backup`, and then creates the link. Rerunning must leave correct links alone:",
+          "```bash\ncat > /workspace/install.sh <<'EOF'\n#!/bin/bash\nset -eu\nsrc=$1\ndest=$2\nbackup=\"$dest/.dotfiles-backup\"\nmkdir -p \"$dest\"\nfor f in \"$src\"/.[!.]*; do\n  [ -e \"$f\" ] || continue\n  name=$(basename \"$f\")\n  target=\"$dest/$name\"\n  if [ -L \"$target\" ] && [ \"$(readlink -f \"$target\")\" = \"$(readlink -f \"$f\")\" ]; then continue; fi\n  if [ -e \"$target\" ] || [ -L \"$target\" ]; then mkdir -p \"$backup\"; mv \"$target\" \"$backup/$name\"; fi\n  ln -s \"$(readlink -f \"$f\")\" \"$target\"\n  echo \"linked $name\"\ndone\nEOF\n```",
+          "The setup creates a real `/workspace/home/.bashrc` that holds `export OLD=1`. After you run the script, the backup should hold that original file, and `.bashrc` should be a link to the source."
+        ],
+        "hint": "A correct link is skipped by the readlink comparison, so a second run never moves a link into the backup.",
+        "check": "[ -f /workspace/install.sh ] || { echo \"install.sh does not exist\"; exit 1; }\nbash /workspace/install.sh /workspace/src /workspace/home >/dev/null 2>&1 || { echo \"install.sh failed\"; exit 1; }\ngrep -qx \"export OLD=1\" /workspace/home/.dotfiles-backup/.bashrc 2>/dev/null || { echo \"the backup should hold the original .bashrc with export OLD=1\"; exit 1; }\n[ \"$(readlink -f /workspace/home/.bashrc)\" = /workspace/src/.bashrc ] || { echo \".bashrc should now link to the source\"; exit 1; }\nbash /workspace/install.sh /workspace/src /workspace/home >/dev/null 2>&1 || { echo \"the second run failed\"; exit 1; }\n[ ! -L /workspace/home/.dotfiles-backup/.bashrc ] || { echo \"the second run must not move the link into the backup\"; exit 1; }\ngrep -qx \"export OLD=1\" /workspace/home/.dotfiles-backup/.bashrc || { echo \"the second run must leave the backup unchanged\"; exit 1; }\nexit 0\n",
+        "setup": "rm -rf /workspace/src /workspace/home /workspace/home-x\nmkdir -p /workspace/src /workspace/home\nprintf 'export NEW=1\\n' > /workspace/src/.bashrc\nprintf 'set -o vi\\n' > /workspace/src/.vimrc\nprintf 'export OLD=1\\n' > /workspace/home/.bashrc\n"
+      },
+      {
+        "id": "refuse-missing-source",
+        "title": "Refuse a missing source directory",
+        "instructions": [
+          "Replace `install.sh` with the final version. It stops with a message and a non-zero status when the source directory does not exist, and it creates nothing in that case:",
+          "```bash\ncat > /workspace/install.sh <<'EOF'\n#!/bin/bash\n# usage: install.sh SRC_DIR DEST_DIR\nset -eu\nsrc=${1:?usage: install.sh SRC_DIR DEST_DIR}\ndest=${2:?usage: install.sh SRC_DIR DEST_DIR}\n[ -d \"$src\" ] || { echo \"no such source directory: $src\" >&2; exit 1; }\nbackup=\"$dest/.dotfiles-backup\"\nmkdir -p \"$dest\"\nfor f in \"$src\"/.[!.]*; do\n  [ -e \"$f\" ] || continue\n  name=$(basename \"$f\")\n  target=\"$dest/$name\"\n  if [ -L \"$target\" ] && [ \"$(readlink -f \"$target\")\" = \"$(readlink -f \"$f\")\" ]; then continue; fi\n  if [ -e \"$target\" ] || [ -L \"$target\" ]; then mkdir -p \"$backup\"; mv \"$target\" \"$backup/$name\"; fi\n  ln -s \"$(readlink -f \"$f\")\" \"$target\"\n  echo \"linked $name\"\ndone\nEOF\n```",
+          "Run `bash install.sh /workspace/nope /workspace/home-x`. It should fail and leave no `/workspace/home-x` directory."
+        ],
+        "hint": "Check the source before the first mkdir, so a bad argument creates nothing.",
+        "check": "[ -f /workspace/install.sh ] || { echo \"install.sh does not exist\"; exit 1; }\nrm -rf /workspace/home-x\nif bash /workspace/install.sh /workspace/nope /workspace/home-x >/dev/null 2>&1; then echo \"install.sh should fail for a missing source\"; exit 1; fi\n[ ! -e /workspace/home-x ] || { echo \"nothing should be created for a missing source\"; exit 1; }\nbash /workspace/install.sh /workspace/src /workspace/home >/dev/null 2>&1 || { echo \"a valid source should still work\"; exit 1; }\n[ \"$(readlink -f /workspace/home/.bashrc)\" = /workspace/src/.bashrc ] || { echo \"a valid run should link .bashrc\"; exit 1; }\nexit 0\n",
+        "setup": "rm -rf /workspace/src /workspace/home /workspace/home-x\nmkdir -p /workspace/src /workspace/home\nprintf 'export NEW=1\\n' > /workspace/src/.bashrc\nprintf 'set -o vi\\n' > /workspace/src/.vimrc\nprintf 'export OLD=1\\n' > /workspace/home/.bashrc\n"
+      }
+    ]
+  },
+
   "what-is-a-process": {
     "title": "Find a process and its parent",
     "summary": "Start a background subshell, save its PID, and read its parent and state from ps.",

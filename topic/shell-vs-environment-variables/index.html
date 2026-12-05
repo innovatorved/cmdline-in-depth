@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Shell Variables vs Environment Variables — Command Line In Depth</title>
-  <meta name="description" content="Shell Variables vs Environment Variables: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A shell variable is a value that bash keeps for itself, and an environment variable is a copy of that value that bash hands to every program it starts.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Shell Variables vs Environment Variables — Command Line In Depth">
-  <meta property="og:description" content="Shell Variables vs Environment Variables: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A shell variable is a value that bash keeps for itself, and an environment variable is a copy of that value that bash hands to every program it starts.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/shell-vs-environment-variables/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/shell-vs-environment-variables.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shell Variables vs Environment Variables — Command Line In Depth">
-  <meta name="twitter:description" content="Shell Variables vs Environment Variables: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A shell variable is a value that bash keeps for itself, and an environment variable is a copy of that value that bash hands to every program it starts.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/shell-vs-environment-variables.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=26a3ae9f97"></script>
+  <script src="js/manifest.js?v=1f1ea411ac"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Shell Variables vs Environment Variables",
-  "description": "Shell Variables vs Environment Variables: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A shell variable is a value that bash keeps for itself, and an environment variable is a copy of that value that bash hands to every program it starts.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/shell-vs-environment-variables.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/shell-vs-environment-variables/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="shell-vs-environment-variables" data-draft>
+    <div class="main__content" id="reader" data-prerendered="shell-vs-environment-variables">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A shell variable is a value that bash keeps for itself, and an environment variable is a copy of that value that bash hands to every program it starts. Both are written the same way, as <code>name=value</code>, which makes the difference easy to miss. The only thing that decides whether a program sees a value is the export attribute. Once you can tell the two apart, many surprises with scripts, subshells, and tools that ignore your settings become easy to explain.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,340 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-shell-vs-environment-variables" data-action="quick-jump" data-target="check-slider-shell-vs-environment-variables">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-shell-vs-environment-variables" data-action="quick-jump" data-target="topic-takeaways-shell-vs-environment-variables">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Two places a value can live</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The export attribute</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading the two lists</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Temporary values for one command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Removing a value or the export mark</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Common mistakes</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 9: Environment, PATH & Dotfiles.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two places a value can live</h2><p>When you type a line such as <code>greeting=hello</code> at the prompt, bash stores that value in its own memory. The name <code>greeting</code> is now a shell variable. Inside bash you can read it with <code>$greeting</code>, use it in an <code>if</code> statement or a loop, and change it at any time. None of the programs that bash starts can see it, because a shell variable is not part of anything that gets passed on.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">greeting<span class="tok-op">=</span>hello
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$greeting&quot;</span>
+env <span class="tok-op">|</span> grep greeting</code></pre></div><p>The first line of output is <code>hello</code>, because bash can read its own variable. The second command prints nothing. <code>env</code> prints the environment, which is the list of <code>NAME=value</code> strings that bash gives to each new program. The name <code>greeting</code> is not on that list, so <code>grep</code> finds no match, prints nothing, and exits with status 1.</p><h2 id="topic-sec-2">The export attribute</h2><p>The <code>export</code> command marks a variable so that bash copies it into the environment of every program it starts from then on. The value does not have to be set again. <code>export greeting</code> changes only the attribute. The value stays exactly where it was.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">export</span> greeting
+env <span class="tok-op">|</span> grep greeting</code></pre></div><p>Now the second command prints <code>greeting=hello</code>. The <code>declare</code> builtin shows the attribute directly. An unexported variable prints as <code>declare -- greeting="hello"</code>, and an exported one has an <code>x</code> flag, as in <code>declare -x greeting="hello"</code>. The <code>printenv</code> command is a shortcut for reading the environment alone: <code>printenv greeting</code> prints the value only when the variable is exported, and prints nothing otherwise.</p><h2 id="topic-sec-3">Reading the two lists</h2><p><code>set</code> with no arguments prints every shell variable and every function that bash knows about. That is usually far more output than you need. When the question is what a child program will receive, use <code>env</code> or <code>printenv</code>, because they show only the exported variables. If a program behaves as though a setting is missing, the first check is <code>printenv NAME</code>, and the second check is <code>set | grep NAME</code> to see whether the variable exists in the shell at all.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>A variable can exist in the shell and be missing from the environment at the same time. That combination is the most common cause of "it works at the prompt but not in my script".</p></div><h2 id="topic-sec-4">Temporary values for one command</h2><p>An assignment placed directly in front of a command gives that one command its own environment value. The shell variable itself does not change. Bash removes the temporary value when the command ends.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">LANGUAGE_HINT<span class="tok-op">=</span>verbose env <span class="tok-op">|</span> grep LANGUAGE_HINT
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;[${LANGUAGE_HINT:-unset}]&quot;</span></code></pre></div><p>The first command prints <code>LANGUAGE_HINT=verbose</code>, because <code>env</code> received the value. The second command prints <code>[unset]</code>, because the shell never stored the value. This pattern is useful when you want to change one program's behavior without changing anything else.</p><h2 id="topic-sec-5">Removing a value or the export mark</h2><p><code>unset name</code> removes the variable from the shell entirely. <code>export -n name</code> is different: it keeps the value in the shell but removes the export attribute, so later programs stop receiving it. This is handy when you want to test a program with and without a setting while keeping the shell variable around for later use.</p><h3>Why the split exists</h3><p>The split is older than Linux and is shared by every POSIX shell. A shell needs private variables for its own logic, such as a loop counter or a path it is building, and it would be wasteful and risky to pass all of them to every program. Programs need a much smaller and more stable set of values, such as where the home directory is, which editor to use, and where to find commands. The environment is that smaller set. Exporting is how you say that a particular name belongs in it.</p><p>This also explains why a variable can look correct at the prompt and still be absent for a program. The shell is not hiding anything from you. It is doing what the design asks, and the program sees only the list it was given.</p><h3>A worked example</h3><p>Suppose a script named <code>build.sh</code> uses a variable called <code>BUILD_DIR</code>, and you set it at the prompt before running the script. Whether the script sees the value depends on one word. Without <code>export</code>, the script finds the variable unset and falls back to its default. With <code>export</code>, the script uses the directory you chose. The script does not change. Only the attribute of the variable at the prompt changed.</p><p>When you are unsure what a process received, do not guess from the shell. Ask the program. The <code>export -p</code> command lists every variable the shell would pass on, in a form that can be read back by bash, and <code>printenv</code> with no arguments prints the same information as plain lines. Comparing either list with the variables you think you exported usually reveals the gap in a few seconds.</p><p>When a value should reach one run and nothing else, the prefix form is the better tool, because the shell is left exactly as it was. Choosing between plain assignment, export, and prefix assignment is mostly a question of how long the value should live and who should be able to see it. Plain assignment lives in the shell, export lives in every later program, and a prefix lives for one command.</p><h2 id="topic-sec-6">Common mistakes</h2><p>Three mistakes account for most of the confusion. The first is setting a value in the shell and then running a script that expects it, without exporting it first. The second is writing spaces around the equals sign. In <code>name = value</code> bash treats <code>name</code> as a command and <code>=</code> and <code>value</code> as arguments to it. The third is assuming that a name in one case is the same as the name in another case. Variable names are case sensitive, so <code>Path</code> and <code>PATH</code> are different variables, and only <code>PATH</code> affects command lookup.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-shell-vs-environment-variables" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Shell variables and the environment</h2>
+            <p class="build-lab-card__desc">Show that a plain shell variable stays in bash, that an exported one reaches a child, and that printenv lists only exported names.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="shell-vs-environment-variables" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">A plain variable does not reach a child</div>
+                <div class="build-lab-step-card__concept">Create <code>vars-demo.sh</code> in <code>/workspace</code>. It sets one plain variable and one exported variable, then starts a child bash that prints both: ``<code>bash
+#!/bin/bash
+PLAIN=one
+export SHARED=two
+bash -c &#039;echo &quot;PLAIN=${PLAIN:-unset}&quot;; echo &quot;SHARED=${SHARED:-unset}&quot;&#039;
+</code>`<code> Run </code>bash vars-demo.sh<code>. You should see </code>PLAIN=unset<code> and </code>SHARED=two`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Only the exported variable is copied into the environment that the child bash receives.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shell-vs-environment-variables" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Use printenv to test a variable</div>
+                <div class="build-lab-step-card__concept">Create <code>printenv-demo.sh</code> in <code>/workspace</code>. It checks whether a plain variable is in the environment, then prints an exported one: ``<code>bash
+#!/bin/bash
+X=local
+export Y=exported
+if printenv X &gt;/dev/null; then echo &quot;X is in the environment&quot;; else echo &quot;X is not in the environment&quot;; fi
+printenv Y
+</code>`<code> Run </code>bash printenv-demo.sh`. The first line says X is not in the environment, and the second line is exported.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>printenv prints a variable only when it is in the environment, so it is the right test for export.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shell-vs-environment-variables" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-shell-vs-environment-variables">
+      <section class="check-slider" data-slug="shell-vs-environment-variables" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Listing exported variables" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Unexported value in a child" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Making a value visible" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Effect of export -n" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-shell-vs-environment-variables-q1" data-type="mcq" data-slug="shell-vs-environment-variables" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing exported variables</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists only the variables that a child program will receive?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-vs-environment-variables-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q1" value="0" />
+            <span>set</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q1" value="1" />
+            <span>declare -p</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q1" value="2" />
+            <span>printenv</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q1" value="3" />
+            <span>compgen -f</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-vs-environment-variables-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-vs-environment-variables-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">printenv reads the environment, which holds only exported variables. set prints every shell variable and function, which is more than a child receives, and compgen -f lists file names.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shell-vs-environment-variables-q2" data-type="mcq" data-slug="shell-vs-environment-variables" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unexported value in a child</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run greeting=hello without export, and then run bash -c &#039;echo &quot;[${greeting:-unset}]&quot;&#039;. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-vs-environment-variables-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q2" value="0" />
+            <span>[unset]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q2" value="1" />
+            <span>[hello]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q2" value="2" />
+            <span>[]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q2" value="3" />
+            <span>greeting: command not found</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-vs-environment-variables-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-vs-environment-variables-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The child bash never receives greeting because it was not exported, so the default after :- is used. The tempting answer [hello] is what you would see in the parent shell, not in the child.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shell-vs-environment-variables-q3" data-type="mcq" data-slug="shell-vs-environment-variables" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Making a value visible</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which line makes DEBUG visible to a program started later from the same shell?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-vs-environment-variables-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q3" value="0" />
+            <span>DEBUG = 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q3" value="1" />
+            <span>export DEBUG=1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q3" value="2" />
+            <span>set DEBUG=1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q3" value="3" />
+            <span>DEBUG=1 --export</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-vs-environment-variables-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-vs-environment-variables-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">export marks the variable so it is copied into the environment of later programs. set DEBUG=1 does not assign the variable, and DEBUG=1 alone stores it in the shell only.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shell-vs-environment-variables-q4" data-type="mcq" data-slug="shell-vs-environment-variables" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Effect of export -n</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A variable named token has the value abc and is exported. You then run export -n token. Which statement is true?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shell-vs-environment-variables-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q4" value="0" />
+            <span>The variable is removed from the shell and its value is lost</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q4" value="1" />
+            <span>Children receive the value, but the shell loses it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q4" value="2" />
+            <span>The value is copied into the environment as read-only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shell-vs-environment-variables-q4" value="3" />
+            <span>The value stays in the shell but children no longer receive it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shell-vs-environment-variables-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shell-vs-environment-variables-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">export -n removes only the export attribute, so the shell keeps token=abc and later child programs stop receiving it. Removing the variable entirely is unset, not export -n.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-shell-vs-environment-variables">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A shell variable lives in bash. Only exported variables are copied into the environment that child programs receive.</div><div class="takeaways__item">export changes the attribute, not the value. declare -p shows the x flag on exported variables.</div><div class="takeaways__item">A prefix assignment such as NAME=value command gives one command a value without changing the shell.</div><div class="takeaways__item">When a program ignores a setting, check printenv first and set second.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/environ.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> environ(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/locale.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> locale(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Shell Parameters and the environment</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Environment Variables</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-shell-vs-environment-variables">
@@ -896,6 +1219,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Two places a value can live</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The export attribute</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading the two lists</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Temporary values for one command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Removing a value or the export mark</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Common mistakes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-shell-vs-environment-variables">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-shell-vs-environment-variables">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-shell-vs-environment-variables">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1363,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>How PATH Lookup Works — Command Line In Depth</title>
-  <meta name="description" content="How PATH Lookup Works: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="When you type a bare word such as ls , bash must decide what it names. It checks a fixed order of candidates: aliases, functions, builtins, and reserved.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="How PATH Lookup Works — Command Line In Depth">
-  <meta property="og:description" content="How PATH Lookup Works: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="When you type a bare word such as ls , bash must decide what it names. It checks a fixed order of candidates: aliases, functions, builtins, and reserved.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/how-path-lookup-works/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/how-path-lookup-works.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How PATH Lookup Works — Command Line In Depth">
-  <meta name="twitter:description" content="How PATH Lookup Works: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="When you type a bare word such as ls , bash must decide what it names. It checks a fixed order of candidates: aliases, functions, builtins, and reserved.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/how-path-lookup-works.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=26a3ae9f97"></script>
+  <script src="js/manifest.js?v=1f1ea411ac"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "How PATH Lookup Works",
-  "description": "How PATH Lookup Works: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "When you type a bare word such as ls , bash must decide what it names. It checks a fixed order of candidates: aliases, functions, builtins, and reserved.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/how-path-lookup-works.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/how-path-lookup-works/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="how-path-lookup-works" data-draft>
+    <div class="main__content" id="reader" data-prerendered="how-path-lookup-works">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When you type a bare word such as <code>ls</code>, bash must decide what it names. It checks a fixed order of candidates: aliases, functions, builtins, and reserved words come first, and only then does it search the directories listed in <code>PATH</code>. The first match wins, so a program placed early in the list can hide a later one without any warning. Learning this order turns a confusing wrong-version mystery into a short, checkable question.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,375 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-how-path-lookup-works" data-action="quick-jump" data-target="check-slider-how-path-lookup-works">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-how-path-lookup-works" data-action="quick-jump" data-target="topic-takeaways-how-path-lookup-works">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What PATH holds</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The order bash uses</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>When the path is not searched</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Empty entries and the current directory</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The lookup cache</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Exit statuses for lookup failures</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Putting it together</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 9: Environment, PATH & Dotfiles.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What PATH holds</h2><p>The <code>PATH</code> variable is a single string of directory names separated by colons. Bash reads it each time it needs to find a command that is not a builtin or a function. You can see the entries one per line with a small pipeline.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&quot;$PATH&quot;</span> <span class="tok-op">|</span> tr <span class="tok-str">&#039;:&#039;</span> <span class="tok-str">&#039;\n&#039;</span></code></pre></div><p>A typical list starts with directories such as <code>/usr/local/bin</code>, followed by <code>/usr/bin</code> and <code>/bin</code>. The order matters. The directories are searched from left to right, and bash stops at the first directory that contains an executable file with the name you typed.</p><h2 id="topic-sec-2">The order bash uses</h2><p>For a bare word, bash does not go straight to PATH. The full sequence is shown below. In an interactive shell, aliases are expanded first. Functions come next, then builtins such as <code>cd</code> and <code>printf</code>, then reserved words such as <code>if</code> and <code>time</code>. Only after these checks does bash search PATH for an external program.</p><div class="mermaid">flowchart TB
+  word["Bare command word"] --&gt; al["Alias, interactive shells only"]
+  al --&gt; fn["Shell function"]
+  fn --&gt; bi["Builtin"]
+  bi --&gt; kw["Reserved word"]
+  kw --&gt; pa["Search PATH left to right"]
+  pa --&gt; ok["First executable match runs"]</div><p>The <code>type</code> builtin tells you which candidate bash would use. Running <code>type -a echo</code> shows both answers in order: the builtin first, then the file in a directory on PATH. The builtin wins, which is why <code>echo</code> in a script usually does not run the external file.</p><h2 id="topic-sec-3">When the path is not searched</h2><p>If the name you type contains a slash, bash does not search PATH at all. A command such as <code>./tool</code> or <code>/workspace/bin/tool</code> names one file directly. This is how you run a program that is not in any PATH directory, and it is also how you bypass an entry that shadows the one you want.</p><h2 id="topic-sec-4">Empty entries and the current directory</h2><p>An empty entry in PATH means the current directory. A leading colon, a trailing colon, or a double colon in the middle all add the current directory to the search. Many security problems start from this. If you run <code>ls</code> in a directory that someone else controls, and that directory is on PATH, a file named <code>ls</code> there can run in place of the real command. Keep the current directory out of PATH and call local programs with <code>./</code> instead.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Never add <code>.</code> or an empty entry to PATH in a shared or unfamiliar directory. Put any directory you control at the end of PATH, and only after you have checked what is in it.</p></div><h2 id="topic-sec-5">The lookup cache</h2><p>After bash finds a program, it remembers the full path in a hash table, so the next run does not search PATH again. The <code>hash</code> builtin lists the remembered entries, and <code>hash -r</code> clears them. Assigning a new value to PATH also clears the table. The cache matters when you install a new program into a directory that is earlier on PATH and bash keeps running the old one. In that case, run <code>hash -r</code> and try again.</p><p>The cache also helps scripts stay honest. A script that depends on a tool can check for it with <code>command -v jq &gt;/dev/null || exit 1</code>, which uses the same search that the shell uses and fails early with a clear status. Doing the check at the top of the script is much better than finding out halfway through that a required program was never on PATH.</p><h3>Adding a directory safely</h3><p>To add a directory, put it at the end of PATH unless you have a reason to put it first. A directory at the end is used only when no earlier directory has a program with the same name, so system programs keep their priority. A directory at the front overrides them silently, which causes many odd bugs. The usual form is <code>PATH="$PATH:$HOME/bin"</code>. Quoting the whole value keeps any space in a path safe, and the check with <code>type -a</code> afterward confirms the result.</p><p>Putting a directory in front is still useful for a tool you want to replace on purpose, such as a newer compiler installed under your home directory. In that case, run <code>type -a</code> after the change, so you can see that the new location wins and that nothing else in front of it was added by accident.</p><h2 id="topic-sec-6">Exit statuses for lookup failures</h2><p>Two statuses tell you what happened when a command could not run. Status 127 means bash could not find the command anywhere it looked. Status 126 means bash found a file but could not execute it, usually because the execute bit is missing or the file is not a program. A script that prints "command not found" for a file that is clearly there is often hitting status 126 because of permissions, not a PATH problem.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">nope<span class="tok-op">-</span>cmd<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span>
+type <span class="tok-op">-</span>t printf ls</code></pre></div><p>The first line reports status 127. The second line prints <code>builtin</code> for <code>printf</code> and <code>file</code> for <code>ls</code>, because <code>ls</code> is found through PATH. Learning to read these two statuses saves a lot of time when a script behaves differently on two machines.</p><h2 id="topic-sec-7">Putting it together</h2><p>When a command runs the wrong program, ask three questions in order. Is the name an alias or a function in this shell? Is it a builtin? Which directory on PATH has it first? The <code>type -a</code> command answers all three at once, and <code>command -v</code> prints only the winning name or path, which is convenient in scripts. Changing PATH should be a deliberate act with a clear order, not a side effect of adding one more directory at the front.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-how-path-lookup-works" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">How PATH lookup works</h2>
+            <p class="build-lab-card__desc">Show that the first PATH directory wins, classify names with type -t, and read the exit statuses for not found and not executable.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="how-path-lookup-works" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">The first PATH directory wins</div>
+                <div class="build-lab-step-card__concept">Create <code>path-order.sh</code> in <code>/workspace</code>. It makes two directories, each with a <code>greet</code> program, then puts <code>second</code> first in PATH and runs <code>greet</code>, saving the output: ``<code>bash
+#!/bin/bash
+mkdir -p /workspace/tools/first /workspace/tools/second
+printf &#039;#!/bin/bash\necho first\n&#039; &gt; /workspace/tools/first/greet
+printf &#039;#!/bin/bash\necho second\n&#039; &gt; /workspace/tools/second/greet
+chmod +x /workspace/tools/first/greet /workspace/tools/second/greet
+PATH=/workspace/tools/second:/workspace/tools/first:$PATH
+greet &gt; /workspace/which-greet.txt
+</code>`<code> Run </code>bash path-order.sh<code>, then read </code>which-greet.txt<code>. It should say </code>second`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The search goes left to right and stops at the first executable match.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="how-path-lookup-works" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Classify names with type -t</div>
+                <div class="build-lab-step-card__concept">Create <code>kinds.sh</code> in <code>/workspace</code>. It writes the kind of three names to <code>kinds.txt</code>, one per line, in this order: <code>printf</code>, <code>time</code>, and <code>ls</code>: ``<code>bash
+#!/bin/bash
+{ type -t printf; type -t time; type -t ls; } &gt; /workspace/kinds.txt
+</code>`<code> Run </code>bash kinds.sh<code>. The file should contain </code>builtin<code>, </code>keyword<code>, and </code>file`, one per line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>type -t prints one word: builtin, keyword, file, alias, or function.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="how-path-lookup-works" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the not-found and not-executable statuses</div>
+                <div class="build-lab-step-card__concept">Create <code>status.sh</code> in <code>/workspace</code>. It runs a name that does not exist, then runs a text file that has no execute bit. Each status goes into <code>status.txt</code>: ``<code>bash
+#!/bin/bash
+cd /workspace
+nosuch-tool-xyz 2&gt;/dev/null
+echo &quot;missing=$?&quot; &gt; /workspace/status.txt
+printf &#039;hello\n&#039; &gt; /workspace/notexec
+./notexec 2&gt;/dev/null
+echo &quot;noexec=$?&quot; &gt;&gt; /workspace/status.txt
+</code>`<code> Run </code>bash status.sh<code> and read </code>status.txt<code>. You should see </code>missing=127<code> and </code>noexec=126`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>127 means bash could not find the name. 126 means bash found the file but could not run it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="how-path-lookup-works" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-how-path-lookup-works">
+      <section class="check-slider" data-slug="how-path-lookup-works" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Lookup order" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: First match wins" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Reading status 126" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Stale lookup result" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-how-path-lookup-works-q1" data-type="mcq" data-slug="how-path-lookup-works" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Lookup order</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In an interactive shell, in what order does bash check a bare word such as ls?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-how-path-lookup-works-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q1" value="0" />
+            <span>PATH, then builtins, then functions</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q1" value="1" />
+            <span>Functions and builtins before aliases, with PATH last</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q1" value="2" />
+            <span>Aliases, functions, builtins, reserved words, then PATH</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q1" value="3" />
+            <span>PATH first, then aliases</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="how-path-lookup-works-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-how-path-lookup-works-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash checks aliases in an interactive shell, then functions, builtins, and reserved words, and it searches PATH only after those fail. The option that puts PATH first is the common misconception.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-how-path-lookup-works-q2" data-type="mcq" data-slug="how-path-lookup-works" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">First match wins</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">PATH is /opt/tools:/usr/bin and both directories contain an executable named greet. Which one runs when you type greet?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-how-path-lookup-works-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q2" value="0" />
+            <span>/opt/tools/greet</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q2" value="1" />
+            <span>/usr/bin/greet</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q2" value="2" />
+            <span>Both run</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q2" value="3" />
+            <span>Neither, bash asks which one to use</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="how-path-lookup-works-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-how-path-lookup-works-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The search goes left to right and stops at the first executable match, so /opt/tools/greet wins. Bash never runs both and does not ask.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-how-path-lookup-works-q3" data-type="mcq" data-slug="how-path-lookup-works" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading status 126</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A command you typed exits with status 126. Which explanation fits best?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-how-path-lookup-works-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q3" value="0" />
+            <span>The name is not in PATH at all</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q3" value="1" />
+            <span>Bash found a file but could not execute it, usually because the execute permission is missing</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q3" value="2" />
+            <span>The command was stopped by Ctrl-C</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q3" value="3" />
+            <span>The shell was interactive when the command ran</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="how-path-lookup-works-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-how-path-lookup-works-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Status 126 means the file was found but could not be executed, while status 127 means the name was not found. Ctrl-C produces 130, and the interactive flag does not change the status.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-how-path-lookup-works-q4" data-type="mcq" data-slug="how-path-lookup-works" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Stale lookup result</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You place a new executable tool in a directory that is earlier on PATH than the old copy, but bash still runs the old copy. Which command is the best fix?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-how-path-lookup-works-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q4" value="0" />
+            <span>source ~/.bashrc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q4" value="1" />
+            <span>chmod +x on the new file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q4" value="2" />
+            <span>hash -r</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-how-path-lookup-works-q4" value="3" />
+            <span>unset -f tool</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="how-path-lookup-works-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-how-path-lookup-works-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash remembered the old full path in its lookup cache, and hash -r clears that cache so the next lookup searches PATH again. Sourcing the startup file or changing permissions does not touch the cache.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-how-path-lookup-works">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Bash checks aliases, functions, builtins, and reserved words before it searches PATH.</div><div class="takeaways__item">PATH is searched left to right, and the first executable match wins.</div><div class="takeaways__item">An empty entry in PATH means the current directory and can run the wrong program.</div><div class="takeaways__item">Status 127 means not found, and status 126 means found but not executable.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/environ.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> environ(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/locale.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> locale(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Command Search and Execution</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap08.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Environment Variables (PATH)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-how-path-lookup-works">
@@ -896,6 +1254,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What PATH holds</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The order bash uses</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">When the path is not searched</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Empty entries and the current directory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The lookup cache</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Exit statuses for lookup failures</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Putting it together</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-how-path-lookup-works">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-how-path-lookup-works">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-how-path-lookup-works">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1402,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

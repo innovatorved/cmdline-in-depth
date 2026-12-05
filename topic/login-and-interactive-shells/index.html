@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Login, Interactive &amp; Non-Interactive Shells — Command Line In Depth</title>
-  <meta name="description" content="Login, Interactive &amp; Non-Interactive Shells: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="The word shell covers several situations that bash handles differently. A shell can be a login shell or not, and it can be interactive or not.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Login, Interactive &amp; Non-Interactive Shells — Command Line In Depth">
-  <meta property="og:description" content="Login, Interactive &amp; Non-Interactive Shells: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="The word shell covers several situations that bash handles differently. A shell can be a login shell or not, and it can be interactive or not.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/login-and-interactive-shells/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/login-and-interactive-shells.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Login, Interactive &amp; Non-Interactive Shells — Command Line In Depth">
-  <meta name="twitter:description" content="Login, Interactive &amp; Non-Interactive Shells: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="The word shell covers several situations that bash handles differently. A shell can be a login shell or not, and it can be interactive or not.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/login-and-interactive-shells.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=26a3ae9f97"></script>
+  <script src="js/manifest.js?v=1f1ea411ac"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Login, Interactive & Non-Interactive Shells",
-  "description": "Login, Interactive & Non-Interactive Shells: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "The word shell covers several situations that bash handles differently. A shell can be a login shell or not, and it can be interactive or not.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/login-and-interactive-shells.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/login-and-interactive-shells/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="login-and-interactive-shells" data-draft>
+    <div class="main__content" id="reader" data-prerendered="login-and-interactive-shells">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>The word shell covers several situations that bash handles differently. A shell can be a login shell or not, and it can be interactive or not. A login shell reads a profile file once when you sign in, an interactive shell reads a prompt from you, and a non-interactive shell just runs commands and exits. Knowing which kind you are in tells you which startup files ran and why a script behaves differently when you type the same line at the prompt.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,331 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-login-and-interactive-shells" data-action="quick-jump" data-target="check-slider-login-and-interactive-shells">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-login-and-interactive-shells" data-action="quick-jump" data-target="topic-takeaways-login-and-interactive-shells">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Two questions, four combinations</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>How to tell which shell you are in</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>What each kind of shell reads</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Why scripts should not force interactivity</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Where each kind shows up</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Practical test for a new environment</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 9: Environment, PATH & Dotfiles.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two questions, four combinations</h2><p>Bash asks two separate questions when it starts. The first is whether it is a login shell, meaning it was started as the first shell of a session, usually because you signed in on a console or over SSH. The second is whether it is interactive, meaning it is connected to a person who types commands and sees a prompt. Each question has a yes or no answer, so the combinations are login interactive, login non-interactive, non-login interactive, and non-login non-interactive. Most of what you do in a terminal tab is non-login interactive. Most of what a script does is non-login non-interactive.</p><h2 id="topic-sec-2">How to tell which shell you are in</h2><p>Bash stores its option flags in the special variable <code>$-</code>. When the shell is interactive, the letter <code>i</code> appears in that string. The <code>login_shell</code> option tells you whether the shell is a login shell. The <code>shopt</code> builtin reads it with the <code>-q</code> flag, which means quiet, so the command only sets a status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;case $- in *i*) echo interactive;; *) echo batch;; esac&#039;</span>
+bash <span class="tok-op">-</span>c <span class="tok-str">&#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#039;</span></code></pre></div><p>The first command prints <code>batch</code>, because <code>bash -c</code> runs a command string and is not interactive. The second prints <code>not-login</code>. The <code>-l</code> option asks bash to act as a login shell, and <code>bash -l -c</code> with the same test prints <code>login</code>.</p><h2 id="topic-sec-3">What each kind of shell reads</h2><p>Login shells read the system profile and then one of the user profile files. Interactive non-login shells read <code>~/.bashrc</code>. Non-interactive shells read nothing by default, unless the <code>BASH_ENV</code> variable names a file, in which case bash reads that file before it runs the script. The next lesson lists the files in order. The key idea is that a file that is read only at login will not be read again when you open a new terminal tab.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A terminal application may start your shell as a login shell or as a plain interactive shell. Settings are often placed in the wrong file because the behavior depends on that choice. When a setting works in one tab and not another, check which kind of shell each tab is.</p></div><h2 id="topic-sec-4">Why scripts should not force interactivity</h2><p>When you need to put interactive-only code in a startup file, guard it with a test on the flags instead of a test on the terminal. The idiom <code>[[ $- == *i* ]] || return</code> near the top of <code>~/.bashrc</code> stops the rest of the file from running in a non-interactive shell. It is a reliable guard because it asks the shell about itself, and it works the same way in every setup that sources the file.</p><p>Scripts usually should not be interactive. If a script has no terminal on its input, an interactive shell prints warnings about job control and waits for input that never arrives. Only add <code>-i</code> when you have a specific reason, such as testing how your startup files behave. Scripts that need a setting should export it explicitly, so they do not depend on whether a particular file happened to be read.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>i <span class="tok-op">-</span>c <span class="tok-str">&#039;echo &quot;$-&quot;&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">&lt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null</code></pre></div><p>The command prints the flag string for an interactive shell, which contains <code>i</code>. Redirecting standard error hides the job control warnings that appear when no terminal is attached. Use this pattern for quick tests and never as a model for a real script.</p><h2 id="topic-sec-5">Where each kind shows up</h2><p>A tab opened from a desktop terminal is usually a non-login interactive shell. A console login, an SSH session, or a shell started with a login flag usually starts a login shell. Scripts started by cron, by a build tool, or by a service manager are usually non-interactive and often non-login. The same user can therefore run bash three different ways, and each way reads different files. That is why a setting that works in your terminal can be missing in a scheduled job, and why a deploy script can behave differently when a person runs it by hand.</p><p>The interactive flag also changes behavior inside the shell itself. Job control is on, so Ctrl-Z stops a job and the <code>bg</code> and <code>fg</code> builtins work. Aliases expand. Prompts are displayed, and history is saved. A script that depends on any of these will run differently in a batch context, so check the flags before you assume the behavior.</p><p>A quick way to see the consequences is to compare two tabs. Start a command that depends on a variable defined only in the login file, and run it in each tab. The tab that loads the login file has the variable, and the other tab does not. Nothing is broken in either tab. The two shells were simply started in different ways, and the difference is visible only when you ask each shell what kind it is.</p><p>The login flag matters less day to day, but it decides which profile file runs. If you change your default shell with <code>chsh</code>, remember that a new login session will start the shell as a login shell, while a terminal that a window manager opens often starts a plain interactive shell. Test both paths when a setting matters.</p><h2 id="topic-sec-6">Practical test for a new environment</h2><p>When you configure a new machine, check the shell kind before you check anything else. The three questions are simple. Did this shell start as a login shell? Is it interactive? Did the file you expected get read? Answering these first prevents long detours into the wrong file. A login shell is also the place where variables meant for every program should go, because every program started from that session inherits them.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-login-and-interactive-shells" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Login and interactive shells</h2>
+            <p class="build-lab-card__desc">Tell interactive from batch shells with $-, and login from non-login shells with shopt login_shell.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="login-and-interactive-shells" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the interactive flag</div>
+                <div class="build-lab-step-card__concept">Create <code>flags.sh</code> in <code>/workspace</code>. It runs the same test once as a batch command and once as an interactive shell with <code>-i</code>, and reads the letter <code>i</code> from <code>$-</code> each time: ``<code>bash
+#!/bin/bash
+bash -c &#039;case $- in *i*) echo interactive;; *) echo batch;; esac&#039;
+bash -i -c &#039;case $- in *i*) echo interactive;; *) echo batch;; esac&#039; 2&gt;/dev/null &lt;/dev/null
+</code>`<code> Run </code>bash flags.sh<code>. The first line is </code>batch<code> and the second is </code>interactive`.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The letter i appears in $- only for an interactive shell.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="login-and-interactive-shells" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the login flag</div>
+                <div class="build-lab-step-card__concept">Create <code>login-check.sh</code> in <code>/workspace</code>. It asks bash whether the shell is a login shell, first without <code>-l</code> and then with <code>-l</code>: ``<code>bash
+#!/bin/bash
+bash -c &#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#039;
+bash -l -c &#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#039; 2&gt;/dev/null &lt;/dev/null
+</code>`<code> Run </code>bash login-check.sh<code>. You should see </code>not-login<code>, and then </code>login`. Startup messages from the profile may appear too.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The -l option makes bash act as a login shell, which reads the profile files.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="login-and-interactive-shells" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-login-and-interactive-shells">
+      <section class="check-slider" data-slug="login-and-interactive-shells" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Finding the interactive flag" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Login test output" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Which file a plain tab reads" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Missing setting in a job" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-login-and-interactive-shells-q1" data-type="mcq" data-slug="login-and-interactive-shells" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Finding the interactive flag</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which special variable contains the letter i when the shell is interactive?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-login-and-interactive-shells-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q1" value="0" />
+            <span>$0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q1" value="1" />
+            <span>$-</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q1" value="2" />
+            <span>$$</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q1" value="3" />
+            <span>$PS1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="login-and-interactive-shells-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-login-and-interactive-shells-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The $- variable lists the option flags of the running shell, and i appears there when it is interactive. $PS1 holds the prompt string but does not encode the interactive state.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-login-and-interactive-shells-q2" data-type="mcq" data-slug="login-and-interactive-shells" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Login test output</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run bash -c &#039;shopt -q login_shell &amp;&amp; echo login || echo not-login&#039; in a terminal. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-login-and-interactive-shells-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q2" value="0" />
+            <span>login</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q2" value="1" />
+            <span>not-login</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q2" value="2" />
+            <span>error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q2" value="3" />
+            <span>nothing</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="login-and-interactive-shells-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-login-and-interactive-shells-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">bash -c without -l starts a shell that is not a login shell, so the test fails and the fallback echo runs. Adding -l would print login instead.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-login-and-interactive-shells-q3" data-type="mcq" data-slug="login-and-interactive-shells" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Which file a plain tab reads</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which startup file does a non-login interactive bash read by default?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-login-and-interactive-shells-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q3" value="0" />
+            <span>~/.profile</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q3" value="1" />
+            <span>~/.bash_profile</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q3" value="2" />
+            <span>/etc/profile</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q3" value="3" />
+            <span>~/.bashrc</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="login-and-interactive-shells-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-login-and-interactive-shells-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A non-login interactive shell reads ~/.bashrc. The login files are read only by login shells, which is why a setting placed only in ~/.bash_profile can be missing in a plain tab.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-login-and-interactive-shells-q4" data-type="mcq" data-slug="login-and-interactive-shells" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Missing setting in a job</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A scheduled job runs a bash script that needs a variable defined in ~/.bashrc, and the variable is missing. What is the most likely cause?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-login-and-interactive-shells-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q4" value="0" />
+            <span>Cron cannot read home directories</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q4" value="1" />
+            <span>The script is non-interactive, so bash does not read ~/.bashrc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q4" value="2" />
+            <span>Bash always resets PATH to empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-login-and-interactive-shells-q4" value="3" />
+            <span>The variable needs sudo to be read</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="login-and-interactive-shells-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-login-and-interactive-shells-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A non-interactive shell does not read ~/.bashrc by default, so the script must export what it needs or set BASH_ENV deliberately. The other options describe problems that do not match how bash starts.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-login-and-interactive-shells">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A login shell is the first shell of a session, and an interactive shell has a person at the prompt.</div><div class="takeaways__item">The letter i in $- means the shell is interactive, and shopt -q login_shell tests for a login shell.</div><div class="takeaways__item">Login shells read profile files once, while interactive non-login shells read ~/.bashrc.</div><div class="takeaways__item">Scripts should not depend on interactive behavior, and they should export what they need.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/environ.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> environ(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/locale.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> locale(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Invoking Bash</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Bash Startup Files</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-login-and-interactive-shells">
@@ -896,6 +1210,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Two questions, four combinations</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">How to tell which shell you are in</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">What each kind of shell reads</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Why scripts should not force interactivity</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Where each kind shows up</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Practical test for a new environment</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-login-and-interactive-shells">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-login-and-interactive-shells">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-login-and-interactive-shells">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1354,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=5abec89781"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
