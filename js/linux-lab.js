@@ -129,8 +129,11 @@ window.LinuxLab = (() => {
     return wb;
   }
 
-  function closeOverlay() {
+  let pushedHistory = false;
+
+  function closeOverlay(opts = {}) {
     const overlay = document.getElementById('linux-lab-overlay');
+    const wasOpen = Boolean(overlay && overlay.classList.contains('is-open'));
     if (overlay) {
       overlay.classList.remove('is-open');
       overlay.setAttribute('aria-hidden', 'true');
@@ -140,7 +143,22 @@ window.LinuxLab = (() => {
       try { overlayInstance.destroy(); } catch (_) {}
       overlayInstance = null;
     }
+    if (wasOpen && pushedHistory && !opts.fromPopstate) {
+      pushedHistory = false;
+      if (history.state && history.state.linuxLab) {
+        try { history.back(); } catch (_) {}
+      }
+    } else if (opts.fromPopstate) {
+      pushedHistory = false;
+    }
   }
+
+  window.addEventListener('popstate', () => {
+    const overlay = document.getElementById('linux-lab-overlay');
+    if (overlay && overlay.classList.contains('is-open')) {
+      closeOverlay({ fromPopstate: true });
+    }
+  });
 
   async function open(opts = {}) {
     let overlay = document.getElementById('linux-lab-overlay');
@@ -154,11 +172,17 @@ window.LinuxLab = (() => {
       overlay.innerHTML = '<div id="linux-lab-mount" class="build-lab-mount"></div>';
       document.body.appendChild(overlay);
     }
-    if (overlayInstance) closeOverlay();
+    if (overlayInstance) closeOverlay({ fromPopstate: true });
     const mountEl = document.getElementById('linux-lab-mount');
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('codelab-fullscreen-lock');
+    if (!pushedHistory) {
+      try {
+        history.pushState({ ...(history.state || {}), linuxLab: true }, '');
+        pushedHistory = true;
+      } catch (_) {}
+    }
     mountEl.textContent = 'Starting the Linux machine…';
     mountEl.className = 'build-lab-mount linux-lab-loading';
     try {

@@ -111,7 +111,10 @@ window.App = (() => {
 
     // Listen for history popstate (forward/back)
     window.addEventListener('popstate', () => {
+      const prevView = currentView;
+      const prevSlug = currentSlug;
       parseRoute();
+      if (currentView === prevView && currentSlug === prevSlug) return;
       if (currentSlug && currentView === 'topic') loadModuleContent(currentSlug);
       renderCurrentView();
       updateSidebarActive();
