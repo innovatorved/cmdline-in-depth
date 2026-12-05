@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Reading Input with read — Command Line In Depth</title>
-  <meta name="description" content="Reading Input with read: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="The read builtin takes one line from standard input and stores it in variables. That turns a script from a fixed set of commands into a tool that reacts to.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reading Input with read — Command Line In Depth">
-  <meta property="og:description" content="Reading Input with read: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="The read builtin takes one line from standard input and stores it in variables. That turns a script from a fixed set of commands into a tool that reacts to.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/reading-input-with-read/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/reading-input-with-read.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Reading Input with read — Command Line In Depth">
-  <meta name="twitter:description" content="Reading Input with read: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="The read builtin takes one line from standard input and stores it in variables. That turns a script from a fixed set of commands into a tool that reacts to.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/reading-input-with-read.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Reading Input with read",
-  "description": "Reading Input with read: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "The read builtin takes one line from standard input and stores it in variables. That turns a script from a fixed set of commands into a tool that reacts to.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/reading-input-with-read.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/reading-input-with-read/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="reading-input-with-read" data-draft>
+    <div class="main__content" id="reader" data-prerendered="reading-input-with-read">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>The read builtin takes one line from standard input and stores it in variables. That turns a script from a fixed set of commands into a tool that reacts to data. Used carelessly, read strips spaces, interprets backslashes, and runs in a subshell when it sits at the end of a pipeline. Knowing those rules lets you read answers, files, and piped data safely.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,343 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-reading-input-with-read" data-action="quick-jump" data-target="check-slider-reading-input-with-read">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-reading-input-with-read" data-action="quick-jump" data-target="topic-takeaways-reading-input-with-read">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>read takes a line</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Prompts and where input comes from</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading from a prompt or a pipe</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Splitting into several variables</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The loop that reads every line</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>The pipeline trap</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: read a name and lines</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">read takes a line</h2><p>The read builtin reads one line from standard input, removes the trailing newline, and stores the result in the variable you name. With no name, it stores the line in the special variable REPLY. With several names, read splits the line at the characters in IFS and gives each name one field. The last name takes the rest of the line, so extra words stay together.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">read first last <span class="tok-op">&lt;&lt;&lt;</span> <span class="tok-str">&quot;Ada Lovelace Byron&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$first / $last&quot;</span></code></pre></div><p>The here-string <code>&lt;&lt;&lt;</code> feeds one string to the command as its input, with a newline added. The output is <code>Ada / Lovelace Byron</code>, because the last name collects everything after the first field.</p><p>Think of read as a function that returns one line per call. Each call consumes input, so the next call sees the line after it. This is why a loop around read processes every line exactly once, and why reading one line in a script leaves the remaining lines available to the next command in the same stream.</p><p>The read command exits with status 0 when it reads a line, and with status 1 at end of input. That status makes read a natural loop condition, which a later section uses.</p><p>By default read does two things that are often unwanted. It strips leading and trailing whitespace, using IFS. It also treats a backslash as an escape character, so a backslash at the end of a line joins that line to the next one. The <code>-r</code> option turns the escape processing off. That is almost always the right choice for input you did not write yourself.</p><h2 id="topic-sec-2">Prompts and where input comes from</h2><p>The <code>-p</code> option prints a prompt before reading. It writes the prompt to standard error, and it is useful only when a person is at a terminal. Scripts that process piped data should not depend on it. The <code>-s</code> option turns off echo, which suits a password. The <code>-t</code> option sets a timeout in seconds, and read returns a nonzero status when the time runs out.</p><p>Input can come from a terminal, a file, a pipe, or a here-string. Redirection such as <code>read x &lt; file</code> reads one line from a file. The here-string form is handy for tests, because it needs no separate process. Remember that read takes only one line per call, so a script that needs several lines calls it again in a loop.</p><h2 id="topic-sec-3">Reading from a prompt or a pipe</h2><p>Interactive prompts and piped input look alike to read, but they differ in one way that matters. When standard input is a terminal, read waits for you to press Enter. When standard input is a pipe, read waits for the writer to send a newline or to close the pipe. A script that must work both ways should not depend on a prompt for its logic. Read the value from the arguments when it is available, and fall back to read only when it is missing. This keeps the script usable from a shell and from other programs.</p><h2 id="topic-sec-4">Splitting into several variables</h2><p>Give read more than one name when a line holds fields. The fields are split at the characters in IFS, which default to space, tab, and newline. To split at colons, as in the password file, set IFS for that one command, so the change does not reach the rest of the script:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">line<span class="tok-op">=</span><span class="tok-str">&quot;alice:x:1001&quot;</span>
+IFS<span class="tok-op">=:</span> read <span class="tok-op">-</span>r user _ uid <span class="tok-op">&lt;&lt;&lt;</span> <span class="tok-str">&quot;$line&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$uid $user&quot;</span></code></pre></div><p>The name <code>_</code> is a convention for a field you do not need. The shell gives it no special meaning, but it tells the reader that the value is discarded. The example prints <code>1001 alice</code>.</p><h2 id="topic-sec-5">The loop that reads every line</h2><p>The standard way to process a file reads one line at a time in a while loop, with the file attached to the loop by a redirection at the end. Set IFS to an empty value for the read, and use <code>-r</code>, so each line arrives unchanged:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;got: $line&quot;</span>
+<span class="tok-kw">done</span> <span class="tok-op">&lt;</span> input<span class="tok-op">.</span>txt</code></pre></div><p>The last line of a file often has no trailing newline. The read command still stores that text, but it returns status 1, because it reached end of input before finding a newline. The loop therefore skips the final line unless the body also runs when the variable is not empty. The form <code>while IFS= read -r line || [ -n "$line" ]; do</code> handles both cases, and it is the form to use by default.</p><h2 id="topic-sec-6">The pipeline trap</h2><p>In bash, each part of a pipeline runs in its own process, unless the lastpipe option is enabled and job control is off. A while loop at the end of a pipe therefore changes its variables in a subshell, and those changes are gone when the pipe ends. The example below prints 0 even though the loop runs twice:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">count<span class="tok-op">=</span><span class="tok-num">0</span>
+printf <span class="tok-str">&#039;a\nb\n&#039;</span> <span class="tok-op">|</span> <span class="tok-kw">while</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span> count<span class="tok-op">=</span>$((count <span class="tok-op">+</span> <span class="tok-num">1</span>))<span class="tok-op">;</span> <span class="tok-kw">done</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$count&quot;</span></code></pre></div><p>The fix is to feed the loop from a redirection rather than a pipe, as in <code>done &lt; file</code>, or to use process substitution, which keeps the loop in the current shell. Recognizing this trap saves a long debugging session, because the loop clearly works, and the variable looks as if nothing happened.</p><h2 id="topic-sec-7">Hands-on: read a name and lines</h2><p>Create <code>name.sh</code> with a single read and a greeting, and try it with a piped name and with no input. Then test the last-line rule by feeding a value with no newline at the end. Use printf to build the input, since printf does not add a newline unless you ask for one.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;no newline at end&#039;</span> <span class="tok-op">|</span> <span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r line <span class="tok-op">||</span> [ <span class="tok-op">-</span>n <span class="tok-str">&quot;$line&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;[$line]&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div><p>The loop prints the last line in brackets. If it prints nothing, the test after the || is missing, and the final line was lost.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-reading-input-with-read" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read lines and input safely</h2>
+            <p class="build-lab-card__desc">Read one answer from standard input, then loop over lines and keep their spaces and backslashes.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="reading-input-with-read" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Read a name from standard input</div>
+                <div class="build-lab-step-card__concept">Create name.sh in /workspace. It reads one line from standard input with read and prints hello followed by the name. If standard input is empty, it prints no name to standard output and exits with status 1. Test it with a piped name and with an empty standard input.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>read returns a nonzero status when it reaches the end of input without reading anything. Put read in the condition of an if statement.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="reading-input-with-read" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Print lines without changing them</div>
+                <div class="build-lab-step-card__concept">Create lines.sh in /workspace. It reads standard input one line at a time and prints each line inside square brackets. It must keep spaces and backslashes exactly as they are, including leading spaces. It must also print a last line that has no trailing newline. Test it with a line that has two spaces inside it, a line with a backslash, and a final line with no newline.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Set IFS to an empty value for read and use the -r option. Add the test [ -n ] after read, so a final partial line still runs the loop body.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="reading-input-with-read" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-reading-input-with-read">
+      <section class="check-slider" data-slug="reading-input-with-read" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Purpose of the -r option" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Whitespace stripping" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Counter after a pipeline" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the last line needs a test" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-reading-input-with-read-q1" data-type="mcq" data-slug="reading-input-with-read" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Purpose of the -r option</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the -r option of the read builtin do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-reading-input-with-read-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q1" value="0" />
+            <span>Reads from a file named r</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q1" value="1" />
+            <span>Repeats the read until end of file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q1" value="2" />
+            <span>Disables backslash escape processing</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q1" value="3" />
+            <span>Reads only one character</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="reading-input-with-read-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-reading-input-with-read-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -r option makes read treat backslashes literally, so a backslash does not join lines or escape the next character. The other options describe behavior that read does not have.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-reading-input-with-read-q2" data-type="mcq" data-slug="reading-input-with-read" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Whitespace stripping</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The input line is two spaces, the word padded, and two spaces. After read x with the default IFS, what is the value of x?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-reading-input-with-read-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q2" value="0" />
+            <span>  padded  </span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q2" value="1" />
+            <span>padded  </span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q2" value="2" />
+            <span>  padded</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q2" value="3" />
+            <span>padded</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="reading-input-with-read-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-reading-input-with-read-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">With the default IFS, read strips leading and trailing whitespace, so x holds only the word. Setting IFS to an empty value is the way to keep the spaces.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-reading-input-with-read-q3" data-type="mcq" data-slug="reading-input-with-read" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counter after a pipeline</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The script sets n to 0, then runs printf with two lines piped into a while loop that adds 1 to n for each line, and then runs echo on n. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-reading-input-with-read-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q3" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q3" value="2" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q3" value="3" />
+            <span>An error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="reading-input-with-read-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-reading-input-with-read-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">In bash the loop at the end of a pipeline runs in a subshell, so the increments are lost when the pipeline ends. The variable keeps the value 0 that it had before the pipeline.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-reading-input-with-read-q4" data-type="mcq" data-slug="reading-input-with-read" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the last line needs a test</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file ends with a line that has no trailing newline. Why does read in a while loop return status 1 on that line, even though it stored the text?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-reading-input-with-read-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q4" value="0" />
+            <span>The text is discarded when no newline is found</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q4" value="1" />
+            <span>read reached end of input before a newline, so it reports failure while still storing the partial line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q4" value="2" />
+            <span>bash does not allow that kind of input</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-reading-input-with-read-q4" value="3" />
+            <span>read stores nothing at the end of a file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="reading-input-with-read-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-reading-input-with-read-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The read command reports failure when it hits end of input before a newline, but the partial text is already in the variable. A loop that tests for a nonempty variable after the read processes that final line.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-reading-input-with-read">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">read stores one line in named variables, splits it at IFS characters, and returns status 1 at end of input.</div><div class="takeaways__item">Use read -r with IFS empty in a while loop to keep each line unchanged, including spaces and backslashes.</div><div class="takeaways__item">A final line with no newline is still stored, so the loop needs the || [ -n "$line" ] test to process it.</div><div class="takeaways__item">A while loop at the end of a pipeline runs in a subshell, so feed it with a redirection when its variables must survive.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bourne Shell Builtins (read)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-reading-input-with-read">
@@ -896,6 +1222,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">read takes a line</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Prompts and where input comes from</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading from a prompt or a pipe</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Splitting into several variables</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The loop that reads every line</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">The pipeline trap</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: read a name and lines</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-reading-input-with-read">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-reading-input-with-read">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-reading-input-with-read">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1370,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Positional Parameters: $1, $@ &amp; shift — Command Line In Depth</title>
-  <meta name="description" content="Positional Parameters: $1, $@ &amp; shift: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A script receives its arguments the same way a command does. The first argument is called $1, the second is $2, and so on. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Positional Parameters: $1, $@ &amp; shift — Command Line In Depth">
-  <meta property="og:description" content="Positional Parameters: $1, $@ &amp; shift: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A script receives its arguments the same way a command does. The first argument is called $1, the second is $2, and so on. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/positional-parameters/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/positional-parameters.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Positional Parameters: $1, $@ &amp; shift — Command Line In Depth">
-  <meta name="twitter:description" content="Positional Parameters: $1, $@ &amp; shift: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A script receives its arguments the same way a command does. The first argument is called $1, the second is $2, and so on. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/positional-parameters.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Positional Parameters: $1, $@ & shift",
-  "description": "Positional Parameters: $1, $@ & shift: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A script receives its arguments the same way a command does. The first argument is called $1, the second is $2, and so on. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/positional-parameters.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/positional-parameters/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="positional-parameters" data-draft>
+    <div class="main__content" id="reader" data-prerendered="positional-parameters">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Positional Parameters: $1, $@ & shift</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 13: Scripting Basics & Exit Codes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A script receives its arguments the same way a command does. The first argument is called $1, the second is $2, and so on. The shell also gives you a count and a complete list, plus a shift command that drops the first argument. These few names cover most argument handling in shell. The subtle part is quoting, because an argument that contains a space is still one argument, and the wrong expansion splits it into two.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,341 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-positional-parameters" data-action="quick-jump" data-target="check-slider-positional-parameters">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-positional-parameters" data-action="quick-jump" data-target="topic-takeaways-positional-parameters">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Arguments arrive as numbered parameters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Counting and looping over arguments</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Quoting decides the word count</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Moving through the list with shift</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Defaults for missing arguments</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: inspect the parameters</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Arguments arrive as numbered parameters</h2><p>When you run a command such as <code>cp a.txt b.txt</code>, the program receives the words as its argument list. A script gets the same list. Inside the script, the parameters have special names. <code>$1</code> is the first argument, <code>$2</code> is the second, and so on up to <code>$9</code>. For larger numbers the braces are required, so the tenth argument is <code>${10}</code>. Writing <code>$10</code> means the value of <code>$1</code> followed by a literal zero.</p><p>The parameter <code>$0</code> is not an argument. It holds the name the script was started with, such as <code>hello.sh</code> or <code>/workspace/hello.sh</code>. It is useful in messages that print the program name, and usage messages commonly begin with <code>echo "usage: $0 FILE"</code> for that reason.</p><h2 id="topic-sec-2">Counting and looping over arguments</h2><p>The parameter <code>$#</code> holds the number of arguments, not counting <code>$0</code>. It is zero when the script runs with no arguments. Use it to check that the caller supplied enough values before the script does any work:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">if</span> [ <span class="tok-str">&quot;$#&quot;</span> <span class="tok-op">-</span>lt <span class="tok-num">2</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;need two arguments&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span>
+  <span class="tok-kw">exit</span> <span class="tok-num">2</span>
+<span class="tok-kw">fi</span></code></pre></div><p>To visit each argument, write <code>"$@"</code> in a for loop. That form expands to every argument as a separate word, and it keeps each argument intact even when it contains spaces. The unquoted form <code>$@</code> and the forms with <code>$*</code> behave differently, and the next section explains why. Inside a function, <code>$#</code> and the positional parameters describe the function arguments rather than the script arguments. A later module covers functions in detail.</p><h2 id="topic-sec-3">Quoting decides the word count</h2><p>There are two ways to expand the whole list. <code>"$@"</code> produces one word per argument. <code>"$*"</code> produces a single word in which the arguments are joined with the first character of IFS, which is a space by default. Unquoted <code>$@</code> and <code>$*</code> both split each argument again at spaces, which breaks arguments that contain spaces. In practice, use <code>"$@"</code> almost every time.</p><p>Suppose you run a script with two arguments, <code>one two</code> and <code>three</code>. A loop over <code>"$@"</code> prints <code>[one two]</code> and <code>[three]</code> on two lines. A loop over <code>"$*"</code> prints the joined string <code>[one two three]</code> once, because the quoted form becomes a single word. The difference is easy to see in a test, so run one before you rely on it.</p><h2 id="topic-sec-4">Moving through the list with shift</h2><p>The <code>shift</code> command removes the first argument. After a shift, <code>$1</code> holds what used to be <code>$2</code>, <code>$2</code> holds the old <code>$3</code>, and <code>$#</code> goes down by one. The value of <code>$0</code> does not change. The form <code>shift N</code> removes N arguments at once. Shifting is useful when a script reads a fixed first argument, such as a sub-command name, and then passes the rest to another command.</p><p>Shifting when no arguments remain returns a nonzero status, and bash may print a message. Guard the call when the number of arguments is not known, usually by checking <code>$#</code> first. A loop that consumes the list is a common alternative to the for form:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">while</span> [ <span class="tok-str">&quot;$#&quot;</span> <span class="tok-op">-</span>gt <span class="tok-num">0</span> ]<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;arg: $1&quot;</span>
+  shift
+<span class="tok-kw">done</span></code></pre></div><p>A common pattern combines the count and the shift. A script that accepts a subcommand first reads that word, shifts it away, and then hands the remaining arguments to a function or another program. Written this way, the first argument selects the branch and the rest of the list is passed on unchanged. Because <code>"$@"</code> keeps each argument whole, the forwarded list arrives exactly as the caller typed it, including any arguments with spaces.</p><p>The <code>set</code> builtin can also replace the list. The command <code>set -- a b c</code> sets <code>$1</code> to a, <code>$2</code> to b, and <code>$3</code> to c, and it discards the old values. This is handy for splitting a string into words in a controlled way, although the array features in a later module are usually a better tool for that job.</p><h2 id="topic-sec-5">Defaults for missing arguments</h2><p>Under the default settings, a missing parameter expands to an empty string. That is not an error, and it often produces a confusing result later. The form <code>${1:-default}</code> gives a fallback value when <code>$1</code> is unset or empty. The form <code>${1:?message}</code> stops the script and prints the message when the value is missing. The second form suits required arguments, because the script fails at the point where the mistake happens.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span>${<span class="tok-num">1</span><span class="tok-op">:-</span>world}
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $name&quot;</span></code></pre></div><p>Defaults also keep scripts readable. Instead of a block of if statements that set variables when arguments are missing, one line of expansion states the default in place, next to the place where the value is used. The reader sees the rule at the point of use, and the script has fewer branches to test.</p><p>The colon form treats an empty argument the same as a missing one, so a caller who passes an empty string also gets the default. If you need to tell the two apart, drop the colon, as in <code>${1-world}</code>, which checks only whether the parameter is unset.</p><h2 id="topic-sec-6">Hands-on: inspect the parameters</h2><p>Create <code>show.sh</code> with the counting and loop code, then run it with several arguments. The commands below show the quoting rule with one argument that contains a space. Run them in the lab terminal and compare the output with the rule you just read.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">7 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> show<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$#&quot;</span>
+<span class="tok-kw">for</span> arg <span class="tok-kw">in</span> <span class="tok-str">&quot;$@&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;[$arg]&quot;</span>
+<span class="tok-kw">done</span>
+EOF
+bash show<span class="tok-op">.</span>sh <span class="tok-str">&quot;one two&quot;</span> three</code></pre></div><p>Try a second run with no arguments, and then one with three simple words. The count changes each time, and the loop body runs once for each argument, or not at all when there are none. Notice that the loop body never needs to know the count. The loop and the count answer different questions, and keeping them separate makes each one easy to read.</p><p>The first line of output reports <code>count=2</code>, which is the number of arguments and not the number of words you typed on the command line. The bracketed lines show that <code>one two</code> stayed together as one argument.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-positional-parameters" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read arguments in a script</h2>
+            <p class="build-lab-card__desc">Print the argument count and each argument, then use shift and defaults on the list.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="positional-parameters" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Print the count and each argument</div>
+                <div class="build-lab-step-card__concept">Create args.sh in /workspace. It prints the number of arguments as count=N. Then it prints each argument on its own line inside square brackets. Each argument must stay whole, even when it contains a space. Test it with a quoted argument that contains a space, and then with no arguments at all.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use a for loop over the form that keeps each argument as its own word, and quote it. Without the quotes, the two-word argument would split into two arguments.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="positional-parameters" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Shift past the first argument</div>
+                <div class="build-lab-step-card__concept">Create greet.sh in /workspace. Its first argument is a name, and the name defaults to world when no argument is given. The script removes that first argument with shift, but only when there is one to remove. It prints hello followed by the name, then prints rest=N, where N is the number of arguments left after the shift. With no arguments it should print hello world and rest=0. With the three names Ana, Ben, and Cy it should print hello Ana and rest=2.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Read the name into a variable first, with a default. Guard the shift with an if test on $#, and print the remaining count last.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="positional-parameters" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-positional-parameters">
+      <section class="check-slider" data-slug="positional-parameters" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Count after two arguments" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Looping over the quoted list" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Value of $1 after one shift" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Arguments inside a function" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-positional-parameters-q1" data-type="mcq" data-slug="positional-parameters" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Count after two arguments</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run ./show.sh with the arguments one two and three. The first argument contains a space. What is the value of $# inside the script?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-positional-parameters-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q1" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q1" value="1" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q1" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q1" value="3" />
+            <span>4</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="positional-parameters-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-positional-parameters-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quoted argument one two is one argument, so the script receives two arguments in total. The tempting answer 3 counts the words typed, but quoting keeps the first pair together.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-positional-parameters-q2" data-type="mcq" data-slug="positional-parameters" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Looping over the quoted list</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With the same two arguments, the script runs for arg in &quot;$@&quot;; do echo &quot;[$arg]&quot;; done. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-positional-parameters-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q2" value="0" />
+            <span>Two lines: [one two] then [three]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q2" value="1" />
+            <span>Three lines: [one], [two], [three]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q2" value="2" />
+            <span>One line: [one two three]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q2" value="3" />
+            <span>Two lines: [one] then [two three]</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="positional-parameters-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-positional-parameters-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quoted form gives one word per argument, so the first argument stays whole and prints as one bracketed line. The option that splits one two is wrong, because the quotes prevent that split.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-positional-parameters-q3" data-type="mcq" data-slug="positional-parameters" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Value of $1 after one shift</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script starts with the arguments a, b, and c, and it calls shift once. What is the value of $1 afterward?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-positional-parameters-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q3" value="0" />
+            <span>a</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q3" value="1" />
+            <span>An empty string</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q3" value="2" />
+            <span>c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q3" value="3" />
+            <span>b</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="positional-parameters-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-positional-parameters-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Shift removes the first argument, so the old second argument b moves into $1. The value a is gone, and the empty string appears only when no arguments remain.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-positional-parameters-q4" data-type="mcq" data-slug="positional-parameters" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Arguments inside a function</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs with the arguments x and y. It defines a function f that echoes $1, and then the script calls f z. What does the call print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-positional-parameters-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q4" value="0" />
+            <span>x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q4" value="1" />
+            <span>z</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q4" value="2" />
+            <span>x and z</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-positional-parameters-q4" value="3" />
+            <span>an empty line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="positional-parameters-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-positional-parameters-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Inside a function, the positional parameters are the arguments of that call, so $1 is z. The script arguments x and y are not visible to the function body unless they are passed in.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-positional-parameters">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The parameters $1 through $9, and ${10} for larger numbers, hold the arguments, $0 holds the script name, and $# holds the argument count.</div><div class="takeaways__item">Use "$@" to pass or loop over arguments, because it keeps each argument whole, while "$*" joins them into one word.</div><div class="takeaways__item">shift removes the first argument and renumbers the rest, and a guard on $# prevents shifting an empty list.</div><div class="takeaways__item">Expansions such as ${1:-default} supply a fallback, and ${1:?message} stops the script when a required argument is missing.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Positional Parameters</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Utility Conventions (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-positional-parameters">
@@ -896,6 +1220,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Arguments arrive as numbered parameters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Counting and looping over arguments</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Quoting decides the word count</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Moving through the list with shift</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Defaults for missing arguments</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: inspect the parameters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-positional-parameters">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-positional-parameters">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-positional-parameters">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1364,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Exit Codes, &amp;&amp; and || — Command Line In Depth</title>
-  <meta name="description" content="Exit Codes, &amp;&amp; and : in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="Every command ends with a status number, and the shell uses that number to decide what happens next. Zero means success, and any other value means a failure.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Exit Codes, &amp;&amp; and || — Command Line In Depth">
-  <meta property="og:description" content="Exit Codes, &amp;&amp; and : in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="Every command ends with a status number, and the shell uses that number to decide what happens next. Zero means success, and any other value means a failure.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/exit-codes-and-logical-operators/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/exit-codes-and-logical-operators.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Exit Codes, &amp;&amp; and || — Command Line In Depth">
-  <meta name="twitter:description" content="Exit Codes, &amp;&amp; and : in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="Every command ends with a status number, and the shell uses that number to decide what happens next. Zero means success, and any other value means a failure.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/exit-codes-and-logical-operators.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Exit Codes, && and ||",
-  "description": "Exit Codes, && and : in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "Every command ends with a status number, and the shell uses that number to decide what happens next. Zero means success, and any other value means a failure.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/exit-codes-and-logical-operators.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/exit-codes-and-logical-operators/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="exit-codes-and-logical-operators" data-draft>
+    <div class="main__content" id="reader" data-prerendered="exit-codes-and-logical-operators">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every command ends with a status number, and the shell uses that number to decide what happens next. Zero means success, and any other value means a failure of some kind. The && and || operators run the next command based on that status, which lets you write a sequence of checks on one line. The same numbers let a script report its own outcome to whatever started it, so they are the interface between your script and the rest of the system.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,337 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-exit-codes-and-logical-operators" data-action="quick-jump" data-target="check-slider-exit-codes-and-logical-operators">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-exit-codes-and-logical-operators" data-action="quick-jump" data-target="topic-takeaways-exit-codes-and-logical-operators">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Exit status is a number</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Setting the status with exit</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The standard values</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>&amp;&amp; and || run based on status</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The trap in a &amp;&amp; b || c</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Negation and pipelines</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: check statuses</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Exit status is a number</h2><p>When a command finishes, it returns a status between 0 and 255. The shell stores the status of the most recent command in the special parameter <code>$?</code>. Zero means success. Any nonzero value means the command failed or was stopped. Different numbers can carry different meanings for a particular program. The grep program uses 1 for no match and 2 for an error, while diff uses 1 for differences. Read the manual page of a program for its own values.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>q root <span class="tok-op">/</span>etc<span class="tok-op">/</span>passwd
+<span class="tok-kw">echo</span> $<span class="tok-op">?</span></code></pre></div><p>Read <code>$?</code> right after the command you care about, because the next command overwrites it. Store the value in a variable if you need it later. For a pipeline, <code>$?</code> holds the status of the last command in the pipeline, and the array <code>PIPESTATUS</code> keeps the status of every stage.</p><h2 id="topic-sec-2">Setting the status with exit</h2><p>A script ends with <code>exit N</code>, and N becomes the status of the script. Without an argument, exit returns the status of the last command that ran. A function ends with <code>return N</code>, which sets the status of the call and does not stop the script. Values are reduced modulo 256, so <code>exit 256</code> returns 0.</p><p>The status of a script is what the caller sees in <code>$?</code>, and what && and || test. A script that prints an error and exits with a nonzero status is much more useful than one that prints an error and then succeeds. The caller can react to the status without parsing text, and that is the design the rest of the shell relies on.</p><h2 id="topic-sec-3">The standard values</h2><p>A few values have conventional meanings. Zero means success. One means a general failure. Two is the usual status for misuse of a command, such as a bad option, and many scripts use it for usage errors. The value 126 means the file was found but could not be executed. The value 127 means the command name was not found. A value above 128 means the process was ended by a signal, and 128 plus N gives the number of the signal N. Ctrl-C sends SIGINT, which is signal 2, so an interrupted command reports 130.</p><p>A status of zero is the only value that counts as success in an if test or an && list. Any other value, including values that a program uses for warnings, counts as failure to the shell. If a program reports a warning with a nonzero status that you want to treat as success, you must handle that case explicitly, for example with a || branch that checks the specific value.</p><p>These values come from the shell and the kernel, not from the program. A script that wants a clear status should choose from the same conventions, so that callers can test for the situations they care about.</p><h2 id="topic-sec-4">&amp;&amp; and || run based on status</h2><p>The operator <code>&amp;&amp;</code> runs the right side only when the left side succeeded. The operator <code>||</code> runs the right side only when the left side failed. Both are short-circuit operators, so the shell evaluates the right side only when it is needed. That is what makes them useful as guards.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p backup <span class="tok-op">&amp;&amp;</span> cp notes<span class="tok-op">.</span>txt backup<span class="tok-op">/</span>
+test <span class="tok-op">-</span>d backup <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;no backup directory&quot;</span></code></pre></div><p>The first line copies the file only if the directory exists or was created. The second line reports the problem only when the directory is missing. These operators express a small if statement in one line, which is fine for simple cases. For anything with several steps, use if, because a long chain becomes hard to read.</p><h2 id="topic-sec-5">The trap in a &amp;&amp; b || c</h2><p>A chain such as <code>a &amp;&amp; b || c</code> looks like an if-then-else, and it nearly is. The command c runs when a fails, but it also runs when a succeeds and b fails, because then the chain ends with a nonzero status. If b can fail, the else branch can run after a success. The example below shows the problem:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">true <span class="tok-op">&amp;&amp;</span> false <span class="tok-op">||</span> <span class="tok-kw">echo</span> runs</code></pre></div><p>The command prints <code>runs</code>, even though the first command succeeded. The middle command failed, so the || branch ran. When the middle command can fail, write the logic as an if statement, where each branch is explicit.</p><h2 id="topic-sec-6">Negation and pipelines</h2><p>The <code>!</code> prefix inverts the status of a pipeline. So <code>! grep -q err log</code> is true when the file has no match. The errexit option, set with <code>set -e</code>, does not stop a script for a command that is part of an if test, an &amp;&amp; or || list, or a negated pipeline. That is why a script with <code>set -e</code> can keep running after a failed test.</p><p>A pipeline reports the status of its last command by default. A failing producer can hide behind a successful consumer, so <code>false | cat</code> returns 0. The command <code>set -o pipefail</code> makes the pipeline report the rightmost nonzero status among its stages, which exposes the failure.</p><h2 id="topic-sec-7">Hands-on: check statuses</h2><p>Run the lines below one at a time and compare each result with your prediction.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">false<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span>
+true <span class="tok-op">&amp;&amp;</span> false <span class="tok-op">||</span> <span class="tok-kw">echo</span> runs
+false <span class="tok-op">|</span> cat<span class="tok-op">;</span> <span class="tok-kw">echo</span> $<span class="tok-op">?</span></code></pre></div><p>Each status in this unit has a practical use. A script that checks a precondition should exit with a nonzero status when the precondition fails, so that the caller can stop before doing damage. A script that reports a usage error should use 2. A script that finishes its work should exit with 0 explicitly, so that a stray failing command earlier in the file does not leak out as its result.</p><p>The output should be 1, then runs, then 0. Next, run <code>set -o pipefail</code>, repeat the third line, and see that the status becomes 1. Run <code>set +o pipefail</code> afterward to restore the default for the rest of your session.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-exit-codes-and-logical-operators" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Report status with exit codes</h2>
+            <p class="build-lab-card__desc">Set a script exit status explicitly, then build a guard with &amp;&amp; and || that reports failures.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="exit-codes-and-logical-operators" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Exit with a chosen status</div>
+                <div class="build-lab-step-card__concept">Create need.sh in /workspace. It takes one directory argument. When that directory exists, it prints ok followed by the path and exits with status 0. When it does not exist, it prints missing followed by the path to standard error and exits with status 3. Print nothing to standard output in the failure case. Test it with a directory that exists and with a path that does not exist.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use an if with a directory test. Call exit with the number the step asks for in each branch.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="exit-codes-and-logical-operators" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Chain steps and report failure</div>
+                <div class="build-lab-step-card__concept">Create touchlog.sh in /workspace. It takes one file path, creates the parent directory if it is missing, and creates the file. On success it prints made followed by the path and exits with status 0. If either step fails, it prints failed followed by the path to standard error and exits with status 1. Chain the two steps with the &amp;&amp; operator inside an if statement, so that a failure in either step takes the failure branch. Do not end the script with a bare || that hides the failure.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Put the &amp;&amp; chain in the condition of an if. The else branch runs when any command in the chain fails.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="exit-codes-and-logical-operators" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-exit-codes-and-logical-operators">
+      <section class="check-slider" data-slug="exit-codes-and-logical-operators" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Status of a process killed by SIGTERM" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Status after false or true" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Script without an exit statement" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: When the last branch runs" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-exit-codes-and-logical-operators-q1" data-type="mcq" data-slug="exit-codes-and-logical-operators" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status of a process killed by SIGTERM</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A command is ended by SIGTERM, which is signal 15. What does $? hold right after it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-exit-codes-and-logical-operators-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q1" value="0" />
+            <span>15</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q1" value="1" />
+            <span>128</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q1" value="2" />
+            <span>143</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q1" value="3" />
+            <span>-15</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="exit-codes-and-logical-operators-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-exit-codes-and-logical-operators-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A process killed by signal N reports 128 plus N, so SIGTERM gives 143. The value 15 is the signal number itself, not the status that the shell stores.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-exit-codes-and-logical-operators-q2" data-type="mcq" data-slug="exit-codes-and-logical-operators" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status after false or true</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run false || true, and then echo $?. What does echo print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-exit-codes-and-logical-operators-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q2" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q2" value="1" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q2" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q2" value="3" />
+            <span>127</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="exit-codes-and-logical-operators-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-exit-codes-and-logical-operators-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The left side fails, so true runs and succeeds, and the status of the whole list is 0. The status 1 belongs to false, but it is overwritten by the last command that ran.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-exit-codes-and-logical-operators-q3" data-type="mcq" data-slug="exit-codes-and-logical-operators" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Script without an exit statement</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script has no exit statement, and its last command fails with status 1. What status does the script return to its caller?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-exit-codes-and-logical-operators-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q3" value="1" />
+            <span>The script never exits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q3" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q3" value="3" />
+            <span>1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="exit-codes-and-logical-operators-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-exit-codes-and-logical-operators-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Without an explicit exit, the script returns the status of the last command it ran, which is 1 here. The status 0 would require the script to end with a successful command.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-exit-codes-and-logical-operators-q4" data-type="mcq" data-slug="exit-codes-and-logical-operators" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">When the last branch runs</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the list cmd1 &amp;&amp; cmd2 || cmd3, when does cmd3 run?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-exit-codes-and-logical-operators-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q4" value="0" />
+            <span>When cmd1 fails, or when cmd1 succeeds and cmd2 fails</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q4" value="1" />
+            <span>Only when cmd1 fails</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q4" value="2" />
+            <span>Only when cmd2 succeeds</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-exit-codes-and-logical-operators-q4" value="3" />
+            <span>Always, whatever the statuses are</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="exit-codes-and-logical-operators-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-exit-codes-and-logical-operators-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The or operator runs cmd3 whenever the chain so far has a nonzero status. That includes cmd1 failing and also cmd2 failing after cmd1 succeeded, which is why the chain is not a reliable if-else.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-exit-codes-and-logical-operators">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Every command returns a status from 0 to 255, where 0 means success, and $? holds the status of the most recent command.</div><div class="takeaways__item">exit N sets the status of a script, and return N sets the status of a function without ending the script.</div><div class="takeaways__item">The && and || operators run their right side based on the status of the left side, but a && b || c also runs c when b fails.</div><div class="takeaways__item">A pipeline reports the status of its last command unless set -o pipefail is in effect.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Exit Status</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/_exit.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> _exit(2) - Linux manual page</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-exit-codes-and-logical-operators">
@@ -896,6 +1216,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Exit status is a number</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Setting the status with exit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The standard values</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">&amp;&amp; and || run based on status</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The trap in a &amp;&amp; b || c</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Negation and pipelines</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: check statuses</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-exit-codes-and-logical-operators">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-exit-codes-and-logical-operators">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-exit-codes-and-logical-operators">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1364,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

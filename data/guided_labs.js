@@ -3399,6 +3399,261 @@ window.GUIDED_LABS = window.GUIDED_LABS_DATA = {
     ]
   },
 
+  "first-script-and-shebang": {
+    "title": "Write and run a script",
+    "summary": "Create a script with a shebang line, then make it executable so it runs by its path.",
+    "steps": [
+      {
+        "id": "hello-script",
+        "title": "Write a script with a shebang",
+        "instructions": [
+          "Create hello.sh in /workspace. The first line is the shebang, which names bash. The second line prints one sentence:",
+          "```bash\ncat > hello.sh <<'EOF'\n#!/bin/bash\necho \"hello from a script\"\nEOF\n```",
+          "Run it with bash hello.sh and confirm that the sentence appears."
+        ],
+        "hint": "The first two characters of the first line must be #! followed by the path to bash. The printed sentence must match exactly, including the capital letters.",
+        "check": "f=/workspace/hello.sh\n[ -f \"$f\" ] || { echo \"hello.sh does not exist in /workspace\"; exit 1; }\ncase \"$(head -n 1 \"$f\")\" in\n  '#!'*bash) ;;\n  *) echo \"the first line of hello.sh must be a shebang that names bash\"; exit 1 ;;\nesac\nout=$(bash \"$f\" 2>&1) || { echo \"bash hello.sh failed\"; exit 1; }\n[ \"$out\" = \"hello from a script\" ] || { echo \"hello.sh printed: $out\"; exit 1; }\n"
+      },
+      {
+        "id": "make-executable",
+        "title": "Make the script executable",
+        "instructions": [
+          "Running a file by its path needs the execute permission bit. Add it to hello.sh with chmod, then run the file directly:",
+          "```bash\nchmod +x hello.sh\n./hello.sh\n```",
+          "The output is the same sentence. Without chmod, the same command fails with Permission denied and exit status 126."
+        ],
+        "hint": "chmod +x adds the execute bit for everyone. The ./ prefix runs the file in the current directory, which is not in PATH.",
+        "check": "f=/workspace/hello.sh\n[ -f \"$f\" ] || { echo \"hello.sh does not exist\"; exit 1; }\n[ -x \"$f\" ] || { echo \"hello.sh is not executable; use chmod +x\"; exit 1; }\nout=$(\"$f\" 2>&1) || { echo \"running hello.sh by its path failed\"; exit 1; }\n[ \"$out\" = \"hello from a script\" ] || { echo \"hello.sh printed: $out\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "positional-parameters": {
+    "title": "Read arguments in a script",
+    "summary": "Print the argument count and each argument, then use shift and defaults on the list.",
+    "steps": [
+      {
+        "id": "count-args",
+        "title": "Print the count and each argument",
+        "instructions": [
+          "Create args.sh in /workspace. It prints the number of arguments as count=N. Then it prints each argument on its own line inside square brackets. Each argument must stay whole, even when it contains a space.",
+          "Test it with a quoted argument that contains a space, and then with no arguments at all."
+        ],
+        "hint": "Use a for loop over the form that keeps each argument as its own word, and quote it. Without the quotes, the two-word argument would split into two arguments.",
+        "check": "f=/workspace/args.sh\n[ -f \"$f\" ] || { echo \"args.sh does not exist\"; exit 1; }\nout=$(bash \"$f\" \"one two\" three 2>&1) || { echo \"args.sh failed with two arguments\"; exit 1; }\n[ \"$out\" = \"$(printf 'count=2\\n[one two]\\n[three]')\" ] || { echo \"args.sh printed: $out\"; exit 1; }\nout=$(bash \"$f\" 2>&1) || { echo \"args.sh failed with no arguments\"; exit 1; }\n[ \"$out\" = \"count=0\" ] || { echo \"with no arguments args.sh should print count=0, got: $out\"; exit 1; }\n"
+      },
+      {
+        "id": "shift-greet",
+        "title": "Shift past the first argument",
+        "instructions": [
+          "Create greet.sh in /workspace. Its first argument is a name, and the name defaults to world when no argument is given. The script removes that first argument with shift, but only when there is one to remove. It prints hello followed by the name, then prints rest=N, where N is the number of arguments left after the shift.",
+          "With no arguments it should print hello world and rest=0. With the three names Ana, Ben, and Cy it should print hello Ana and rest=2."
+        ],
+        "hint": "Read the name into a variable first, with a default. Guard the shift with an if test on $#, and print the remaining count last.",
+        "check": "f=/workspace/greet.sh\n[ -f \"$f\" ] || { echo \"greet.sh does not exist\"; exit 1; }\nout=$(bash \"$f\" 2>&1) || { echo \"greet.sh failed with no arguments\"; exit 1; }\n[ \"$out\" = \"$(printf 'hello world\\nrest=0')\" ] || { echo \"with no arguments greet.sh printed: $out\"; exit 1; }\nout=$(bash \"$f\" Ana Ben Cy 2>&1) || { echo \"greet.sh failed with three names\"; exit 1; }\n[ \"$out\" = \"$(printf 'hello Ana\\nrest=2')\" ] || { echo \"with three names greet.sh printed: $out\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "test-brackets-and-double-brackets": {
+    "title": "Test files, strings and patterns",
+    "summary": "Classify paths with file tests, then match names with a double-bracket pattern.",
+    "steps": [
+      {
+        "id": "kind-of-path",
+        "title": "Classify a path",
+        "instructions": [
+          "Create kind.sh in /workspace. It takes one path and prints one word. It prints missing when nothing exists at the path, directory when the path is a directory, file when it is a regular file, and other for anything else. Use test operators such as -e, -d, and -f, and quote the argument so that a path with a space works.",
+          "Put the missing check first. The other file tests are false for a path that does not exist, so order matters less than you might expect, but the missing case still reads best first."
+        ],
+        "hint": "Use an if with elif branches, and quote every use of $1 inside the test.",
+        "check": "f=/workspace/kind.sh\n[ -f \"$f\" ] || { echo \"kind.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\nmkdir \"$d/my dir\"\ntouch \"$d/plain.txt\"\ncheck() {\n  out=$(bash \"$f\" \"$1\" 2>&1) || { echo \"kind.sh failed on one of the test paths\"; exit 1; }\n  [ \"$out\" = \"$2\" ] || { echo \"kind.sh printed $out, expected $2\"; exit 1; }\n}\ncheck \"$d/my dir\" directory\ncheck \"$d/plain.txt\" file\ncheck \"$d/none\" missing\n"
+      },
+      {
+        "id": "pattern-with-brackets",
+        "title": "Match a name with a pattern",
+        "instructions": [
+          "Create match.sh in /workspace. It prints log when its first argument ends in .log, and other when it does not. Use the double-bracket form with an unquoted pattern on the right of ==, so the argument is matched as a glob. The script must work for a name that contains a space and for an empty argument.",
+          "Test it with my app.log, with notes.txt, and with an empty string."
+        ],
+        "hint": "Inside double brackets an unquoted word on the right of == is a glob pattern. The word $1 can stay unquoted there, because double brackets do not split it.",
+        "check": "f=/workspace/match.sh\n[ -f \"$f\" ] || { echo \"match.sh does not exist\"; exit 1; }\ngrep -qF '[[' \"$f\" || { echo \"match.sh should use the double-bracket form\"; exit 1; }\n[ \"$(bash \"$f\" \"my app.log\" 2>&1)\" = log ] || { echo \"my app.log should print log\"; exit 1; }\n[ \"$(bash \"$f\" notes.txt 2>&1)\" = other ] || { echo \"notes.txt should print other\"; exit 1; }\n[ \"$(bash \"$f\" \"\" 2>&1)\" = other ] || { echo \"an empty argument should print other\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "if-elif-and-case": {
+    "title": "Branch with if and case",
+    "summary": "Use a case statement for patterns, then an if chain with a regular expression check.",
+    "steps": [
+      {
+        "id": "classify-ext",
+        "title": "Classify files with case",
+        "instructions": [
+          "Create classify.sh in /workspace. It takes one file name and prints one word, chosen with a case statement. It prints text for names that end in .txt or .md, script for .sh, archive for .tar, .tar.gz, or .tgz, and unknown for everything else.",
+          "Each result goes on its own line, with nothing else printed."
+        ],
+        "hint": "Separate alternative patterns with a vertical bar. Each branch ends with two semicolons, and the catch-all pattern goes last.",
+        "check": "f=/workspace/classify.sh\n[ -f \"$f\" ] || { echo \"classify.sh does not exist\"; exit 1; }\nwant() {\n  out=$(bash \"$f\" \"$1\" 2>&1) || { echo \"classify.sh failed on $1\"; exit 1; }\n  [ \"$out\" = \"$2\" ] || { echo \"classify.sh printed $out for $1, expected $2\"; exit 1; }\n}\nwant notes.txt text\nwant README.md text\nwant deploy.sh script\nwant backup.tar.gz archive\nwant site.tgz archive\nwant photo.png unknown\n"
+      },
+      {
+        "id": "grade-score",
+        "title": "Grade a score with if and elif",
+        "instructions": [
+          "Create grade.sh in /workspace. It takes one score. If there is not exactly one argument, or the argument is not a whole number, it prints usage: grade.sh SCORE to standard error and exits with status 2. Otherwise it prints A for 90 or more, B for 80 to 89, and C for anything lower.",
+          "Use if, elif, and else for the grades. Check the number with a regular expression test in double brackets, using the =~ operator."
+        ],
+        "hint": "The expression must be ^[0-9]+$ with both anchors. Write the usage line with redirection to standard error, and exit with 2.",
+        "check": "f=/workspace/grade.sh\n[ -f \"$f\" ] || { echo \"grade.sh does not exist\"; exit 1; }\nwant() {\n  out=$(bash \"$f\" \"$1\" 2>/dev/null) || { echo \"grade.sh failed for score $1\"; exit 1; }\n  [ \"$out\" = \"$2\" ] || { echo \"grade.sh printed $out for score $1, expected $2\"; exit 1; }\n}\nwant 95 A\nwant 90 A\nwant 85 B\nwant 80 B\nwant 79 C\nwant 12 C\nst=0; bash \"$f\" abc >/dev/null 2>/tmp/grade.err || st=$?\n[ \"$st\" -eq 2 ] || { echo \"a non-number should exit with status 2, got $st\"; exit 1; }\ngrep -q usage /tmp/grade.err || { echo \"a non-number should print a usage message on standard error\"; exit 1; }\nst=0; bash \"$f\" >/dev/null 2>&1 || st=$?\n[ \"$st\" -eq 2 ] || { echo \"no argument should exit with status 2, got $st\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "loops-for-while-until": {
+    "title": "Repeat work with loops",
+    "summary": "Sum a range with a while loop, then walk a directory with a for loop over a glob.",
+    "steps": [
+      {
+        "id": "sum-loop",
+        "title": "Sum a range with while",
+        "instructions": [
+          "Create sum.sh in /workspace. It takes one whole number N and prints the sum of the whole numbers from 1 to N, and nothing else. Use a while loop with a counter variable and a total variable.",
+          "Test it with 4, 100, 0, and 1."
+        ],
+        "hint": "Start the total at 0 and the counter at 1. Loop while the counter is less than or equal to N. Inside the loop, add the counter to the total, and then increase the counter. Arithmetic in bash uses double parentheses.",
+        "check": "f=/workspace/sum.sh\n[ -f \"$f\" ] || { echo \"sum.sh does not exist\"; exit 1; }\nwant() {\n  out=$(bash \"$f\" \"$1\" 2>&1) || { echo \"sum.sh failed for $1\"; exit 1; }\n  [ \"$out\" = \"$2\" ] || { echo \"sum.sh printed $out for $1, expected $2\"; exit 1; }\n}\nwant 4 10\nwant 100 5050\nwant 0 0\nwant 1 1\n"
+      },
+      {
+        "id": "list-txt",
+        "title": "List text files with for",
+        "instructions": [
+          "Create list.sh in /workspace. It takes a directory and prints the base name of each file in that directory whose name ends in .txt, one name per line. Use a for loop over a glob, and print the names in the order the glob gives them. If the directory has no .txt files, print nothing and exit with status 0.",
+          "Print only the base names, without the directory part."
+        ],
+        "hint": "Expand the glob as \"$1\"/*.txt. When nothing matches, the pattern stays literal, so skip any name for which [ -e ] is false. The form ${f##*/} removes the directory part of a name.",
+        "check": "f=/workspace/list.sh\n[ -f \"$f\" ] || { echo \"list.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\ntouch \"$d/b.txt\" \"$d/a.txt\" \"$d/c.log\"\nout=$(bash \"$f\" \"$d\" 2>&1) || { echo \"list.sh failed on a directory with files\"; exit 1; }\n[ \"$out\" = \"$(printf 'a.txt\\nb.txt')\" ] || { echo \"list.sh printed: $out\"; exit 1; }\nmkdir \"$d/empty\"\nout=$(bash \"$f\" \"$d/empty\" 2>&1) || { echo \"list.sh failed on an empty directory\"; exit 1; }\n[ -z \"$out\" ] || { echo \"an empty directory should print nothing\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "reading-input-with-read": {
+    "title": "Read lines and input safely",
+    "summary": "Read one answer from standard input, then loop over lines and keep their spaces and backslashes.",
+    "steps": [
+      {
+        "id": "greet-stdin",
+        "title": "Read a name from standard input",
+        "instructions": [
+          "Create name.sh in /workspace. It reads one line from standard input with read and prints hello followed by the name. If standard input is empty, it prints no name to standard output and exits with status 1.",
+          "Test it with a piped name and with an empty standard input."
+        ],
+        "hint": "read returns a nonzero status when it reaches the end of input without reading anything. Put read in the condition of an if statement.",
+        "check": "f=/workspace/name.sh\n[ -f \"$f\" ] || { echo \"name.sh does not exist\"; exit 1; }\nout=$(printf 'Ana\\n' | bash \"$f\" 2>&1) || { echo \"name.sh failed when given a name\"; exit 1; }\n[ \"$out\" = \"hello Ana\" ] || { echo \"name.sh printed: $out\"; exit 1; }\nst=0; out=$(bash \"$f\" </dev/null 2>/dev/null) || st=$?\n[ \"$st\" -eq 1 ] || { echo \"empty input should exit with status 1, got $st\"; exit 1; }\n[ \"$out\" = \"no name\" ] || { echo \"empty input should print: no name\"; exit 1; }\n"
+      },
+      {
+        "id": "raw-lines",
+        "title": "Print lines without changing them",
+        "instructions": [
+          "Create lines.sh in /workspace. It reads standard input one line at a time and prints each line inside square brackets. It must keep spaces and backslashes exactly as they are, including leading spaces. It must also print a last line that has no trailing newline.",
+          "Test it with a line that has two spaces inside it, a line with a backslash, and a final line with no newline."
+        ],
+        "hint": "Set IFS to an empty value for read and use the -r option. Add the test [ -n ] after read, so a final partial line still runs the loop body.",
+        "check": "f=/workspace/lines.sh\n[ -f \"$f\" ] || { echo \"lines.sh does not exist\"; exit 1; }\nout=$(printf 'a  b\\nx\\\\y' | bash \"$f\" 2>&1) || { echo \"lines.sh failed on spaces and backslashes\"; exit 1; }\n[ \"$out\" = \"$(printf '[a  b]\\n[x\\\\y]')\" ] || { echo \"lines.sh printed: $out\"; exit 1; }\nout=$(printf '  lead\\n' | bash \"$f\" 2>&1) || { echo \"lines.sh failed on leading spaces\"; exit 1; }\n[ \"$out\" = \"[  lead]\" ] || { echo \"lines.sh should keep leading spaces, printed: $out\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "exit-codes-and-logical-operators": {
+    "title": "Report status with exit codes",
+    "summary": "Set a script exit status explicitly, then build a guard with && and || that reports failures.",
+    "steps": [
+      {
+        "id": "need-dir",
+        "title": "Exit with a chosen status",
+        "instructions": [
+          "Create need.sh in /workspace. It takes one directory argument. When that directory exists, it prints ok followed by the path and exits with status 0. When it does not exist, it prints missing followed by the path to standard error and exits with status 3. Print nothing to standard output in the failure case.",
+          "Test it with a directory that exists and with a path that does not exist."
+        ],
+        "hint": "Use an if with a directory test. Call exit with the number the step asks for in each branch.",
+        "check": "f=/workspace/need.sh\n[ -f \"$f\" ] || { echo \"need.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\nout=$(bash \"$f\" \"$d\" 2>/dev/null) || { echo \"an existing directory should exit with status 0\"; exit 1; }\n[ \"$out\" = \"ok $d\" ] || { echo \"an existing directory should print ok and the path\"; exit 1; }\nst=0; out=$(bash \"$f\" \"$d/none\" 2>/dev/null) || st=$?\n[ \"$st\" -eq 3 ] || { echo \"a missing directory should exit with status 3, got $st\"; exit 1; }\n[ -z \"$out\" ] || { echo \"a missing directory should print nothing on standard output\"; exit 1; }\nbash \"$f\" \"$d/none\" 2>&1 >/dev/null | grep -q missing || { echo \"a missing directory should print missing on standard error\"; exit 1; }\n"
+      },
+      {
+        "id": "touchlog",
+        "title": "Chain steps and report failure",
+        "instructions": [
+          "Create touchlog.sh in /workspace. It takes one file path, creates the parent directory if it is missing, and creates the file. On success it prints made followed by the path and exits with status 0. If either step fails, it prints failed followed by the path to standard error and exits with status 1.",
+          "Chain the two steps with the && operator inside an if statement, so that a failure in either step takes the failure branch. Do not end the script with a bare || that hides the failure."
+        ],
+        "hint": "Put the && chain in the condition of an if. The else branch runs when any command in the chain fails.",
+        "check": "f=/workspace/touchlog.sh\n[ -f \"$f\" ] || { echo \"touchlog.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\nout=$(bash \"$f\" \"$d/sub/new.txt\" 2>/dev/null) || { echo \"touchlog.sh should succeed when the directory can be created\"; exit 1; }\n[ \"$out\" = \"made $d/sub/new.txt\" ] || { echo \"touchlog.sh should print made and the path\"; exit 1; }\n[ -f \"$d/sub/new.txt\" ] || { echo \"touchlog.sh should create the file\"; exit 1; }\ntouch \"$d/plain\"\nst=0; bash \"$f\" \"$d/plain/x\" >/dev/null 2>/tmp/touchlog.err || st=$?\n[ \"$st\" -eq 1 ] || { echo \"a failed create should exit with status 1, got $st\"; exit 1; }\ngrep -q failed /tmp/touchlog.err || { echo \"a failed create should print failed on standard error\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "option-parsing-with-getopts": {
+    "title": "Parse flags with getopts",
+    "summary": "Parse a flag and a value option with getopts, then reject unknown options with usage and status 2.",
+    "steps": [
+      {
+        "id": "flags",
+        "title": "Parse flags and a value",
+        "instructions": [
+          "Create opts.sh in /workspace. It accepts -v as a flag that turns verbose on, and -n followed by a value that sets a name. Use getopts with the option string vn:. The defaults are verbose=0 and name=anon. After the options, remove them with shift and print one line: verbose=V name=N files=C, where C is the number of arguments left.",
+          "Test it with -v -n ana a b, with no arguments, and with -n bo x."
+        ],
+        "hint": "Use while getopts with a case on the option letter. After the loop, shift $((OPTIND - 1)) before you count the remaining arguments.",
+        "check": "f=/workspace/opts.sh\n[ -f \"$f\" ] || { echo \"opts.sh does not exist\"; exit 1; }\nout=$(bash \"$f\" -v -n ana a b 2>&1) || { echo \"opts.sh failed with -v -n ana a b\"; exit 1; }\n[ \"$out\" = \"verbose=1 name=ana files=2\" ] || { echo \"opts.sh printed: $out\"; exit 1; }\nout=$(bash \"$f\" 2>&1) || { echo \"opts.sh failed with no arguments\"; exit 1; }\n[ \"$out\" = \"verbose=0 name=anon files=0\" ] || { echo \"opts.sh printed: $out\"; exit 1; }\nout=$(bash \"$f\" -n bo x 2>&1) || { echo \"opts.sh failed with -n bo x\"; exit 1; }\n[ \"$out\" = \"verbose=0 name=bo files=1\" ] || { echo \"opts.sh printed: $out\"; exit 1; }\n"
+      },
+      {
+        "id": "usage-errors",
+        "title": "Reject unknown options with usage",
+        "instructions": [
+          "Update opts.sh so that an unknown option, or an option that is missing its value, is an error. In either case print usage: opts.sh [-v] [-n NAME] [FILE...] to standard error and exit with status 2. Valid options keep working as before.",
+          "Test an unknown option such as -x and a missing value such as a bare -n."
+        ],
+        "hint": "getopts sets the variable to a question mark for an unknown letter, and to a colon when a value is missing. A catch-all branch in the case covers both.",
+        "check": "f=/workspace/opts.sh\n[ -f \"$f\" ] || { echo \"opts.sh does not exist\"; exit 1; }\nout=$(bash \"$f\" -v -n ana a b 2>&1) || { echo \"valid options should still work\"; exit 1; }\n[ \"$out\" = \"verbose=1 name=ana files=2\" ] || { echo \"valid options printed: $out\"; exit 1; }\nst=0; bash \"$f\" -x >/dev/null 2>/tmp/opts.err || st=$?\n[ \"$st\" -eq 2 ] || { echo \"an unknown option should exit with status 2, got $st\"; exit 1; }\ngrep -q usage /tmp/opts.err || { echo \"an unknown option should print a usage message\"; exit 1; }\nst=0; bash \"$f\" -n >/dev/null 2>/tmp/opts.err || st=$?\n[ \"$st\" -eq 2 ] || { echo \"a missing value should exit with status 2, got $st\"; exit 1; }\n"
+      }
+    ]
+  },
+
+  "build-cli-todo-app": {
+    "title": "Build a todo script",
+    "summary": "Build todo.sh in three steps: add and list, then done, then usage and error statuses.",
+    "steps": [
+      {
+        "id": "add-and-list",
+        "title": "Add tasks and list them",
+        "instructions": [
+          "Build a todo tool in one script, todo.sh, in /workspace. This step covers add and list. The file that stores tasks comes from the TODO_FILE environment variable, and it defaults to todo.txt. add TEXT... appends the words joined by single spaces as one line. list prints each task as N. TEXT, numbered from 1. When the file does not exist, list prints nothing and exits with status 0.",
+          "Test it with a temporary TODO_FILE, adding buy milk and call mom, and then listing the tasks."
+        ],
+        "hint": "Use case on the first argument, and shift it off before you handle the rest. Joining the remaining arguments with $* gives the single-space form.",
+        "check": "f=/workspace/todo.sh\n[ -f \"$f\" ] || { echo \"todo.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\nexport TODO_FILE=\"$d/t.txt\"\nbash \"$f\" add buy milk || { echo \"add buy milk failed\"; exit 1; }\nbash \"$f\" add call mom || { echo \"add call mom failed\"; exit 1; }\nout=$(bash \"$f\" list 2>&1) || { echo \"list failed\"; exit 1; }\n[ \"$out\" = \"$(printf '1. buy milk\\n2. call mom')\" ] || { echo \"list printed: $out\"; exit 1; }\nout=$(TODO_FILE=\"$d/none.txt\" bash \"$f\" list 2>&1) || { echo \"list with no file should exit 0\"; exit 1; }\n[ -z \"$out\" ] || { echo \"list with no file should print nothing\"; exit 1; }\n"
+      },
+      {
+        "id": "done-command",
+        "title": "Remove a task with done",
+        "instructions": [
+          "Add the done command to todo.sh. done N removes task number N from the file and prints removed: followed by the task text. Tasks are numbered as list shows them, so after task 1 is removed, the task that was number 2 becomes number 1.",
+          "Test it by adding two tasks, running done 1, and then listing the file."
+        ],
+        "hint": "Read the text of line N with sed -n and the N followed by p form, print it, and then delete line N with sed -i and the N followed by d form.",
+        "check": "f=/workspace/todo.sh\n[ -f \"$f\" ] || { echo \"todo.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\nexport TODO_FILE=\"$d/t.txt\"\nbash \"$f\" add buy milk || { echo \"add buy milk failed\"; exit 1; }\nbash \"$f\" add call mom || { echo \"add call mom failed\"; exit 1; }\nout=$(bash \"$f\" done 1 2>&1) || { echo \"done 1 failed\"; exit 1; }\n[ \"$out\" = \"removed: buy milk\" ] || { echo \"done 1 printed: $out\"; exit 1; }\nout=$(bash \"$f\" list 2>&1) || { echo \"list failed after done\"; exit 1; }\n[ \"$out\" = \"1. call mom\" ] || { echo \"list after done printed: $out\"; exit 1; }\n"
+      },
+      {
+        "id": "usage-and-errors",
+        "title": "Report usage and bad task numbers",
+        "instructions": [
+          "Finish todo.sh with its error behavior. A missing or unknown command prints usage: todo.sh add TEXT... | list | done N to standard error and exits with status 2. done with a value that is not a positive whole number is a usage error with status 2. done with a number that has no task prints no task N to standard error and exits with status 1.",
+          "Test each case: no arguments, the unknown command frob, done 9 when only two tasks exist, and done x. Also confirm that done 1 still works."
+        ],
+        "hint": "Check the command with case first, and use a regular expression test on the task number. An empty result from sed means that no such task exists.",
+        "check": "f=/workspace/todo.sh\n[ -f \"$f\" ] || { echo \"todo.sh does not exist\"; exit 1; }\nd=$(mktemp -d) || exit 1\ntrap 'rm -rf \"$d\"' EXIT\nexport TODO_FILE=\"$d/t.txt\"\nbash \"$f\" add buy milk || { echo \"add buy milk failed\"; exit 1; }\nbash \"$f\" add call mom || { echo \"add call mom failed\"; exit 1; }\nout=$(bash \"$f\" list 2>&1) || { echo \"list failed\"; exit 1; }\n[ \"$out\" = \"$(printf '1. buy milk\\n2. call mom')\" ] || { echo \"list printed: $out\"; exit 1; }\nst=0; bash \"$f\" >/dev/null 2>&1 || st=$?\n[ \"$st\" -eq 2 ] || { echo \"no command should exit with status 2, got $st\"; exit 1; }\nst=0; bash \"$f\" frob >/dev/null 2>&1 || st=$?\n[ \"$st\" -eq 2 ] || { echo \"an unknown command should exit with status 2, got $st\"; exit 1; }\nst=0; bash \"$f\" done 9 >/dev/null 2>/tmp/todo.err || st=$?\n[ \"$st\" -eq 1 ] || { echo \"done 9 should exit with status 1, got $st\"; exit 1; }\n[ -s /tmp/todo.err ] || { echo \"done 9 should write an error to standard error\"; exit 1; }\nst=0; bash \"$f\" done x >/dev/null 2>&1 || st=$?\n[ \"$st\" -eq 2 ] || { echo \"done x should exit with status 2, got $st\"; exit 1; }\nout=$(bash \"$f\" done 1 2>&1) || { echo \"done 1 should still work\"; exit 1; }\n[ \"$out\" = \"removed: buy milk\" ] || { echo \"done 1 printed: $out\"; exit 1; }\n"
+      }
+    ]
+  },
+
   "defining-functions-and-return-values": {
     "title": "Write and test a function file",
     "summary": "Put functions in a file, source it in a fresh shell, and check their output and return status.",

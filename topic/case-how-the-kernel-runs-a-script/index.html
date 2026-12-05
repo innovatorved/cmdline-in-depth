@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How the Kernel Runs a #! Script — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: How the Kernel Runs a Script: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="When you type ./hello.sh, the shell does not read the script and run its lines itself. It asks the kernel to execute the file, and the kernel does the rest.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How the Kernel Runs a #! Script — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: How the Kernel Runs a Script: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="When you type ./hello.sh, the shell does not read the script and run its lines itself. It asks the kernel to execute the file, and the kernel does the rest.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-the-kernel-runs-a-script/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-runs-a-script.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How the Kernel Runs a #! Script — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: How the Kernel Runs a Script: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="When you type ./hello.sh, the shell does not read the script and run its lines itself. It asks the kernel to execute the file, and the kernel does the rest.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-runs-a-script.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How the Kernel Runs a #! Script",
-  "description": "System Deep-Dive: How the Kernel Runs a Script: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "When you type ./hello.sh, the shell does not read the script and run its lines itself. It asks the kernel to execute the file, and the kernel does the rest.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-runs-a-script.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-the-kernel-runs-a-script/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-how-the-kernel-runs-a-script" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-how-the-kernel-runs-a-script">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When you type ./hello.sh, the shell does not read the script and run its lines itself. It asks the kernel to execute the file, and the kernel does the rest. The kernel recognizes the #! prefix, starts the named interpreter, and passes the script in as an argument. This unit follows that handoff through the system calls, so the shebang rules and the 126 and 127 statuses from earlier units have a concrete source.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,245 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-how-the-kernel-runs-a-script" data-action="quick-jump" data-target="check-slider-case-how-the-kernel-runs-a-script">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-the-kernel-runs-a-script" data-action="quick-jump" data-target="topic-takeaways-case-how-the-kernel-runs-a-script">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (5)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The request starts with execve</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Recognizing the #! prefix</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>What the shebang line cannot do</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Scripts with no shebang</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Seeing it with strace</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The request starts with execve</h2><p>A script starts the same way as any other program. The shell forks a child process, and in the child it calls <code>execve</code> with the path of the file and the argument list. The execve system call replaces the memory image of the calling process with a new program. The process ID does not change. The process that becomes the script keeps the PID that fork gave it, which is why the shell and the script share a process identity in the process list.</p><p>The kernel does not run every file in the same way. Before it loads a program, it checks the start of the file to choose a handler. An ELF binary is recognized by its magic bytes. A file that starts with the two characters <code>#!</code> is handled by the script loader. That loader reads the first line of the file, which is a short piece of text, and it refuses to continue if the line is too long for the buffer it reads.</p><h2 id="topic-sec-2">Recognizing the #! prefix</h2><p>The script loader splits the rest of the first line into an interpreter path and at most one optional argument. Leading and trailing spaces are dropped. The interpreter path ends at the first space, and the optional argument is the text that follows, up to the end of the line. That text is passed as one string. It is not split again, which matters for the rules that come next.</p><p>For the line <code>#!/bin/bash</code> and a call such as <code>./hello.sh first second</code>, the kernel builds the argument list for the interpreter. The list holds the interpreter path, then the script path, then the remaining arguments. The kernel does not execute the script text itself. It starts bash with the script path as its first argument. In the process list, the command line reads <code>/bin/bash ./hello.sh first second</code>, which is why ps shows the interpreter name.</p><p>If the shebang has an optional argument, as in <code>#!/bin/bash -e</code>, the kernel places that argument between the interpreter and the script path. The list becomes bash, then the option, then the script path, then the rest of the arguments. Linux supports this one extra argument and no more.</p><h2 id="topic-sec-3">What the shebang line cannot do</h2><p>The line <code>#!/usr/bin/env bash -e</code> looks as if it passes two options to bash. On Linux it does not work as intended. The kernel passes everything after the path as one argument, so env receives the single argument <code>bash -e</code>. Env then looks for a program whose name contains a space, and it fails with an error that names <code>bash -e</code>. The fix is to drop the option and put <code>set -e</code> inside the script, or to use an absolute interpreter path with a single argument.</p><p>Two more limits follow from the same design. The interpreter path must be a real path that the kernel can open. The line should be short, because the loader reads only the start of the file. A file with Windows line endings leaves a carriage return at the end of the interpreter path. That produces the message no such file or directory, even though the file exists, which is a confusing result for a common mistake.</p><h2 id="topic-sec-4">Scripts with no shebang</h2><p>If a file has the execute bit but no <code>#!</code> prefix, execve returns the error ENOEXEC, which means that the format is not recognized. The kernel has done nothing else at that point, so the program is not started. Bash then takes over. It runs the file itself as a shell script in a new child process, which is why a file without a shebang can still work when you run it with <code>./</code> in bash. Other shells may treat such a file differently, and that is a good reason to write a shebang in every script.</p><p>The error names are worth knowing. ENOENT means the path does not exist, and it is the source of the message no such file or directory. EACCES means the permission bits do not allow execution, and it is the source of Permission denied and status 126. ENOEXEC is the unrecognized-format case. The shell turns these outcomes into the standard exit statuses 126 and 127 that the earlier units described.</p><h2 id="topic-sec-5">Seeing it with strace</h2><p>The strace tool records the system calls that a process makes. Filtering the output to execve shows the handoff directly. The command below traces one script run, and it assumes that hello.sh exists and is executable:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>execve <span class="tok-op">./</span>hello<span class="tok-op">.</span>sh</code></pre></div><p>The first line of the report is the execve call for the script path. The kernel loads the interpreter inside that same system call, so the line names <code>./hello.sh</code> and not <code>/bin/bash</code>. The interpreter then runs under the same process. The last line reports the exit status of the process.</p><p>To see the interpreter name while a long script runs, use <code>ps -o args</code> in a second terminal, which shows the command line that the kernel built. strace writes its report to standard error, so use <code>2&gt;&amp;1</code> when you pipe the output to another command. The report is the most direct evidence of what the kernel did, and it is worth reading once.</p></div></article><div id="check-slider-case-how-the-kernel-runs-a-script">
+      <section class="check-slider" data-slug="case-how-the-kernel-runs-a-script" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: System call that starts a program" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Shebang with an option on Linux" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: File with no shebang" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: PID after execve" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-runs-a-script-q1" data-type="mcq" data-slug="case-how-the-kernel-runs-a-script" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">System call that starts a program</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which system call makes the kernel load the program named by a script file, after the shell has forked a child?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-runs-a-script-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q1" value="0" />
+            <span>fork</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q1" value="1" />
+            <span>execve</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q1" value="2" />
+            <span>waitpid</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q1" value="3" />
+            <span>open</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-runs-a-script-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-runs-a-script-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The child calls execve to replace its image with the program, and the kernel then applies the script loader for a file that starts with the shebang. Fork creates the child, but it does not load a program.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-runs-a-script-q2" data-type="mcq" data-slug="case-how-the-kernel-runs-a-script" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Shebang with an option on Linux</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script starts with #!/usr/bin/env bash -e, and running ./s.sh reports an error from env about bash -e. Why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-runs-a-script-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q2" value="0" />
+            <span>env receives the whole rest of the line as one argument, so it looks for a program named bash -e</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q2" value="1" />
+            <span>env does not exist on Linux</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q2" value="2" />
+            <span>The option -e is not allowed in a shebang because it contains a hyphen</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q2" value="3" />
+            <span>bash -e is valid, but the script needs execute permission for env</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-runs-a-script-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-runs-a-script-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel passes everything after the interpreter path as a single argument, so env sees the one word bash -e. The fix is to remove the option or use an absolute interpreter path.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-runs-a-script-q3" data-type="mcq" data-slug="case-how-the-kernel-runs-a-script" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">File with no shebang</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file has the execute bit but no shebang. Running ./f works in bash without any error. What does execve return, and what does bash do next?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-runs-a-script-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q3" value="0" />
+            <span>Success, so the kernel runs the file as a binary</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q3" value="1" />
+            <span>EACCES, so bash refuses to run the file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q3" value="2" />
+            <span>ENOEXEC, so bash runs the file itself as a shell script</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q3" value="3" />
+            <span>ENOENT, so bash prints command not found</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-runs-a-script-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-runs-a-script-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When the format is not recognized, execve returns ENOEXEC, and bash then runs the file as a shell script in a child process. The EACCES error would instead mean that the permission bits block execution.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-runs-a-script-q4" data-type="mcq" data-slug="case-how-the-kernel-runs-a-script" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">PID after execve</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After execve starts the interpreter for a shebang script, what is the PID of the process that runs the script?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-runs-a-script-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q4" value="0" />
+            <span>A new PID, because the kernel creates a new process</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q4" value="1" />
+            <span>Always 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q4" value="2" />
+            <span>Zero</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-runs-a-script-q4" value="3" />
+            <span>The same PID, since execve replaces the process image</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-runs-a-script-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-runs-a-script-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Execve replaces the memory image of the calling process but keeps the same process ID. The new PID answer describes what would happen with a second fork, which the script loader does not perform.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-how-the-kernel-runs-a-script">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A script is started by execve, which replaces the process image without changing the PID, and the kernel script loader handles files that begin with #!.</div><div class="takeaways__item">The kernel passes the interpreter, at most one optional argument, the script path, and the remaining arguments to the interpreter.</div><div class="takeaways__item">A shebang such as #!/usr/bin/env bash -e fails on Linux, because the whole rest of the line becomes one argument.</div><div class="takeaways__item">A file with no shebang returns ENOEXEC from execve, so bash runs it itself, while a missing path or missing execute bit produces statuses 127 and 126.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/binfmt-misc.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/binfmt-misc</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Command Execution Environment</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-the-kernel-runs-a-script">
@@ -896,6 +1124,38 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The request starts with execve</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Recognizing the #! prefix</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">What the shebang line cannot do</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Scripts with no shebang</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Seeing it with strace</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-how-the-kernel-runs-a-script">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-how-the-kernel-runs-a-script">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1260,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

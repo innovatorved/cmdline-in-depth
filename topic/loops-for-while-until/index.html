@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Loops: for, while &amp; until — Command Line In Depth</title>
-  <meta name="description" content="Loops: for, while &amp; until: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="A loop repeats a block of commands while a condition holds, or once for each item in a list. Shell has three loop keywords. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Loops: for, while &amp; until — Command Line In Depth">
-  <meta property="og:description" content="Loops: for, while &amp; until: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="A loop repeats a block of commands while a condition holds, or once for each item in a list. Shell has three loop keywords. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/loops-for-while-until/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/loops-for-while-until.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Loops: for, while &amp; until — Command Line In Depth">
-  <meta name="twitter:description" content="Loops: for, while &amp; until: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="A loop repeats a block of commands while a condition holds, or once for each item in a list. Shell has three loop keywords. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/loops-for-while-until.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Loops: for, while & until",
-  "description": "Loops: for, while & until: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "A loop repeats a block of commands while a condition holds, or once for each item in a list. Shell has three loop keywords. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/loops-for-while-until.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/loops-for-while-until/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="loops-for-while-until" data-draft>
+    <div class="main__content" id="reader" data-prerendered="loops-for-while-until">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Loops: for, while & until</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 13: Scripting Basics & Exit Codes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A loop repeats a block of commands while a condition holds, or once for each item in a list. Shell has three loop keywords. The for loop walks a list of words, including file names from a glob. The while loop runs as long as its command succeeds, and until runs as long as its command fails. Most script loops take one of these shapes, and the difference is what drives the repetition: a list, or a condition.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,358 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-loops-for-while-until" data-action="quick-jump" data-target="check-slider-loops-for-while-until">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-loops-for-while-until" data-action="quick-jump" data-target="topic-takeaways-loops-for-while-until">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>A for loop walks a list</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Lists come from globs, seq and braces</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>while repeats on success</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>until repeats on failure</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>break and continue</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Choosing between the loop forms</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: sum a range</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A for loop walks a list</h2><p>A for loop takes a name and a list of words, and it runs its body once for each word, with the name set to that word. The list can be literal words, the output of a command substitution, or a glob. The loop ends after the last word, and the variable keeps the last value afterward.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">for</span> fruit <span class="tok-kw">in</span> apple pear plum<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;fruit: $fruit&quot;</span>
+<span class="tok-kw">done</span></code></pre></div><p>A for loop with no <code>in</code> clause runs over the positional parameters, which is the same as <code>in "$@"</code>. That shortcut appears often in scripts, so recognize it when you read one. Bash also has a C-style form for counting, written as <code>for ((i = 1; i &lt;= 3; i++))</code>. The double parentheses switch to arithmetic, so the three parts are an initial value, a test, and a step, and the variable is an ordinary integer. Arithmetic in bash works with integers only.</p><h2 id="topic-sec-2">Lists come from globs, seq and braces</h2><p>Loops also interact with the rest of a script through their exit status. A loop returns the status of the last command it ran in its body. When a loop is the last thing in a script, that status becomes the script status, so a loop that ends with a successful test can make a failing script look successful. Ending the script with an explicit exit keeps the result under your control.</p><p>Lists are often file names. A glob such as <code>*.log</code> expands to all matching names, in sorted order, before the loop starts. If nothing matches, the pattern stays as written, and the loop runs once with the literal text. Guard against that with a test that the name exists:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">for</span> f <span class="tok-kw">in</span> <span class="tok-op">*.</span>log<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  [ <span class="tok-op">-</span>e <span class="tok-str">&quot;$f&quot;</span> ] <span class="tok-op">||</span> continue
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;$f&quot;</span>
+<span class="tok-kw">done</span></code></pre></div><p>For numbers, brace expansion writes a range inline, so <code>{1..5}</code> becomes five words. The <code>seq</code> command from GNU coreutils prints numbers one per line, and it is useful when the range comes from a variable, because brace expansion needs literal bounds. Both forms work in a for loop, as in <code>for i in $(seq 4)</code>.</p><p>Avoid looping over the output of cat, such as <code>for line in $(cat file)</code>. Command substitution is split at spaces and tabs and then expanded as globs, so lines with spaces break apart. The while read loop covered in a later unit is the right way to process lines.</p><h2 id="topic-sec-3">while repeats on success</h2><p>A while loop runs its body as long as the command in its condition exits with status 0. The condition is tested before each pass, so if it fails the first time, the body never runs. Counters usually use arithmetic expansion for the update, the same kind of arithmetic that the C-style for uses.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span><span class="tok-num">1</span>
+<span class="tok-kw">while</span> [ <span class="tok-str">&quot;$i&quot;</span> <span class="tok-op">-</span>le <span class="tok-num">3</span> ]<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;pass $i&quot;</span>
+  i<span class="tok-op">=</span>$((i <span class="tok-op">+</span> <span class="tok-num">1</span>))
+<span class="tok-kw">done</span></code></pre></div><p>The update line <code>i=$((i + 1))</code> is the most common source of an endless loop. If you forget it, the condition never changes, and the loop never ends. When a loop hangs in the lab, press Ctrl-C. That sends SIGINT to the foreground job, and the status of the interrupted command becomes 130.</p><h2 id="topic-sec-4">until repeats on failure</h2><p>The until loop is a while loop with the test inverted. It runs its body while the condition fails, and it stops when the condition succeeds. It fits waiting well, because the stopping condition reads naturally. Use it when the condition describes the goal rather than the negation of a while test. A waiting loop looks like this, although you should not run it in the lab without a file to wait for:</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">until [ <span class="tok-op">-</span>f ready<span class="tok-op">.</span>txt ]<span class="tok-op">;</span> do
+  sleep <span class="tok-num">1</span>
+done</code></pre></div><p>Waiting loops need an upper bound in production scripts, so that a process that never finishes does not block the script forever. Count the attempts in a variable and give up after a fixed number.</p><h2 id="topic-sec-5">break and continue</h2><p>The <code>break</code> command leaves the innermost loop immediately. The <code>continue</code> command skips the rest of the current pass and moves to the next value. Both accept an optional count for nested loops, so <code>break 2</code> leaves two levels. Use them to keep the main body flat. Handle the uninteresting cases near the top with continue, and let the main work follow without extra nesting.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-num">1</span> <span class="tok-num">2</span> <span class="tok-num">3</span> <span class="tok-num">4</span> <span class="tok-num">5</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
+  [ <span class="tok-str">&quot;$n&quot;</span> <span class="tok-op">-</span>eq <span class="tok-num">3</span> ] <span class="tok-op">&amp;&amp;</span> continue
+  [ <span class="tok-str">&quot;$n&quot;</span> <span class="tok-op">-</span>gt <span class="tok-num">4</span> ] <span class="tok-op">&amp;&amp;</span> break
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;$n&quot;</span>
+<span class="tok-kw">done</span></code></pre></div><p>This prints 1, 2, and 4. The value 3 is skipped, and the loop stops before it reaches 5.</p><h2 id="topic-sec-6">Choosing between the loop forms</h2><p>The three loop keywords overlap, and most loops could be written with any of them. A good rule is to let the data decide. Use for when you have a list of words or files that is known before the loop starts. Use while when the number of passes depends on a condition that changes inside the body, such as a counter, a value read from input, or a flag that another command sets. Use until when the natural statement of the goal is that something must become true, such as a file appearing.</p><p>The bodies of all three loops are ordinary commands, so the same tools work inside each one. Redirections on the done line apply to the whole loop, which is why a while read loop can take its input from a file. Output from every pass goes to the same place unless the body redirects it, so a loop that writes to a log file can keep appending without any extra setup.</p><h2 id="topic-sec-7">Hands-on: sum a range</h2><p>Type the loop below and predict the output before you run it. It adds the numbers from 1 to 4, which is 10, and prints the total once at the end.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">total<span class="tok-op">=</span><span class="tok-num">0</span>
+<span class="tok-kw">for</span> i <span class="tok-kw">in</span> $(seq <span class="tok-num">4</span>)<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  total<span class="tok-op">=</span>$((total <span class="tok-op">+</span> i))
+<span class="tok-kw">done</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$total&quot;</span></code></pre></div><p>Run it. Then replace <code>$(seq 4)</code> with <code>{1..100}</code> in the loop header and compare the result with the formula for the sum of the first n integers, which is n times n plus 1, divided by 2. For 100, the answer is 5050.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-loops-for-while-until" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Repeat work with loops</h2>
+            <p class="build-lab-card__desc">Sum a range with a while loop, then walk a directory with a for loop over a glob.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="loops-for-while-until" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Sum a range with while</div>
+                <div class="build-lab-step-card__concept">Create sum.sh in /workspace. It takes one whole number N and prints the sum of the whole numbers from 1 to N, and nothing else. Use a while loop with a counter variable and a total variable. Test it with 4, 100, 0, and 1.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Start the total at 0 and the counter at 1. Loop while the counter is less than or equal to N. Inside the loop, add the counter to the total, and then increase the counter. Arithmetic in bash uses double parentheses.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="loops-for-while-until" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">List text files with for</div>
+                <div class="build-lab-step-card__concept">Create list.sh in /workspace. It takes a directory and prints the base name of each file in that directory whose name ends in .txt, one name per line. Use a for loop over a glob, and print the names in the order the glob gives them. If the directory has no .txt files, print nothing and exit with status 0. Print only the base names, without the directory part.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Expand the glob as &quot;$1&quot;/*.txt. When nothing matches, the pattern stays literal, so skip any name for which [ -e ] is false. The form ${f##*/} removes the directory part of a name.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="loops-for-while-until" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-loops-for-while-until">
+      <section class="check-slider" data-slug="loops-for-while-until" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Iterations of a word list" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Glob with no matches" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Result of a counting loop" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Reading lines that contain spaces" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-loops-for-while-until-q1" data-type="mcq" data-slug="loops-for-while-until" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Iterations of a word list</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">How many times does the body of for i in 1 2 3 run?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-loops-for-while-until-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q1" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q1" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q1" value="2" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q1" value="3" />
+            <span>0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="loops-for-while-until-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-loops-for-while-until-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A for loop runs its body once for each word in the list, and the list has three words. The count is not related to the values of the words.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-loops-for-while-until-q2" data-type="mcq" data-slug="loops-for-while-until" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Glob with no matches</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A loop for f in *.log runs in a directory with no .log files. What does f hold in the first and only iteration?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-loops-for-while-until-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q2" value="0" />
+            <span>*.log, the literal pattern, unless nullglob is set</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q2" value="1" />
+            <span>An empty string</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q2" value="2" />
+            <span>The first file in the directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q2" value="3" />
+            <span>The loop does not run at all</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="loops-for-while-until-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-loops-for-while-until-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When a glob matches nothing, bash keeps the pattern as written, so the loop runs once with that text. Setting nullglob removes the pattern instead, which is the reason a test with -e is a common guard.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-loops-for-while-until-q3" data-type="mcq" data-slug="loops-for-while-until" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Result of a counting loop</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The script sets sum to 0 and i to 1, then runs while i is at most 3, adding i to sum and increasing i. What does echo sum print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-loops-for-while-until-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q3" value="0" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q3" value="1" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q3" value="2" />
+            <span>10</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q3" value="3" />
+            <span>6</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="loops-for-while-until-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-loops-for-while-until-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The loop adds 1, 2, and 3, which gives 6. The value 10 is the sum for four numbers, so it comes from an off-by-one reading of the loop bound.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-loops-for-while-until-q4" data-type="mcq" data-slug="loops-for-while-until" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading lines that contain spaces</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which loop keeps lines that contain spaces intact when it reads a file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-loops-for-while-until-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q4" value="0" />
+            <span>for line in $(cat file); do ... done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q4" value="1" />
+            <span>while IFS= read -r line; do ... done &lt; file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q4" value="2" />
+            <span>for line in $(seq file); do ... done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-loops-for-while-until-q4" value="3" />
+            <span>for line in $(&lt; file); do ... done</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="loops-for-while-until-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-loops-for-while-until-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The while read form returns each line whole, and the IFS assignment keeps leading spaces. The for forms split command output at spaces and tabs, so each line breaks into several words.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-loops-for-while-until">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A for loop repeats once for each word in a list, and an unmatched glob stays literal unless a test guards it.</div><div class="takeaways__item">A while loop repeats while its command succeeds, and an until loop repeats while its command fails.</div><div class="takeaways__item">Update the counter inside a while loop, or the loop never ends.</div><div class="takeaways__item">break leaves the innermost loop, and continue skips to the next pass, which keeps the main body of a loop flat.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Looping Constructs</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-loops-for-while-until">
@@ -896,6 +1237,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">A for loop walks a list</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Lists come from globs, seq and braces</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">while repeats on success</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">until repeats on failure</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">break and continue</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Choosing between the loop forms</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: sum a range</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-loops-for-while-until">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-loops-for-while-until">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-loops-for-while-until">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1385,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

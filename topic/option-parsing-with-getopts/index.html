@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Option Parsing with getopts — Command Line In Depth</title>
-  <meta name="description" content="Option Parsing with getopts: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Command-line tools accept flags such as -v and values such as -n NAME, usually in any order and before the file names. Parsing those by hand is error prone.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Option Parsing with getopts — Command Line In Depth">
-  <meta property="og:description" content="Option Parsing with getopts: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Command-line tools accept flags such as -v and values such as -n NAME, usually in any order and before the file names. Parsing those by hand is error prone.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/option-parsing-with-getopts/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/option-parsing-with-getopts.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Option Parsing with getopts — Command Line In Depth">
-  <meta name="twitter:description" content="Option Parsing with getopts: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Command-line tools accept flags such as -v and values such as -n NAME, usually in any order and before the file names. Parsing those by hand is error prone.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/option-parsing-with-getopts.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Option Parsing with getopts",
-  "description": "Option Parsing with getopts: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Command-line tools accept flags such as -v and values such as -n NAME, usually in any order and before the file names. Parsing those by hand is error prone.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/option-parsing-with-getopts.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/option-parsing-with-getopts/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="option-parsing-with-getopts" data-draft>
+    <div class="main__content" id="reader" data-prerendered="option-parsing-with-getopts">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Option Parsing with getopts</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 13: Scripting Basics & Exit Codes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Command-line tools accept flags such as -v and values such as -n NAME, usually in any order and before the file names. Parsing those by hand is error prone. The getopts builtin reads the flags one at a time, sets a variable for each, and reports when the options end. It works in every bash script and handles bundled flags, so a script can follow the conventions that users already know from grep and tar.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,359 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-option-parsing-with-getopts" data-action="quick-jump" data-target="check-slider-option-parsing-with-getopts">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-option-parsing-with-getopts" data-action="quick-jump" data-target="topic-takeaways-option-parsing-with-getopts">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The option string</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>A loop with getopts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Values, OPTARG and OPTIND</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Removing the options</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Errors and the leading colon</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>The end of options</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Designing the flags of a tool</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Hands-on: a small greeter</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The option string</h2><p>The getopts builtin parses the arguments of a script according to an option string. Each letter in the string is a flag that the script accepts. A letter followed by a colon takes a value. The string <code>vn:</code> means the script accepts <code>-v</code> as a flag and <code>-n</code> with a value. Option names are single characters, so long options such as <code>--verbose</code> are outside what getopts handles.</p><p>The getopts command is a shell builtin, so it is available in every bash script without installing anything. The separate getopt program from util-linux can handle long options, but it is not portable, and scripts that need only short options usually choose getopts. The getopt(3) manual page describes the C function that these conventions come from.</p><h2 id="topic-sec-2">A loop with getopts</h2><p>The usual pattern is a while loop around getopts, with a case statement on the option letter. The getopts command stores the current letter in the variable you name. It returns status 0 while options remain, and status 1 when it runs out of them.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">7 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash">verbose<span class="tok-op">=</span><span class="tok-num">0</span>
+<span class="tok-kw">while</span> getopts <span class="tok-str">&quot;vn:&quot;</span> opt<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">case</span> $opt <span class="tok-kw">in</span>
+    v) verbose<span class="tok-op">=</span><span class="tok-num">1</span> <span class="tok-op">;;</span>
+    n) name<span class="tok-op">=</span>$OPTARG <span class="tok-op">;;</span>
+  <span class="tok-kw">esac</span>
+<span class="tok-kw">done</span></code></pre></div><p>Set the defaults before the loop, so that options the caller leaves out keep their values. Each letter in the case must match the option string exactly. A flag sets a variable, and a value option copies the value from OPTARG into a variable. Quoting the option string is a good habit, even though it contains no characters that the shell would expand.</p><h2 id="topic-sec-3">Values, OPTARG and OPTIND</h2><p>For an option that takes a value, getopts stores the value in <code>OPTARG</code>. Both <code>-n ana</code> and <code>-nana</code> work, because getopts accepts the value attached to the letter as well as the value in the next word. The variable <code>OPTIND</code> holds the index of the next argument to process. It starts at 1 and advances as options are consumed.</p><p>Every option that takes a value must consume it, and getopts does that for you. The value after <code>-n</code> is never mistaken for a file name, even when it looks like an option. For instance, <code>-n -v</code> stores the text -v as the name, because the colon in the option string tells getopts that the next word belongs to <code>-n</code>. A script that wants to reject values that start with a hyphen has to check OPTARG itself after the loop.</p><p>Bundled flags work too. The input <code>-vn ana</code> is read as <code>-v</code> followed by <code>-n</code> with the value ana. This is the same convention that tar and ls follow. Each letter in a bundle is a separate option, and the loop visits them in order.</p><h2 id="topic-sec-4">Removing the options</h2><p>When the loop ends, the options are still among the positional parameters. Remove them with <code>shift $((OPTIND - 1))</code>, which drops everything getopts consumed. After that, <code>$1</code> is the first file name or other plain argument, and <code>$#</code> counts only those. The value of OPTIND tells you how many words to skip, which is why the line is written this way.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">shift $((OPTIND <span class="tok-op">-</span> <span class="tok-num">1</span>))
+<span class="tok-kw">for</span> file <span class="tok-kw">in</span> <span class="tok-str">&quot;$@&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;$file&quot;</span>
+<span class="tok-kw">done</span></code></pre></div><h2 id="topic-sec-5">Errors and the leading colon</h2><p>An unknown option makes getopts set <code>opt</code> to a question mark, and it stores the offending letter in OPTARG. A missing value makes <code>opt</code> a colon, with the option letter in OPTARG. By default bash also prints its own message to standard error. A case branch for the question mark and the colon lets you print your usage text and exit with status 2 instead.</p><p>If the option string starts with a colon, as in <code>:vn:</code>, getopts runs in silent mode. It stops printing its own messages, and it reports a missing value with the colon. Silent mode gives the script full control of the message, which is the reason to choose it for tools that have a fixed usage format.</p><h2 id="topic-sec-6">The end of options</h2><p>A double dash, <code>--</code>, ends the options explicitly. Anything after it is a plain argument, even if it starts with a hyphen. This is how you pass a file named <code>-notes</code> to a script. The getopts command stops at the double dash and consumes it, so the shift removes it too.</p><h2 id="topic-sec-7">Designing the flags of a tool</h2><p>Choosing which options to add is a design decision, and getopts makes the mechanics easy. Keep flags for choices that are on or off, such as verbose output. Use a value option when the caller must supply information, such as a name or a path. Give every option a single letter that matches the first letter of its meaning, when you can, so that the script is easy to remember. Document the options in the usage line, because the usage line is the first thing a user reads when a call goes wrong.</p><p>Defaults belong before the loop, and they should be the safest values. A verbose flag that defaults to off keeps normal output quiet. A name that defaults to a neutral value is easier to test than one that reads the current user. When a default could cause harm, such as deleting files, make the caller ask for it explicitly.</p><p>Order of options is not important to getopts. The script sees -v -n ana and -n ana -v as the same request, and it can treat the remaining words as its input in either case. This flexibility is one reason getopts is preferred over reading $1 directly, which would force a fixed order on callers.</p><h2 id="topic-sec-8">Hands-on: a small greeter</h2><p>The block below shows the pattern on a small scale, with a usage branch for unknown options. Use it as a starting point rather than a finished tool.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">16 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> greet<span class="tok-op">.</span>sh <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#039;EOF&#039;</span>
+verbose<span class="tok-op">=</span><span class="tok-num">0</span>
+name<span class="tok-op">=</span>anon
+<span class="tok-kw">while</span> getopts <span class="tok-str">&quot;vn:&quot;</span> opt<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">case</span> $opt <span class="tok-kw">in</span>
+    v) verbose<span class="tok-op">=</span><span class="tok-num">1</span> <span class="tok-op">;;</span>
+    n) name<span class="tok-op">=</span>$OPTARG <span class="tok-op">;;</span>
+    <span class="tok-op">*</span>) <span class="tok-kw">echo</span> <span class="tok-str">&quot;usage: greet.sh [-v] [-n NAME]&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">exit</span> <span class="tok-num">2</span> <span class="tok-op">;;</span>
+  <span class="tok-kw">esac</span>
+<span class="tok-kw">done</span>
+shift $((OPTIND <span class="tok-op">-</span> <span class="tok-num">1</span>))
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;verbose=$verbose name=$name&quot;</span>
+EOF
+bash greet<span class="tok-op">.</span>sh <span class="tok-op">-</span>v <span class="tok-op">-</span>n ana
+bash greet<span class="tok-op">.</span>sh <span class="tok-op">-</span>vnana
+bash greet<span class="tok-op">.</span>sh <span class="tok-op">-</span>x</code></pre></div><p>The first two calls print the same line, because -vnana is the bundled form of -v -n ana. The last call prints the usage line and exits with status 2, which is the convention for misuse of a command.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-option-parsing-with-getopts" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Parse flags with getopts</h2>
+            <p class="build-lab-card__desc">Parse a flag and a value option with getopts, then reject unknown options with usage and status 2.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="option-parsing-with-getopts" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Parse flags and a value</div>
+                <div class="build-lab-step-card__concept">Create opts.sh in /workspace. It accepts -v as a flag that turns verbose on, and -n followed by a value that sets a name. Use getopts with the option string vn:. The defaults are verbose=0 and name=anon. After the options, remove them with shift and print one line: verbose=V name=N files=C, where C is the number of arguments left. Test it with -v -n ana a b, with no arguments, and with -n bo x.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use while getopts with a case on the option letter. After the loop, shift $((OPTIND - 1)) before you count the remaining arguments.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="option-parsing-with-getopts" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Reject unknown options with usage</div>
+                <div class="build-lab-step-card__concept">Update opts.sh so that an unknown option, or an option that is missing its value, is an error. In either case print usage: opts.sh [-v] [-n NAME] [FILE...] to standard error and exit with status 2. Valid options keep working as before. Test an unknown option such as -x and a missing value such as a bare -n.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>getopts sets the variable to a question mark for an unknown letter, and to a colon when a value is missing. A catch-all branch in the case covers both.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="option-parsing-with-getopts" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-option-parsing-with-getopts">
+      <section class="check-slider" data-slug="option-parsing-with-getopts" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Meaning of the colon in an option string" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Purpose of the shift after getopts" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Value of OPTIND after two options" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Result for an unknown option" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-option-parsing-with-getopts-q1" data-type="mcq" data-slug="option-parsing-with-getopts" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Meaning of the colon in an option string</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the option string vn:, what does the colon after n mean?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-option-parsing-with-getopts-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q1" value="0" />
+            <span>n is optional, and the script can run without it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q1" value="1" />
+            <span>-n takes a value, which getopts stores in OPTARG</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q1" value="2" />
+            <span>-n is a long option with two dashes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q1" value="3" />
+            <span>n must appear last on the command line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="option-parsing-with-getopts-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-option-parsing-with-getopts-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A letter followed by a colon in the option string takes a value, and getopts stores that value in OPTARG. Options are never optional in this sense, and getopts handles only single-letter options.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-option-parsing-with-getopts-q2" data-type="mcq" data-slug="option-parsing-with-getopts" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Purpose of the shift after getopts</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After the getopts loop, the script runs shift with the value of OPTIND minus 1. What is the purpose of this line?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-option-parsing-with-getopts-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q2" value="0" />
+            <span>It resets OPTIND to 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q2" value="1" />
+            <span>It counts the options that were given</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q2" value="2" />
+            <span>It deletes the file arguments</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q2" value="3" />
+            <span>It removes the parsed options so that the remaining arguments start at $1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="option-parsing-with-getopts-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-option-parsing-with-getopts-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">OPTIND points past the options that getopts consumed, so shifting by OPTIND minus 1 leaves only the plain arguments in the positional parameters. The line does not change OPTIND or remove files.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-option-parsing-with-getopts-q3" data-type="mcq" data-slug="option-parsing-with-getopts" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Value of OPTIND after two options</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script with the option string vn: runs with the arguments -v, -n, ana, and file. When the loop ends with no shift, what is OPTIND?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-option-parsing-with-getopts-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q3" value="0" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q3" value="1" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q3" value="2" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q3" value="3" />
+            <span>5</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="option-parsing-with-getopts-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-option-parsing-with-getopts-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The words -v, -n, and ana are consumed, so the next word to process is file, which is the fourth argument. OPTIND therefore holds 4 after the loop ends.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-option-parsing-with-getopts-q4" data-type="mcq" data-slug="option-parsing-with-getopts" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Result for an unknown option</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The script runs with the single argument -x, and the option string is vn:. What value does getopts store in the opt variable?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-option-parsing-with-getopts-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q4" value="0" />
+            <span>?</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q4" value="1" />
+            <span>x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q4" value="2" />
+            <span>-</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-option-parsing-with-getopts-q4" value="3" />
+            <span>an empty string</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="option-parsing-with-getopts-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-option-parsing-with-getopts-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An unknown letter makes getopts set opt to a question mark, and the letter x goes into OPTARG. Testing OPTARG instead of opt would give the wrong branch for the error.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-option-parsing-with-getopts">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">getopts parses one option at a time from an option string, where a letter followed by a colon takes a value stored in OPTARG.</div><div class="takeaways__item">After the loop, shift $((OPTIND - 1)) removes the parsed options, so $1 becomes the first plain argument.</div><div class="takeaways__item">An unknown option gives a question mark and a missing value gives a colon, and a case branch for both can print usage and exit with status 2.</div><div class="takeaways__item">A double dash ends the options, so an argument that starts with a hyphen can still be passed as a plain argument.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man3/getopt.3.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> getopt(3) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Builtin Commands</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Utility Conventions (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-option-parsing-with-getopts">
@@ -896,6 +1238,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The option string</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">A loop with getopts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Values, OPTARG and OPTIND</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Removing the options</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Errors and the leading colon</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">The end of options</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Designing the flags of a tool</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Hands-on: a small greeter</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-option-parsing-with-getopts">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-option-parsing-with-getopts">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-option-parsing-with-getopts">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1390,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: A Command-Line Todo App — Command Line In Depth</title>
-  <meta name="description" content="Build: A Command-Line Todo App: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="This build combines the units of this module into one tool. You will write todo.sh, a small command-line task list. It takes subcommands, stores its tasks in.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: A Command-Line Todo App — Command Line In Depth">
-  <meta property="og:description" content="Build: A Command-Line Todo App: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="This build combines the units of this module into one tool. You will write todo.sh, a small command-line task list. It takes subcommands, stores its tasks in.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-cli-todo-app/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-cli-todo-app.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: A Command-Line Todo App — Command Line In Depth">
-  <meta name="twitter:description" content="Build: A Command-Line Todo App: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="This build combines the units of this module into one tool. You will write todo.sh, a small command-line task list. It takes subcommands, stores its tasks in.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-cli-todo-app.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=a2ff971e9e"></script>
+  <script src="js/manifest.js?v=26a3ae9f97"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: A Command-Line Todo App",
-  "description": "Build: A Command-Line Todo App: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "This build combines the units of this module into one tool. You will write todo.sh, a small command-line task list. It takes subcommands, stores its tasks in.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-cli-todo-app.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-cli-todo-app/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-cli-todo-app" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-cli-todo-app">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>This build combines the units of this module into one tool. You will write todo.sh, a small command-line task list. It takes subcommands, stores its tasks in a plain text file, and reports each outcome with an exit status that other scripts can test. The tool is short on purpose. Its value lies in the decisions: how the first argument selects the work, how the file is read back, and what each failure looks like to the caller.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,366 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-cli-todo-app" data-action="quick-jump" data-target="check-slider-build-cli-todo-app">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-cli-todo-app" data-action="quick-jump" data-target="topic-takeaways-build-cli-todo-app">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The specification</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Design decisions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The reference solution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Why the file format is plain text</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Testing the script</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Extensions to try</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 13: Scripting Basics & Exit Codes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>The script is named <code>todo.sh</code>. It keeps its tasks in one plain text file, one task per line. The file is named by the <code>TODO_FILE</code> environment variable, and it defaults to <code>todo.txt</code> in the current directory. The script takes one subcommand as its first argument.</p><p>The <code>add</code> subcommand takes one or more words and appends them to the file as a single line, with the words joined by single spaces. The <code>list</code> subcommand prints each task as a number, a period, a space, and the task text, numbered from 1. When the file does not exist, list prints nothing and exits with status 0. The <code>done</code> subcommand takes a task number, removes that task from the file, and prints <code>removed:</code> followed by the task text.</p><p>Errors follow the conventions from the exit codes unit. A missing or unknown subcommand, or a bad argument to done, prints a usage line to standard error and exits with status 2. A done with a number that has no task prints a message to standard error and exits with status 1.</p><h2 id="topic-sec-2">Design decisions</h2><p>The first argument is read into a variable, and then shifted off, so that the rest of the arguments are the subcommand arguments. A case statement dispatches on the subcommand, and its default branch prints usage. This is the same structure as the classify example in the if and case unit, and it keeps every subcommand in one place.</p><p>The file is read with a while loop that uses read with the -r option and an empty IFS, so each line comes back unchanged. The loop numbers the lines as it prints them. Removing a task uses sed with the line number, which deletes exactly that line. Because the task numbers in list come from the file itself, the numbers stay consistent with what done removes.</p><p>The number given to done is checked with a regular expression that accepts only a positive whole number. Anything else is a usage error. Asking sed for a line past the end prints nothing, so an empty result means that no such task exists.</p><h2 id="topic-sec-3">The reference solution</h2><p>The script below implements the specification in about two dozen lines. Read it from top to bottom, and match each part to the specification. It is one possible design, and you can rewrite it in other ways as long as the behavior and the exit statuses stay the same.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">26 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+<span class="tok-comment"># Usage: todo.sh add TEXT... | list | done N</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>u
+file<span class="tok-op">=</span>${TODO_FILE<span class="tok-op">:-</span>todo<span class="tok-op">.</span>txt}
+<span class="tok-fn">usage</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;usage: todo.sh add TEXT... | list | done N&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">exit</span> <span class="tok-num">2</span><span class="tok-op">;</span> }
+cmd<span class="tok-op">=</span>${<span class="tok-num">1</span><span class="tok-op">:-</span>}
+[ $<span class="tok-comment"># -gt 0 ] &amp;&amp; shift</span>
+<span class="tok-kw">case</span> $cmd <span class="tok-kw">in</span>
+  add)
+    [ $<span class="tok-comment"># -gt 0 ] || usage</span>
+    printf <span class="tok-str">&#039;%s\n&#039;</span> <span class="tok-str">&quot;$*&quot;</span> <span class="tok-op">&gt;&gt;</span> <span class="tok-str">&quot;$file&quot;</span> <span class="tok-op">;;</span>
+  list)
+    [ <span class="tok-op">-</span>f <span class="tok-str">&quot;$file&quot;</span> ] <span class="tok-op">||</span> <span class="tok-kw">exit</span> <span class="tok-num">0</span>
+    n<span class="tok-op">=</span><span class="tok-num">0</span>
+    <span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span>
+      n<span class="tok-op">=</span>$((n <span class="tok-op">+</span> <span class="tok-num">1</span>))
+      printf <span class="tok-str">&#039;%d. %s\n&#039;</span> <span class="tok-str">&quot;$n&quot;</span> <span class="tok-str">&quot;$line&quot;</span>
+    <span class="tok-kw">done</span> <span class="tok-op">&lt;</span> <span class="tok-str">&quot;$file&quot;</span> <span class="tok-op">;;</span>
+  <span class="tok-kw">done</span>)
+    [[ ${<span class="tok-num">1</span><span class="tok-op">:-</span>} <span class="tok-op">=~</span> <span class="tok-op">^</span>[<span class="tok-num">1</span><span class="tok-op">-</span><span class="tok-num">9</span>][<span class="tok-num">0</span><span class="tok-op">-</span><span class="tok-num">9</span>]<span class="tok-op">*</span>$ ]] <span class="tok-op">||</span> usage
+    text<span class="tok-op">=</span>$(sed <span class="tok-op">-</span>n <span class="tok-str">&quot;${1}p&quot;</span> <span class="tok-str">&quot;$file&quot;</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null)
+    [ <span class="tok-op">-</span>n <span class="tok-str">&quot;$text&quot;</span> ] <span class="tok-op">||</span> { <span class="tok-kw">echo</span> <span class="tok-str">&quot;no task $1&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">exit</span> <span class="tok-num">1</span><span class="tok-op">;</span> }
+    sed <span class="tok-op">-</span>i <span class="tok-str">&quot;${1}d&quot;</span> <span class="tok-str">&quot;$file&quot;</span>
+    <span class="tok-kw">echo</span> <span class="tok-str">&quot;removed: $text&quot;</span> <span class="tok-op">;;</span>
+  <span class="tok-op">*</span>) usage <span class="tok-op">;;</span>
+<span class="tok-kw">esac</span></code></pre></div><p>The top of the script sets the file name with a default and defines a usage function that exits with status 2. The first argument is saved in <code>cmd</code>, and the shift removes it when there are other arguments. The case statement then handles add, list, and done, and the last branch sends everything else to usage.</p><h2 id="topic-sec-4">Why the file format is plain text</h2><p>A plain text file with one task per line works with the tools from earlier modules. A user can open it in an editor, search it with grep, or count the tasks with wc. The script needs no database and no special parser. The cost is that the file has no ids, so the number a task has depends on its position. For a small list that trade is fine, and the specification makes the behavior explicit.</p><h2 id="topic-sec-5">Testing the script</h2><p>Test the script with a temporary file, so that your real list is not affected. Set TODO_FILE to a path in /tmp, add two tasks, list them, remove one, and list again. Then run each error case and check its status with echo $?. The no-argument case, an unknown subcommand, done with a number that does not exist, and done with a word should each produce a message on standard error and a status that matches the specification.</p><p>The lab for this build asks you to write the script in three steps. The first step covers add and list, the second adds done, and the third adds the error behavior. Each step has its own check, so you can see which part of the specification is still missing.</p><h2 id="topic-sec-6">Extensions to try</h2><p>Once the basic tool works, add a subcommand that prints only the count of tasks, or make list accept a substring and print only the matching lines. Each extension reuses a unit of this module: arguments, tests, loops, read, and exit statuses. Treat the build as a place to combine what you have learned, and keep each change small enough that you can test it on its own.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-cli-todo-app" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build a todo script</h2>
+            <p class="build-lab-card__desc">Build todo.sh in three steps: add and list, then done, then usage and error statuses.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-cli-todo-app" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Add tasks and list them</div>
+                <div class="build-lab-step-card__concept">Build a todo tool in one script, todo.sh, in /workspace. This step covers add and list. The file that stores tasks comes from the TODO_FILE environment variable, and it defaults to todo.txt. add TEXT... appends the words joined by single spaces as one line. list prints each task as N. TEXT, numbered from 1. When the file does not exist, list prints nothing and exits with status 0. Test it with a temporary TODO_FILE, adding buy milk and call mom, and then listing the tasks.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use case on the first argument, and shift it off before you handle the rest. Joining the remaining arguments with $* gives the single-space form.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-cli-todo-app" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Remove a task with done</div>
+                <div class="build-lab-step-card__concept">Add the done command to todo.sh. done N removes task number N from the file and prints removed: followed by the task text. Tasks are numbered as list shows them, so after task 1 is removed, the task that was number 2 becomes number 1. Test it by adding two tasks, running done 1, and then listing the file.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Read the text of line N with sed -n and the N followed by p form, print it, and then delete line N with sed -i and the N followed by d form.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-cli-todo-app" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Report usage and bad task numbers</div>
+                <div class="build-lab-step-card__concept">Finish todo.sh with its error behavior. A missing or unknown command prints usage: todo.sh add TEXT... | list | done N to standard error and exits with status 2. done with a value that is not a positive whole number is a usage error with status 2. done with a number that has no task prints no task N to standard error and exits with status 1. Test each case: no arguments, the unknown command frob, done 9 when only two tasks exist, and done x. Also confirm that done 1 still works.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Check the command with case first, and use a regular expression test on the task number. An empty result from sed means that no such task exists.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-cli-todo-app" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-cli-todo-app">
+      <section class="check-slider" data-slug="build-cli-todo-app" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Exit status for usage errors" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Numbering after done" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Spaces in added words" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the file is read with read" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-cli-todo-app-q1" data-type="mcq" data-slug="build-cli-todo-app" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Exit status for usage errors</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the reference todo script, which exit status does a usage error use?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-cli-todo-app-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q1" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q1" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q1" value="2" />
+            <span>127</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q1" value="3" />
+            <span>0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-cli-todo-app-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-cli-todo-app-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The usage function exits with 2, which follows the convention for misuse of a command. The value 1 is reserved for a done with a number that has no task.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-cli-todo-app-q2" data-type="mcq" data-slug="build-cli-todo-app" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Numbering after done</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The file holds buy milk and then call mom. What does list print after done 1 runs?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-cli-todo-app-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q2" value="0" />
+            <span>1. buy milk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q2" value="1" />
+            <span>removed: call mom</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q2" value="2" />
+            <span>no task 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q2" value="3" />
+            <span>1. call mom</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-cli-todo-app-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-cli-todo-app-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The removed task was number 1, so call mom moves up and becomes number 1 in the new listing. The tempting answer 1. buy milk shows the task that was just removed.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-cli-todo-app-q3" data-type="mcq" data-slug="build-cli-todo-app" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Spaces in added words</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A user runs todo.sh add buy, then three spaces, then milk. What does list print for that task?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-cli-todo-app-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q3" value="0" />
+            <span>1. buy milk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q3" value="1" />
+            <span>1. buy   milk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q3" value="2" />
+            <span>1. buy</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q3" value="3" />
+            <span>1. milk</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-cli-todo-app-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-cli-todo-app-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The add branch joins its arguments with the first character of IFS through the star form, so the words are stored with single spaces. The extra spaces typed on the command line are not kept.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-cli-todo-app-q4" data-type="mcq" data-slug="build-cli-todo-app" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the file is read with read</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the list branch use while IFS= read -r line instead of for line in $(cat file)?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-cli-todo-app-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q4" value="0" />
+            <span>for is not allowed in bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q4" value="1" />
+            <span>cat cannot be used in scripts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q4" value="2" />
+            <span>The read form keeps each line whole, including spaces and backslashes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-cli-todo-app-q4" value="3" />
+            <span>read is faster and needs no file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-cli-todo-app-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-cli-todo-app-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The read form returns each line unchanged, and the for form splits the command output into words at spaces. Splitting would break a task such as buy milk into two separate lines.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-cli-todo-app">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A small command-line tool is a dispatch on the first argument, with one branch per subcommand and a default branch that prints usage.</div><div class="takeaways__item">Plain text storage works well for small lists, and a while read loop with -r and an empty IFS returns each line unchanged.</div><div class="takeaways__item">Consistent exit statuses, with 2 for usage errors and 1 for a missing task, let other scripts react to the result without parsing text.</div><div class="takeaways__item">Testing with a temporary TODO_FILE keeps the real data untouched while you check each subcommand and error case.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Utility Conventions (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-cli-todo-app">
@@ -896,6 +1245,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The specification</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Design decisions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The reference solution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Why the file format is plain text</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Testing the script</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Extensions to try</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-cli-todo-app">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-cli-todo-app">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-cli-todo-app">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1389,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=4840fca487"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
