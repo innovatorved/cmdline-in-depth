@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>setuid, setgid &amp; the Sticky Bit — Command Line In Depth</title>
-  <meta name="description" content="Three special bits extend the permission model. The setuid bit makes an executable run with its owner&#39;s effective user ID, the setgid bit does the same for.">
+  <meta name="description" content="Three extra bits change how the kernel treats a file or a directory. The setuid and setgid bits make a program run with the identity of its owner or group.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="setuid, setgid &amp; the Sticky Bit — Command Line In Depth">
-  <meta property="og:description" content="Three special bits extend the permission model. The setuid bit makes an executable run with its owner&#39;s effective user ID, the setgid bit does the same for.">
+  <meta property="og:description" content="Three extra bits change how the kernel treats a file or a directory. The setuid and setgid bits make a program run with the identity of its owner or group.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/setuid-setgid-sticky-bit/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/setuid-setgid-sticky-bit.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="setuid, setgid &amp; the Sticky Bit — Command Line In Depth">
-  <meta name="twitter:description" content="Three special bits extend the permission model. The setuid bit makes an executable run with its owner&#39;s effective user ID, the setgid bit does the same for.">
+  <meta name="twitter:description" content="Three extra bits change how the kernel treats a file or a directory. The setuid and setgid bits make a program run with the identity of its owner or group.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/setuid-setgid-sticky-bit.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=8787778bd1"></script>
+  <script src="js/manifest.js?v=a2ff971e9e"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "setuid, setgid & the Sticky Bit",
-  "description": "Three special bits extend the permission model. The setuid bit makes an executable run with its owner's effective user ID, the setgid bit does the same for.",
+  "description": "Three extra bits change how the kernel treats a file or a directory. The setuid and setgid bits make a program run with the identity of its owner or group.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/setuid-setgid-sticky-bit.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/setuid-setgid-sticky-bit/",
   "author": {
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">setuid, setgid & the Sticky Bit</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -843,7 +843,7 @@
       </div>
         <aside class="intuition">
           <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
-          <div class="intuition__body"><p><p>Three special bits extend the permission model. The setuid bit makes an executable run with its owner's effective user ID, the setgid bit does the same for groups, and on a directory it makes new files inherit the directory group. The sticky bit on a shared directory prevents users from deleting each other's files. Each bit is powerful, and each one is a common source of security issues when it is set carelessly.</p></p></div>
+          <div class="intuition__body"><p><p>Three extra bits change how the kernel treats a file or a directory. The setuid and setgid bits make a program run with the identity of its owner or group, and the sticky bit on a directory limits who may delete entries in it. These bits are why programs such as passwd can update a file that ordinary users cannot write, and why /tmp is safe to share.</p></p></div>
         </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
@@ -853,6 +853,10 @@
               <span>C++20 coding lab</span>
             </a>
             
+            
+              <a class="topic-quick-jump__pill" href="#check-slider-setuid-setgid-sticky-bit" data-action="quick-jump" data-target="check-slider-setuid-setgid-sticky-bit">
+                <span>Concept check</span>
+              </a>
             
             
               <a class="topic-quick-jump__pill" href="#topic-takeaways-setuid-setgid-sticky-bit" data-action="quick-jump" data-target="topic-takeaways-setuid-setgid-sticky-bit">
@@ -872,66 +876,329 @@
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
                 <span class="topic-quick-jump__sec-num">01</span>
-                <span>Where the special bits live</span>
+                <span>Three bits above the nine</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
                 <span class="topic-quick-jump__sec-num">02</span>
-                <span>Setuid: run as the owner</span>
+                <span>Setuid on executable files</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
                 <span class="topic-quick-jump__sec-num">03</span>
-                <span>Setgid on files and directories</span>
+                <span>Setgid on directories</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
                 <span class="topic-quick-jump__sec-num">04</span>
-                <span>The sticky bit: protect shared directories</span>
+                <span>The sticky bit on directories</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
                 <span class="topic-quick-jump__sec-num">05</span>
-                <span>Checking for the bits</span>
+                <span>Finding special bits with find</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
                 <span class="topic-quick-jump__sec-num">06</span>
-                <span>Practice in the lab</span>
+                <span>Hands-on: set and find the bits</span>
               </a>
             
           </div>
         
       </nav>
-    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Where the special bits live</h2><p>The permission field of an inode has room for three more bits above the nine ordinary ones. In octal they form a leading digit: 4 for setuid, 2 for setgid, and 1 for the sticky bit. A mode of 4755 means setuid with rwxr-xr-x. In the symbolic listing, the special bits replace the execute letter of their class with s or t. The letter s appears in the owner position for setuid and in the group position for setgid, and t appears in the others position for the sticky bit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Three bits above the nine</h2><p>The mode has room for three more bits above the nine permission bits. In octal they are written as a leading digit. The value 4 is setuid, 2 is setgid, and 1 is the sticky bit. A mode such as 4755 combines setuid with rwxr-xr-x. In <code>ls -l</code> the bits appear in place of an execute letter, as an s for setuid or setgid and as a t for the sticky bit. A capital S or T means the bit is set but the execute bit is not, which is usually a mistake.</p><h2 id="topic-sec-2">Setuid on executable files</h2><p>When a program file has the setuid bit set, the kernel gives the new process an effective UID equal to the owner of the file, instead of the UID of the user who started it. The real UID stays the same, so the program knows who started it. This is how an ordinary user can run passwd, which must write to a file that only root may change. The program runs as root for the duration of its work.</p><p>The effective UID is the identity the kernel uses for permission checks. For a setuid program, that identity is the owner of the file. For every other program, the effective UID equals the real UID. The setgid bit does the same job for the group. It sets the effective GID of the new process to the group of the file.</p><p>Setuid is powerful, and it is also a common source of security bugs. A setuid root program that trusts its input or its environment can be tricked into doing things its author never intended. That is why the set of setuid files on a system is kept small, and why you should never set the bit on a script that you wrote yourself.</p><h2 id="topic-sec-3">Setgid on directories</h2><p>On a directory, the setgid bit has a different effect. New files and subdirectories created inside it take the group of the directory, instead of the primary group of the creator. This is useful for a shared project, because every file lands in the project group without anyone having to run chgrp. New subdirectories also inherit the setgid bit, so the rule continues down the tree.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-cp <span class="tok-str">&quot;$(command -v true)&quot;</span> my<span class="tok-op">-</span>tool
-chmod u<span class="tok-op">+</span>s my<span class="tok-op">-</span>tool
-stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A %n&#039;</span> my<span class="tok-op">-</span>tool</code></pre></div><p>The listing shows an s where the owner execute bit would be. The octal form has a leading 4. The copy belongs to you, so you may set the bit on it. The copy is only a demonstration in the lab; it does nothing harmful.</p><h2 id="topic-sec-2">Setuid: run as the owner</h2><p>When the kernel executes a program with the setuid bit set, the effective user ID of the new process becomes the owner of the file. The real user ID stays the same, and the program can use the difference to decide what it is allowed to do. The passwd command is the classic example: it must write to a protected file, so it runs with root as its effective user while the real user is the person who typed the command.</p><p>Setuid is dangerous because every bug in the program becomes a bug with the owner rights. A setuid program that trusts its environment, its arguments, or its working directory can be tricked into doing something the caller could not do. For that reason the bit should appear only on programs that are small, carefully reviewed, and necessary. On Linux, the kernel ignores the setuid bit on interpreted scripts, which removes one class of problems, but compiled programs still need care.</p><h2 id="topic-sec-3">Setgid on files and directories</h2><p>On an executable, setgid runs the program with the file group as its effective group. On a directory, the setgid bit changes how new files are made: a file created in the directory takes the directory group, not the group of the creating process. Subdirectories created inside it also inherit the setgid bit. This is the standard way to make a shared project directory give every new file the team group, and it works with the group bits and umask to produce consistent access.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre><code class="language-bash">mkdir shared
+chmod <span class="tok-num">2775</span> shared
+ls <span class="tok-op">-</span>ld shared</code></pre></div><p>The mode 2775 gives the directory setgid plus full access for the owner and group, and read and execute for others. The <code>ls -ld</code> line shows an s in the group execute position. The lab in this unit checks the sticky bit, and a later unit covers the setgid bit on directories in more depth.</p><h2 id="topic-sec-4">The sticky bit on directories</h2><p>The sticky bit on a directory restricts deletion. A directory that is writable by everyone, such as /tmp, would otherwise let any user remove any file in it. With the sticky bit set, a user may remove or rename an entry only if the user owns the entry, owns the directory, or is root. The mode of /tmp is 1777, which is the sticky bit on top of full access for everyone.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-mkdir <span class="tok-op">-</span>p proj
-chmod <span class="tok-num">2775</span> proj
-stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A %n&#039;</span> proj</code></pre></div><p>The output shows 2775 and rwxrwsr-x, with s in the group execute position. Any file created in proj will take proj group.</p><h2 id="topic-sec-4">The sticky bit: protect shared directories</h2><p>A directory that is writable by everyone, such as /tmp, is dangerous without a rule about deletion, because any user could delete any other user files. The sticky bit adds that rule. In a sticky directory, a user may delete or rename an entry only if the user owns the entry, owns the directory, or is root. The bit is shown as t in the others execute position, and the usual mode for /tmp is 1777.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre><code class="language-bash">mkdir drop
+chmod <span class="tok-num">1777</span> drop
+stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</span> drop</code></pre></div><p>The output shows <code>drwxrwxrwt</code> and the octal value 1777. The t in the last position marks the sticky bit. Setting the bit on a directory you own is a safe experiment, because it only changes who may delete entries inside it.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The sticky bit has a different meaning on regular files on some older systems. On Linux it has no effect on regular files, and you should treat it as a directory-only bit.</p></div><h2 id="topic-sec-5">Finding special bits with find</h2><p>The <code>find</code> command can search by mode. The expression <code>-perm -4000</code> matches files that have every bit in 4000 set, which means setuid. The expression <code>-perm -2000</code> matches setgid files. Using a minus sign means at least these bits, rather than exactly these bits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-mkdir <span class="tok-op">-</span>p shared
-chmod <span class="tok-num">1777</span> shared
-stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A %n&#039;</span> shared</code></pre></div><p>The output is 1777 and drwxrwxrwt. Anyone may create entries in shared, but only the owner of an entry may remove it.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Never leave a setuid root program writable by ordinary users, and never set the setuid bit on a program you did not build or review. Use find with -perm -4000 to list setuid files on a system, and treat every unfamiliar entry as a reason to investigate.</p></div><h2 id="topic-sec-5">Checking for the bits</h2><p>To list the setuid and setgid files under a directory, use find with the -perm test and a mask, such as <code>find dir -perm -4000</code>, which matches files where the setuid bit is set. The lab build uses this approach for its audit. Reviewing these lists regularly is one of the simplest ways to notice an unexpected privilege.</p><h2 id="topic-sec-6">Practice in the lab</h2><p>The lab sets the setuid bit on a copy, creates a sticky directory and a setgid directory, and saves the mode of each. The checks compare the octal and symbolic forms, which show exactly where each special bit appears.</p></div></article>
+    </button></div></div><pre><code class="language-bash">find <span class="tok-op">/</span>usr<span class="tok-op">/</span>bin <span class="tok-op">-</span>perm <span class="tok-op">-</span><span class="tok-num">4000</span> <span class="tok-op">-</span>type f <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> head</code></pre></div><p>The output varies from one system to another, and in the lab it depends on which programs are installed. The point of the search is to know which programs elevate their privilege, and to review them when you audit a machine. A short list is normal, and a long unexpected list deserves a closer look.</p><p>The sticky bit combines with the other bits in a predictable way. A directory with mode 1777 accepts new entries from anyone, and it protects the entries that others create. A directory with mode 1755 lets only its owner create entries, so the sticky bit adds nothing there. The bit by itself never grants new access. It only narrows who may delete or rename entries.</p><p>Setuid and setgid should be audited, not assumed. A program with the setuid bit that appears on a system without a deliberate install is worth reviewing. The find command in this unit gives you the list, and stat gives you the owner, so the two together show what a program is and who it runs as.</p><p>Copying a setuid program with cp does not keep the bit unless you ask for it with the preserve option. That default is a protection, because it stops an ordinary copy from silently creating a new privileged program. The bit has to be set on purpose, which is the behavior you want for any mechanism that grants elevated rights.</p><h2 id="topic-sec-6">Hands-on: set and find the bits</h2><p>Set the sticky bit on a directory you own, then search a directory of your own for files with setuid and setgid bits. The labs for this unit ask you to build exactly that setup, using files you create, and to record the list that find prints. The checks compare the recorded output with the modes you set, so you can see how find matches the bit.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-setuid-setgid-sticky-bit" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">setuid, setgid &amp; the Sticky Bit</h2>
+            <p class="build-lab-card__desc">Set the sticky bit on a directory, then use find to list the setuid and setgid files in a small tree you control.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="setuid-setgid-sticky-bit" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Set the sticky bit on a directory</div>
+                <div class="build-lab-step-card__concept">The directory <code>/workspace/drop</code> currently has mode 777. Add the sticky bit to it, so the directory ends with mode 1777.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>A symbolic mode with +t adds the sticky bit and leaves the other bits alone.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="setuid-setgid-sticky-bit" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the setuid file</div>
+                <div class="build-lab-step-card__concept">The directory <code>/workspace/bin</code> holds three files, and only one of them has the setuid bit. Use find with -perm -4000 and save the result, one path per line, in <code>/workspace/suid.txt</code>.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Redirect the output of find to suid.txt, and keep the path that find prints unchanged.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="setuid-setgid-sticky-bit" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the setgid file</div>
+                <div class="build-lab-step-card__concept">Use the same tree in <code>/workspace/bin</code> and find the file with the setgid bit. Save the path in <code>/workspace/sgid.txt</code>.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The setgid value is 2000, and the test is the same shape as the setuid search.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="setuid-setgid-sticky-bit" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-setuid-setgid-sticky-bit">
+      <section class="check-slider" data-slug="setuid-setgid-sticky-bit" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Setuid digit" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Sticky bit on a shared directory" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Effective UID of a setuid program" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Setgid directory and new files" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-setuid-setgid-sticky-bit-q1" data-type="mcq" data-slug="setuid-setgid-sticky-bit" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Setuid digit</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which octal digit sets the setuid bit in a mode such as 4755?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-setuid-setgid-sticky-bit-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q1" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q1" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q1" value="2" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q1" value="3" />
+            <span>7</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="setuid-setgid-sticky-bit-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-setuid-setgid-sticky-bit-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The setuid bit has the value 4 in the leading digit, while 2 is setgid and 1 is the sticky bit. The digit 7 is full read, write, and execute for the owner, not a special bit.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-setuid-setgid-sticky-bit-q2" data-type="mcq" data-slug="setuid-setgid-sticky-bit" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Sticky bit on a shared directory</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the sticky bit on a directory such as /tmp do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-setuid-setgid-sticky-bit-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q2" value="0" />
+            <span>Anyone can delete any entry in it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q2" value="1" />
+            <span>Only the entry owner, the directory owner, or root can delete or rename an entry</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q2" value="2" />
+            <span>Files in it cannot be read by anyone</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q2" value="3" />
+            <span>Only root can create entries in it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="setuid-setgid-sticky-bit-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-setuid-setgid-sticky-bit-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The sticky bit restricts deletion and renaming in a writable directory to the entry owner, the directory owner, or root. It does not block creation or reading, so the other options describe unrelated restrictions.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-setuid-setgid-sticky-bit-q3" data-type="mcq" data-slug="setuid-setgid-sticky-bit" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Effective UID of a setuid program</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A setuid root program is started by alice. What effective UID does the running process have?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-setuid-setgid-sticky-bit-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q3" value="0" />
+            <span>The UID of alice</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q3" value="1" />
+            <span>0, the UID of root</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q3" value="2" />
+            <span>The UID of the parent shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q3" value="3" />
+            <span>The UID of the file group</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="setuid-setgid-sticky-bit-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-setuid-setgid-sticky-bit-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel sets the effective UID of a setuid program to the owner of the file, which is root here. The real UID remains alice, so the program still knows who started it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-setuid-setgid-sticky-bit-q4" data-type="mcq" data-slug="setuid-setgid-sticky-bit" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Setgid directory and new files</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A directory has the setgid bit and belongs to group docs. Alice, whose primary group is staff, creates a file inside it. What group does the new file get?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-setuid-setgid-sticky-bit-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q4" value="0" />
+            <span>docs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q4" value="1" />
+            <span>staff, her primary group</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q4" value="2" />
+            <span>root</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-setuid-setgid-sticky-bit-q4" value="3" />
+            <span>nogroup, always</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="setuid-setgid-sticky-bit-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-setuid-setgid-sticky-bit-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A setgid directory passes its own group to new entries, so the file belongs to docs even though Alice&#039;s primary group is staff. Without the setgid bit, the file would get staff.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
         <div class="takeaways" id="topic-takeaways-setuid-setgid-sticky-bit">
           <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
           <div class="takeaways__list">
-            <div class="takeaways__item">Setuid runs an executable with its owner effective user ID, and setgid does the same for the group.</div><div class="takeaways__item">On a directory, setgid makes new files inherit the directory group, which suits shared project folders.</div><div class="takeaways__item">The sticky bit lets a user delete only entries they own in a shared directory, as /tmp does with mode 1777.</div><div class="takeaways__item">Special bits are powerful and need review, because a bug in a setuid program runs with the owner rights.</div>
+            <div class="takeaways__item">The setuid bit, value 4, makes a program run with the effective UID of the file owner, and the setgid bit, value 2, does the same for the group.</div><div class="takeaways__item">On a directory, setgid makes new entries inherit the directory group, and the sticky bit, value 1, lets only the owner of an entry, the owner of the directory, or root delete it.</div><div class="takeaways__item">The mode 1777 on /tmp combines the sticky bit with write access for everyone.</div><div class="takeaways__item">Use find with -perm -4000 or -perm -2000 to list setuid and setgid files, and review the list when you audit a system.</div>
           </div>
         </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2): change permissions, including special bits</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7): effective and real IDs</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-setuid-setgid-sticky-bit">
@@ -969,27 +1236,35 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A %n&#039;</
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-1">Where the special bits live</a>
+              <a class="ds-toc__link" href="#topic-sec-1">Three bits above the nine</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-2">Setuid: run as the owner</a>
+              <a class="ds-toc__link" href="#topic-sec-2">Setuid on executable files</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-3">Setgid on files and directories</a>
+              <a class="ds-toc__link" href="#topic-sec-3">Setgid on directories</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-4">The sticky bit: protect shared directories</a>
+              <a class="ds-toc__link" href="#topic-sec-4">The sticky bit on directories</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-5">Checking for the bits</a>
+              <a class="ds-toc__link" href="#topic-sec-5">Finding special bits with find</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: set and find the bits</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-setuid-setgid-sticky-bit">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-setuid-setgid-sticky-bit">Self-Check Quiz</a>
             </li>
           
             <li>
@@ -1099,7 +1374,7 @@ stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A %n&#039;</
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0e2182b99f"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>sudo, su &amp; Working as Root Safely — Command Line In Depth</title>
-  <meta name="description" content="Root is user ID zero, and the kernel grants it the power to bypass most permission checks. Working as root is sometimes necessary, but it removes the.">
+  <meta name="description" content="Root can do anything on the system, so the safest habit is to avoid being root most of the time. su switches to another account after asking for that account.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="sudo, su &amp; Working as Root Safely — Command Line In Depth">
-  <meta property="og:description" content="Root is user ID zero, and the kernel grants it the power to bypass most permission checks. Working as root is sometimes necessary, but it removes the.">
+  <meta property="og:description" content="Root can do anything on the system, so the safest habit is to avoid being root most of the time. su switches to another account after asking for that account.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/sudo-su-and-root/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/sudo-su-and-root.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="sudo, su &amp; Working as Root Safely — Command Line In Depth">
-  <meta name="twitter:description" content="Root is user ID zero, and the kernel grants it the power to bypass most permission checks. Working as root is sometimes necessary, but it removes the.">
+  <meta name="twitter:description" content="Root can do anything on the system, so the safest habit is to avoid being root most of the time. su switches to another account after asking for that account.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/sudo-su-and-root.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=8787778bd1"></script>
+  <script src="js/manifest.js?v=a2ff971e9e"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "sudo, su & Working as Root Safely",
-  "description": "Root is user ID zero, and the kernel grants it the power to bypass most permission checks. Working as root is sometimes necessary, but it removes the.",
+  "description": "Root can do anything on the system, so the safest habit is to avoid being root most of the time. su switches to another account after asking for that account.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/sudo-su-and-root.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/sudo-su-and-root/",
   "author": {
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">sudo, su & Working as Root Safely</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -843,7 +843,7 @@
       </div>
         <aside class="intuition">
           <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
-          <div class="intuition__body"><p><p>Root is user ID zero, and the kernel grants it the power to bypass most permission checks. Working as root is sometimes necessary, but it removes the protection that the permission model gives you. <code>sudo</code> and <code>su</code> are two ways to act with elevated rights for a single command or a single session, and the safe habit is to elevate only for the command that needs it. This lab has no sudo, so the unit explains the ideas and the lab shows what happens without it.</p></p></div>
+          <div class="intuition__body"><p><p>Root can do anything on the system, so the safest habit is to avoid being root most of the time. su switches to another account after asking for that account password, and sudo runs one command as root after asking for your own password. Both exist so that root power can be used briefly, on purpose, and with a record of what happened.</p></p></div>
         </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
@@ -854,6 +854,10 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-sudo-su-and-root" data-action="quick-jump" data-target="check-slider-sudo-su-and-root">
+                <span>Concept check</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#topic-takeaways-sudo-su-and-root" data-action="quick-jump" data-target="topic-takeaways-sudo-su-and-root">
                 <span>Key takeaways</span>
@@ -862,7 +866,7 @@
           </div>
           
             <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
-              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
               <span class="topic-quick-jump__toggle-chevron">▲</span>
             </button>
           
@@ -872,7 +876,7 @@
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
                 <span class="topic-quick-jump__sec-num">01</span>
-                <span>What root can do</span>
+                <span>Root is UID 0, not a special login</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
@@ -882,48 +886,288 @@
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
                 <span class="topic-quick-jump__sec-num">03</span>
-                <span>sudo: elevate one command</span>
+                <span>sudo: run one command as root</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
                 <span class="topic-quick-jump__sec-num">04</span>
-                <span>Why the lab has no sudo</span>
+                <span>sudoers and visudo</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
                 <span class="topic-quick-jump__sec-num">05</span>
-                <span>Good habits for elevated work</span>
+                <span>Working safely</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
                 <span class="topic-quick-jump__sec-num">06</span>
-                <span>Permission errors as information</span>
-              </a>
-            
-              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
-                <span class="topic-quick-jump__sec-num">07</span>
-                <span>Practice in the lab</span>
+                <span>Hands-on: check where you stand</span>
               </a>
             
           </div>
         
       </nav>
-    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What root can do</h2><p>User ID zero is not just another account. The kernel grants root a set of capabilities, which are fine-grained rights such as overriding file permissions, changing the owner of a file, binding to low network ports, and loading kernel modules. A process with the right capability can bypass the normal checks for the affected operation. This is why a root shell can read any file and why a mistake made as root can damage the whole system.</p><p>Capabilities are finer than full root, and modern systems can grant a single capability to a program without giving it everything. The administrator still needs to think about each grant, because the capabilities that matter most for file access are often the ones that bypass permissions entirely.</p><h2 id="topic-sec-2">su: become another user</h2><p>The command <code>su</code> starts a shell as another user. With no argument it starts a shell as root, and it asks for the root password. The resulting shell has the new user ID, and everything it runs is done as that user until the shell exits. Because the password is typed directly, su is a complete change of identity, and it is a blunt tool when you need one command.</p><p>Use su when you need a full session as another account, such as to test how a service sees the system. Avoid it for routine administration, because a root shell is always one typo away from a destructive command.</p><h2 id="topic-sec-3">sudo: elevate one command</h2><p>The command <code>sudo</code> runs one command with the rights that the sudoers policy grants to you. It asks for your own password, not the root password, and it logs the command it ran. The policy is written in /etc/sudoers and in files under /etc/sudoers.d, and it can limit the command, the target user, and the arguments. A good policy grants the smallest set of commands that a person needs, and the log records each use.</p><p>The advantage of sudo is that the elevation is short and visible. The command you type is the command that runs, and the session stays unprivileged. Most administrators prefer sudo for that reason, and most modern distributions use it by default for their administrators.</p><h2 id="topic-sec-4">Why the lab has no sudo</h2><p>The lab runs as the ordinary user named user, and it does not include sudo. That is deliberate: you can practice permissions in a setting where you cannot escape them. Commands that need root will fail with a permission error, and that error is the lesson. Some commands, such as ls of the root account directory, show the behavior clearly, because the directory is private to root.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Root is UID 0, not a special login</h2><p>Root is an account with UID 0. It is not a separate kind of system, and it has no special login path that bypasses the kernel. Its power comes from the kernel rule that UID 0 bypasses the discretionary permission checks described in this module. A process running as UID 0 may read any file, write any file, and change ownership of any file, regardless of the mode bits.</p><p>Because the power comes from the UID, the danger comes from the UID as well. A shell that runs as root will carry out any command you type, including a mistyped one. A single wrong path in a recursive removal can delete a system. That is why most administrators avoid working as root, and why the tools in this unit exist.</p><h2 id="topic-sec-2">su: become another user</h2><p>The <code>su</code> command starts a shell as another user. Without arguments it asks for the password of root and starts a root shell. With a name, such as <code>su alice</code>, it asks for alice password. The option <code>-</code> starts a login shell with that account environment. The new shell has the full power of the target account until you exit it.</p><p>Because su asks for the target password, it is useful when no other method is available, such as on a minimal system where sudo is not installed. The drawback is that the shell lasts as long as you let it run, and everything you do in it runs with that identity. Typing exit returns you to your own account.</p><h2 id="topic-sec-3">sudo: run one command as root</h2><p>The <code>sudo</code> command runs a single command as another user, and by default that user is root. It asks for your own password, not the password of the target account. It checks a policy file that says whether your account may run that command, and it records the command in the system log. When the command finishes, you are back in your own account.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-command <span class="tok-op">-</span>v sudo<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;sudo status: $?&quot;</span>
-ls <span class="tok-op">/</span>root<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;ls status: $?&quot;</span></code></pre></div><p>The first line reports that sudo is not present, with a status of one. The second shows that the root directory cannot be listed by the ordinary user, and the status is nonzero.</p><h2 id="topic-sec-5">Good habits for elevated work</h2><p>Elevate only for the command that needs it, and check the command before you press Enter. Prefer a copy of a configuration file to editing the original, and use the validation tool a service provides before you restart it. Never run a downloaded script as root without reading it first. Each habit costs seconds, and each one prevents a class of outage that is expensive to fix.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>A shell started as root keeps the rights for every command you type in it. Mistakes such as a stray rm with a wrong variable are then catastrophic, because nothing stops them. Use sudo for single commands, and close a root shell as soon as the task is finished.</p></div><h2 id="topic-sec-6">Permission errors as information</h2><p>A permission denied error tells you that a class check failed. It does not tell you what to change. The right response is to find out which user you are, which owner and group the target has, and which rights your class has. Only then decide whether elevation is justified. Reaching for root first is the wrong reflex, because it hides the cause and makes the next error worse.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab records the status of a missing sudo command and the status of an attempted listing of the root directory. The checks compare those statuses, which shows the boundary the lab account is placed behind.</p></div></article>
+    </button></div></div><pre><code class="language-bash">sudo systemctl restart ssh
+sudo <span class="tok-op">-</span>l</code></pre></div><p>The first line is an example of a single privileged action. The second, <code>sudo -l</code>, lists the commands that the policy allows your account to run, without running them. Checking that list before you need it saves time and avoids a surprise. Neither line is runnable in this lab, because sudo is not installed here. The point is the pattern, not the particular service.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Prefer sudo over su on a system that has it. Each sudo call is logged and limited to one command, so the audit trail shows exactly what was run with elevated rights.</p></div><h2 id="topic-sec-4">sudoers and visudo</h2><p>The sudo policy lives in a file called sudoers, usually at /etc/sudoers, plus optional files in a directory alongside it. Entries say which users or groups may run which commands, and whether a password is needed. The file is read by root only. Editing it with an ordinary text editor is risky, because a syntax error can lock every administrator out of sudo.</p><p>The <code>visudo</code> command edits the policy file safely. It locks the file during the edit and checks the syntax before saving. If the check fails, it warns you and lets you fix the mistake. Always use visudo for sudoers changes, and never write the file directly.</p><h2 id="topic-sec-5">Working safely</h2><p>A few habits prevent most damage. Run a single command with sudo instead of opening a root shell. Read the full command before you press Enter, and check every path in it, because a wrong path with sudo runs as root and cannot be undone by the permission system. Avoid giving broad access to make an error go away, such as recursive chmod 777, because that replaces one problem with a larger one.</p><p>Ask whether the task needs root at all. Many tasks that seem to require root, such as editing a file in your home directory, only need the correct owner or group. The earlier units give you the tools to check that. Root is for the few tasks that truly need it, and those are the tasks that deserve the extra care.</p><p>Setuid programs reach root in a controlled way. Programs such as passwd and sudo are setuid root, so they can perform a narrow job as root and then return control to you. The narrowness is the important part. A program that does one thing and checks its input is safer than a shell that does everything.</p><p>The sudo policy can also limit which environment variables a command receives and which directory it runs in. Those options matter for scripts that run as root, because a variable that a normal user controls can change how a tool behaves. The safest policy names exact commands and exact arguments, and it avoids granting a shell or an editor, since those can run any other command on request.</p><p>Some administrators put sudo rights on a group rather than on single accounts. Members of the group may run the allowed commands after entering their own password, and other users cannot. The grant lives in the policy file, so removing a user from the group takes the right away the next time that user runs sudo. Keep the membership list short, and review it when people change roles.</p><h2 id="topic-sec-6">Hands-on: check where you stand</h2><p>Run <code>id -u</code> to confirm that your process is not UID 0. Then check whether sudo is installed with <code>command -v sudo</code>. The lab for this unit asks you to record both results in files in your workspace. The checks read the actual state of the shell, so the answers match this environment, which has no sudo and no root access.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-sudo-su-and-root" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">sudo, su &amp; Working as Root Safely</h2>
+            <p class="build-lab-card__desc">Check whether your shell runs as root, and whether sudo is installed, and save both answers in files.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="sudo-su-and-root" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Confirm you are not root</div>
+                <div class="build-lab-step-card__concept">Test your effective UID with <code>id -u</code>. Root has UID 0. Save the word root or not-root in <code>/workspace/who.txt</code>, depending on what the test shows.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use an if statement around the id -u comparison, and write the result with &gt; to the file.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="sudo-su-and-root" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Check whether sudo is installed</div>
+                <div class="build-lab-step-card__concept">Use <code>command -v sudo</code> to test whether the sudo program is on your PATH. Discard its output. Save the word present or absent in <code>/workspace/sudo.txt</code>, depending on the result.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>command -v prints nothing and returns a non-zero status when the name is not found.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="sudo-su-and-root" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-sudo-su-and-root">
+      <section class="check-slider" data-slug="sudo-su-and-root" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The root UID" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Running one command as root" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Whose password is asked" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why use visudo" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-sudo-su-and-root-q1" data-type="mcq" data-slug="sudo-su-and-root" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The root UID</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which UID does the root account have?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-sudo-su-and-root-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q1" value="0" />
+            <span>100</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q1" value="1" />
+            <span>1000</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q1" value="2" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q1" value="3" />
+            <span>1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="sudo-su-and-root-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-sudo-su-and-root-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Root is UID 0, and the kernel uses that number to grant the bypass of normal checks. Ordinary accounts usually start at 1000, so 1000 is a common user number and not root.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-sudo-su-and-root-q2" data-type="mcq" data-slug="sudo-su-and-root" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Running one command as root</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command runs one command as root after asking for your own password?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-sudo-su-and-root-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q2" value="0" />
+            <span>su root -c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q2" value="1" />
+            <span>sudo command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q2" value="2" />
+            <span>chmod root command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q2" value="3" />
+            <span>id -u</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="sudo-su-and-root-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-sudo-su-and-root-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">sudo checks your own password against the policy and runs the command as root, then returns you to your account. The su form asks for the target password, and id -u does not elevate anything.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-sudo-su-and-root-q3" data-type="mcq" data-slug="sudo-su-and-root" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Whose password is asked</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">By default, which command asks for the password of the target account rather than your own?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-sudo-su-and-root-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q3" value="0" />
+            <span>sudo, with your own password</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q3" value="1" />
+            <span>su, with the password of the target account such as root</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q3" value="2" />
+            <span>Both ask only for your password</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q3" value="3" />
+            <span>Neither asks for any password</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="sudo-su-and-root-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-sudo-su-and-root-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">su asks for the password of the account it switches to, which is root by default. sudo asks for your own password, so the two commands differ in whose credential is checked.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-sudo-su-and-root-q4" data-type="mcq" data-slug="sudo-su-and-root" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why use visudo</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why should the sudoers file be edited with visudo?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-sudo-su-and-root-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q4" value="0" />
+            <span>It makes sudo run faster</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q4" value="1" />
+            <span>It checks the syntax before saving, so a typo cannot lock every administrator out of sudo</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q4" value="2" />
+            <span>It removes the need for passwords</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-sudo-su-and-root-q4" value="3" />
+            <span>It is required before su works</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="sudo-su-and-root-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-sudo-su-and-root-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">visudo locks the file during the edit and checks the syntax before it is saved, which protects against a broken policy. The other options describe effects that visudo does not have.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
         <div class="takeaways" id="topic-takeaways-sudo-su-and-root">
           <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
           <div class="takeaways__list">
-            <div class="takeaways__item">Root, user ID zero, bypasses most permission checks through capabilities, so mistakes as root are severe.</div><div class="takeaways__item">su starts a shell as another user and asks for that account password, while sudo runs one command under the sudoers policy.</div><div class="takeaways__item">sudo logs each command and asks for your own password, which keeps elevation short and visible.</div><div class="takeaways__item">A permission error describes a failed class check, so find the owner, group, and your identity before elevating.</div>
+            <div class="takeaways__item">Root is UID 0, and the kernel lets it bypass the normal permission checks, so every root command carries full risk.</div><div class="takeaways__item">su asks for the target account password and gives a shell that lasts until you exit, while sudo asks for your own password and runs one command.</div><div class="takeaways__item">Edit sudoers only with visudo, because it checks the syntax before saving and protects against a lockout.</div><div class="takeaways__item">Prefer single commands under sudo, read every path first, and never fix a permission error with mode 777.</div>
           </div>
         </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/capabilities.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> capabilities(7): divide root privileges into distinct units</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7): process identifiers</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/su.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> su(1) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) - Linux manual page</a><a class="further-reading__link" href="https://www.sudo.ws/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sudo project home page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-sudo-su-and-root">
@@ -961,7 +1205,7 @@ ls <span class="tok-op">/</span>root<span class="tok-op">;</span> <span class="t
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-1">What root can do</a>
+              <a class="ds-toc__link" href="#topic-sec-1">Root is UID 0, not a special login</a>
             </li>
           
             <li>
@@ -969,23 +1213,27 @@ ls <span class="tok-op">/</span>root<span class="tok-op">;</span> <span class="t
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-3">sudo: elevate one command</a>
+              <a class="ds-toc__link" href="#topic-sec-3">sudo: run one command as root</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-4">Why the lab has no sudo</a>
+              <a class="ds-toc__link" href="#topic-sec-4">sudoers and visudo</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-5">Good habits for elevated work</a>
+              <a class="ds-toc__link" href="#topic-sec-5">Working safely</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-6">Permission errors as information</a>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: check where you stand</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-7">Practice in the lab</a>
+              <a class="ds-toc__link" href="#guided-coding-practice-sudo-su-and-root">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-sudo-su-and-root">Self-Check Quiz</a>
             </li>
           
             <li>
@@ -1095,7 +1343,7 @@ ls <span class="tok-op">/</span>root<span class="tok-op">;</span> <span class="t
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0e2182b99f"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

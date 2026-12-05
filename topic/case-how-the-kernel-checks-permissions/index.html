@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How the Kernel Checks Permissions — Command Line In Depth</title>
-  <meta name="description" content="Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.">
+  <meta name="description" content="Every file access is a short, fixed sequence of checks inside the kernel. The kernel walks the path one component at a time, checks search permission on each.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How the Kernel Checks Permissions — Command Line In Depth">
-  <meta property="og:description" content="Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.">
+  <meta property="og:description" content="Every file access is a short, fixed sequence of checks inside the kernel. The kernel walks the path one component at a time, checks search permission on each.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-the-kernel-checks-permissions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-checks-permissions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How the Kernel Checks Permissions — Command Line In Depth">
-  <meta name="twitter:description" content="Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.">
+  <meta name="twitter:description" content="Every file access is a short, fixed sequence of checks inside the kernel. The kernel walks the path one component at a time, checks search permission on each.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-checks-permissions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=8787778bd1"></script>
+  <script src="js/manifest.js?v=a2ff971e9e"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How the Kernel Checks Permissions",
-  "description": "Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.",
+  "description": "Every file access is a short, fixed sequence of checks inside the kernel. The kernel walks the path one component at a time, checks search permission on each.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-checks-permissions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-the-kernel-checks-permissions/",
   "author": {
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">System Deep-Dive: How the Kernel Checks Permissions</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -843,7 +843,7 @@
       </div>
         <aside class="intuition">
           <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
-          <div class="intuition__body"><p><p>Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode mode bits, and then compare the requested access. The rule is short, but its details explain the errors you meet. This case follows the path of one open call through the kernel, and it shows why each layer of the model exists.</p></p></div>
+          <div class="intuition__body"><p><p>Every file access is a short, fixed sequence of checks inside the kernel. The kernel walks the path one component at a time, checks search permission on each directory, picks one of the three classes for the final file, and allows or refuses the access. Reading that sequence explains almost every permission error, and it explains which fix will actually work.</p></p></div>
         </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
@@ -854,6 +854,10 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-how-the-kernel-checks-permissions" data-action="quick-jump" data-target="check-slider-case-how-the-kernel-checks-permissions">
+                <span>Concept check</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-the-kernel-checks-permissions" data-action="quick-jump" data-target="topic-takeaways-case-how-the-kernel-checks-permissions">
                 <span>Key takeaways</span>
@@ -862,7 +866,7 @@
           </div>
           
             <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
-              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
               <span class="topic-quick-jump__toggle-chevron">▲</span>
             </button>
           
@@ -872,54 +876,237 @@
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
                 <span class="topic-quick-jump__sec-num">01</span>
-                <span>The request starts with a path</span>
+                <span>The question the kernel answers</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
                 <span class="topic-quick-jump__sec-num">02</span>
-                <span>Choosing the class</span>
+                <span>Step one: walk the path</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
                 <span class="topic-quick-jump__sec-num">03</span>
-                <span>Capabilities and the root exception</span>
+                <span>Step two: choose one class</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
                 <span class="topic-quick-jump__sec-num">04</span>
-                <span>Access control lists extend the model</span>
+                <span>Step three: root and capabilities</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
                 <span class="topic-quick-jump__sec-num">05</span>
-                <span>Why the first matching class wins</span>
+                <span>Extra layers that change the answer</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
                 <span class="topic-quick-jump__sec-num">06</span>
-                <span>What to take from the path</span>
+                <span>Reading a denial in practice</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Why the order matters</span>
               </a>
             
           </div>
         
       </nav>
-    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The request starts with a path</h2><p>When a program opens a file, it calls the openat system call with a path and a set of flags, such as read only or read and write. The kernel first resolves the path one component at a time, starting from the root or from the directory descriptor. For each intermediate directory it checks search permission, which is execute in the mode. If any check fails, the lookup stops and the call returns the error. This is the first place a permission error can come from, and it is the reason deep paths fail in ways that are hard to see from the final file.</p><p>The path resolution also follows symbolic links, and each link target is resolved in the same way. A link does not bypass a check, because the target is walked from its own starting point with its own directory checks.</p><h2 id="topic-sec-2">Choosing the class</h2><p>When the path has been resolved to the inode, the kernel decides which class of mode bits applies. The generic permission function compares the process effective user ID with the inode owner. If they match, the owner bits are used, and the check ends there. If the user does not match, the function checks whether the group ID of the inode is among the process groups. If it is, the group bits are used. Otherwise the others bits apply. The first matching class is the only one consulted.</p><p>Only after this step are the requested rights compared with the chosen bits. Read is compared with the read bit, write with the write bit, and execute with the execute bit. If the requested rights are all present in the chosen class, the call proceeds. If any are missing, the call fails with the permission error unless a capability overrides the check.</p><h2 id="topic-sec-3">Capabilities and the root exception</h2><p>Root bypasses many checks through capabilities. The capability CAP_DAC_OVERRIDE lets a process ignore read, write, and execute checks on files, subject to narrower rules for execute. The capability CAP_DAC_READ_SEARCH covers reads and directory search. These checks are applied after the normal path, so a root process still goes through the same resolution, but the final comparison is granted regardless of the bits. That is why root sees files with mode 000, and why root can be locked out only by removing capabilities from the process.</p><p>The distinction matters in containers and in services. A process that runs as root inside a container may have a reduced set of capabilities, which limits what it can bypass even though its user ID is zero.</p><h2 id="topic-sec-4">Access control lists extend the model</h2><p>Some filesystems store extended access control lists, which give named users and groups rights beyond the three classes. When an ACL exists, the kernel consults it, and the mask in the ACL limits the group class. A file with an ACL can look restricted in ls -l while still granting access to a named user. The string in the listing shows a plus sign when an ACL is present, which is a hint to look further with the getfacl tool, if it is installed.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>An ACL is checked in addition to the mode bits, not instead of them. A named user entry can grant access that the other class would deny, and the mask limits what the group and named entries may grant. Read the ACL before you assume the mode is the whole story.</p></div><h2 id="topic-sec-5">Why the first matching class wins</h2><p>The first-match rule is a design choice that keeps the model simple and predictable. A file that gives others more rights than the owner has is unusual but valid, and the rule means the owner does not gain rights from the others bits. The design also means a user who is not the owner cannot be granted rights by the owner bits, which would be a security problem. The kernel never adds classes, and it never falls through a denied class to the next one.</p><h2 id="topic-sec-6">What to take from the path</h2><p>When you debug a permission problem, follow the same order as the kernel. Check every directory on the path for execute. Find the owner and group of the inode. Determine your effective user and your groups. Choose the class, then compare the rights. If the target is an ACL file, read the ACL. This sequence explains nearly every error you will meet, and it is short enough to remember under pressure.</p><p>You can observe the call in the lab with strace. The trace shows the openat call and its result, which is the decision the kernel made for your process.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The question the kernel answers</h2><p>When a process calls <code>open</code> on a path, the kernel must answer one question: may this process perform this access on this object? The answer depends on the identity of the process, the owner and group and mode of every object on the path, and a few special rules. The kernel does not ask the program whether it is allowed. It makes the check itself, on every call, so a program cannot skip it.</p><p>The check is called discretionary access control, because the owner of an object decides, through its mode, who may access it. The rest of this unit describes the classic algorithm. Modern systems can add stricter layers on top, but the classic algorithm is the one that explains the everyday errors you will see.</p><h2 id="topic-sec-2">Step one: walk the path</h2><p>A path such as <code>/workspace/project/src/main.c</code> is resolved one component at a time. The kernel starts at the root directory, looks up <code>workspace</code>, and then needs search permission on the directory it is in before it can look up the next name. It repeats this for each step. Any directory on the path that blocks search stops the whole walk, even when the final file is perfectly readable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-<span class="tok-kw">echo</span> data <span class="tok-op">&gt;</span> observed<span class="tok-op">.</span>txt
-strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat <span class="tok-op">-</span>o open<span class="tok-op">-</span>trace<span class="tok-op">.</span>txt cat observed<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null
-grep observed open<span class="tok-op">-</span>trace<span class="tok-op">.</span>txt</code></pre></div></div></article>
+    </button></div></div><pre><code class="language-bash">stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %a %n&quot;</span> <span class="tok-op">/</span> <span class="tok-op">/</span>workspace <span class="tok-op">/</span>tmp</code></pre></div><p>The output shows the mode of each directory on a short path. Each of them must carry execute for you, or for a class that includes you, before a deeper name can be reached. The check is made directory by directory, so a single mode of 700 owned by another account can make the entire subtree unreachable to you.</p><h2 id="topic-sec-3">Step two: choose one class</h2><p>Once the kernel has reached the final object, it compares the process identity with the object owner. If the effective UID equals the owner UID, the kernel uses the owner triplet and stops. If the UID does not match, the kernel checks whether the effective GID or any supplementary group equals the file group. If one matches, it uses the group triplet and stops. Only if neither matches does it use the other triplet.</p><p>The algorithm stops at the first match. That is why owner bits can deny an access that the group bits would allow. If you are the owner and the owner triplet is empty, the group triplet is never consulted for you, even when you are a member of the group. This rule is the most common cause of a surprising denial.</p><h2 id="topic-sec-4">Step three: root and capabilities</h2><p>A process with effective UID 0 skips the check for most access. In the modern model this bypass is a capability, named CAP_DAC_OVERRIDE for writing and reading, together with CAP_DAC_READ_SEARCH for reading and searching. A process that holds the capabilities acts as root for these checks even when its UID is not zero. Root has them all, and a normal account has none of them. Some operations still require specific capabilities, such as changing the owner of a file.</p><p>This model explains the earlier rule that only root may give a file to another user. Changing the owner requires a capability that an ordinary account does not hold. The kernel checks for the capability, finds it missing, and returns an error. No mode change can fix that, because it is a different check from the mode.</p><h2 id="topic-sec-5">Extra layers that change the answer</h2><p>Two extra layers can change the result. Access control lists, or ACLs, add named user and named group entries to a file, so a single file can grant access to a particular account without changing the owner or group. A file with an ACL still has the classic mode bits, and the ACL entries are checked as well. The second layer is the sticky bit on a directory, which restricts deletion as described in the previous unit.</p><p>Mount options can also change the answer. A file system mounted read-only refuses writes for everyone, including root, and a file system mounted with noexec refuses to run programs from it. These checks happen before the mode is even considered. When a file looks correct but still fails, check the mount options with the mount command, and check the mode second.</p><h2 id="topic-sec-6">Reading a denial in practice</h2><p>When an access fails, work through the same sequence in order. First check search permission on every directory from the top down to the file. Second, find out whether your effective UID owns the file, and if not, whether any of your group IDs match its group. Third, read the matching triplet and see which bit is missing. Finally, check whether the file system is mounted read-only. Following these four steps finds the real cause, and it stops you from changing the mode of the file when the actual problem is a directory above it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">id
+stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%A %u %g %n&quot;</span> <span class="tok-op">/</span>workspace</code></pre></div><p>The first command gives your identity, and the second gives the owner and group of a directory on the path. Together they answer the first two steps for that directory. Repeat the pattern up the tree, and the place where the answer changes is the place to fix.</p><h2 id="topic-sec-7">Why the order matters</h2><p>The order of the checks explains why some fixes work and others do not. Making a file writable does nothing if its directory blocks search, because the kernel never reaches the file. Adding a user to a group does nothing for a process that was started before the change, because its group list was fixed at login. Knowing the order lets you choose the one change that the kernel will actually use.</p></div></article><div id="check-slider-case-how-the-kernel-checks-permissions">
+      <section class="check-slider" data-slug="case-how-the-kernel-checks-permissions" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Bypassing the checks" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Checks along a path" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: First matching class" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: What ACLs add" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-checks-permissions-q1" data-type="mcq" data-slug="case-how-the-kernel-checks-permissions" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Bypassing the checks</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which effective UID bypasses most discretionary permission checks?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-checks-permissions-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q1" value="0" />
+            <span>Any UID above 1000</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q1" value="1" />
+            <span>UID 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q1" value="2" />
+            <span>The owner of the directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q1" value="3" />
+            <span>The first group in the list</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-checks-permissions-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-checks-permissions-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">UID 0 carries the capabilities that skip the owner, group, and other checks for most accesses. Owning a directory or belonging to a group does not bypass the checks, and UIDs above 1000 are ordinary accounts.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-checks-permissions-q2" data-type="mcq" data-slug="case-how-the-kernel-checks-permissions" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Checks along a path</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which permission checks apply when the kernel opens /a/b/c.txt for reading?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-checks-permissions-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q2" value="0" />
+            <span>Only the mode of c.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q2" value="1" />
+            <span>Search on /, /a, and /a/b, plus the read bit that applies to c.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q2" value="2" />
+            <span>Only write on /a</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q2" value="3" />
+            <span>Only the group of /</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-checks-permissions-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-checks-permissions-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel walks the path, so it needs search on every directory it passes through, and then it checks the access on the final file. A correct mode on c.txt does not help when a directory above it blocks search.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-checks-permissions-q3" data-type="mcq" data-slug="case-how-the-kernel-checks-permissions" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">First matching class</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You own a file with mode 060, and your group matches the file group. Can you read the file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-checks-permissions-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q3" value="0" />
+            <span>Yes, the group bits grant read</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q3" value="1" />
+            <span>No, the owner triplet applies, and it has no read bit</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q3" value="2" />
+            <span>Yes, the other triplet grants read</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q3" value="3" />
+            <span>Only if you are root</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-checks-permissions-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-checks-permissions-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel stops at the first matching class, and since you are the owner, only the owner triplet applies. It is empty in this mode, so the group bits that would allow reading are never consulted.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-kernel-checks-permissions-q4" data-type="mcq" data-slug="case-how-the-kernel-checks-permissions" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What ACLs add</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which statement about access control lists on Linux is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-kernel-checks-permissions-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q4" value="0" />
+            <span>ACLs are ignored when mode bits are present</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q4" value="1" />
+            <span>ACLs add named user and group entries beyond the three classes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q4" value="2" />
+            <span>ACLs replace the umask</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-kernel-checks-permissions-q4" value="3" />
+            <span>ACLs apply only to root</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-kernel-checks-permissions-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-kernel-checks-permissions-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An ACL can grant access to a named user or group that is not the owner or the file group, which extends the classic three classes. ACLs do not turn off the mode bits, and they do not replace the umask.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
         <div class="takeaways" id="topic-takeaways-case-how-the-kernel-checks-permissions">
           <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
           <div class="takeaways__list">
-            <div class="takeaways__item">The kernel checks search permission on every directory in a path before it reaches the inode.</div><div class="takeaways__item">The first matching class of owner, group, or others decides the rights, and the classes are never added together.</div><div class="takeaways__item">Capabilities such as CAP_DAC_OVERRIDE let root bypass the normal checks, so a root process still follows the same path walk.</div><div class="takeaways__item">Access control lists add named entries on top of the mode bits, so read the ACL when the mode seems incomplete.</div>
+            <div class="takeaways__item">The kernel walks the path and needs search permission on each directory before it looks up the next name.</div><div class="takeaways__item">For the final object, the kernel picks the owner, group, or other triplet by the first match, and it does not combine them.</div><div class="takeaways__item">Effective UID 0, or the matching capabilities, bypasses most of the discretionary checks, and chown needs a capability that normal accounts lack.</div><div class="takeaways__item">When an access fails, check the path, then the identity and class, then the missing bit, and finally the mount options.</div>
           </div>
         </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> path_resolution(7): how pathnames are resolved</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/capabilities.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> capabilities(7): divide root privileges into distinct units</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> path_resolution(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/open.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> open(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-the-kernel-checks-permissions">
@@ -957,27 +1144,35 @@ grep observed open<span class="tok-op">-</span>trace<span class="tok-op">.</span
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-1">The request starts with a path</a>
+              <a class="ds-toc__link" href="#topic-sec-1">The question the kernel answers</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-2">Choosing the class</a>
+              <a class="ds-toc__link" href="#topic-sec-2">Step one: walk the path</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-3">Capabilities and the root exception</a>
+              <a class="ds-toc__link" href="#topic-sec-3">Step two: choose one class</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-4">Access control lists extend the model</a>
+              <a class="ds-toc__link" href="#topic-sec-4">Step three: root and capabilities</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-5">Why the first matching class wins</a>
+              <a class="ds-toc__link" href="#topic-sec-5">Extra layers that change the answer</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-6">What to take from the path</a>
+              <a class="ds-toc__link" href="#topic-sec-6">Reading a denial in practice</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Why the order matters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-how-the-kernel-checks-permissions">Self-Check Quiz</a>
             </li>
           
             <li>
@@ -1087,7 +1282,7 @@ grep observed open<span class="tok-op">-</span>trace<span class="tok-op">.</span
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0e2182b99f"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

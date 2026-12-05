@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Directory Permissions: What x Means on a Folder — Command Line In Depth</title>
-  <meta name="description" content="A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.">
+  <meta name="description" content="A directory is a list of names that point to files, and its permission bits control how you use that list. Read lets you see the names, write lets you add or.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Directory Permissions: What x Means on a Folder — Command Line In Depth">
-  <meta property="og:description" content="A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.">
+  <meta property="og:description" content="A directory is a list of names that point to files, and its permission bits control how you use that list. Read lets you see the names, write lets you add or.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/directory-permissions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/directory-permissions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Directory Permissions: What x Means on a Folder — Command Line In Depth">
-  <meta name="twitter:description" content="A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.">
+  <meta name="twitter:description" content="A directory is a list of names that point to files, and its permission bits control how you use that list. Read lets you see the names, write lets you add or.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/directory-permissions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=8787778bd1"></script>
+  <script src="js/manifest.js?v=a2ff971e9e"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Directory Permissions: What x Means on a Folder",
-  "description": "A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.",
+  "description": "A directory is a list of names that point to files, and its permission bits control how you use that list. Read lets you see the names, write lets you add or.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/directory-permissions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/directory-permissions/",
   "author": {
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Directory Permissions: What x Means on a Folder</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -843,7 +843,7 @@
       </div>
         <aside class="intuition">
           <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
-          <div class="intuition__body"><p><p>A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the entries inside. The execute bit on a directory is not about running anything. It decides whether you can reach an inode through that directory at all. Most surprising permission errors come from misreading one of those three meanings.</p></p></div>
+          <div class="intuition__body"><p><p>A directory is a list of names that point to files, and its permission bits control how you use that list. Read lets you see the names, write lets you add or remove names, and execute lets you pass through the directory to reach what is inside. Most confusing permission errors in directories come from mixing up these three meanings.</p></p></div>
         </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
@@ -854,6 +854,10 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-directory-permissions" data-action="quick-jump" data-target="check-slider-directory-permissions">
+                <span>Concept check</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#topic-takeaways-directory-permissions" data-action="quick-jump" data-target="topic-takeaways-directory-permissions">
                 <span>Key takeaways</span>
@@ -862,7 +866,7 @@
           </div>
           
             <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
-              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
               <span class="topic-quick-jump__toggle-chevron">▲</span>
             </button>
           
@@ -872,64 +876,306 @@
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
                 <span class="topic-quick-jump__sec-num">01</span>
-                <span>Three rights, not three letters</span>
+                <span>A directory stores names</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
                 <span class="topic-quick-jump__sec-num">02</span>
-                <span>Read without execute</span>
+                <span>Read means list the names</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
                 <span class="topic-quick-jump__sec-num">03</span>
-                <span>Write controls deletion, not the file</span>
+                <span>Execute means enter the directory</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
                 <span class="topic-quick-jump__sec-num">04</span>
-                <span>Traversal: why execute matters for every path</span>
+                <span>Write means change the names</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
                 <span class="topic-quick-jump__sec-num">05</span>
-                <span>Default permissions for new directories</span>
+                <span>Creating and removing entries</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
                 <span class="topic-quick-jump__sec-num">06</span>
-                <span>Practice in the lab</span>
+                <span>Why the parent matters for a path</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: see the three meanings</span>
               </a>
             
           </div>
         
       </nav>
-    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Three rights, not three letters</h2><p>For a directory, read permission allows you to list its names. Write permission allows you to create, delete, and rename entries, because those operations change the table. Execute permission allows you to look up a name in the directory and to pass through it to the inode the name refers to. The letter x is confusing because it is not about running a program. A directory with mode 644 lets you list its names, but you cannot enter it, and you cannot open any file inside it, because you cannot pass through.</p><p>The distinction is between seeing the names and reaching the contents. Read gives you the first, and execute gives you the second. A common setup for a shared folder that people should be able to read by name but not browse is a directory with read and no execute, which is rarely used but demonstrates the logic clearly.</p><h2 id="topic-sec-2">Read without execute</h2><p>Create a directory with mode 644 and put a file inside it. Listing the directory works, because read is present. Reading the file by its path fails, because the path must pass through the directory, and execute is missing. The error is Permission denied, even though the file itself has permissions that would allow reading.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A directory stores names</h2><p>A directory is a special kind of file. Its contents are a table that maps each name to an inode, which is the object that holds the data and the mode of a file. The permission bits of the directory do not control the files in it. They control what you may do with the table itself. A file deep in a tree is reached by walking the table one name at a time, and each step needs the right bits on the directory it passes through.</p><p>This is the reason directory permissions behave differently from file permissions. A file with mode 000 can still be deleted by its owner, if the directory allows the owner to change the table. A file with a perfect mode can be unreachable, if one directory on its path blocks the walk. When you debug a permission error, check every directory from the top of the path down to the file.</p><h2 id="topic-sec-2">Read means list the names</h2><p>The read bit on a directory lets you read the table, which means you can list the names it contains. The <code>ls</code> command depends on this bit to print the names. Without read, a plain <code>ls</code> fails with Permission denied, even though the files inside might be perfectly readable.</p><p>Read alone is not enough to use the files. Listing a name tells you that a file exists, but it does not let you open it. Opening it requires the execute bit on the directory, which is the next meaning.</p><h2 id="topic-sec-3">Execute means enter the directory</h2><p>On a directory, the execute bit means search. It lets the kernel look up a name in the table and reach the inode behind it. You need search permission to <code>cd</code> into the directory, to open a file by its path, and to run <code>stat</code> on an entry. A directory with read but without execute lets you see names that you can never reach, which is a common source of confusion.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-mkdir <span class="tok-op">-</span>p lockdir
-<span class="tok-kw">echo</span> hi <span class="tok-op">&gt;</span> lockdir<span class="tok-op">/</span>note<span class="tok-op">.</span>txt
-chmod <span class="tok-num">644</span> lockdir
-ls lockdir
-cat lockdir<span class="tok-op">/</span>note<span class="tok-op">.</span>txt</code></pre></div><p>The listing shows the name, and the cat command fails. Restoring execute with chmod u+x lockdir makes the file readable again. The file has not changed; only the path to it has changed.</p><h2 id="topic-sec-3">Write controls deletion, not the file</h2><p>Deleting a file does not require write permission on the file itself. It requires write and execute permission on the directory that holds the name, because the deletion changes the directory table. A file with mode 000 owned by you can still be removed if the directory allows it. This is the reason a read-only file in a writable directory is not protected from deletion, and it is the reason the sticky bit exists for shared directories.</p><p>The same rule applies to renaming. Moving a file inside a directory requires write on that directory, and moving it between two directories requires write on both. This is why a directory without write permission freezes its contents even when every file in it is writable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
-      <span class="code-block__toggle-text">Collapse</span>
-      <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-mkdir <span class="tok-op">-</span>p guarded
-touch guarded<span class="tok-op">/</span>item<span class="tok-op">.</span>txt
-chmod <span class="tok-num">555</span> guarded
-rm guarded<span class="tok-op">/</span>item<span class="tok-op">.</span>txt <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;delete refused&quot;</span>
-chmod <span class="tok-num">755</span> guarded</code></pre></div><p>The directory is read-only, so the deletion fails. The chmod at the end restores write so that the directory can be cleaned up.</p><h2 id="topic-sec-4">Traversal: why execute matters for every path</h2><p>The kernel checks execute on every directory along a path, not just the last one. To read /workspace/a/b/c.txt, you need execute on /workspace, on a, and on b, and then read on c.txt. A single directory on the path that denies execute blocks everything under it. Administrators sometimes use this to hide a subtree, and it is also a common cause of an access error that appears only for a deep file.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a deep path is refused, check execute on every directory from the start to the file. A short loop with stat over the path components finds the one that denies you.</p></div><h2 id="topic-sec-5">Default permissions for new directories</h2><p>New directories are created with mode 777 minus the umask, which is usually 755. Because the default includes execute, the owner can always enter a directory they made. Changing the umask to a restrictive value can produce a directory without execute, so be careful when you set a strict umask in a shared environment. The umask unit covers the mechanics.</p><h2 id="topic-sec-6">Practice in the lab</h2><p>The lab creates a directory, removes execute from it, shows that listing works while reading a file through it fails, and then restores the bit. The checks record the failure status and confirm that the mode is correct after the restore.</p></div></article>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p demo<span class="tok-op">/</span>inner
+<span class="tok-kw">echo</span> note <span class="tok-op">&gt;</span> demo<span class="tok-op">/</span>inner<span class="tok-op">/</span>file<span class="tok-op">.</span>txt
+chmod <span class="tok-num">644</span> demo
+ls demo
+ls <span class="tok-op">-</span>l demo</code></pre></div><p>The directory <code>demo</code> has mode 644, which gives the owner read and write but no execute. The plain <code>ls demo</code> lists the name <code>inner</code>, because reading the table is allowed. The long form <code>ls -l demo</code> fails for the entries, because it must stat each name, and stat needs search permission. You can see the same effect by trying to read the file through the path.</p><h2 id="topic-sec-4">Write means change the names</h2><p>On a directory, the write bit lets you add entries, remove them, and rename them. Creating a file, deleting a file, and moving one within the tree all need write on the directory that contains the name. The permission bits of the file itself do not decide whether you may delete it. The directory decides.</p><p>This rule is the reason a read-only file can still be deleted. The command <code>rm</code> on a file with mode 444 succeeds when the parent directory is writable by you, and it fails when the directory is not. Many people find this surprising the first time, and it is one of the most useful things to know about the system.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Write on a directory lets you remove any name in it, including files that belong to someone else. Give write on a shared directory only when every user should be able to change its contents. The sticky bit, in a later unit, is the usual way to prevent that.</p></div><h2 id="topic-sec-5">Creating and removing entries</h2><p>Creating a file in a directory needs write and search on that directory. Creating a subdirectory needs the same, because the new directory is an entry in its parent. The mode of the new object is set by the umask, as the umask unit explains, but whether the create succeeds at all depends only on the bits of the directory.</p><p>Removing an entry follows the same rule. You need write and search on the directory that contains the entry. The entry itself can have any mode, and it can belong to another user. When you run rm on a file that you cannot write, an interactive shell may ask for confirmation, but the answer does not change the directory check. The directory decides first, and the file mode comes into play only in the confirmation step.</p><p>Renaming works the same way, and so does moving a file between two directories. Moving a file from one directory to another needs write on both directories, because the move removes a name from one table and adds it to the other. This is why a move that works inside a single directory can fail across two directories with different permissions.</p><h2 id="topic-sec-6">Why the parent matters for a path</h2><p>The kernel checks the search bit on every directory in a path, from the top down. Your permission to read a file therefore depends on the whole path, not only on the file and its parent. A common surprise is a deep file in a directory you own, sitting under a parent that you cannot search. The file is unreachable, and changing the file mode does nothing, because the blocking step is higher in the tree.</p><p>When a command fails and the file itself looks fine, run stat on each parent directory in turn. The first directory without search permission for you is the culprit, and that is the directory whose mode, or whose owner, needs to change. This walk up the tree is a short and reliable procedure, and it avoids the trial and error of changing modes at random.</p><h2 id="topic-sec-7">Hands-on: see the three meanings</h2><p>Make a directory, then remove the owner execute bit and try to reach a file inside it. The lab for this unit does exactly that and checks the final mode. The second step makes a directory read-only and asks you to remove a file from it, which is the case where the directory write bit decides the outcome. Work through both, and notice that each check depends on a different bit.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-directory-permissions" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Directory Permissions: What x Means on a Folder</h2>
+            <p class="build-lab-card__desc">Remove search permission from a directory, then remove a file from a read-only directory after restoring write.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="directory-permissions" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Block access through a directory</div>
+                <div class="build-lab-step-card__concept">The directory <code>/workspace/dirp</code> currently has mode 755 and holds <code>inner/file.txt</code>. Remove only the owner execute bit from <code>/workspace/dirp</code>, so the file inside can no longer be reached by its path.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use a symbolic mode with u and the minus operator. The resulting octal mode is 655.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="directory-permissions" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Delete a read-only file from a directory</div>
+                <div class="build-lab-step-card__concept">The directory <code>/workspace/box</code> has mode 555, and it holds <code>old.txt</code>, which has mode 444. Add write for the owner to the directory, then remove <code>old.txt</code> with rm -f. The directory must still exist afterward.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The file mode does not matter here. The directory write bit decides whether the entry can be removed.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="directory-permissions" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-directory-permissions">
+      <section class="check-slider" data-slug="directory-permissions" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Entering a directory" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Listing without search" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Deleting a read-only file" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Mode 300 on a directory" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-directory-permissions-q1" data-type="mcq" data-slug="directory-permissions" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Entering a directory</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which permission on a directory lets you reach its entries by name, for example with cd?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-directory-permissions-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q1" value="0" />
+            <span>Read</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q1" value="1" />
+            <span>Write</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q1" value="2" />
+            <span>Execute, which means search</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q1" value="3" />
+            <span>Execute on each file inside it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="directory-permissions-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-directory-permissions-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">On a directory, the execute bit means search, and it is required to pass through the directory. Read lets you list names, and execute on the files inside has no effect on reaching them through this directory.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-directory-permissions-q2" data-type="mcq" data-slug="directory-permissions" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing without search</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You own a directory whose mode is 644. What does ls -l dir do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-directory-permissions-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q2" value="0" />
+            <span>It works fully, because you own the directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q2" value="1" />
+            <span>It lists the names, but the long entries fail because stat needs search permission</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q2" value="2" />
+            <span>It fails completely, because the owner needs read</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q2" value="3" />
+            <span>It works, because the owner always has search</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="directory-permissions-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-directory-permissions-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The read bit lets ls read the names, but the long format must stat each entry, and that needs search on the directory. The owner does not get search for free, because the owner triplet is rw- and has no x.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-directory-permissions-q3" data-type="mcq" data-slug="directory-permissions" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Deleting a read-only file</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You own a file with mode 444 that sits in a directory owned by someone else, with mode 755. You have no write permission on that directory. Can you delete the file with rm?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-directory-permissions-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q3" value="0" />
+            <span>Yes, because you own the file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q3" value="1" />
+            <span>Yes, because the file is read-only anyway</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q3" value="2" />
+            <span>No, deleting needs write permission on the directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q3" value="3" />
+            <span>Only if you are in the directory group</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="directory-permissions-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-directory-permissions-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Removing a name changes the directory table, so the directory needs write for you. The file mode and ownership do not decide the outcome, and the directory is the check that fails here.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-directory-permissions-q4" data-type="mcq" data-slug="directory-permissions" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Mode 300 on a directory</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A directory you own has mode 300. What can you do with it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-directory-permissions-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q4" value="0" />
+            <span>List its names with ls</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q4" value="1" />
+            <span>Create files and enter the directory, but you cannot list the names</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q4" value="2" />
+            <span>Nothing, because execute alone is never enough</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-directory-permissions-q4" value="3" />
+            <span>Read the names with ls -l</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="directory-permissions-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-directory-permissions-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Mode 300 gives the owner write and search, but not read. You can create entries and pass through the directory, yet you cannot list the names, because reading the table needs the read bit.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
         <div class="takeaways" id="topic-takeaways-directory-permissions">
           <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
           <div class="takeaways__list">
-            <div class="takeaways__item">Directory read lists names, write adds or removes names, and execute passes through the directory to reach its entries.</div><div class="takeaways__item">Deleting a file needs write and execute on the containing directory, not write on the file.</div><div class="takeaways__item">The kernel checks execute on every directory along a path, so one blocked directory denies everything beneath it.</div><div class="takeaways__item">A directory with read but no execute shows the names but refuses access to the files inside.</div>
+            <div class="takeaways__item">Read on a directory lets you list its names, and execute lets you search and reach entries by name.</div><div class="takeaways__item">Write on a directory lets you add, remove, and rename entries, and the directory decides whether a file can be deleted.</div><div class="takeaways__item">A directory with read but no execute shows names that you cannot open or stat.</div><div class="takeaways__item">When a path fails, check execute on every directory from the top of the path down to the file.</div>
           </div>
         </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> path_resolution(7): how pathnames are resolved</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2): change permissions of a file</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-directory-permissions">
@@ -967,27 +1213,39 @@ chmod <span class="tok-num">755</span> guarded</code></pre></div><p>The director
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-1">Three rights, not three letters</a>
+              <a class="ds-toc__link" href="#topic-sec-1">A directory stores names</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-2">Read without execute</a>
+              <a class="ds-toc__link" href="#topic-sec-2">Read means list the names</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-3">Write controls deletion, not the file</a>
+              <a class="ds-toc__link" href="#topic-sec-3">Execute means enter the directory</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-4">Traversal: why execute matters for every path</a>
+              <a class="ds-toc__link" href="#topic-sec-4">Write means change the names</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-5">Default permissions for new directories</a>
+              <a class="ds-toc__link" href="#topic-sec-5">Creating and removing entries</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+              <a class="ds-toc__link" href="#topic-sec-6">Why the parent matters for a path</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: see the three meanings</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-directory-permissions">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-directory-permissions">Self-Check Quiz</a>
             </li>
           
             <li>
@@ -1097,7 +1355,7 @@ chmod <span class="tok-num">755</span> guarded</code></pre></div><p>The director
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0e2182b99f"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

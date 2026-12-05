@@ -1258,6 +1258,295 @@ window.GUIDED_LABS = window.GUIDED_LABS_DATA = {
     ]
   },
 
+  "users-groups-uids-gids": {
+    "title": "Users, Groups, UIDs & GIDs",
+    "summary": "Read your own identity from the shell and save each value in a file in /workspace, so every step can be checked.",
+    "steps": [
+      {
+        "id": "identity",
+        "title": "Record your numeric UID and name",
+        "instructions": [
+          "Run `id -u` to print your numeric user ID, and `id -un` to print your user name.",
+          "Save both values in `/workspace/identity.txt`. The number goes on line 1 and the name goes on line 2."
+        ],
+        "hint": "Write the first line with > and append the second line with >>.",
+        "check": "cd /workspace\n[ -f identity.txt ] && [ \"$(wc -l < identity.txt)\" -eq 2 ] && [ \"$(sed -n 1p identity.txt)\" = \"$(id -u)\" ] && [ \"$(sed -n 2p identity.txt)\" = \"$(id -un)\" ] || { echo \"identity.txt needs the numeric UID on line 1 and the user name on line 2\"; exit 1; }"
+      },
+      {
+        "id": "groups",
+        "title": "List your group IDs",
+        "instructions": [
+          "Run `id -G` to print every group number that your process carries.",
+          "Write each number on its own line in `/workspace/groups.txt`."
+        ],
+        "hint": "id -G separates the numbers with spaces. Use tr to turn each space into a newline.",
+        "check": "cd /workspace\n[ -s groups.txt ] && [ \"$(sed '/^$/d' groups.txt | sort -n)\" = \"$(id -G | tr ' ' '\\n' | sed '/^$/d' | sort -n)\" ] || { echo \"groups.txt needs each numeric group ID from id -G on its own line\"; exit 1; }"
+      },
+      {
+        "id": "owner",
+        "title": "Check the owner of a file you create",
+        "instructions": [
+          "Create an empty file named `/workspace/owned.txt` with touch.",
+          "Write its owner name to `/workspace/owner.txt` using `stat -c %U owned.txt`."
+        ],
+        "hint": "A new file belongs to your effective UID, so the name should match id -un.",
+        "check": "cd /workspace\n[ -f owned.txt ] && [ \"$(cat owner.txt 2>/dev/null)\" = \"$(id -un)\" ] || { echo \"create owned.txt, then save its owner name in owner.txt with stat -c %U\"; exit 1; }"
+      }
+    ]
+  },
+
+  "reading-permission-bits": {
+    "title": "Reading Permission Bits",
+    "summary": "Read the symbolic and octal modes of a file and split the mode of a script into its three triplets.",
+    "steps": [
+      {
+        "id": "answers",
+        "title": "Read the modes of a file",
+        "setup": "cd /workspace; rm -rf perm; mkdir perm; echo hello > perm/a.txt; chmod 640 perm/a.txt; echo ok > perm/b.sh; chmod 750 perm/b.sh",
+        "instructions": [
+          "The file `/workspace/perm/a.txt` already exists. Do not change its mode.",
+          "Use `stat -c %A` and `stat -c %a` on that file. Save the symbolic mode on line 1 and the octal mode on line 2 of `/workspace/perm/answers.txt`."
+        ],
+        "hint": "Use > for the first stat and >> for the second, so both values end up in the file.",
+        "check": "cd /workspace\n[ \"$(sed -n 1p perm/answers.txt 2>/dev/null)\" = \"-rw-r-----\" ] && [ \"$(sed -n 2p perm/answers.txt 2>/dev/null)\" = \"640\" ] || { echo \"perm/answers.txt needs -rw-r----- on line 1 and 640 on line 2\"; exit 1; }"
+      },
+      {
+        "id": "triplets",
+        "title": "Split a mode into triplets",
+        "setup": "cd /workspace; rm -rf perm; mkdir perm; echo hello > perm/a.txt; chmod 640 perm/a.txt; echo ok > perm/b.sh; chmod 750 perm/b.sh",
+        "instructions": [
+          "Read the symbolic mode of `/workspace/perm/b.sh` with stat.",
+          "Write its owner, group, and other triplets on one line in `/workspace/perm/triplets.txt`, separated by single spaces."
+        ],
+        "hint": "The symbolic mode starts with the file type, so the owner triplet is characters 2 to 4.",
+        "check": "cd /workspace\n[ \"$(cat perm/triplets.txt 2>/dev/null)\" = \"rwx r-x ---\" ] || { echo \"perm/triplets.txt should read: rwx r-x --- for b.sh\"; exit 1; }"
+      }
+    ]
+  },
+
+  "chmod-symbolic-and-octal": {
+    "title": "chmod: Symbolic and Octal Modes",
+    "summary": "Change the mode of your own files with a symbolic expression and with an octal value, then check each result with stat.",
+    "steps": [
+      {
+        "id": "symbolic-owner",
+        "title": "Add execute for the owner",
+        "setup": "cd /workspace; rm -rf chm; mkdir chm; echo one > chm/tool.sh; chmod 600 chm/tool.sh",
+        "instructions": [
+          "The file `/workspace/chm/tool.sh` starts with mode 600.",
+          "Use a symbolic mode to add execute for the owner only. Do not change the group or other bits."
+        ],
+        "hint": "The owner class is u, and the operation to add a bit is +.",
+        "check": "cd /workspace\n[ \"$(stat -c %a chm/tool.sh)\" = 700 ] || { echo \"chm/tool.sh should have mode 700, which adds execute for the owner\"; exit 1; }"
+      },
+      {
+        "id": "octal-640",
+        "title": "Set an exact mode with octal",
+        "setup": "cd /workspace; rm -rf chm; mkdir chm; echo two > chm/data.txt; chmod 644 chm/data.txt",
+        "instructions": [
+          "The file `/workspace/chm/data.txt` starts with mode 644.",
+          "Use an octal mode to set it to 640, which is rw-r----- in symbolic form."
+        ],
+        "hint": "The owner digit is 6, the group digit is 4, and the other digit is 0.",
+        "check": "cd /workspace\n[ \"$(stat -c %a chm/data.txt)\" = 640 ] && [ \"$(stat -c %A chm/data.txt)\" = \"-rw-r-----\" ] || { echo \"chm/data.txt should have mode 640 (rw-r-----)\"; exit 1; }"
+      },
+      {
+        "id": "remove-write",
+        "title": "Remove write from group and other",
+        "setup": "cd /workspace; rm -rf chm; mkdir chm; echo three > chm/shared.txt; chmod 666 chm/shared.txt",
+        "instructions": [
+          "The file `/workspace/chm/shared.txt` starts with mode 666.",
+          "Use one symbolic command to remove write from the group and other classes. The owner write bit must stay."
+        ],
+        "hint": "Use the go class with the minus operator and the w permission.",
+        "check": "cd /workspace\n[ \"$(stat -c %a chm/shared.txt)\" = 644 ] || { echo \"chm/shared.txt should have mode 644 after removing group and other write\"; exit 1; }"
+      }
+    ]
+  },
+
+  "chown-and-chgrp": {
+    "title": "Ownership: chown & chgrp",
+    "summary": "Read the numeric owner of a file you own, and confirm that an ordinary account cannot hand the file to root.",
+    "steps": [
+      {
+        "id": "numeric-owner",
+        "title": "Record the numeric owner of a file",
+        "setup": "cd /workspace; rm -rf own; mkdir own; touch own/owned.txt",
+        "instructions": [
+          "The file `/workspace/own/owned.txt` already exists and belongs to you.",
+          "Save its numeric owner UID to `/workspace/own/uid.txt` using `stat -c %u`."
+        ],
+        "hint": "The number in the file should match what id -u prints.",
+        "check": "cd /workspace\n[ \"$(cat own/uid.txt 2>/dev/null)\" = \"$(id -u)\" ] || { echo \"own/uid.txt should hold the numeric owner UID of own/owned.txt\"; exit 1; }"
+      },
+      {
+        "id": "give-away-fails",
+        "title": "Show that you cannot give a file to root",
+        "setup": "cd /workspace; rm -rf own; mkdir own; touch own/owned.txt",
+        "instructions": [
+          "Try `chown root` on `/workspace/own/owned.txt`. Expect it to fail.",
+          "Save the exit status of that command in `/workspace/own/status.txt`. The file must still belong to you."
+        ],
+        "hint": "Redirect the error message away with 2>/dev/null, then read the exit status with $? on the next line.",
+        "check": "cd /workspace\ns=$(cat own/status.txt 2>/dev/null)\n[ -n \"$s\" ] && [ \"$s\" -ne 0 ] && [ \"$(stat -c %u own/owned.txt)\" = \"$(id -u)\" ] || { echo \"own/status.txt should hold the non-zero exit status of chown root, and the owner must not change\"; exit 1; }"
+      }
+    ]
+  },
+
+  "umask-and-default-permissions": {
+    "title": "umask & Default Permissions",
+    "summary": "Create files and directories under two umask values, then check the modes that the kernel actually produced.",
+    "steps": [
+      {
+        "id": "umask-027",
+        "title": "Create files under umask 027",
+        "setup": "cd /workspace; rm -rf um; mkdir um",
+        "instructions": [
+          "Inside a subshell, set the umask to 027, then create the file `/workspace/um/a.txt` and the directory `/workspace/um/d`.",
+          "Save the modes of both objects in `/workspace/um/modes.txt`, file mode on line 1 and directory mode on line 2."
+        ],
+        "hint": "Put the umask change and both commands inside parentheses, so the setting ends with the subshell.",
+        "check": "cd /workspace\n[ \"$(cat um/modes.txt 2>/dev/null)\" = \"$(echo 640; echo 750)\" ] && [ \"$(stat -c %a um/a.txt)\" = 640 ] && [ \"$(stat -c %a um/d)\" = 750 ] || { echo \"um/modes.txt should list 640 then 750, matching the file and directory created under umask 027\"; exit 1; }"
+      },
+      {
+        "id": "umask-077",
+        "title": "Create a private file under umask 077",
+        "setup": "cd /workspace; rm -rf um; mkdir um",
+        "instructions": [
+          "Inside a subshell, set the umask to 077 and create the file `/workspace/um/private.txt`.",
+          "Save its octal mode in `/workspace/um/private-mode.txt`."
+        ],
+        "hint": "A umask of 077 removes every bit from group and other.",
+        "check": "cd /workspace\n[ \"$(cat um/private-mode.txt 2>/dev/null)\" = 600 ] && [ \"$(stat -c %a um/private.txt 2>/dev/null)\" = 600 ] || { echo \"create um/private.txt under umask 077 and save its mode, 600, in um/private-mode.txt\"; exit 1; }"
+      }
+    ]
+  },
+
+  "directory-permissions": {
+    "title": "Directory Permissions: What x Means on a Folder",
+    "summary": "Remove search permission from a directory, then remove a file from a read-only directory after restoring write.",
+    "steps": [
+      {
+        "id": "search-removed",
+        "title": "Block access through a directory",
+        "setup": "cd /workspace; chmod -R u+rwx dirp 2>/dev/null; rm -rf dirp; mkdir -p dirp/inner; echo note > dirp/inner/file.txt; chmod 755 dirp",
+        "instructions": [
+          "The directory `/workspace/dirp` currently has mode 755 and holds `inner/file.txt`.",
+          "Remove only the owner execute bit from `/workspace/dirp`, so the file inside can no longer be reached by its path."
+        ],
+        "hint": "Use a symbolic mode with u and the minus operator. The resulting octal mode is 655.",
+        "check": "cd /workspace\n[ \"$(stat -c %a dirp)\" = 655 ] && ! cat dirp/inner/file.txt >/dev/null 2>&1 || { echo \"dirp should be mode 655, with no search bit, so dirp/inner/file.txt cannot be reached\"; exit 1; }"
+      },
+      {
+        "id": "delete-read-only",
+        "title": "Delete a read-only file from a directory",
+        "setup": "cd /workspace; chmod -R u+rwx box 2>/dev/null; rm -rf box; mkdir box; echo old > box/old.txt; chmod 444 box/old.txt; chmod 555 box",
+        "instructions": [
+          "The directory `/workspace/box` has mode 555, and it holds `old.txt`, which has mode 444.",
+          "Add write for the owner to the directory, then remove `old.txt` with rm -f. The directory must still exist afterward."
+        ],
+        "hint": "The file mode does not matter here. The directory write bit decides whether the entry can be removed.",
+        "check": "cd /workspace\n[ -d box ] && [ ! -e box/old.txt ] || { echo \"box/old.txt should be removed, and the box directory should still exist\"; exit 1; }"
+      }
+    ]
+  },
+
+  "setuid-setgid-sticky-bit": {
+    "title": "setuid, setgid & the Sticky Bit",
+    "summary": "Set the sticky bit on a directory, then use find to list the setuid and setgid files in a small tree you control.",
+    "steps": [
+      {
+        "id": "sticky",
+        "title": "Set the sticky bit on a directory",
+        "setup": "cd /workspace; rm -rf drop; mkdir drop; chmod 777 drop",
+        "instructions": [
+          "The directory `/workspace/drop` currently has mode 777.",
+          "Add the sticky bit to it, so the directory ends with mode 1777."
+        ],
+        "hint": "A symbolic mode with +t adds the sticky bit and leaves the other bits alone.",
+        "check": "cd /workspace\n[ \"$(stat -c %a drop)\" = 1777 ] || { echo \"drop should be mode 1777, which is 777 with the sticky bit\"; exit 1; }"
+      },
+      {
+        "id": "find-setuid",
+        "title": "Find the setuid file",
+        "setup": "cd /workspace; rm -rf bin; mkdir bin; echo a > bin/tool; chmod 755 bin/tool; echo b > bin/helper; chmod 4755 bin/helper; echo c > bin/sgtool; chmod 2755 bin/sgtool",
+        "instructions": [
+          "The directory `/workspace/bin` holds three files, and only one of them has the setuid bit.",
+          "Use find with -perm -4000 and save the result, one path per line, in `/workspace/suid.txt`."
+        ],
+        "hint": "Redirect the output of find to suid.txt, and keep the path that find prints unchanged.",
+        "check": "cd /workspace\n[ \"$(cat suid.txt 2>/dev/null)\" = \"bin/helper\" ] || { echo \"suid.txt should list only bin/helper, the file with the setuid bit\"; exit 1; }"
+      },
+      {
+        "id": "find-setgid",
+        "title": "Find the setgid file",
+        "setup": "cd /workspace; rm -rf bin; mkdir bin; echo a > bin/tool; chmod 755 bin/tool; echo b > bin/helper; chmod 4755 bin/helper; echo c > bin/sgtool; chmod 2755 bin/sgtool",
+        "instructions": [
+          "Use the same tree in `/workspace/bin` and find the file with the setgid bit.",
+          "Save the path in `/workspace/sgid.txt`."
+        ],
+        "hint": "The setgid value is 2000, and the test is the same shape as the setuid search.",
+        "check": "cd /workspace\n[ \"$(cat sgid.txt 2>/dev/null)\" = \"bin/sgtool\" ] || { echo \"sgid.txt should list only bin/sgtool, the file with the setgid bit\"; exit 1; }"
+      }
+    ]
+  },
+
+  "sudo-su-and-root": {
+    "title": "sudo, su & Working as Root Safely",
+    "summary": "Check whether your shell runs as root, and whether sudo is installed, and save both answers in files.",
+    "steps": [
+      {
+        "id": "who",
+        "title": "Confirm you are not root",
+        "instructions": [
+          "Test your effective UID with `id -u`. Root has UID 0.",
+          "Save the word root or not-root in `/workspace/who.txt`, depending on what the test shows."
+        ],
+        "hint": "Use an if statement around the id -u comparison, and write the result with > to the file.",
+        "check": "cd /workspace\nwant=not-root; [ \"$(id -u)\" -eq 0 ] && want=root\n[ \"$(cat who.txt 2>/dev/null)\" = \"$want\" ] || { echo \"who.txt should contain $want\"; exit 1; }"
+      },
+      {
+        "id": "sudo-present",
+        "title": "Check whether sudo is installed",
+        "instructions": [
+          "Use `command -v sudo` to test whether the sudo program is on your PATH. Discard its output.",
+          "Save the word present or absent in `/workspace/sudo.txt`, depending on the result."
+        ],
+        "hint": "command -v prints nothing and returns a non-zero status when the name is not found.",
+        "check": "cd /workspace\nwant=absent; command -v sudo >/dev/null 2>&1 && want=present\n[ \"$(cat sudo.txt 2>/dev/null)\" = \"$want\" ] || { echo \"sudo.txt should contain $want\"; exit 1; }"
+      }
+    ]
+  },
+
+  "build-permission-auditor": {
+    "title": "Build: A World-Writable File Auditor",
+    "summary": "Write audit.sh to list world-writable files in a directory, then add a --fix mode that prints chmod commands without running them.",
+    "steps": [
+      {
+        "id": "audit-list",
+        "title": "List world-writable files",
+        "setup": "cd /workspace; rm -rf proj; mkdir -p proj/src proj/tmp; echo a > proj/src/main.c; chmod 644 proj/src/main.c; echo b > proj/tmp/scratch.txt; chmod 666 proj/tmp/scratch.txt; echo c > proj/readme.md; chmod 664 proj/readme.md; echo d > proj/src/open.sh; chmod 777 proj/src/open.sh",
+        "instructions": [
+          "The directory `/workspace/proj` holds files with several modes. Some are world-writable.",
+          "Create `/workspace/audit.sh`. Given a directory argument, it prints the world-writable regular files under that directory, one per line, sorted."
+        ],
+        "hint": "Use find with -type f and -perm -002, and pipe the result through sort.",
+        "check": "cd /workspace\n[ -f audit.sh ] && [ \"$(bash audit.sh proj 2>/dev/null)\" = \"$(echo proj/src/open.sh; echo proj/tmp/scratch.txt)\" ] && [ \"$(bash audit.sh proj/src 2>/dev/null)\" = \"proj/src/open.sh\" ] || { echo \"audit.sh DIR should print the world-writable files under DIR, one per line, sorted\"; exit 1; }"
+      },
+      {
+        "id": "audit-fix",
+        "title": "Add a fix mode that prints chmod lines",
+        "setup": "cd /workspace; rm -rf proj; mkdir -p proj/src proj/tmp; echo a > proj/src/main.c; chmod 644 proj/src/main.c; echo b > proj/tmp/scratch.txt; chmod 666 proj/tmp/scratch.txt; echo c > proj/readme.md; chmod 664 proj/readme.md; echo d > proj/src/open.sh; chmod 777 proj/src/open.sh",
+        "instructions": [
+          "Rewrite `/workspace/audit.sh` so that `bash audit.sh --fix DIR` prints one `chmod o-w PATH` line for each world-writable file, and prints nothing else.",
+          "The plain form without --fix must still print the paths. The modes of the files must not change."
+        ],
+        "hint": "Read the optional flag first, shift it away, then choose between printing the path and printing the chmod line.",
+        "check": "cd /workspace\nwant=\"$(echo chmod o-w proj/src/open.sh; echo chmod o-w proj/tmp/scratch.txt)\"\n[ \"$(bash audit.sh --fix proj 2>/dev/null)\" = \"$want\" ] && [ \"$(bash audit.sh proj 2>/dev/null)\" = \"$(echo proj/src/open.sh; echo proj/tmp/scratch.txt)\" ] && [ \"$(stat -c %a proj/src/open.sh)\" = 777 ] || { echo \"audit.sh --fix DIR should print one chmod o-w line per file, and leave the modes alone\"; exit 1; }"
+      }
+    ]
+  },
+
   "regular-expressions-bre-ere": {
     "title": "Match with BRE and ERE",
     "summary": "Run one pattern in each dialect and save the results to files in /workspace.",

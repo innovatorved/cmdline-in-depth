@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ownership: chown &amp; chgrp — Command Line In Depth</title>
-  <meta name="description" content="Ownership is the second half of the permission model. Every inode has one owner user and one group, and those two numbers decide which class of bits applies.">
+  <meta name="description" content="Every file has one owner and one group, and both are stored as numbers. chown changes the owner, and chgrp changes the group. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ownership: chown &amp; chgrp — Command Line In Depth">
-  <meta property="og:description" content="Ownership is the second half of the permission model. Every inode has one owner user and one group, and those two numbers decide which class of bits applies.">
+  <meta property="og:description" content="Every file has one owner and one group, and both are stored as numbers. chown changes the owner, and chgrp changes the group. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/chown-and-chgrp/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/chown-and-chgrp.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ownership: chown &amp; chgrp — Command Line In Depth">
-  <meta name="twitter:description" content="Ownership is the second half of the permission model. Every inode has one owner user and one group, and those two numbers decide which class of bits applies.">
+  <meta name="twitter:description" content="Every file has one owner and one group, and both are stored as numbers. chown changes the owner, and chgrp changes the group. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/chown-and-chgrp.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=8787778bd1"></script>
+  <script src="js/manifest.js?v=a2ff971e9e"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Ownership: chown & chgrp",
-  "description": "Ownership is the second half of the permission model. Every inode has one owner user and one group, and those two numbers decide which class of bits applies.",
+  "description": "Every file has one owner and one group, and both are stored as numbers. chown changes the owner, and chgrp changes the group. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/chown-and-chgrp.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/chown-and-chgrp/",
   "author": {
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Ownership: chown & chgrp</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -843,7 +843,7 @@
       </div>
         <aside class="intuition">
           <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
-          <div class="intuition__body"><p><p>Ownership is the second half of the permission model. Every inode has one owner user and one group, and those two numbers decide which class of bits applies to each process. <code>chown</code> changes the owner and the group, and <code>chgrp</code> changes only the group. Giving a file away is a privileged act, so an ordinary user can change the group only to a group they belong to.</p></p></div>
+          <div class="intuition__body"><p><p>Every file has one owner and one group, and both are stored as numbers. chown changes the owner, and chgrp changes the group. The kernel allows an ordinary user to hand a file to a group they belong to, but it does not allow handing a file to another user, which is the safeguard that keeps accounts separate.</p></p></div>
         </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
@@ -854,6 +854,10 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-chown-and-chgrp" data-action="quick-jump" data-target="check-slider-chown-and-chgrp">
+                <span>Concept check</span>
+              </a>
+            
             
               <a class="topic-quick-jump__pill" href="#topic-takeaways-chown-and-chgrp" data-action="quick-jump" data-target="topic-takeaways-chown-and-chgrp">
                 <span>Key takeaways</span>
@@ -862,7 +866,7 @@
           </div>
           
             <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
-              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
               <span class="topic-quick-jump__toggle-chevron">▲</span>
             </button>
           
@@ -872,61 +876,312 @@
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
                 <span class="topic-quick-jump__sec-num">01</span>
-                <span>Two numbers on every inode</span>
+                <span>Owner and group are separate fields</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
                 <span class="topic-quick-jump__sec-num">02</span>
-                <span>chown: the owner and the group together</span>
+                <span>Why chown needs root</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
                 <span class="topic-quick-jump__sec-num">03</span>
-                <span>What an ordinary user may do</span>
+                <span>chgrp to a group you belong to</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
                 <span class="topic-quick-jump__sec-num">04</span>
-                <span>chgrp and the group a file belongs to</span>
+                <span>Reading ownership with ls -ln and stat</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
                 <span class="topic-quick-jump__sec-num">05</span>
-                <span>Ownership of a directory tree</span>
+                <span>Group changes and the primary group</span>
               </a>
             
               <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
                 <span class="topic-quick-jump__sec-num">06</span>
-                <span>Practice in the lab</span>
+                <span>Ownership problems in shared places</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: see the numeric owner</span>
               </a>
             
           </div>
         
       </nav>
-    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two numbers on every inode</h2><p>An inode stores the owner user ID and the group ID. These two numbers are checked against the process credentials whenever the file is accessed. The owner is the person who created the file, or the person who was later given it. The group is the group that the file belongs to for permission purposes. Ownership does not change the contents of the file, but it changes who can do what with it, which makes it a lever with real consequences.</p><p>Changing ownership does not change the mode bits. A file that was 644 and owned by one user is still 644 after it is given to another user. The new owner class then applies to that user, so the rights shift without any visible change in the listing.</p><h2 id="topic-sec-2">chown: the owner and the group together</h2><p>The command <code>chown</code> takes a new owner, optionally followed by a colon and a group, and applies it to each file. The form <code>chown user:group file</code> changes both, and <code>chown user file</code> changes only the owner. The form <code>chown :group file</code> changes only the group, which is equivalent to chgrp. The option <code>-R</code> applies the change to a whole tree, and <code>-c</code> reports only the files that actually changed.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Owner and group are separate fields</h2><p>The mode tells the kernel what the owner, the group, and everyone else may do. The owner and group tell the kernel which triplet applies to you. The owner is a numeric UID, and the group is a numeric GID. Changing either one changes which class of bits applies to a given process, even when the mode itself stays the same.</p><p>This is why a file that you can read today might become unreadable after someone changes its group. The mode did not change, but the group the kernel compares against did. When a permission problem appears after a change of ownership, check the owner and group before you change the mode.</p><h2 id="topic-sec-2">Why chown needs root</h2><p>Changing the owner of a file to another user is a privileged operation. On Linux, only root can give a file to a different UID. The reason is practical. If an ordinary user could hand a file to someone else, the recipient could be filled with large files that the sender could no longer remove, and quotas and accounting would stop meaning anything. The kernel therefore refuses the change for normal accounts.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-touch owned<span class="tok-op">.</span>txt
-stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%U:%G %n&#039;</span> owned<span class="tok-op">.</span>txt
-chown <span class="tok-str">&quot;$(id -un):$(id -gn)&quot;</span> owned<span class="tok-op">.</span>txt
-stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%U:%G %n&#039;</span> owned<span class="tok-op">.</span>txt</code></pre></div><p>The command sets the owner and group to the values already in place, so the listing does not change. It shows the form, and it is a safe way to check that a chown command is accepted before you use it on real data.</p><h2 id="topic-sec-3">What an ordinary user may do</h2><p>An unprivileged user cannot give a file to another user. The kernel refuses the change with the error Operation not permitted, even when the user owns the file. This rule protects quotas and accounting: if you could give away a large file, you could move its cost to someone else. The same logic prevents a user from making a setuid program owned by someone else.</p><p>An unprivileged user may change the group of a file they own, but only to a group that they belong to. The kernel checks the membership of the process supplementary groups. Attempting a group you do not belong to fails with the same kind of error. These limits explain why chgrp is a common and safe operation for project files, while chown is generally reserved for administrators.</p><h2 id="topic-sec-4">chgrp and the group a file belongs to</h2><p>The command <code>chgrp</code> changes only the group, with the same rules as the group form of chown. A typical use is to put a shared file into the project group, so that the group bits give the team access. The option <code>--reference</code> copies the group of another file, which is convenient when a set of files must match a template.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>When a file is changed by root, the kernel clears the setuid and setgid bits in many cases, because a change of owner could otherwise hand a privileged program to someone else. An ordinary user who changes a file they own also has the bits cleared on some systems. Check the mode after an ownership change if the file is a program.</p></div><h2 id="topic-sec-5">Ownership of a directory tree</h2><p>When you hand a project to another user, the recursive option changes every file and directory in one command. Be careful that the command runs with the right user and that the path is correct, because a recursive change applied to /usr or to a home directory of another account is a serious mistake. The safer way is to list the entries that will change with find before running the chown, and to use -c so the output shows what actually changed.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+    </button></div></div><pre><code class="language-bash">chown root notes<span class="tok-op">.</span>txt</code></pre></div><p>As an ordinary user, that command fails with an error such as <code>Operation not permitted</code>, and the exit status is non-zero. The file keeps its owner. The error is not a bug in your command. It is the kernel enforcing the rule, and the answer is never to try a different program with the same effect.</p><h2 id="topic-sec-3">chgrp to a group you belong to</h2><p>The group is handled differently. The owner of a file may change its group to any group that the owner belongs to. The kernel checks the list of supplementary groups of the process, so you can move a file to a group you are a member of, but not to a group you are not in. This rule lets you share a file with a team without asking root for each change.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
       <span class="code-block__toggle-text">Collapse</span>
       <span class="code-block__chevron">▲</span>
-    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
-mkdir <span class="tok-op">-</span>p project
-touch project<span class="tok-op">/</span>a<span class="tok-op">.</span>txt project<span class="tok-op">/</span>b<span class="tok-op">.</span>txt
-find project <span class="tok-op">-</span>exec stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%U:%G %n&#039;</span> {} <span class="tok-op">+</span></code></pre></div><h2 id="topic-sec-6">Practice in the lab</h2><p>The lab records the owner and group of a file, tries to give the file to root, which an ordinary user cannot do, and saves the failure status. The checks compare the recorded strings and the status with the values an ordinary account produces.</p></div></article>
+    </button></div></div><pre><code class="language-bash">id <span class="tok-op">-</span>G
+chgrp <span class="tok-str">&quot;$(id -g)&quot;</span> notes<span class="tok-op">.</span>txt</code></pre></div><p>The first command lists your group numbers. The second changes the group of a file to your primary group, which is always allowed. Trying to set a group you do not belong to fails in the same way as the owner change above. The chgrp command is the one to use when you want to share a file, because it leaves the owner in place.</p><h2 id="topic-sec-4">Reading ownership with ls -ln and stat</h2><p>The <code>ls -l</code> command shows owner and group names, which are looked up from the password and group files. The <code>-n</code> option shows the numbers instead, which is the form the kernel actually stores. The two forms can disagree when a name is missing from the database, so the numeric form is the safe one to check when something looks wrong.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">touch owned<span class="tok-op">.</span>txt
+ls <span class="tok-op">-</span>l owned<span class="tok-op">.</span>txt
+ls <span class="tok-op">-</span>ln owned<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%U %u %G %g %n&quot;</span> owned<span class="tok-op">.</span>txt</code></pre></div><p>The <code>stat</code> format above prints the owner name and number, and the group name and number, followed by the file name. Use it when you need the exact values for a script. A file you just created shows your own UID and your primary GID, because the kernel copied them from the process that created it.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Commands such as chown -R and chgrp -R apply the change to a whole tree, and they fail for most of the files you do not own. Read the error messages carefully, because a partial change can leave a tree in a mixed state.</p></div><h2 id="topic-sec-5">Group changes and the primary group</h2><p>A process has one effective group and a list of supplementary groups. The effective group is the one that new files inherit, and it is normally the primary group named in the password file. When you change the group of a file you own, you choose one of the groups in your list, and the chgrp command checks that list before it makes the change.</p><p>The primary group is a convenient target because it is always in your list. A command such as <code>chgrp "$(id -g)" file</code> gives the file your primary group without typing a name. The same command fails for a group that you are not in, which is the behavior that stops a user from moving a file into a group that the user does not belong to.</p><h2 id="topic-sec-6">Ownership problems in shared places</h2><p>Ownership explains a family of failures on shared systems. A file copied from another account, or extracted from an archive made by someone else, keeps the owner number recorded in the source. If that number is not yours, you may be unable to change the mode, even when the group bits look generous, because the owner check comes first. The practical fix is to copy the file again so that your account becomes the owner, rather than to fight the owner number with more chmod calls.</p><p>The setgid bit on a shared directory removes much of this friction. A new file created in that directory takes the group of the directory, so the group is correct from the start, and the chgrp step is unnecessary. The setuid and setgid unit describes the directory form of the bit in more detail.</p><h2 id="topic-sec-7">Hands-on: see the numeric owner</h2><p>Create a file, then print its numeric owner with <code>stat -c %u</code>. Compare that number with <code>id -u</code>. Then try <code>chown root</code> on the file, and check the exit status with <code>echo $?</code>. The lab for this unit asks you to save the owner UID in a file, and to record the exit status of a failed attempt to give the file to root. Both checks read the real state of the file, so you cannot pass them by typing values from memory.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-chown-and-chgrp" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Ownership: chown &amp; chgrp</h2>
+            <p class="build-lab-card__desc">Read the numeric owner of a file you own, and confirm that an ordinary account cannot hand the file to root.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="chown-and-chgrp" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the numeric owner of a file</div>
+                <div class="build-lab-step-card__concept">The file <code>/workspace/own/owned.txt</code> already exists and belongs to you. Save its numeric owner UID to <code>/workspace/own/uid.txt</code> using <code>stat -c %u</code>.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The number in the file should match what id -u prints.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="chown-and-chgrp" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Show that you cannot give a file to root</div>
+                <div class="build-lab-step-card__concept">Try <code>chown root</code> on <code>/workspace/own/owned.txt</code>. Expect it to fail. Save the exit status of that command in <code>/workspace/own/status.txt</code>. The file must still belong to you.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Redirect the error message away with 2&gt;/dev/null, then read the exit status with $? on the next line.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="chown-and-chgrp" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-chown-and-chgrp">
+      <section class="check-slider" data-slug="chown-and-chgrp" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Two fields that change" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Change group as an ordinary user" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Numeric owner in ls -ln" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why chown root fails" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-chown-and-chgrp-q1" data-type="mcq" data-slug="chown-and-chgrp" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Two fields that change</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which two properties does chown change?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-chown-and-chgrp-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q1" value="0" />
+            <span>The mode and the size</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q1" value="1" />
+            <span>The owner and the group</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q1" value="2" />
+            <span>The group and the modification time</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q1" value="3" />
+            <span>The name and the UID</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="chown-and-chgrp-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-chown-and-chgrp-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">chown changes the owner, and when given a colon, it also changes the group. The mode, size, and modification time are not changed by ownership commands.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-chown-and-chgrp-q2" data-type="mcq" data-slug="chown-and-chgrp" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Change group as an ordinary user</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">As an ordinary user, which command succeeds on a file you own?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-chown-and-chgrp-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q2" value="0" />
+            <span>chown root notes.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q2" value="1" />
+            <span>chown bob notes.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q2" value="2" />
+            <span>chgrp docs notes.txt, when you are a member of docs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q2" value="3" />
+            <span>chown root:root notes.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="chown-and-chgrp-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-chown-and-chgrp-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An owner may move a file to any group the owner belongs to. The three chown forms all try to hand the file to another account, which requires root and fails with Operation not permitted.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-chown-and-chgrp-q3" data-type="mcq" data-slug="chown-and-chgrp" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Numeric owner in ls -ln</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">ls -ln shows 1000 in the owner column. What does that number mean?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-chown-and-chgrp-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q3" value="0" />
+            <span>The file is 1000 bytes long</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q3" value="1" />
+            <span>The owner has UID 1000</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q3" value="2" />
+            <span>The mode of the file is 1000</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q3" value="3" />
+            <span>The group of the file is named root</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="chown-and-chgrp-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-chown-and-chgrp-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -n option prints numeric IDs instead of names, so the owner column shows the UID. The size, mode, and group are shown in other columns and are not affected by this option.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-chown-and-chgrp-q4" data-type="mcq" data-slug="chown-and-chgrp" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why chown root fails</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs chown root:root notes.txt as an ordinary user and gets Operation not permitted. What is the reason?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-chown-and-chgrp-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q4" value="0" />
+            <span>Files cannot be owned by root</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q4" value="1" />
+            <span>chown requires the -R flag before it works</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q4" value="2" />
+            <span>root is not a valid name in /etc/passwd</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-chown-and-chgrp-q4" value="3" />
+            <span>Only root may give a file to another UID, and ordinary accounts lack that capability</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="chown-and-chgrp-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-chown-and-chgrp-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Handing a file to another UID is a privileged change, so the kernel checks for a capability that an ordinary account does not hold. Adding -R or renaming the user would not help, because the refusal comes from the owner change itself.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
         <div class="takeaways" id="topic-takeaways-chown-and-chgrp">
           <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
           <div class="takeaways__list">
-            <div class="takeaways__item">An inode stores one owner user ID and one group ID, and those numbers select the class of bits that applies.</div><div class="takeaways__item">chown changes the owner and group, chgrp changes only the group, and both leave the mode bits alone.</div><div class="takeaways__item">An ordinary user cannot give a file to another user, and may change the group only to a group they belong to.</div><div class="takeaways__item">Changing ownership of a setuid program can clear its special bits, so check the mode after the change.</div>
+            <div class="takeaways__item">The owner and group are numeric fields, and they decide which mode class applies to a process.</div><div class="takeaways__item">Only root can give a file to another user, so chown root fails for an ordinary account with Operation not permitted.</div><div class="takeaways__item">The owner can change a file's group to any group the owner belongs to, which is how files are shared with a team.</div><div class="takeaways__item">Use stat -c with %u and %g, or ls -ln, to read the numeric owner and group when names are ambiguous.</div>
           </div>
         </div>
         <div class="further-reading">
           <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chown.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chown(2): change ownership of a file</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: chown invocation</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chown.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chown(2) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-chown-and-chgrp">
@@ -964,27 +1219,39 @@ find project <span class="tok-op">-</span>exec stat <span class="tok-op">-</span
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-1">Two numbers on every inode</a>
+              <a class="ds-toc__link" href="#topic-sec-1">Owner and group are separate fields</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-2">chown: the owner and the group together</a>
+              <a class="ds-toc__link" href="#topic-sec-2">Why chown needs root</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-3">What an ordinary user may do</a>
+              <a class="ds-toc__link" href="#topic-sec-3">chgrp to a group you belong to</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-4">chgrp and the group a file belongs to</a>
+              <a class="ds-toc__link" href="#topic-sec-4">Reading ownership with ls -ln and stat</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-5">Ownership of a directory tree</a>
+              <a class="ds-toc__link" href="#topic-sec-5">Group changes and the primary group</a>
             </li>
           
             <li>
-              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+              <a class="ds-toc__link" href="#topic-sec-6">Ownership problems in shared places</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: see the numeric owner</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-chown-and-chgrp">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-chown-and-chgrp">Self-Check Quiz</a>
             </li>
           
             <li>
@@ -1094,7 +1361,7 @@ find project <span class="tok-op">-</span>exec stat <span class="tok-op">-</span
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0e2182b99f"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=bb46dbe486"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -2,374 +2,417 @@ window.MODULE_CONTENT = window.MODULE_CONTENT || {};
 window.MODULE_CONTENT["m05"] = Object.assign(window.MODULE_CONTENT["m05"] || {}, {
   "users-groups-uids-gids": {
     title: "Users, Groups, UIDs & GIDs",
-    intuition: "<p>The kernel does not know about usernames. It knows numbers: a user ID for every process and every file owner, and a group ID for each group. The names you see in <code>ls -l</code> and in <code>id</code> are a lookup from those numbers through the account database. Every permission check the kernel makes compares numbers, so understanding the numeric identity of a process explains every access decision you will meet in this module.</p>",
+    intuition: "<p>Linux does not identify you by name. It identifies you by a number, the user ID, and every permission check compares numbers. Names such as <code>user</code> are labels that tools translate for people. Once you know which number belongs to your session, and which groups that number carries, most &quot;permission denied&quot; messages become easy to explain.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>Identity is a number</h2>' +
-      '<p>Each process runs with a set of credentials. The most important are the real user ID, the effective user ID, the real group ID, the effective group ID, and a list of supplementary group IDs. The effective user ID is the one the kernel checks when a process opens a file or sends a signal. The real ID records who started the process. Most of the time they are equal, but a program with the setuid bit, covered later in this module, can run with an effective ID that differs from the real one.</p>' +
-      '<p>Files also carry numbers. The inode stores the owner user ID and the group ID. When you run <code>ls -l</code>, the program turns those numbers into names by reading the account database. If a number has no entry, ls prints the number itself. That is why a file copied from a machine with different accounts can show an odd owner name, while its permissions and owner number remain exactly the same.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nid\nid -u\nid -un</code></pre>' +
-      '<p>The first line lists your user and groups with both numbers and names. The second prints only the numeric user ID, and the third prints the name. Every one of these values comes from the same process credentials.</p>' +
-      '<h2>Where the names live</h2>' +
-      '<p>The file <code>/etc/passwd</code> holds one line per account. Each line has a name, a placeholder for the password, the numeric user ID, the primary group ID, a comment field, the home directory, and the login shell. The password field is traditionally a placeholder, because the real password hash lives in <code>/etc/shadow</code>, which ordinary users cannot read. The file <code>/etc/group</code> lists each group with its numeric ID and its members.</p>' +
-      '<p>Reading these files is a good way to understand the database. Use <code>cut</code> to pull out the name and the user ID, and notice that the root account has user ID zero. Zero is the only number the kernel treats specially in the permission checks, because it is the superuser, which the last units of this module cover.</p>' +
-      '<pre><code class="language-bash">cut -d: -f1,3 /etc/passwd | head -n 5\ngrep "^root:" /etc/group</code></pre>' +
-      '<h2>Primary and supplementary groups</h2>' +
-      '<p>Every user has one primary group, which is used for new files and directories that the user creates, unless the directory has the setgid bit. A user may also belong to several supplementary groups. Membership in those groups is granted by the account database, and the kernel checks it when a process tries to access a file owned by one of them. The command <code>id -G</code> prints the numeric IDs of all groups the process has, and <code>id -Gn</code> prints their names.</p>' +
-      '<p>Group membership is read when a login session starts. If an administrator adds you to a group, your current shell does not see the change until you start a new login session. Running <code>newgrp</code> or logging out and back in makes the change take effect. This surprises many people, and it is a common reason a permission seems to be ignored.</p>' +
-      '<h2>Creating a file: which group owns it</h2>' +
-      '<p>A new file belongs to the effective user ID of the creating process. Its group is normally the process effective group ID. On a directory with the setgid bit, the new file takes the group of the directory instead. Teams that share a project directory use that setting so every file in the project has the same group, and the next unit shows how to set it. The rule is simple once you know where to look, and you can check it with <code>stat</code> on the file you just made.</p>' +
-      '<pre><code class="language-bash">cd /workspace\ntouch made-by-me.txt\nstat -c \'%U %G %n\' made-by-me.txt\nid -un; id -gn</code></pre>' +
-      '<p>The first line of output names the file owner and group, which should match the two lines printed by id -un and id -gn.</p>' +
-      '<div class="callout callout--note"><div class="callout__title">Note</div><p>The lab account is named user, and its home and working directory is /workspace. The numbers are assigned by the image, so the checks in this unit compare the names and the numbers that your own session reports, not fixed values.</p></div>' +
-      '<h2>The superuser and system accounts</h2>' +
-      '<p>User ID zero is root. Other low numbers are usually system accounts for daemons, such as the web server or the logging service. Those accounts have no login shell and cannot be used to sign in. Running a service as its own account limits the damage if the service is compromised, because the account can touch only the files its job needs. This is the principle of least privilege, and it appears throughout the rest of this module.</p>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab asks you to record your numeric user ID, your user name, and the name of your primary group. The checks compare what you saved with what the session reports, so the answers are specific to your account.</p>' +
+      '<h2>Users are numbers with names attached</h2>' +
+      '<p>Every process on Linux carries a user ID, usually written UID, and every file records the UID of its owner. When a process asks to read or write a file, the kernel compares the process UID with the owner recorded on the file. The kernel never compares names. The name you see in your prompt is a label that libraries and tools look up from the number, and that lookup happens in user space, outside the kernel.</p>' +
+      '<p>UID 0 belongs to the superuser, which is called root. The kernel gives root a special status: root bypasses most of the permission checks that this module describes. Every other UID is an ordinary account. System services usually run under their own UIDs with no login shell, so a flaw in one service cannot quietly change the files that belong to another account. Keeping accounts separate is the basic reason the permission system exists.</p>' +
+      '<p>Groups follow the same pattern. Each group has a numeric group ID, or GID. A file has one owner and one group. A running process has an effective GID, plus a list of supplementary group IDs. When the kernel checks the group bits of a file, it compares them against all of those values, so membership in a group can grant access even when the group is not your primary group.</p>' +
+      '<h2>The password and group files</h2>' +
+      '<p>On a traditional Linux system, the mapping between names and numbers lives in two plain text files. The file <code>/etc/passwd</code> has one line per account, with seven colon-separated fields: the login name, a placeholder for the password, the UID, the primary GID, a comment, the home directory, and the login shell. The password hash itself is kept in a separate file that only root can read, which is why the second field usually contains only an x.</p>' +
+      '<p>The file <code>/etc/group</code> has one line per group, with four fields: the group name, a placeholder, the GID, and a comma-separated list of member names. Membership in that list is what makes a group supplementary. The primary group is the one named in the passwd file, and it is the group that new files usually receive. Reading the two files is harmless, and it is the quickest way to see how a name turns into a number.</p>' +
+      '<pre><code class="language-bash">grep "^root:" /etc/passwd</code></pre>' +
+      '<p>On most systems the line for root begins with <code>root:x:0:0</code>. That shows the name root maps to UID 0 and GID 0. The two zeros are the reason root is special: the kernel only needs the number to decide what the process may do.</p>' +
+      '<h2>Asking the shell who you are</h2>' +
+      '<p>The <code>id</code> command prints your identity on one line. Each number is followed by its name in parentheses. The format is always the same, which makes the output easy to scan in a script or in a bug report. The fields are <code>uid</code> for your real and effective user, <code>gid</code> for your effective primary group, and <code>groups</code> for every group the process carries.</p>' +
+      '<pre><code class="language-bash">id\nid -u\nid -un\nid -G</code></pre>' +
+      '<p>The first command prints the full line. The next three print only parts of it. The <code>-u</code> option prints the numeric UID, <code>-un</code> prints the user name, and <code>-G</code> prints every group number on one line. Scripts usually use the numeric form, because a name can be ambiguous when two directories disagree, while a number is what the kernel actually checks.</p>' +
+      '<div class="callout callout--note"><div class="callout__title">Note</div><p>The lab has no man pages installed. Use <code>id --help</code> to see the options of this command, and the online pages at man7.org for the system calls that the kernel uses to report identity.</p></div>' +
+      '<h2>Groups and shared access</h2>' +
+      '<p>Groups let several accounts share files without giving everyone full access. Suppose a team keeps a directory of documents. The owner can be a team lead, the group can be called docs, and the group bits can allow read and write. Each member who is listed in the group file receives those bits without any change to the files themselves. Adding a person to the team becomes one line in <code>/etc/group</code> instead of an edit to every file.</p>' +
+      '<p>Membership is read when a login session starts. A shell that was already open before a membership change keeps its old group list, and the new group does not appear in that shell until you log in again. This surprises many people, and it is the first thing to check when a new group does not seem to work. The new list is visible in a fresh session with <code>id -Gn</code>.</p>' +
+      '<p>Only root can change memberships, because only root can edit <code>/etc/group</code>. As an ordinary user you can list your groups and check which group a file belongs to, but you cannot grant yourself a new one. That limit is deliberate, because group membership grants access to files.</p>' +
+      '<h2>What a new file receives</h2>' +
+      '<p>When a process creates a file, the kernel sets the owner of the new file to the effective UID of the process. The group is set to the effective GID, unless the parent directory has the setgid bit set, a case covered in a later unit of this module. For now the rule is simple: your new files belong to you and to your primary group.</p>' +
+      '<pre><code class="language-bash">touch demo.txt\nstat -c "%U %G %u %g" demo.txt</code></pre>' +
+      '<p>The format string prints the owner name, the group name, the owner UID, and the group GID. Read the four values in order, and check that the names match the ones <code>id</code> printed earlier. If the names match but the numbers look unfamiliar, that is normal, because the numbers are assigned when the account is created.</p>' +
+      '<h2>Why the numbers matter</h2>' +
+      '<p>Because the kernel only uses numbers, a name in a file is never proof of anything by itself. Scripts that compare owner names are fine for reports, but security decisions should compare numeric IDs. The <code>stat</code> command with the <code>%u</code> and <code>%g</code> formats gives you those numbers directly.</p>' +
+      '<p>Root is the one account the rest of the system treats as trusted with everything. A later unit explains how an ordinary account reaches root through <code>su</code> and <code>sudo</code>. The safe habit, which that unit describes, is to run one command as root when it is needed, rather than to work in a root shell all day. Knowing that the kernel sees only numbers is what makes that habit make sense.</p>' +
+      '<h2>Hands-on: read your own identity</h2>' +
+      '<p>Run <code>id</code>, then run <code>stat</code> on a file you create. Compare the owner and group values with the output of <code>id</code>. Then find the line for root in <code>/etc/passwd</code> and confirm that its UID is 0. The labs at the end of this unit ask you to save these values in files in your workspace, so the checks can confirm each step.</p>' +
       '</div>',
     keyTakeaways: [
-      "The kernel checks numeric user and group IDs, and names are a lookup in /etc/passwd and /etc/group.",
-      "Each process has an effective user ID and group IDs, and the effective ID decides most access checks.",
-      "Group membership is read at login, so a new group takes effect in a new session.",
-      "User ID zero is root, and system accounts run services with the least privilege they need."
+      "The kernel checks numeric UIDs and GIDs, and names are only labels that tools look up from /etc/passwd and /etc/group.",
+      "UID 0 is root, and the kernel lets root bypass most permission checks, so ordinary work should run under a normal account.",
+      "A new file belongs to your effective UID and effective GID, and group membership is read when a login session starts.",
+      "Use id, id -u, id -un, id -G, and stat -c with %U, %G, %u, and %g to read identity values directly."
     ],
     furtherReading: [
-      { title: "credentials(7): process identifiers and credentials", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" },
-      { title: "passwd(5): the password file format", url: "https://man7.org/linux/man-pages/man5/passwd.5.html" }
+      { title: "credentials(7) - Linux manual page", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" },
+      { title: "GNU Coreutils Manual", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
     ]
   },
-
   "reading-permission-bits": {
     title: "Reading Permission Bits",
-    intuition: "<p>Every file and directory has nine permission bits, split into three classes: the owner, the group, and everyone else. Each class has read, write, and execute. The kernel picks one class for each process, then checks only that class. Reading the string in <code>ls -l</code> and the octal number from <code>stat</code> is the basic skill of this module, and it is worth learning until it is automatic.</p>",
+    intuition: "<p>Every file carries a short block of permission bits that says what its owner, its group, and everyone else may do with it. The ls -l output shows those bits as ten characters, and stat shows them as a number. Reading them quickly is the first skill in this module, because every later unit changes these bits or explains why they block you.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>The ten-character string</h2>' +
-      '<p>The first column of a long listing has ten characters. The first is the file type, which the earlier module described. The next nine are the permission bits, read in three groups of three. The first triple belongs to the owner, the second to the group, and the third to others. In each triple the positions are read, write, and execute. A letter means the bit is set, and a hyphen means it is clear. The string <code>rw-r-----</code> means that the owner can read and write, the group can read, and others have no access.</p>' +
-      '<pre><code class="language-bash">cd /workspace\ntouch sample.txt\nchmod 640 sample.txt\nls -l sample.txt</code></pre>' +
-      '<p>The listing shows <code>-rw-r-----</code>. The number 640 is the same information in octal. Each triple becomes one digit: read is four, write is two, and execute is one, and a digit is the sum of the bits set. Owner read and write is six, the group read is four, and others get zero.</p>' +
-      '<h2>Octal is the compact form</h2>' +
-      '<p>Octal is the usual way to write permissions in scripts and in documentation, because one digit describes one triple exactly. The table below shows the common values and their meanings for a regular file.</p>' +
-      '<table><thead><tr><th>Octal</th><th>Symbolic</th><th>Typical use</th></tr></thead><tbody>' +
-      '<tr><td>644</td><td>rw-r--r--</td><td>Ordinary shared file: owner writes, everyone reads</td></tr>' +
-      '<tr><td>600</td><td>rw-------</td><td>Private file, such as a key or a token</td></tr>' +
-      '<tr><td>755</td><td>rwxr-xr-x</td><td>Program or directory that everyone may enter and run</td></tr>' +
-      '<tr><td>700</td><td>rwx------</td><td>Private program or directory</td></tr>' +
-      '<tr><td>444</td><td>r--r--r--</td><td>Read-only for everyone, including the owner</td></tr>' +
-      '</tbody></table>' +
-      '<p>The table makes it clear that the owner can have fewer rights than the group or others. The owner class is checked for the owner, and the owner is not automatically allowed everything. A file that the owner made read-only can still be deleted by the owner if the directory allows it, which is a separate question covered later.</p>' +
-      '<h2>Which class applies</h2>' +
-      '<p>The kernel makes one choice. If the process effective user ID equals the file owner, the owner triple is used and nothing else is checked. If it does not match, but the process belongs to the file group, the group triple is used. If neither matches, the others triple is used. The classes are not added together. A file with mode 060 gives the group read and write, and an owner who is not in the group gets no access at all, even though the owner triple is more permissive than others. The owner class is chosen first and is final.</p>' +
-      '<p>This rule surprises people and causes real problems. A file that is owned by you with mode 0 is unreadable to you, and a file with mode 777 owned by someone else is writable by everyone. Read the owner, then the group, then the others, and stop at the first class that matches.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nstat -c \'%a %A %U:%G %n\' sample.txt</code></pre>' +
-      '<p>The output shows the octal mode, the symbolic mode, the owner and group, and the name in one line. Use this format when you need to read a file\'s permissions precisely.</p>' +
-      '<h2>Permissions for files and directories</h2>' +
-      '<p>The bits mean slightly different things for a regular file and for a directory. For a file, read allows reading the contents, write allows changing them, and execute allows running it as a program. For a directory, read allows listing the names, write allows adding, removing, or renaming entries, and execute allows entering the directory and accessing the entries inside it. The directory meanings are the most often misunderstood, and the directory permissions unit explains them fully. For now, note that the same three letters carry different rights depending on what the inode is.</p>' +
-      '<h2>Reading a permission problem</h2>' +
-      '<p>When a command fails with permission denied, the first question is which class applied. Check the owner and group with stat, check your identity with id, and then compare. If you are the owner and the owner bits lack the right you need, the group bits do not help. If you are not the owner but you are in the group, the group bits decide. The error is rarely a mystery once you walk the classes in order.</p>' +
-      '<div class="callout callout--tip"><div class="callout__title">Tip</div><p>When you see a permission you did not expect, print the octal mode, the owner, the group, and your id together. Four pieces of information answer almost every permission question.</p></div>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab creates a file with a known mode, reads its octal and symbolic forms, and reads the mode of a directory. The checks compare the output with the expected strings, so you can see how the bits map onto the text.</p>' +
+      '<h2>The ten characters in ls -l</h2>' +
+      '<p>When you run <code>ls -l</code>, each line begins with ten characters. The first character is the file type. A hyphen means a regular file, a letter d means a directory, and an l means a symbolic link. The remaining nine characters are three groups of three, and each group describes one class of user. The first group applies to the owner of the file, the second to the group, and the third to everyone else.</p>' +
+      '<p>Inside each group, the letters stand for read, write, and execute, in that order. The letter r means read, w means write, and x means execute. A hyphen in the place of a letter means that permission is missing. So a mode such as <code>-rw-r-----</code> says that the owner can read and write, the group can only read, and everyone else has no access at all.</p>' +
+      '<pre><code class="language-bash">ls -l /workspace</code></pre>' +
+      '<p>The listing shows the mode first, then the link count, the owner name, the group name, the size, the modification time, and the name. Only the first ten characters are the permission bits, but the owner and group columns tell you whose bits apply to you. The link count is a different matter and is covered in the filesystem module.</p>' +
+      '<h2>Which class applies to you</h2>' +
+      '<p>The kernel does not combine the three classes. It picks exactly one of them for each access. If your UID matches the file owner, only the owner triplet is checked, even when the group or the other triplet would allow the access. If your UID does not match but one of your group IDs matches the file group, only the group triplet is checked. Otherwise the other triplet decides.</p>' +
+      '<p>This rule surprises people who expect permissions to add up. Take a file with mode <code>----rwx</code> that you own. The owner triplet is empty, so you cannot read, write, or run it, even though the other triplet would let everyone do all three. Being the owner does not borrow bits from the other classes. The owner triplet is the only one that applies to you.</p>' +
+      '<h2>Octal notation</h2>' +
+      '<p>The same nine bits can be written as one octal digit per triplet. Read permission is worth 4, write is worth 2, and execute is worth 1. You add the values inside each triplet. So <code>rwx</code> is 7, <code>r-x</code> is 5, <code>r--</code> is 4, and <code>---</code> is 0. A mode of <code>rw-r-----</code> becomes 6, 4, 0, which is written as 640.</p>' +
+      '<p>Octal is shorter and easier to type, which is why it appears in scripts and in documentation. Symbolic notation is easier to read when you change one bit at a time. You will use both forms in the next unit. The important habit is to be able to translate between them in your head, because a command that changes the wrong digit is one of the most common ways to break a file.</p>' +
+      '<h2>Reading stat output</h2>' +
+      '<p>The <code>stat</code> command reports the mode directly, and you choose the format with <code>-c</code>. The <code>%A</code> format gives the symbolic mode, <code>%a</code> gives the octal mode, and <code>%n</code> gives the file name. Using <code>stat</code> is more reliable than counting characters in <code>ls</code> output, especially when you need the octal value for a script.</p>' +
+      '<pre><code class="language-bash">touch notes.txt\nchmod 640 notes.txt\nstat -c "%A %a %n" notes.txt</code></pre>' +
+      '<p>The output is one line with the symbolic mode, the octal mode, and the name. For a file set to 640, the line reads <code>-rw-r----- 640 notes.txt</code>. The command <code>chmod</code> is explained in the next unit, so for now you only need to recognize the result it prints.</p>' +
+      '<div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a permission problem puzzles you, print the symbolic mode, the octal mode, and the owner and group. Then ask which triplet the kernel would use for your UID. Nine times out of ten the answer is visible in that output.</p></div>' +
+      '<h2>Common mistakes when reading modes</h2>' +
+      '<p>The most frequent mistake is reading the owner triplet as if it described your own access. The owner triplet describes what the owner can do, and it applies to you only when your UID matches the owner. Many people look at a file owned by someone else, see that the owner has no write bit, and conclude that nobody can write it. The group or other triplet may still allow the access, and the kernel uses whichever one matches your identity.</p>' +
+      '<p>A second mistake is confusing the link count with a permission. In <code>ls -l</code> the column after the mode is the number of hard links, and a directory usually shows at least two. That number is not a permission, and it does not change how the kernel checks access. Keep the mode, owner, and group in mind when you read a listing, and treat the other columns as context.</p>' +
+      '<p>The third mistake is applying file meanings to directories. On a directory, the x letter means search, not run. A directory with mode <code>rw-r--r--</code> is readable but not searchable, and that combination produces the strange behavior described in the directory unit. Read the letters in the same order for files and directories, but remember what each letter means for each type.</p>' +
+      '<p>Symbolic links are a special case. On Linux a symbolic link always shows the mode <code>lrwxrwxrwx</code>, and that value is not used for any check. The permissions that matter belong to the target file, so you must read the target with stat to learn what you may do with it.</p>' +
+      '<p>Practice reading modes on purpose. Create a few files with different modes, and for each one predict who may read and who may write before you check with stat. The prediction takes a few seconds, and it is the fastest way to build the habit that the later units rely on.</p>' +
+      '<h2>Hands-on: read the bits of a file you own</h2>' +
+      '<p>Create a file, set its mode to 640, and read the result with <code>stat</code>. Then read the same file with <code>ls -l</code> and check that the two views agree. The labs for this unit ask you to record the symbolic and octal forms in a file, and to split the mode of a script into its three triplets. Those are the two skills that every later unit depends on.</p>' +
       '</div>',
     keyTakeaways: [
-      "The ten-character listing is the file type followed by three triples for owner, group, and others, each read as rwx.",
-      "Octal digits are sums: read is 4, write is 2, and execute is 1, so 640 means rw- r-- ---.",
-      "The kernel chooses one class, owner then group then others, and does not add the classes together.",
-      "For directories, the same letters mean list, change entries, and enter, which differs from their meaning on files."
+      "The first character of ls -l is the file type, and the next nine characters are owner, group, and other triplets of r, w, and x.",
+      "The kernel picks one class, owner, group, or other, for each access, and it does not add the classes together.",
+      "Each triplet is one octal digit, with r worth 4, w worth 2, and x worth 1, so rw-r----- is 640.",
+      "stat -c with %A and %a prints the symbolic and octal modes directly, which is more reliable than reading ls output by eye."
     ],
     furtherReading: [
-      { title: "stat(2): get file status, including the mode", url: "https://man7.org/linux/man-pages/man2/stat.2.html" },
-      { title: "GNU coreutils manual: File permissions", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
+      { title: "stat(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/stat.2.html" },
+      { title: "GNU Coreutils Manual", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
     ]
   },
-
   "chmod-symbolic-and-octal": {
     title: "chmod: Symbolic and Octal Modes",
-    intuition: "<p><code>chmod</code> changes the permission bits of a file. It accepts two notations, the octal form that sets every bit at once and the symbolic form that adds or removes specific bits for specific classes. Both write the same inode field, so choosing between them is about readability: octal is exact and symbolic is safe for a change to one bit while leaving the rest alone.</p>",
+    intuition: "<p>chmod changes the permission bits of a file, and it accepts two notations for the same job. Octal names every bit at once, which suits a fixed target. Symbolic notation names one change, such as adding execute for the owner, which suits a small adjustment. Choosing the right notation keeps you from changing bits you did not mean to touch.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>What chmod changes</h2>' +
-      '<p>The command <code>chmod</code> calls the chmod system call, which replaces the permission bits of an inode. It changes the owner-only bits, the group bits, and the other bits, and it can also set the special bits for setuid, setgid, and the sticky bit, which the setuid unit explains. It does not change the file type, the owner, or the group. Only the owner of a file, or root, may change its mode, which is the first rule of permission management.</p>' +
-      '<p>The change takes effect immediately for every process that checks the file afterward. An open file keeps the permissions it had when it was opened, because the kernel checked them at that time, so a process that already has a descriptor may continue to read or write after a chmod.</p>' +
-      '<h2>Octal mode: set every bit at once</h2>' +
-      '<p>The octal form gives three digits, one for each class, and sets the mode exactly. The command <code>chmod 640 file</code> makes the owner read and write, the group read, and others nothing, no matter what the previous mode was. Because the whole mode is replaced, octal is clear and repeatable, and it is the right choice for scripts that must produce a known result. A leading fourth digit sets the special bits when you need them.</p>' +
-      '<pre><code class="language-bash">cd /workspace\ntouch tool.sh\nchmod 700 tool.sh\nstat -c \'%a %A\' tool.sh</code></pre>' +
-      '<p>The output shows 700 and rwx------, which is what the octal digits say.</p>' +
-      '<h2>Symbolic mode: change only what you name</h2>' +
-      '<p>The symbolic form has three parts: the class, the operator, and the permission. The classes are u for the user, g for the group, o for others, and a for all three. The operators are plus to add, minus to remove, and equals to set exactly. The permissions are r, w, and x, and also the special letters s and t. The command <code>chmod g+w file</code> adds write for the group and leaves every other bit as it was. The command <code>chmod o-rwx file</code> removes all access for others.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nchmod u+x tool.sh\nchmod go-w tool.sh\nstat -c \'%a %A\' tool.sh</code></pre>' +
-      '<p>The first line adds execute for the owner, and the second removes write from the group and others. The result is the same as the octal value you would write by hand, but the symbolic form states the intent: add execute for the owner, and take write away from the others.</p>' +
-      '<h2>Choosing the form</h2>' +
-      '<p>Use symbolic mode when you want a small change and you do not want to compute the whole value. Use octal when you want a specific, complete mode, such as a script that installs a file with 755. Symbolic changes depend on the current mode, so the same command can produce different results on different files. Octal does not depend on the starting point. That difference is the reason configuration management tools prefer octal.</p>' +
-      '<div class="callout callout--warn"><div class="callout__title">Warning</div><p>Avoid chmod -R 777 on a tree. Recursive changes apply the same bits to every file and directory, and a world-writable tree is an invitation to tampering. Use chmod -R with a symbolic change, or use find with -type to change files and directories separately.</p></div>' +
-      '<h2>The X form and directories</h2>' +
-      '<p>The capital letter X in symbolic mode adds execute only where it already makes sense: on directories, and on files that already have execute for some class. That makes <code>chmod -R u+rwX tree</code> a safe way to give the owner access to every directory in a tree while leaving non-program files non-executable. It is one of the most useful forms in day-to-day administration, and it avoids the classic mistake of marking data files as programs.</p>' +
-      '<h2>chmod with a reference file</h2>' +
-      '<p>The option <code>--reference=file</code> copies the mode of another file. It is the safest way to match a mode without computing it, and it is clear in a script about what the target should look like. Combined with a known template file, it turns a permission requirement into a simple command.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nchmod --reference=tool.sh other.sh 2&gt;/dev/null || echo "other.sh is not created yet"</code></pre>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab sets a file to an octal mode, then changes it with two symbolic steps, and records the result after each one. The checks compare the octal output, so the symbolic changes must produce exactly the expected values.</p>' +
+      '<h2>Who may change a mode</h2>' +
+      '<p>Only the owner of a file, or root, may change its permission bits. The kernel checks the UID of the process against the owner of the file before it allows a change. This rule is separate from the read, write, and execute bits themselves. A file can be read-only for you and still be yours, and you can change its mode because you own it.</p>' +
+      '<p>That is why the labs in this module work on files that you own. You can change the mode of a file that you own, but you cannot change a file that belongs to another account. The same restriction applies to the owner and the group, which the next unit covers.</p>' +
+      '<h2>Symbolic mode</h2>' +
+      '<p>A symbolic mode has three parts: who, the operation, and the permission. The who part is a combination of <code>u</code> for the owner, <code>g</code> for the group, <code>o</code> for other, and <code>a</code> for all three. If you leave it out, chmod acts on all three classes, but only the bits that are allowed by the umask, which the umask unit explains. The operation is <code>+</code> to add bits, <code>-</code> to remove them, or <code>=</code> to set them exactly. The permission part is any of <code>r</code>, <code>w</code>, <code>x</code>, and in later units <code>s</code> and <code>t</code>.</p>' +
+      '<pre><code class="language-bash">touch tool.sh\nchmod u+x tool.sh\nstat -c "%A %a %n" tool.sh</code></pre>' +
+      '<p>The first command creates the file, which starts with a default mode. The second adds execute for the owner only. The third prints the result, which shows the owner triplet with an x and leaves the group and other triplets alone. This is the safest kind of change, because it names exactly the class you mean.</p>' +
+      '<p>The equals operator is different. The command <code>chmod u=rw tool.sh</code> sets the owner triplet to exactly read and write, and it clears execute if it was present. Use equals when you want to know the final state of a class, and use plus or minus when you want to change one bit and leave the rest alone.</p>' +
+      '<h2>Octal mode</h2>' +
+      '<p>An octal mode sets all nine bits at once. The three digits are the owner, the group, and other, in that order, and each digit is the sum of read as 4, write as 2, and execute as 1. The command <code>chmod 640 notes.txt</code> sets the owner to read and write, the group to read, and other to nothing. The command <code>chmod 755 run.sh</code> gives the owner full access and everyone else read and execute.</p>' +
+      '<table><thead><tr><th>Digit</th><th>Owner</th><th>Group</th><th>Other</th></tr></thead><tbody>' +
+      '<tr><td>7</td><td>rwx</td><td>rwx</td><td>rwx</td></tr>' +
+      '<tr><td>6</td><td>rw-</td><td>rw-</td><td>rw-</td></tr>' +
+      '<tr><td>5</td><td>r-x</td><td>r-x</td><td>r-x</td></tr>' +
+      '<tr><td>4</td><td>r--</td><td>r--</td><td>r--</td></tr>' +
+      '<tr><td>0</td><td>---</td><td>---</td><td>---</td></tr>' +
+      '</tbody></table>' +
+      '<p>The table shows the digits that appear most often. An octal mode is a complete statement, so it is the right choice when a script must produce a known result, and it is the wrong choice when you only want to add one bit to a file whose other bits you have not checked.</p>' +
+      '<h2>Recursive changes are dangerous</h2>' +
+      '<p>The <code>-R</code> option applies the change to a directory and everything inside it. It is convenient, but it is easy to set execute bits on ordinary data files, or to remove the owner write bit from a directory that you need to change later. Before you use <code>-R</code>, list the files with <code>find</code> and check which ones the change would touch. A capital X in a symbolic mode is useful here, because it adds execute only to directories and to files that already have some execute bit.</p>' +
+      '<div class="callout callout--warn"><div class="callout__title">Warning</div><p>Never set mode 777 on a file to make a permission error go away. That gives every account on the system write access, which is usually the real problem. Find the class that is missing the bit, and add only that bit.</p></div>' +
+      '<h2>Choosing a notation</h2>' +
+      '<p>Pick the notation that matches the question you are answering. If you are asking what a file should look like after the change, octal is clearer, because the whole mode is visible in three digits. If you are asking how to add one capability to a file you already have, symbolic is clearer, because the command names only the bit you want. Scripts usually prefer octal, because a script that says 644 produces the same result on every machine, while a script that says g-w depends on the current mode.</p>' +
+      '<p>A common compromise is to use symbolic mode in an interactive shell and octal mode in a script that is meant to run again. An interactive change is quick to check by eye. A repeated script must set a known state, and an octal value is that state written down.</p>' +
+      '<p>Symbolic modes can combine several operations in one command. The expression <code>u+x,go-w</code> adds execute for the owner and removes write for the group and other classes. Commas separate the clauses, and each clause is applied to the result of the one before it. Read the expression from left to right, the same way the kernel and the chmod program apply it.</p>' +
+      '<p>The chmod command also accepts a reference file. The option <code>--reference=FILE</code> copies the mode of another file, which is useful when two files should match. That option is less common, but it removes the need to retype octal digits by hand, and it avoids the arithmetic mistakes that appear when a mode is written from memory.</p>' +
+      '<h2>Hands-on: change modes on your own files</h2>' +
+      '<p>Create a file, then change it with a symbolic mode, and check the result with <code>stat -c %a</code>. Repeat the work with an octal mode and compare the two. The labs for this unit ask you to add execute for the owner, to set a file to 640 with octal, and to remove write for the group and other classes with a symbolic command. Each check confirms the final mode, so you can see whether the notation did what you intended.</p>' +
       '</div>',
     keyTakeaways: [
-      "chmod replaces the permission bits of an inode, and only the owner or root may run it on a file.",
-      "Octal sets all bits at once and is repeatable, while symbolic changes only the classes and bits you name.",
-      "chmod u+rwX applies execute to directories and to files that already have it, which avoids marking data as programs.",
-      "An open file keeps the permissions it had when it was opened, so a chmod does not revoke an existing descriptor."
+      "A symbolic mode names who, the operation, and the permission, such as u+x, go-w, or u=rw.",
+      "An octal mode sets all nine bits at once, with each digit equal to the sum of 4 for read, 2 for write, and 1 for execute.",
+      "Use plus or minus to change one bit and leave the rest, and use equals or octal when you need the exact final state.",
+      "Check recursive changes with find first, and never use mode 777 to fix a permission error."
     ],
     furtherReading: [
-      { title: "GNU coreutils manual: chmod invocation", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" },
-      { title: "chmod(2): change permissions of a file", url: "https://man7.org/linux/man-pages/man2/chmod.2.html" }
+      { title: "chmod(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/chmod.2.html" },
+      { title: "GNU Coreutils Manual", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
     ]
   },
-
   "chown-and-chgrp": {
     title: "Ownership: chown & chgrp",
-    intuition: "<p>Ownership is the second half of the permission model. Every inode has one owner user and one group, and those two numbers decide which class of bits applies to each process. <code>chown</code> changes the owner and the group, and <code>chgrp</code> changes only the group. Giving a file away is a privileged act, so an ordinary user can change the group only to a group they belong to.</p>",
+    intuition: "<p>Every file has one owner and one group, and both are stored as numbers. chown changes the owner, and chgrp changes the group. The kernel allows an ordinary user to hand a file to a group they belong to, but it does not allow handing a file to another user, which is the safeguard that keeps accounts separate.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>Two numbers on every inode</h2>' +
-      '<p>An inode stores the owner user ID and the group ID. These two numbers are checked against the process credentials whenever the file is accessed. The owner is the person who created the file, or the person who was later given it. The group is the group that the file belongs to for permission purposes. Ownership does not change the contents of the file, but it changes who can do what with it, which makes it a lever with real consequences.</p>' +
-      '<p>Changing ownership does not change the mode bits. A file that was 644 and owned by one user is still 644 after it is given to another user. The new owner class then applies to that user, so the rights shift without any visible change in the listing.</p>' +
-      '<h2>chown: the owner and the group together</h2>' +
-      '<p>The command <code>chown</code> takes a new owner, optionally followed by a colon and a group, and applies it to each file. The form <code>chown user:group file</code> changes both, and <code>chown user file</code> changes only the owner. The form <code>chown :group file</code> changes only the group, which is equivalent to chgrp. The option <code>-R</code> applies the change to a whole tree, and <code>-c</code> reports only the files that actually changed.</p>' +
-      '<pre><code class="language-bash">cd /workspace\ntouch owned.txt\nstat -c \'%U:%G %n\' owned.txt\nchown "$(id -un):$(id -gn)" owned.txt\nstat -c \'%U:%G %n\' owned.txt</code></pre>' +
-      '<p>The command sets the owner and group to the values already in place, so the listing does not change. It shows the form, and it is a safe way to check that a chown command is accepted before you use it on real data.</p>' +
-      '<h2>What an ordinary user may do</h2>' +
-      '<p>An unprivileged user cannot give a file to another user. The kernel refuses the change with the error Operation not permitted, even when the user owns the file. This rule protects quotas and accounting: if you could give away a large file, you could move its cost to someone else. The same logic prevents a user from making a setuid program owned by someone else.</p>' +
-      '<p>An unprivileged user may change the group of a file they own, but only to a group that they belong to. The kernel checks the membership of the process supplementary groups. Attempting a group you do not belong to fails with the same kind of error. These limits explain why chgrp is a common and safe operation for project files, while chown is generally reserved for administrators.</p>' +
-      '<h2>chgrp and the group a file belongs to</h2>' +
-      '<p>The command <code>chgrp</code> changes only the group, with the same rules as the group form of chown. A typical use is to put a shared file into the project group, so that the group bits give the team access. The option <code>--reference</code> copies the group of another file, which is convenient when a set of files must match a template.</p>' +
-      '<div class="callout callout--note"><div class="callout__title">Note</div><p>When a file is changed by root, the kernel clears the setuid and setgid bits in many cases, because a change of owner could otherwise hand a privileged program to someone else. An ordinary user who changes a file they own also has the bits cleared on some systems. Check the mode after an ownership change if the file is a program.</p></div>' +
-      '<h2>Ownership of a directory tree</h2>' +
-      '<p>When you hand a project to another user, the recursive option changes every file and directory in one command. Be careful that the command runs with the right user and that the path is correct, because a recursive change applied to /usr or to a home directory of another account is a serious mistake. The safer way is to list the entries that will change with find before running the chown, and to use -c so the output shows what actually changed.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nmkdir -p project\ntouch project/a.txt project/b.txt\nfind project -exec stat -c \'%U:%G %n\' {} +</code></pre>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab records the owner and group of a file, tries to give the file to root, which an ordinary user cannot do, and saves the failure status. The checks compare the recorded strings and the status with the values an ordinary account produces.</p>' +
+      '<h2>Owner and group are separate fields</h2>' +
+      '<p>The mode tells the kernel what the owner, the group, and everyone else may do. The owner and group tell the kernel which triplet applies to you. The owner is a numeric UID, and the group is a numeric GID. Changing either one changes which class of bits applies to a given process, even when the mode itself stays the same.</p>' +
+      '<p>This is why a file that you can read today might become unreadable after someone changes its group. The mode did not change, but the group the kernel compares against did. When a permission problem appears after a change of ownership, check the owner and group before you change the mode.</p>' +
+      '<h2>Why chown needs root</h2>' +
+      '<p>Changing the owner of a file to another user is a privileged operation. On Linux, only root can give a file to a different UID. The reason is practical. If an ordinary user could hand a file to someone else, the recipient could be filled with large files that the sender could no longer remove, and quotas and accounting would stop meaning anything. The kernel therefore refuses the change for normal accounts.</p>' +
+      '<pre><code class="language-bash">chown root notes.txt</code></pre>' +
+      '<p>As an ordinary user, that command fails with an error such as <code>Operation not permitted</code>, and the exit status is non-zero. The file keeps its owner. The error is not a bug in your command. It is the kernel enforcing the rule, and the answer is never to try a different program with the same effect.</p>' +
+      '<h2>chgrp to a group you belong to</h2>' +
+      '<p>The group is handled differently. The owner of a file may change its group to any group that the owner belongs to. The kernel checks the list of supplementary groups of the process, so you can move a file to a group you are a member of, but not to a group you are not in. This rule lets you share a file with a team without asking root for each change.</p>' +
+      '<pre><code class="language-bash">id -G\nchgrp "$(id -g)" notes.txt</code></pre>' +
+      '<p>The first command lists your group numbers. The second changes the group of a file to your primary group, which is always allowed. Trying to set a group you do not belong to fails in the same way as the owner change above. The chgrp command is the one to use when you want to share a file, because it leaves the owner in place.</p>' +
+      '<h2>Reading ownership with ls -ln and stat</h2>' +
+      '<p>The <code>ls -l</code> command shows owner and group names, which are looked up from the password and group files. The <code>-n</code> option shows the numbers instead, which is the form the kernel actually stores. The two forms can disagree when a name is missing from the database, so the numeric form is the safe one to check when something looks wrong.</p>' +
+      '<pre><code class="language-bash">touch owned.txt\nls -l owned.txt\nls -ln owned.txt\nstat -c "%U %u %G %g %n" owned.txt</code></pre>' +
+      '<p>The <code>stat</code> format above prints the owner name and number, and the group name and number, followed by the file name. Use it when you need the exact values for a script. A file you just created shows your own UID and your primary GID, because the kernel copied them from the process that created it.</p>' +
+      '<div class="callout callout--note"><div class="callout__title">Note</div><p>Commands such as chown -R and chgrp -R apply the change to a whole tree, and they fail for most of the files you do not own. Read the error messages carefully, because a partial change can leave a tree in a mixed state.</p></div>' +
+      '<h2>Group changes and the primary group</h2>' +
+      '<p>A process has one effective group and a list of supplementary groups. The effective group is the one that new files inherit, and it is normally the primary group named in the password file. When you change the group of a file you own, you choose one of the groups in your list, and the chgrp command checks that list before it makes the change.</p>' +
+      '<p>The primary group is a convenient target because it is always in your list. A command such as <code>chgrp "$(id -g)" file</code> gives the file your primary group without typing a name. The same command fails for a group that you are not in, which is the behavior that stops a user from moving a file into a group that the user does not belong to.</p>' +
+      '<h2>Ownership problems in shared places</h2>' +
+      '<p>Ownership explains a family of failures on shared systems. A file copied from another account, or extracted from an archive made by someone else, keeps the owner number recorded in the source. If that number is not yours, you may be unable to change the mode, even when the group bits look generous, because the owner check comes first. The practical fix is to copy the file again so that your account becomes the owner, rather than to fight the owner number with more chmod calls.</p>' +
+      '<p>The setgid bit on a shared directory removes much of this friction. A new file created in that directory takes the group of the directory, so the group is correct from the start, and the chgrp step is unnecessary. The setuid and setgid unit describes the directory form of the bit in more detail.</p>' +
+      '<h2>Hands-on: see the numeric owner</h2>' +
+      '<p>Create a file, then print its numeric owner with <code>stat -c %u</code>. Compare that number with <code>id -u</code>. Then try <code>chown root</code> on the file, and check the exit status with <code>echo $?</code>. The lab for this unit asks you to save the owner UID in a file, and to record the exit status of a failed attempt to give the file to root. Both checks read the real state of the file, so you cannot pass them by typing values from memory.</p>' +
       '</div>',
     keyTakeaways: [
-      "An inode stores one owner user ID and one group ID, and those numbers select the class of bits that applies.",
-      "chown changes the owner and group, chgrp changes only the group, and both leave the mode bits alone.",
-      "An ordinary user cannot give a file to another user, and may change the group only to a group they belong to.",
-      "Changing ownership of a setuid program can clear its special bits, so check the mode after the change."
+      "The owner and group are numeric fields, and they decide which mode class applies to a process.",
+      "Only root can give a file to another user, so chown root fails for an ordinary account with Operation not permitted.",
+      "The owner can change a file's group to any group the owner belongs to, which is how files are shared with a team.",
+      "Use stat -c with %u and %g, or ls -ln, to read the numeric owner and group when names are ambiguous."
     ],
     furtherReading: [
-      { title: "chown(2): change ownership of a file", url: "https://man7.org/linux/man-pages/man2/chown.2.html" },
-      { title: "GNU coreutils manual: chown invocation", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
+      { title: "chown(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/chown.2.html" },
+      { title: "GNU Coreutils Manual", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
     ]
   },
-
   "umask-and-default-permissions": {
     title: "umask & Default Permissions",
-    intuition: "<p>Most files are not given permissions by hand. A program asks the kernel to create a file with a default mode, and the umask removes bits from that default. The umask is a per-process value, inherited by children, and it explains why two files created by the same command can differ after they are made. Setting it is the simplest way to make every file your session creates private by default.</p>",
+    intuition: "<p>When a program creates a file, it asks for a default mode, and the umask removes bits from that default. The umask is a per-process setting that the shell inherits, so you can change what your new files look like without touching any file that already exists. Understanding the arithmetic explains why new files are not executable and why new directories are searchable.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>The default before the umask</h2>' +
-      '<p>When a program creates a regular file, it asks for mode 666, which means read and write for everyone. When it creates a directory, it asks for mode 777. These are requests, not results. The kernel then removes the bits that the process umask names. The final mode is the requested mode with the umask bits cleared. This happens for file creation, and it does not happen when you run chmod, which sets the mode exactly as you ask.</p>' +
-      '<p>The umask is written as an octal number, usually 022 on desktop and server systems. It is a mask of bits to remove, so a 1 digit clears the corresponding permission. A umask of 022 removes write for the group and for others, which turns a file default of 666 into 644, and a directory default of 777 into 755.</p>' +
-      '<pre><code class="language-bash">cd /workspace\numask\ntouch default.txt\nstat -c \'%a %n\' default.txt</code></pre>' +
-      '<p>The first line shows the current umask. The file mode depends on it, and the lab account may use a different value from a desktop system, so the checks in this unit read the umask rather than assuming it.</p>' +
-      '<h2>Reading the umask in symbolic form</h2>' +
-      '<p>The option <code>-S</code> prints the umask in symbolic form, which lists the permissions that will be allowed rather than the ones removed. A umask of 022 shows as u=rwx,g=rx,o=rx, which is the same as saying that the default file mode is 644. Reading the symbolic form is often clearer than translating octal in your head, especially when the umask is unusual.</p>' +
-      '<h2>Changing the umask</h2>' +
-      '<p>The builtin <code>umask</code> sets the value for the current shell, and programs started from it inherit the value. To make the change only for a few commands, put them in a subshell, as in <code>(umask 077; touch private.txt)</code>. The file is created with the restricted mode, and the outer shell keeps its own umask. This is the form to use in a script that handles sensitive data.</p>' +
-      '<pre><code class="language-bash">cd /workspace\n(umask 077; touch private.txt)\nstat -c \'%a %n\' private.txt</code></pre>' +
-      '<p>The file is created with mode 600, because the umask 077 removes every bit for the group and others, and the outer shell is unaffected.</p>' +
-      '<div class="callout callout--warn"><div class="callout__title">Warning</div><p>A umask does not change files that already exist. Changing the umask does not fix a file that was created too open. Use chmod on existing files, and use the umask to control the files that a process will create in the future.</p></div>' +
-      '<h2>The umask and directories</h2>' +
-      '<p>The same mask applies to directories, with one difference: the default is 777, and the umask removes bits from that. A umask of 077 produces a directory with mode 700. A directory needs execute permission to be entered, and the umask removes execute only when you ask it to. Because the mask removes the same bits from both, a umask that is safe for files is safe for directories too.</p>' +
-      '<h2>Choosing a sensible umask</h2>' +
-      '<p>Use 022 for shared directories where others should read the files you create, and 077 for personal work that nobody else should see. A group-writable project needs 002 so that the team can write to the files. The umask is a policy, and it should match the purpose of the files that a session produces. Set it in the shell profile for a personal default, and override it in scripts that produce sensitive output.</p>' +
-      '<p>A common mistake is to set the umask in a script and expect the change to affect the calling shell. It does not, because a child process cannot change its parent state. Use a subshell or set the umask in the shell that runs the command.</p>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab reads the current umask, creates a private file inside a subshell with a restricted umask, and saves the resulting mode. The checks compare the mode with the value that the umask predicts, and they do not require any particular starting umask.</p>' +
+      '<h2>Default modes are not zero</h2>' +
+      '<p>When a program creates a regular file with the <code>open</code> system call, it passes a requested mode. For a new file the usual request is 0666, which means read and write for all three classes. For a new directory the usual request is 0777. The kernel does not use those values as they are. It first removes the bits that are set in the umask of the process. The result is the mode that the file actually gets.</p>' +
+      '<p>This means the programs you run do not decide the final mode on their own. The request is a starting point, and the umask is the filter. Two users running the same program can end up with different modes for the same kind of file, because their shells have different umasks.</p>' +
+      '<h2>The arithmetic</h2>' +
+      '<p>The umask is an octal number with the same layout as a mode. A bit that is set in the umask is removed from the requested mode. The operation is a bitwise and with the complement of the umask. In practice you can subtract each digit. For a file requested at 666, a umask of 022 leaves 644. For a directory requested at 777, the same umask leaves 755.</p>' +
+      '<table><thead><tr><th>umask</th><th>New file (from 666)</th><th>New directory (from 777)</th></tr></thead><tbody>' +
+      '<tr><td>022</td><td>644</td><td>755</td></tr>' +
+      '<tr><td>027</td><td>640</td><td>750</td></tr>' +
+      '<tr><td>077</td><td>600</td><td>700</td></tr>' +
+      '</tbody></table>' +
+      '<p>The table covers the three umasks that you will meet most often. A umask of 022 is common on desktop systems, because the owner gets full control and everyone else can read. A umask of 027 keeps group members able to read but blocks everyone else. A umask of 077 makes every new file and directory private to the owner.</p>' +
+      '<h2>Why new files are not executable</h2>' +
+      '<p>The default request for a file is 0666, which contains no execute bits at all. The umask can only remove bits, and it cannot add them. So a new regular file is never executable, even with a umask of 000. You must add execute with chmod, which is the reason a freshly written script fails with Permission denied until you change its mode. Directories are different, because their default request includes execute, so a new directory is searchable by default.</p>' +
+      '<h2>Setting the umask</h2>' +
+      '<p>The <code>umask</code> builtin prints the current value, and it can set a new one for the current shell and every program that shell starts afterward. Typing <code>umask</code> alone shows the value in octal. Typing <code>umask 027</code> changes it for the rest of that shell session. Because the setting is per process, it does not change any file that already exists, and it does not affect other terminals.</p>' +
+      '<pre><code class="language-bash">umask\numask 027\numask</code></pre>' +
+      '<p>The first command shows the current value. The second sets a stricter one, and the third shows the new value. The change lasts until the shell exits. A permanent setting belongs in a startup file, which later modules cover, but for experiments the builtin is enough.</p>' +
+      '<h2>Testing with a subshell</h2>' +
+      '<p>A subshell lets you try a umask without changing your own shell. Parentheses run the enclosed commands in a child shell that inherits the current settings and then exits. Any umask change made inside the parentheses disappears when the subshell ends, so your prompt keeps its normal value.</p>' +
+      '<pre><code class="language-bash">(umask 077; touch private.txt)\nstat -c "%a %n" private.txt</code></pre>' +
+      '<p>The file is created with mode 600, and the outer shell still has its original umask. This pattern is useful in scripts that must create sensitive files, and it is the pattern the lab for this unit uses when it checks the results.</p>' +
+      '<div class="callout callout--tip"><div class="callout__title">Tip</div><p>If a file you create has the wrong mode, do not reach for chmod 777. Check the umask with the umask builtin first. Most surprises come from a umask that was set in a startup file, not from the program that created the file.</p></div>' +
+      '<h2>Umask for groups and for other accounts</h2>' +
+      '<p>The usual umask values show different trade-offs. A umask of 022 leaves group and others with read access to what you create, which suits a public document folder. A umask of 002 also gives group write access, which is common in team setups where every member of a shared group must edit the same files. The value 007 is a strict choice for a group-only area, because it removes every right from others while keeping the owner and group.</p>' +
+      '<p>Choose the umask once, at the level where it belongs, and then leave it alone. Changing it in the middle of a session makes it hard to predict the result of a later command, and it is easy to forget that a subshell change ended. Most surprises come from two different umask values in use at the same time, such as one value in an open terminal and a different value inside a script that runs later.</p>' +
+      '<h2>Programs that request their own modes</h2>' +
+      '<p>Not every program leaves the mode entirely to the umask. Some programs request an explicit mode, such as 0600 for a private key, and the umask still removes its bits from that request. A umask can make a file more private than the program asked for, but it can never make the file less private than the request. So a restrictive umask also protects files created by programs that request permissive modes without thinking about privacy.</p>' +
+      '<p>Programs that create temporary or secret files usually request 0600 directly, and they rely on the umask only as a second layer. That design is sound, because a careless umask cannot expose the file, and a careless request cannot expose it either. When you write your own script, do the same: ask for the mode you want, and let the umask narrow it further if you choose.</p>' +
+      '<h2>Hands-on: predict and check</h2>' +
+      '<p>Before you run anything, predict the mode of a new file under umask 027. Then create the file inside a subshell and check the mode with stat. The lab for this unit asks you to create one file and one directory under umask 027, record their modes, and then create a private file under umask 077. The checks read the real modes, so the values must come from the umask arithmetic and not from typing numbers that you expect.</p>' +
       '</div>',
     keyTakeaways: [
-      "Files are requested with mode 666 and directories with 777, and the umask removes bits from those defaults.",
-      "The umask does not affect chmod, and it does not change files that already exist.",
-      "A subshell lets you create private files with umask 077 without changing the umask of your interactive shell.",
-      "A child process cannot change its parent umask, so set it in the shell that runs the commands."
+      "A program requests a default mode, usually 0666 for files and 0777 for directories, and the umask removes its set bits from that request.",
+      "The umask can only remove bits, so new regular files never get execute bits by default.",
+      "Use the umask builtin to view or change the value, and run (umask 077; command) in a subshell to test a setting without changing your shell.",
+      "The umask affects only files created after the change, and it does not change any existing file."
     ],
     furtherReading: [
-      { title: "umask(2): set file mode creation mask", url: "https://man7.org/linux/man-pages/man2/umask.2.html" },
-      { title: "Bash manual: the umask builtin", url: "https://www.gnu.org/software/bash/manual/bash.html" }
+      { title: "umask(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/umask.2.html" },
+      { title: "open(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/open.2.html" },
+      { title: "Bash Reference Manual: Bourne Shell Builtins", url: "https://www.gnu.org/software/bash/manual/bash.html" }
     ]
   },
-
   "directory-permissions": {
     title: "Directory Permissions: What x Means on a Folder",
-    intuition: "<p>A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the entries inside. The execute bit on a directory is not about running anything. It decides whether you can reach an inode through that directory at all. Most surprising permission errors come from misreading one of those three meanings.</p>",
+    intuition: "<p>A directory is a list of names that point to files, and its permission bits control how you use that list. Read lets you see the names, write lets you add or remove names, and execute lets you pass through the directory to reach what is inside. Most confusing permission errors in directories come from mixing up these three meanings.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>Three rights, not three letters</h2>' +
-      '<p>For a directory, read permission allows you to list its names. Write permission allows you to create, delete, and rename entries, because those operations change the table. Execute permission allows you to look up a name in the directory and to pass through it to the inode the name refers to. The letter x is confusing because it is not about running a program. A directory with mode 644 lets you list its names, but you cannot enter it, and you cannot open any file inside it, because you cannot pass through.</p>' +
-      '<p>The distinction is between seeing the names and reaching the contents. Read gives you the first, and execute gives you the second. A common setup for a shared folder that people should be able to read by name but not browse is a directory with read and no execute, which is rarely used but demonstrates the logic clearly.</p>' +
-      '<h2>Read without execute</h2>' +
-      '<p>Create a directory with mode 644 and put a file inside it. Listing the directory works, because read is present. Reading the file by its path fails, because the path must pass through the directory, and execute is missing. The error is Permission denied, even though the file itself has permissions that would allow reading.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nmkdir -p lockdir\necho hi &gt; lockdir/note.txt\nchmod 644 lockdir\nls lockdir\ncat lockdir/note.txt</code></pre>' +
-      '<p>The listing shows the name, and the cat command fails. Restoring execute with chmod u+x lockdir makes the file readable again. The file has not changed; only the path to it has changed.</p>' +
-      '<h2>Write controls deletion, not the file</h2>' +
-      '<p>Deleting a file does not require write permission on the file itself. It requires write and execute permission on the directory that holds the name, because the deletion changes the directory table. A file with mode 000 owned by you can still be removed if the directory allows it. This is the reason a read-only file in a writable directory is not protected from deletion, and it is the reason the sticky bit exists for shared directories.</p>' +
-      '<p>The same rule applies to renaming. Moving a file inside a directory requires write on that directory, and moving it between two directories requires write on both. This is why a directory without write permission freezes its contents even when every file in it is writable.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nmkdir -p guarded\ntouch guarded/item.txt\nchmod 555 guarded\nrm guarded/item.txt 2&gt;&amp;1 || echo "delete refused"\nchmod 755 guarded</code></pre>' +
-      '<p>The directory is read-only, so the deletion fails. The chmod at the end restores write so that the directory can be cleaned up.</p>' +
-      '<h2>Traversal: why execute matters for every path</h2>' +
-      '<p>The kernel checks execute on every directory along a path, not just the last one. To read /workspace/a/b/c.txt, you need execute on /workspace, on a, and on b, and then read on c.txt. A single directory on the path that denies execute blocks everything under it. Administrators sometimes use this to hide a subtree, and it is also a common cause of an access error that appears only for a deep file.</p>' +
-      '<div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a deep path is refused, check execute on every directory from the start to the file. A short loop with stat over the path components finds the one that denies you.</p></div>' +
-      '<h2>Default permissions for new directories</h2>' +
-      '<p>New directories are created with mode 777 minus the umask, which is usually 755. Because the default includes execute, the owner can always enter a directory they made. Changing the umask to a restrictive value can produce a directory without execute, so be careful when you set a strict umask in a shared environment. The umask unit covers the mechanics.</p>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab creates a directory, removes execute from it, shows that listing works while reading a file through it fails, and then restores the bit. The checks record the failure status and confirm that the mode is correct after the restore.</p>' +
+      '<h2>A directory stores names</h2>' +
+      '<p>A directory is a special kind of file. Its contents are a table that maps each name to an inode, which is the object that holds the data and the mode of a file. The permission bits of the directory do not control the files in it. They control what you may do with the table itself. A file deep in a tree is reached by walking the table one name at a time, and each step needs the right bits on the directory it passes through.</p>' +
+      '<p>This is the reason directory permissions behave differently from file permissions. A file with mode 000 can still be deleted by its owner, if the directory allows the owner to change the table. A file with a perfect mode can be unreachable, if one directory on its path blocks the walk. When you debug a permission error, check every directory from the top of the path down to the file.</p>' +
+      '<h2>Read means list the names</h2>' +
+      '<p>The read bit on a directory lets you read the table, which means you can list the names it contains. The <code>ls</code> command depends on this bit to print the names. Without read, a plain <code>ls</code> fails with Permission denied, even though the files inside might be perfectly readable.</p>' +
+      '<p>Read alone is not enough to use the files. Listing a name tells you that a file exists, but it does not let you open it. Opening it requires the execute bit on the directory, which is the next meaning.</p>' +
+      '<h2>Execute means enter the directory</h2>' +
+      '<p>On a directory, the execute bit means search. It lets the kernel look up a name in the table and reach the inode behind it. You need search permission to <code>cd</code> into the directory, to open a file by its path, and to run <code>stat</code> on an entry. A directory with read but without execute lets you see names that you can never reach, which is a common source of confusion.</p>' +
+      '<pre><code class="language-bash">mkdir -p demo/inner\necho note &gt; demo/inner/file.txt\nchmod 644 demo\nls demo\nls -l demo</code></pre>' +
+      '<p>The directory <code>demo</code> has mode 644, which gives the owner read and write but no execute. The plain <code>ls demo</code> lists the name <code>inner</code>, because reading the table is allowed. The long form <code>ls -l demo</code> fails for the entries, because it must stat each name, and stat needs search permission. You can see the same effect by trying to read the file through the path.</p>' +
+      '<h2>Write means change the names</h2>' +
+      '<p>On a directory, the write bit lets you add entries, remove them, and rename them. Creating a file, deleting a file, and moving one within the tree all need write on the directory that contains the name. The permission bits of the file itself do not decide whether you may delete it. The directory decides.</p>' +
+      '<p>This rule is the reason a read-only file can still be deleted. The command <code>rm</code> on a file with mode 444 succeeds when the parent directory is writable by you, and it fails when the directory is not. Many people find this surprising the first time, and it is one of the most useful things to know about the system.</p>' +
+      '<div class="callout callout--warn"><div class="callout__title">Warning</div><p>Write on a directory lets you remove any name in it, including files that belong to someone else. Give write on a shared directory only when every user should be able to change its contents. The sticky bit, in a later unit, is the usual way to prevent that.</p></div>' +
+      '<h2>Creating and removing entries</h2>' +
+      '<p>Creating a file in a directory needs write and search on that directory. Creating a subdirectory needs the same, because the new directory is an entry in its parent. The mode of the new object is set by the umask, as the umask unit explains, but whether the create succeeds at all depends only on the bits of the directory.</p>' +
+      '<p>Removing an entry follows the same rule. You need write and search on the directory that contains the entry. The entry itself can have any mode, and it can belong to another user. When you run rm on a file that you cannot write, an interactive shell may ask for confirmation, but the answer does not change the directory check. The directory decides first, and the file mode comes into play only in the confirmation step.</p>' +
+      '<p>Renaming works the same way, and so does moving a file between two directories. Moving a file from one directory to another needs write on both directories, because the move removes a name from one table and adds it to the other. This is why a move that works inside a single directory can fail across two directories with different permissions.</p>' +
+      '<h2>Why the parent matters for a path</h2>' +
+      '<p>The kernel checks the search bit on every directory in a path, from the top down. Your permission to read a file therefore depends on the whole path, not only on the file and its parent. A common surprise is a deep file in a directory you own, sitting under a parent that you cannot search. The file is unreachable, and changing the file mode does nothing, because the blocking step is higher in the tree.</p>' +
+      '<p>When a command fails and the file itself looks fine, run stat on each parent directory in turn. The first directory without search permission for you is the culprit, and that is the directory whose mode, or whose owner, needs to change. This walk up the tree is a short and reliable procedure, and it avoids the trial and error of changing modes at random.</p>' +
+      '<h2>Hands-on: see the three meanings</h2>' +
+      '<p>Make a directory, then remove the owner execute bit and try to reach a file inside it. The lab for this unit does exactly that and checks the final mode. The second step makes a directory read-only and asks you to remove a file from it, which is the case where the directory write bit decides the outcome. Work through both, and notice that each check depends on a different bit.</p>' +
       '</div>',
     keyTakeaways: [
-      "Directory read lists names, write adds or removes names, and execute passes through the directory to reach its entries.",
-      "Deleting a file needs write and execute on the containing directory, not write on the file.",
-      "The kernel checks execute on every directory along a path, so one blocked directory denies everything beneath it.",
-      "A directory with read but no execute shows the names but refuses access to the files inside."
+      "Read on a directory lets you list its names, and execute lets you search and reach entries by name.",
+      "Write on a directory lets you add, remove, and rename entries, and the directory decides whether a file can be deleted.",
+      "A directory with read but no execute shows names that you cannot open or stat.",
+      "When a path fails, check execute on every directory from the top of the path down to the file."
     ],
     furtherReading: [
-      { title: "path_resolution(7): how pathnames are resolved", url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html" },
-      { title: "chmod(2): change permissions of a file", url: "https://man7.org/linux/man-pages/man2/chmod.2.html" }
+      { title: "inode(7) - Linux manual page", url: "https://man7.org/linux/man-pages/man7/inode.7.html" },
+      { title: "GNU Coreutils Manual", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" }
     ]
   },
-
   "setuid-setgid-sticky-bit": {
     title: "setuid, setgid & the Sticky Bit",
-    intuition: "<p>Three special bits extend the permission model. The setuid bit makes an executable run with its owner's effective user ID, the setgid bit does the same for groups, and on a directory it makes new files inherit the directory group. The sticky bit on a shared directory prevents users from deleting each other's files. Each bit is powerful, and each one is a common source of security issues when it is set carelessly.</p>",
+    intuition: "<p>Three extra bits change how the kernel treats a file or a directory. The setuid and setgid bits make a program run with the identity of its owner or group, and the sticky bit on a directory limits who may delete entries in it. These bits are why programs such as passwd can update a file that ordinary users cannot write, and why /tmp is safe to share.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>Where the special bits live</h2>' +
-      '<p>The permission field of an inode has room for three more bits above the nine ordinary ones. In octal they form a leading digit: 4 for setuid, 2 for setgid, and 1 for the sticky bit. A mode of 4755 means setuid with rwxr-xr-x. In the symbolic listing, the special bits replace the execute letter of their class with s or t. The letter s appears in the owner position for setuid and in the group position for setgid, and t appears in the others position for the sticky bit.</p>' +
-      '<pre><code class="language-bash">cd /workspace\ncp "$(command -v true)" my-tool\nchmod u+s my-tool\nstat -c \'%a %A %n\' my-tool</code></pre>' +
-      '<p>The listing shows an s where the owner execute bit would be. The octal form has a leading 4. The copy belongs to you, so you may set the bit on it. The copy is only a demonstration in the lab; it does nothing harmful.</p>' +
-      '<h2>Setuid: run as the owner</h2>' +
-      '<p>When the kernel executes a program with the setuid bit set, the effective user ID of the new process becomes the owner of the file. The real user ID stays the same, and the program can use the difference to decide what it is allowed to do. The passwd command is the classic example: it must write to a protected file, so it runs with root as its effective user while the real user is the person who typed the command.</p>' +
-      '<p>Setuid is dangerous because every bug in the program becomes a bug with the owner rights. A setuid program that trusts its environment, its arguments, or its working directory can be tricked into doing something the caller could not do. For that reason the bit should appear only on programs that are small, carefully reviewed, and necessary. On Linux, the kernel ignores the setuid bit on interpreted scripts, which removes one class of problems, but compiled programs still need care.</p>' +
-      '<h2>Setgid on files and directories</h2>' +
-      '<p>On an executable, setgid runs the program with the file group as its effective group. On a directory, the setgid bit changes how new files are made: a file created in the directory takes the directory group, not the group of the creating process. Subdirectories created inside it also inherit the setgid bit. This is the standard way to make a shared project directory give every new file the team group, and it works with the group bits and umask to produce consistent access.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nmkdir -p proj\nchmod 2775 proj\nstat -c \'%a %A %n\' proj</code></pre>' +
-      '<p>The output shows 2775 and rwxrwsr-x, with s in the group execute position. Any file created in proj will take proj group.</p>' +
-      '<h2>The sticky bit: protect shared directories</h2>' +
-      '<p>A directory that is writable by everyone, such as /tmp, is dangerous without a rule about deletion, because any user could delete any other user files. The sticky bit adds that rule. In a sticky directory, a user may delete or rename an entry only if the user owns the entry, owns the directory, or is root. The bit is shown as t in the others execute position, and the usual mode for /tmp is 1777.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nmkdir -p shared\nchmod 1777 shared\nstat -c \'%a %A %n\' shared</code></pre>' +
-      '<p>The output is 1777 and drwxrwxrwt. Anyone may create entries in shared, but only the owner of an entry may remove it.</p>' +
-      '<div class="callout callout--warn"><div class="callout__title">Warning</div><p>Never leave a setuid root program writable by ordinary users, and never set the setuid bit on a program you did not build or review. Use find with -perm -4000 to list setuid files on a system, and treat every unfamiliar entry as a reason to investigate.</p></div>' +
-      '<h2>Checking for the bits</h2>' +
-      '<p>To list the setuid and setgid files under a directory, use find with the -perm test and a mask, such as <code>find dir -perm -4000</code>, which matches files where the setuid bit is set. The lab build uses this approach for its audit. Reviewing these lists regularly is one of the simplest ways to notice an unexpected privilege.</p>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab sets the setuid bit on a copy, creates a sticky directory and a setgid directory, and saves the mode of each. The checks compare the octal and symbolic forms, which show exactly where each special bit appears.</p>' +
+      '<h2>Three bits above the nine</h2>' +
+      '<p>The mode has room for three more bits above the nine permission bits. In octal they are written as a leading digit. The value 4 is setuid, 2 is setgid, and 1 is the sticky bit. A mode such as 4755 combines setuid with rwxr-xr-x. In <code>ls -l</code> the bits appear in place of an execute letter, as an s for setuid or setgid and as a t for the sticky bit. A capital S or T means the bit is set but the execute bit is not, which is usually a mistake.</p>' +
+      '<h2>Setuid on executable files</h2>' +
+      '<p>When a program file has the setuid bit set, the kernel gives the new process an effective UID equal to the owner of the file, instead of the UID of the user who started it. The real UID stays the same, so the program knows who started it. This is how an ordinary user can run passwd, which must write to a file that only root may change. The program runs as root for the duration of its work.</p>' +
+      '<p>The effective UID is the identity the kernel uses for permission checks. For a setuid program, that identity is the owner of the file. For every other program, the effective UID equals the real UID. The setgid bit does the same job for the group. It sets the effective GID of the new process to the group of the file.</p>' +
+      '<p>Setuid is powerful, and it is also a common source of security bugs. A setuid root program that trusts its input or its environment can be tricked into doing things its author never intended. That is why the set of setuid files on a system is kept small, and why you should never set the bit on a script that you wrote yourself.</p>' +
+      '<h2>Setgid on directories</h2>' +
+      '<p>On a directory, the setgid bit has a different effect. New files and subdirectories created inside it take the group of the directory, instead of the primary group of the creator. This is useful for a shared project, because every file lands in the project group without anyone having to run chgrp. New subdirectories also inherit the setgid bit, so the rule continues down the tree.</p>' +
+      '<pre><code class="language-bash">mkdir shared\nchmod 2775 shared\nls -ld shared</code></pre>' +
+      '<p>The mode 2775 gives the directory setgid plus full access for the owner and group, and read and execute for others. The <code>ls -ld</code> line shows an s in the group execute position. The lab in this unit checks the sticky bit, and a later unit covers the setgid bit on directories in more depth.</p>' +
+      '<h2>The sticky bit on directories</h2>' +
+      '<p>The sticky bit on a directory restricts deletion. A directory that is writable by everyone, such as /tmp, would otherwise let any user remove any file in it. With the sticky bit set, a user may remove or rename an entry only if the user owns the entry, owns the directory, or is root. The mode of /tmp is 1777, which is the sticky bit on top of full access for everyone.</p>' +
+      '<pre><code class="language-bash">mkdir drop\nchmod 1777 drop\nstat -c "%A %a %n" drop</code></pre>' +
+      '<p>The output shows <code>drwxrwxrwt</code> and the octal value 1777. The t in the last position marks the sticky bit. Setting the bit on a directory you own is a safe experiment, because it only changes who may delete entries inside it.</p>' +
+      '<div class="callout callout--note"><div class="callout__title">Note</div><p>The sticky bit has a different meaning on regular files on some older systems. On Linux it has no effect on regular files, and you should treat it as a directory-only bit.</p></div>' +
+      '<h2>Finding special bits with find</h2>' +
+      '<p>The <code>find</code> command can search by mode. The expression <code>-perm -4000</code> matches files that have every bit in 4000 set, which means setuid. The expression <code>-perm -2000</code> matches setgid files. Using a minus sign means at least these bits, rather than exactly these bits.</p>' +
+      '<pre><code class="language-bash">find /usr/bin -perm -4000 -type f 2&gt;/dev/null | head</code></pre>' +
+      '<p>The output varies from one system to another, and in the lab it depends on which programs are installed. The point of the search is to know which programs elevate their privilege, and to review them when you audit a machine. A short list is normal, and a long unexpected list deserves a closer look.</p>' +
+      '<p>The sticky bit combines with the other bits in a predictable way. A directory with mode 1777 accepts new entries from anyone, and it protects the entries that others create. A directory with mode 1755 lets only its owner create entries, so the sticky bit adds nothing there. The bit by itself never grants new access. It only narrows who may delete or rename entries.</p>' +
+      '<p>Setuid and setgid should be audited, not assumed. A program with the setuid bit that appears on a system without a deliberate install is worth reviewing. The find command in this unit gives you the list, and stat gives you the owner, so the two together show what a program is and who it runs as.</p>' +
+      '<p>Copying a setuid program with cp does not keep the bit unless you ask for it with the preserve option. That default is a protection, because it stops an ordinary copy from silently creating a new privileged program. The bit has to be set on purpose, which is the behavior you want for any mechanism that grants elevated rights.</p>' +
+      '<h2>Hands-on: set and find the bits</h2>' +
+      '<p>Set the sticky bit on a directory you own, then search a directory of your own for files with setuid and setgid bits. The labs for this unit ask you to build exactly that setup, using files you create, and to record the list that find prints. The checks compare the recorded output with the modes you set, so you can see how find matches the bit.</p>' +
       '</div>',
     keyTakeaways: [
-      "Setuid runs an executable with its owner effective user ID, and setgid does the same for the group.",
-      "On a directory, setgid makes new files inherit the directory group, which suits shared project folders.",
-      "The sticky bit lets a user delete only entries they own in a shared directory, as /tmp does with mode 1777.",
-      "Special bits are powerful and need review, because a bug in a setuid program runs with the owner rights."
+      "The setuid bit, value 4, makes a program run with the effective UID of the file owner, and the setgid bit, value 2, does the same for the group.",
+      "On a directory, setgid makes new entries inherit the directory group, and the sticky bit, value 1, lets only the owner of an entry, the owner of the directory, or root delete it.",
+      "The mode 1777 on /tmp combines the sticky bit with write access for everyone.",
+      "Use find with -perm -4000 or -perm -2000 to list setuid and setgid files, and review the list when you audit a system."
     ],
     furtherReading: [
-      { title: "chmod(2): change permissions, including special bits", url: "https://man7.org/linux/man-pages/man2/chmod.2.html" },
-      { title: "credentials(7): effective and real IDs", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" }
+      { title: "credentials(7) - Linux manual page", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" },
+      { title: "chmod(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/chmod.2.html" }
     ]
   },
-
   "sudo-su-and-root": {
     title: "sudo, su & Working as Root Safely",
-    intuition: "<p>Root is user ID zero, and the kernel grants it the power to bypass most permission checks. Working as root is sometimes necessary, but it removes the protection that the permission model gives you. <code>sudo</code> and <code>su</code> are two ways to act with elevated rights for a single command or a single session, and the safe habit is to elevate only for the command that needs it. This lab has no sudo, so the unit explains the ideas and the lab shows what happens without it.</p>",
+    intuition: "<p>Root can do anything on the system, so the safest habit is to avoid being root most of the time. su switches to another account after asking for that account password, and sudo runs one command as root after asking for your own password. Both exist so that root power can be used briefly, on purpose, and with a record of what happened.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>What root can do</h2>' +
-      '<p>User ID zero is not just another account. The kernel grants root a set of capabilities, which are fine-grained rights such as overriding file permissions, changing the owner of a file, binding to low network ports, and loading kernel modules. A process with the right capability can bypass the normal checks for the affected operation. This is why a root shell can read any file and why a mistake made as root can damage the whole system.</p>' +
-      '<p>Capabilities are finer than full root, and modern systems can grant a single capability to a program without giving it everything. The administrator still needs to think about each grant, because the capabilities that matter most for file access are often the ones that bypass permissions entirely.</p>' +
+      '<h2>Root is UID 0, not a special login</h2>' +
+      '<p>Root is an account with UID 0. It is not a separate kind of system, and it has no special login path that bypasses the kernel. Its power comes from the kernel rule that UID 0 bypasses the discretionary permission checks described in this module. A process running as UID 0 may read any file, write any file, and change ownership of any file, regardless of the mode bits.</p>' +
+      '<p>Because the power comes from the UID, the danger comes from the UID as well. A shell that runs as root will carry out any command you type, including a mistyped one. A single wrong path in a recursive removal can delete a system. That is why most administrators avoid working as root, and why the tools in this unit exist.</p>' +
       '<h2>su: become another user</h2>' +
-      '<p>The command <code>su</code> starts a shell as another user. With no argument it starts a shell as root, and it asks for the root password. The resulting shell has the new user ID, and everything it runs is done as that user until the shell exits. Because the password is typed directly, su is a complete change of identity, and it is a blunt tool when you need one command.</p>' +
-      '<p>Use su when you need a full session as another account, such as to test how a service sees the system. Avoid it for routine administration, because a root shell is always one typo away from a destructive command.</p>' +
-      '<h2>sudo: elevate one command</h2>' +
-      '<p>The command <code>sudo</code> runs one command with the rights that the sudoers policy grants to you. It asks for your own password, not the root password, and it logs the command it ran. The policy is written in /etc/sudoers and in files under /etc/sudoers.d, and it can limit the command, the target user, and the arguments. A good policy grants the smallest set of commands that a person needs, and the log records each use.</p>' +
-      '<p>The advantage of sudo is that the elevation is short and visible. The command you type is the command that runs, and the session stays unprivileged. Most administrators prefer sudo for that reason, and most modern distributions use it by default for their administrators.</p>' +
-      '<h2>Why the lab has no sudo</h2>' +
-      '<p>The lab runs as the ordinary user named user, and it does not include sudo. That is deliberate: you can practice permissions in a setting where you cannot escape them. Commands that need root will fail with a permission error, and that error is the lesson. Some commands, such as ls of the root account directory, show the behavior clearly, because the directory is private to root.</p>' +
-      '<pre><code class="language-bash">cd /workspace\ncommand -v sudo; echo "sudo status: $?"\nls /root; echo "ls status: $?"</code></pre>' +
-      '<p>The first line reports that sudo is not present, with a status of one. The second shows that the root directory cannot be listed by the ordinary user, and the status is nonzero.</p>' +
-      '<h2>Good habits for elevated work</h2>' +
-      '<p>Elevate only for the command that needs it, and check the command before you press Enter. Prefer a copy of a configuration file to editing the original, and use the validation tool a service provides before you restart it. Never run a downloaded script as root without reading it first. Each habit costs seconds, and each one prevents a class of outage that is expensive to fix.</p>' +
-      '<div class="callout callout--warn"><div class="callout__title">Warning</div><p>A shell started as root keeps the rights for every command you type in it. Mistakes such as a stray rm with a wrong variable are then catastrophic, because nothing stops them. Use sudo for single commands, and close a root shell as soon as the task is finished.</p></div>' +
-      '<h2>Permission errors as information</h2>' +
-      '<p>A permission denied error tells you that a class check failed. It does not tell you what to change. The right response is to find out which user you are, which owner and group the target has, and which rights your class has. Only then decide whether elevation is justified. Reaching for root first is the wrong reflex, because it hides the cause and makes the next error worse.</p>' +
-      '<h2>Practice in the lab</h2>' +
-      '<p>The lab records the status of a missing sudo command and the status of an attempted listing of the root directory. The checks compare those statuses, which shows the boundary the lab account is placed behind.</p>' +
+      '<p>The <code>su</code> command starts a shell as another user. Without arguments it asks for the password of root and starts a root shell. With a name, such as <code>su alice</code>, it asks for alice password. The option <code>-</code> starts a login shell with that account environment. The new shell has the full power of the target account until you exit it.</p>' +
+      '<p>Because su asks for the target password, it is useful when no other method is available, such as on a minimal system where sudo is not installed. The drawback is that the shell lasts as long as you let it run, and everything you do in it runs with that identity. Typing exit returns you to your own account.</p>' +
+      '<h2>sudo: run one command as root</h2>' +
+      '<p>The <code>sudo</code> command runs a single command as another user, and by default that user is root. It asks for your own password, not the password of the target account. It checks a policy file that says whether your account may run that command, and it records the command in the system log. When the command finishes, you are back in your own account.</p>' +
+      '<pre><code class="language-bash">sudo systemctl restart ssh\nsudo -l</code></pre>' +
+      '<p>The first line is an example of a single privileged action. The second, <code>sudo -l</code>, lists the commands that the policy allows your account to run, without running them. Checking that list before you need it saves time and avoids a surprise. Neither line is runnable in this lab, because sudo is not installed here. The point is the pattern, not the particular service.</p>' +
+      '<div class="callout callout--tip"><div class="callout__title">Tip</div><p>Prefer sudo over su on a system that has it. Each sudo call is logged and limited to one command, so the audit trail shows exactly what was run with elevated rights.</p></div>' +
+      '<h2>sudoers and visudo</h2>' +
+      '<p>The sudo policy lives in a file called sudoers, usually at /etc/sudoers, plus optional files in a directory alongside it. Entries say which users or groups may run which commands, and whether a password is needed. The file is read by root only. Editing it with an ordinary text editor is risky, because a syntax error can lock every administrator out of sudo.</p>' +
+      '<p>The <code>visudo</code> command edits the policy file safely. It locks the file during the edit and checks the syntax before saving. If the check fails, it warns you and lets you fix the mistake. Always use visudo for sudoers changes, and never write the file directly.</p>' +
+      '<h2>Working safely</h2>' +
+      '<p>A few habits prevent most damage. Run a single command with sudo instead of opening a root shell. Read the full command before you press Enter, and check every path in it, because a wrong path with sudo runs as root and cannot be undone by the permission system. Avoid giving broad access to make an error go away, such as recursive chmod 777, because that replaces one problem with a larger one.</p>' +
+      '<p>Ask whether the task needs root at all. Many tasks that seem to require root, such as editing a file in your home directory, only need the correct owner or group. The earlier units give you the tools to check that. Root is for the few tasks that truly need it, and those are the tasks that deserve the extra care.</p>' +
+      '<p>Setuid programs reach root in a controlled way. Programs such as passwd and sudo are setuid root, so they can perform a narrow job as root and then return control to you. The narrowness is the important part. A program that does one thing and checks its input is safer than a shell that does everything.</p>' +
+      '<p>The sudo policy can also limit which environment variables a command receives and which directory it runs in. Those options matter for scripts that run as root, because a variable that a normal user controls can change how a tool behaves. The safest policy names exact commands and exact arguments, and it avoids granting a shell or an editor, since those can run any other command on request.</p>' +
+      '<p>Some administrators put sudo rights on a group rather than on single accounts. Members of the group may run the allowed commands after entering their own password, and other users cannot. The grant lives in the policy file, so removing a user from the group takes the right away the next time that user runs sudo. Keep the membership list short, and review it when people change roles.</p>' +
+      '<h2>Hands-on: check where you stand</h2>' +
+      '<p>Run <code>id -u</code> to confirm that your process is not UID 0. Then check whether sudo is installed with <code>command -v sudo</code>. The lab for this unit asks you to record both results in files in your workspace. The checks read the actual state of the shell, so the answers match this environment, which has no sudo and no root access.</p>' +
       '</div>',
     keyTakeaways: [
-      "Root, user ID zero, bypasses most permission checks through capabilities, so mistakes as root are severe.",
-      "su starts a shell as another user and asks for that account password, while sudo runs one command under the sudoers policy.",
-      "sudo logs each command and asks for your own password, which keeps elevation short and visible.",
-      "A permission error describes a failed class check, so find the owner, group, and your identity before elevating."
+      "Root is UID 0, and the kernel lets it bypass the normal permission checks, so every root command carries full risk.",
+      "su asks for the target account password and gives a shell that lasts until you exit, while sudo asks for your own password and runs one command.",
+      "Edit sudoers only with visudo, because it checks the syntax before saving and protects against a lockout.",
+      "Prefer single commands under sudo, read every path first, and never fix a permission error with mode 777."
     ],
     furtherReading: [
-      { title: "capabilities(7): divide root privileges into distinct units", url: "https://man7.org/linux/man-pages/man7/capabilities.7.html" },
-      { title: "credentials(7): process identifiers", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" }
+      { title: "su(1) - Linux manual page", url: "https://man7.org/linux/man-pages/man1/su.1.html" },
+      { title: "credentials(7) - Linux manual page", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" },
+      { title: "Sudo project home page", url: "https://www.sudo.ws/" }
     ]
   },
-
   "case-how-the-kernel-checks-permissions": {
     title: "System Deep-Dive: How the Kernel Checks Permissions",
-    intuition: "<p>Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode mode bits, and then compare the requested access. The rule is short, but its details explain the errors you meet. This case follows the path of one open call through the kernel, and it shows why each layer of the model exists.</p>",
+    intuition: "<p>Every file access is a short, fixed sequence of checks inside the kernel. The kernel walks the path one component at a time, checks search permission on each directory, picks one of the three classes for the final file, and allows or refuses the access. Reading that sequence explains almost every permission error, and it explains which fix will actually work.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>The request starts with a path</h2>' +
-      '<p>When a program opens a file, it calls the openat system call with a path and a set of flags, such as read only or read and write. The kernel first resolves the path one component at a time, starting from the root or from the directory descriptor. For each intermediate directory it checks search permission, which is execute in the mode. If any check fails, the lookup stops and the call returns the error. This is the first place a permission error can come from, and it is the reason deep paths fail in ways that are hard to see from the final file.</p>' +
-      '<p>The path resolution also follows symbolic links, and each link target is resolved in the same way. A link does not bypass a check, because the target is walked from its own starting point with its own directory checks.</p>' +
-      '<h2>Choosing the class</h2>' +
-      '<p>When the path has been resolved to the inode, the kernel decides which class of mode bits applies. The generic permission function compares the process effective user ID with the inode owner. If they match, the owner bits are used, and the check ends there. If the user does not match, the function checks whether the group ID of the inode is among the process groups. If it is, the group bits are used. Otherwise the others bits apply. The first matching class is the only one consulted.</p>' +
-      '<p>Only after this step are the requested rights compared with the chosen bits. Read is compared with the read bit, write with the write bit, and execute with the execute bit. If the requested rights are all present in the chosen class, the call proceeds. If any are missing, the call fails with the permission error unless a capability overrides the check.</p>' +
-      '<h2>Capabilities and the root exception</h2>' +
-      '<p>Root bypasses many checks through capabilities. The capability CAP_DAC_OVERRIDE lets a process ignore read, write, and execute checks on files, subject to narrower rules for execute. The capability CAP_DAC_READ_SEARCH covers reads and directory search. These checks are applied after the normal path, so a root process still goes through the same resolution, but the final comparison is granted regardless of the bits. That is why root sees files with mode 000, and why root can be locked out only by removing capabilities from the process.</p>' +
-      '<p>The distinction matters in containers and in services. A process that runs as root inside a container may have a reduced set of capabilities, which limits what it can bypass even though its user ID is zero.</p>' +
-      '<h2>Access control lists extend the model</h2>' +
-      '<p>Some filesystems store extended access control lists, which give named users and groups rights beyond the three classes. When an ACL exists, the kernel consults it, and the mask in the ACL limits the group class. A file with an ACL can look restricted in ls -l while still granting access to a named user. The string in the listing shows a plus sign when an ACL is present, which is a hint to look further with the getfacl tool, if it is installed.</p>' +
-      '<div class="callout callout--note"><div class="callout__title">Note</div><p>An ACL is checked in addition to the mode bits, not instead of them. A named user entry can grant access that the other class would deny, and the mask limits what the group and named entries may grant. Read the ACL before you assume the mode is the whole story.</p></div>' +
-      '<h2>Why the first matching class wins</h2>' +
-      '<p>The first-match rule is a design choice that keeps the model simple and predictable. A file that gives others more rights than the owner has is unusual but valid, and the rule means the owner does not gain rights from the others bits. The design also means a user who is not the owner cannot be granted rights by the owner bits, which would be a security problem. The kernel never adds classes, and it never falls through a denied class to the next one.</p>' +
-      '<h2>What to take from the path</h2>' +
-      '<p>When you debug a permission problem, follow the same order as the kernel. Check every directory on the path for execute. Find the owner and group of the inode. Determine your effective user and your groups. Choose the class, then compare the rights. If the target is an ACL file, read the ACL. This sequence explains nearly every error you will meet, and it is short enough to remember under pressure.</p>' +
-      '<p>You can observe the call in the lab with strace. The trace shows the openat call and its result, which is the decision the kernel made for your process.</p>' +
-      '<pre><code class="language-bash">cd /workspace\necho data &gt; observed.txt\nstrace -e trace=openat -o open-trace.txt cat observed.txt &gt; /dev/null\ngrep observed open-trace.txt</code></pre>' +
+      '<h2>The question the kernel answers</h2>' +
+      '<p>When a process calls <code>open</code> on a path, the kernel must answer one question: may this process perform this access on this object? The answer depends on the identity of the process, the owner and group and mode of every object on the path, and a few special rules. The kernel does not ask the program whether it is allowed. It makes the check itself, on every call, so a program cannot skip it.</p>' +
+      '<p>The check is called discretionary access control, because the owner of an object decides, through its mode, who may access it. The rest of this unit describes the classic algorithm. Modern systems can add stricter layers on top, but the classic algorithm is the one that explains the everyday errors you will see.</p>' +
+      '<h2>Step one: walk the path</h2>' +
+      '<p>A path such as <code>/workspace/project/src/main.c</code> is resolved one component at a time. The kernel starts at the root directory, looks up <code>workspace</code>, and then needs search permission on the directory it is in before it can look up the next name. It repeats this for each step. Any directory on the path that blocks search stops the whole walk, even when the final file is perfectly readable.</p>' +
+      '<pre><code class="language-bash">stat -c "%A %a %n" / /workspace /tmp</code></pre>' +
+      '<p>The output shows the mode of each directory on a short path. Each of them must carry execute for you, or for a class that includes you, before a deeper name can be reached. The check is made directory by directory, so a single mode of 700 owned by another account can make the entire subtree unreachable to you.</p>' +
+      '<h2>Step two: choose one class</h2>' +
+      '<p>Once the kernel has reached the final object, it compares the process identity with the object owner. If the effective UID equals the owner UID, the kernel uses the owner triplet and stops. If the UID does not match, the kernel checks whether the effective GID or any supplementary group equals the file group. If one matches, it uses the group triplet and stops. Only if neither matches does it use the other triplet.</p>' +
+      '<p>The algorithm stops at the first match. That is why owner bits can deny an access that the group bits would allow. If you are the owner and the owner triplet is empty, the group triplet is never consulted for you, even when you are a member of the group. This rule is the most common cause of a surprising denial.</p>' +
+      '<h2>Step three: root and capabilities</h2>' +
+      '<p>A process with effective UID 0 skips the check for most access. In the modern model this bypass is a capability, named CAP_DAC_OVERRIDE for writing and reading, together with CAP_DAC_READ_SEARCH for reading and searching. A process that holds the capabilities acts as root for these checks even when its UID is not zero. Root has them all, and a normal account has none of them. Some operations still require specific capabilities, such as changing the owner of a file.</p>' +
+      '<p>This model explains the earlier rule that only root may give a file to another user. Changing the owner requires a capability that an ordinary account does not hold. The kernel checks for the capability, finds it missing, and returns an error. No mode change can fix that, because it is a different check from the mode.</p>' +
+      '<h2>Extra layers that change the answer</h2>' +
+      '<p>Two extra layers can change the result. Access control lists, or ACLs, add named user and named group entries to a file, so a single file can grant access to a particular account without changing the owner or group. A file with an ACL still has the classic mode bits, and the ACL entries are checked as well. The second layer is the sticky bit on a directory, which restricts deletion as described in the previous unit.</p>' +
+      '<p>Mount options can also change the answer. A file system mounted read-only refuses writes for everyone, including root, and a file system mounted with noexec refuses to run programs from it. These checks happen before the mode is even considered. When a file looks correct but still fails, check the mount options with the mount command, and check the mode second.</p>' +
+      '<h2>Reading a denial in practice</h2>' +
+      '<p>When an access fails, work through the same sequence in order. First check search permission on every directory from the top down to the file. Second, find out whether your effective UID owns the file, and if not, whether any of your group IDs match its group. Third, read the matching triplet and see which bit is missing. Finally, check whether the file system is mounted read-only. Following these four steps finds the real cause, and it stops you from changing the mode of the file when the actual problem is a directory above it.</p>' +
+      '<pre><code class="language-bash">id\nstat -c "%A %u %g %n" /workspace</code></pre>' +
+      '<p>The first command gives your identity, and the second gives the owner and group of a directory on the path. Together they answer the first two steps for that directory. Repeat the pattern up the tree, and the place where the answer changes is the place to fix.</p>' +
+      '<h2>Why the order matters</h2>' +
+      '<p>The order of the checks explains why some fixes work and others do not. Making a file writable does nothing if its directory blocks search, because the kernel never reaches the file. Adding a user to a group does nothing for a process that was started before the change, because its group list was fixed at login. Knowing the order lets you choose the one change that the kernel will actually use.</p>' +
       '</div>',
     keyTakeaways: [
-      "The kernel checks search permission on every directory in a path before it reaches the inode.",
-      "The first matching class of owner, group, or others decides the rights, and the classes are never added together.",
-      "Capabilities such as CAP_DAC_OVERRIDE let root bypass the normal checks, so a root process still follows the same path walk.",
-      "Access control lists add named entries on top of the mode bits, so read the ACL when the mode seems incomplete."
+      "The kernel walks the path and needs search permission on each directory before it looks up the next name.",
+      "For the final object, the kernel picks the owner, group, or other triplet by the first match, and it does not combine them.",
+      "Effective UID 0, or the matching capabilities, bypasses most of the discretionary checks, and chown needs a capability that normal accounts lack.",
+      "When an access fails, check the path, then the identity and class, then the missing bit, and finally the mount options."
     ],
     furtherReading: [
-      { title: "path_resolution(7): how pathnames are resolved", url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html" },
-      { title: "capabilities(7): divide root privileges into distinct units", url: "https://man7.org/linux/man-pages/man7/capabilities.7.html" }
+      { title: "credentials(7) - Linux manual page", url: "https://man7.org/linux/man-pages/man7/credentials.7.html" },
+      { title: "path_resolution(7) - Linux manual page", url: "https://man7.org/linux/man-pages/man7/path_resolution.7.html" },
+      { title: "open(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/open.2.html" }
     ]
   },
-
   "build-permission-auditor": {
     title: "Build: A World-Writable File Auditor",
-    intuition: "<p>An auditor is a small tool that walks a tree and reports entries whose permissions deserve a second look. In this build you write <code>audit.sh</code>, a script that lists every entry under a directory that is world-writable or carries a setuid or setgid bit. The task combines find with the permission tests from this module, and it asks you to format the output in a stable way.</p>",
+    intuition: "<p>A world-writable file lets every account on the system change its contents, which is one of the most common findings in a security review. In this build you write a small script that lists those files under a directory, and then extend it with a mode that prints the fix without applying it. The script is short, but it uses every idea from this module.</p>",
     content: '<div class="lesson-content">' +
-      '<h2>The specification</h2>' +
-      '<p>Write a script named <code>/workspace/audit.sh</code>. It takes one argument, a directory. It prints one line for each entry under that directory, including the directory itself, that has the other-write bit set or has the setuid or setgid bit set. Each line holds the octal mode of the entry, a single space, and the path as find reports it. The lines are sorted by path. If the number of arguments is not one, the script prints a usage line to standard error and exits with status 2.</p>' +
-      '<p>The lab creates a sample tree with four entries of interest, and the checker compares the output exactly. The expected output has three lines: the public file, the shared sticky directory, and the setuid tool. The private file and the ordinary directory are not reported.</p>' +
-      '<h2>Use find with permission tests</h2>' +
-      '<p>The find test <code>-perm -o+w</code> matches entries where the other-write bit is set, regardless of the other bits. The test <code>-perm -4000</code> matches entries with the setuid bit, and <code>-perm -2000</code> matches the setgid bit. Combine them with -o, the or operator, and group them with escaped parentheses. The -perm test with a leading minus means all of the listed bits are set, which is what you want for an audit, because you want to catch any entry that has the bit.</p>' +
-      '<pre><code class="language-bash">cd /workspace\nfind audit \\( -perm -o+w -o -perm -4000 -o -perm -2000 \\) -print</code></pre>' +
-      '<p>The command prints the matching paths without their modes. Adding the mode in front of each line is the next step, and it uses stat with the -c option.</p>' +
-      '<h2>Sort in a stable way</h2>' +
-      '<p>The output of find is not sorted, and it can vary from one run to the next. Use the null-separated form with sort -z so that every path survives the pipeline, even one with a newline in its name. A stable order makes the output comparable across runs and is the reason the checker can compare the text exactly.</p>' +
-      '<h2>Get the mode for each entry</h2>' +
-      '<p>For each matching path, call stat with the format directive %a to print the octal mode. A loop that reads NUL-separated paths is the clearest structure. Quote the path in every command, and use printf rather than echo when you want an exact format. Do not parse the output of ls to get the mode, because ls is for people and its format can change.</p>' +
-      '<h2>Checking your work</h2>' +
-      '<p>Create the sample tree in the first lab step, with the modes given in the instructions. Run the script on that tree and compare the three lines with the expected output. If the sticky directory is missing, check that find includes directories, which it does by default. If the setuid tool is missing, check the octal test. If an entry appears that should not, check whether the mode you expected was actually set with chmod.</p>' +
+      '<h2>The job</h2>' +
+      '<p>A world-writable file has the other-write bit set, which is the value 2 in the last octal digit of its mode. Any account on the system may change such a file, regardless of its owner or group. Some are intentional, such as a shared scratch area, and most are mistakes. An auditor finds them so that a person can decide which ones are wrong.</p>' +
+      '<p>The auditor you build accepts a directory argument and prints one path per line for each regular file under that directory whose mode includes the other-write bit. It should print nothing for a clean tree, and it should exit with a clear status when the argument is missing or is not a directory. The second version adds a fix mode that prints the chmod command for each file, so a reviewer can read the change before anything is modified.</p>' +
+      '<h2>Requirements</h2>' +
+      '<ul>' +
+      '<li>Accept one directory argument, and print matching paths relative to that argument, one per line.</li>' +
+      '<li>Match regular files only, so directories with the write bit are not reported.</li>' +
+      '<li>Print the paths in sorted order, so that two runs give identical output.</li>' +
+      '<li>With the --fix option, print one chmod o-w command per file, and do not change any mode.</li>' +
+      '<li>Exit with status 2 and a usage message when the directory is missing.</li>' +
+      '</ul>' +
+      '<h2>Finding the other-write bit</h2>' +
+      '<p>The <code>find</code> command can match on mode. The expression <code>-perm -002</code> matches files where the other-write bit is set, and the minus sign means at least this bit, so the owner and group bits do not matter. Adding <code>-type f</code> restricts the match to regular files. The output is not guaranteed to be in any particular order, so pipe it through <code>sort</code> before printing.</p>' +
+      '<p>Use the directory argument as the starting point of the search, and print paths exactly as find returns them. That way the output is relative to the argument you gave, which makes the results easy to compare in a test.</p>' +
       '<h2>Reference solution</h2>' +
-      '<p>The reference below is short. It uses find with the three permission tests, sorts the paths with a NUL separator, and prints each mode with its path. Read it after your own version, and compare the handling of the argument check and the sort.</p>' +
-      '<pre><code class="language-bash">#!/usr/bin/env bash\n# audit.sh DIR: list world-writable and setuid/setgid entries under DIR\nset -eu\n[ $# -eq 1 ] || { echo "usage: audit.sh DIR" &gt;&amp;2; exit 2; }\nfind "$1" \\( -perm -o+w -o -perm -4000 -o -perm -2000 \\) -print0 | sort -z |\nwhile IFS= read -r -d \'\' p; do\n  printf \'%s %s\\n\' "$(stat -c %a "$p")" "$p"\ndone</code></pre>' +
-      '<p>The pipeline ends in a loop that prints each octal mode with its path. Because sort -z runs before the loop, the loop receives the entries in the required order. The loop is not in a subshell in a way that matters here, because it only prints.</p>' +
-      '<h2>Common mistakes to avoid</h2>' +
-      '<p>The first mistake is testing with -perm 0777 when you mean any world-writable bit. An exact match misses entries with other bits set. The second is forgetting that the sticky bit also sets other-write in the directory mode, so a sticky directory such as 1777 is reported by the write test. That is correct for the audit, because a world-writable sticky directory still deserves attention. The third is using ls -l to read the mode, which is fine for a person and wrong for a script. The fourth is checking the directory itself and forgetting to include it in the find, which find does by default.</p>' +
-      '<h2>Extensions to try</h2>' +
-      '<p>Add an option that also reports entries owned by root with the setuid bit, or print the owner and group in the output line. Each extension tests your understanding of the permission model, and it is a useful habit to write an audit that a reviewer can read in one pass.</p>' +
+      '<p>The script below meets every requirement. It parses the optional flag, checks the directory, runs find, and prints either the path or the chmod line for each match. It fits in one short file that you can keep in a repository.</p>' +
+      '<pre><code class="language-bash">#!/bin/bash\n# audit.sh: list world-writable regular files under a directory.\n# Usage: audit.sh [--fix] DIR\nfix=0\nif [ "$1" = "--fix" ]; then\n  fix=1\n  shift\nfi\ndir=$1\nif [ -z "$dir" ] || [ ! -d "$dir" ]; then\n  echo "usage: audit.sh [--fix] DIR" &gt;&amp;2\n  exit 2\nfi\nfind "$dir" -type f -perm -002 | sort | while IFS= read -r path; do\n  if [ "$fix" -eq 1 ]; then\n    echo "chmod o-w $path"\n  else\n    echo "$path"\n  fi\ndone</code></pre>' +
+      '<p>Look at the structure first. The flag is consumed by a shift, so the directory is always in <code>$1</code> afterward. The find output is piped through sort, and the loop reads each path with <code>IFS= read -r</code>, which keeps spaces and backslashes intact in the names.</p>' +
+      '<h2>Testing it</h2>' +
+      '<p>Build a small tree with a known set of modes, then run the script on it. Expected output is the list of paths you set to world-writable, and nothing for files with a clean mode. The exit status for a missing argument should be 2. Testing the boundary cases is more important than testing the happy path, because a tool that silently prints nothing on a typo gives false comfort.</p>' +
+      '<pre><code class="language-bash">mkdir -p proj/src\necho a &gt; proj/src/open.sh\nchmod 777 proj/src/open.sh\nbash audit.sh proj\nbash audit.sh --fix proj</code></pre>' +
+      '<p>The first run prints <code>proj/src/open.sh</code>. The second prints the chmod line for the same file, and the mode stays at 777 until you run that command yourself. Check the mode after each run with <code>stat -c %a</code>, to confirm that the auditor never changed it.</p>' +
+      '<p>Keep the script small and readable. A reviewer should be able to read the whole file in a minute and check each line against the requirements list. Long scripts hide mistakes, and an auditor that hides a mistake is worse than no auditor, because people will trust its silence.</p>' +
+      '<p>Test the auditor against a tree that contains one known bad file and one known good file, and check that the output contains only the bad file. Then run it against a tree with no bad files, and confirm that the output is empty. Both results matter, because a tool that always prints something is as useless as one that never prints anything.</p>' +
+      '<h2>Design notes</h2>' +
+      '<p>The auditor reports, and it does not repair. That separation is deliberate. A tool that changes modes on its own can break a shared directory that someone meant to leave open, and the printed command gives the reviewer a chance to reject the change. The fix mode also makes the output usable in a review, because the lines can be pasted into a change request.</p>' +
+      '<p>The script trusts the find expression, and it does not parse the output in any clever way. Paths that contain newlines would confuse the loop, which is an accepted limit for a short tool. For a production audit, you would use find with -print0 and a null-separated loop. The limit is worth stating in the documentation, so a reader knows where the tool stops.</p>' +
       '</div>',
     keyTakeaways: [
-      "Combine find tests with -o and escaped parentheses to report entries that match any of several permission conditions.",
-      "Use -print0 with sort -z so that every path survives the pipeline in a stable order.",
-      "Read the octal mode with stat -c %a rather than parsing ls output.",
-      "A sticky directory with mode 1777 is world-writable, so an audit should report it and a reviewer should judge it."
+      "A world-writable file has the other-write bit set, so the auditor matches with find -perm -002 and -type f.",
+      "Sorting the output makes the result repeatable, because find does not promise an order.",
+      "The fix mode prints chmod commands for review, and the auditor itself never changes a mode.",
+      "Test with a tree whose modes you chose, and check the mode after each run to prove the script did not modify files."
     ],
     furtherReading: [
-      { title: "GNU findutils manual: find expressions and -perm", url: "https://www.gnu.org/software/findutils/manual/html_mono/find.html" },
-      { title: "stat(2): get file status, including the mode", url: "https://man7.org/linux/man-pages/man2/stat.2.html" }
+      { title: "GNU Coreutils Manual", url: "https://www.gnu.org/software/coreutils/manual/coreutils.html" },
+      { title: "Bash Reference Manual", url: "https://www.gnu.org/software/bash/manual/bash.html" },
+      { title: "chmod(2) - Linux manual page", url: "https://man7.org/linux/man-pages/man2/chmod.2.html" }
     ]
   }
 });
