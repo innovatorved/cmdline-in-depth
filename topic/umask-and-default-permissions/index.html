@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>umask &amp; Default Permissions — Command Line In Depth</title>
-  <meta name="description" content="umask &amp; Default Permissions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Most files are not given permissions by hand. A program asks the kernel to create a file with a default mode, and the umask removes bits from that default.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="umask &amp; Default Permissions — Command Line In Depth">
-  <meta property="og:description" content="umask &amp; Default Permissions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Most files are not given permissions by hand. A program asks the kernel to create a file with a default mode, and the umask removes bits from that default.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/umask-and-default-permissions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/umask-and-default-permissions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="umask &amp; Default Permissions — Command Line In Depth">
-  <meta name="twitter:description" content="umask &amp; Default Permissions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Most files are not given permissions by hand. A program asks the kernel to create a file with a default mode, and the umask removes bits from that default.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/umask-and-default-permissions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "umask & Default Permissions",
-  "description": "umask & Default Permissions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Most files are not given permissions by hand. A program asks the kernel to create a file with a default mode, and the umask removes bits from that default.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/umask-and-default-permissions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/umask-and-default-permissions/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="umask-and-default-permissions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="umask-and-default-permissions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">umask & Default Permissions</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Most files are not given permissions by hand. A program asks the kernel to create a file with a default mode, and the umask removes bits from that default. The umask is a per-process value, inherited by children, and it explains why two files created by the same command can differ after they are made. Setting it is the simplest way to make every file your session creates private by default.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,20 +855,76 @@
             
             
             
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-umask-and-default-permissions" data-action="quick-jump" data-target="topic-takeaways-umask-and-default-permissions">
+                <span>Key takeaways</span>
+              </a>
+            
           </div>
+          
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
           
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The default before the umask</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Reading the umask in symbolic form</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Changing the umask</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>The umask and directories</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Choosing a sensible umask</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 5: Users, Permissions & sudo.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The default before the umask</h2><p>When a program creates a regular file, it asks for mode 666, which means read and write for everyone. When it creates a directory, it asks for mode 777. These are requests, not results. The kernel then removes the bits that the process umask names. The final mode is the requested mode with the umask bits cleared. This happens for file creation, and it does not happen when you run chmod, which sets the mode exactly as you ask.</p><p>The umask is written as an octal number, usually 022 on desktop and server systems. It is a mask of bits to remove, so a 1 digit clears the corresponding permission. A umask of 022 removes write for the group and for others, which turns a file default of 666 into 644, and a directory default of 777 into 755.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+umask
+touch default<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %n&#039;</span> default<span class="tok-op">.</span>txt</code></pre></div><p>The first line shows the current umask. The file mode depends on it, and the lab account may use a different value from a desktop system, so the checks in this unit read the umask rather than assuming it.</p><h2 id="topic-sec-2">Reading the umask in symbolic form</h2><p>The option <code>-S</code> prints the umask in symbolic form, which lists the permissions that will be allowed rather than the ones removed. A umask of 022 shows as u=rwx,g=rx,o=rx, which is the same as saying that the default file mode is 644. Reading the symbolic form is often clearer than translating octal in your head, especially when the umask is unusual.</p><h2 id="topic-sec-3">Changing the umask</h2><p>The builtin <code>umask</code> sets the value for the current shell, and programs started from it inherit the value. To make the change only for a few commands, put them in a subshell, as in <code>(umask 077; touch private.txt)</code>. The file is created with the restricted mode, and the outer shell keeps its own umask. This is the form to use in a script that handles sensitive data.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+(umask <span class="tok-num">077</span><span class="tok-op">;</span> touch private<span class="tok-op">.</span>txt)
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %n&#039;</span> private<span class="tok-op">.</span>txt</code></pre></div><p>The file is created with mode 600, because the umask 077 removes every bit for the group and others, and the outer shell is unaffected.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>A umask does not change files that already exist. Changing the umask does not fix a file that was created too open. Use chmod on existing files, and use the umask to control the files that a process will create in the future.</p></div><h2 id="topic-sec-4">The umask and directories</h2><p>The same mask applies to directories, with one difference: the default is 777, and the umask removes bits from that. A umask of 077 produces a directory with mode 700. A directory needs execute permission to be entered, and the umask removes execute only when you ask it to. Because the mask removes the same bits from both, a umask that is safe for files is safe for directories too.</p><h2 id="topic-sec-5">Choosing a sensible umask</h2><p>Use 022 for shared directories where others should read the files you create, and 077 for personal work that nobody else should see. A group-writable project needs 002 so that the team can write to the files. The umask is a policy, and it should match the purpose of the files that a session produces. Set it in the shell profile for a personal default, and override it in scripts that produce sensitive output.</p><p>A common mistake is to set the umask in a script and expect the change to affect the calling shell. It does not, because a child process cannot change its parent state. Use a subshell or set the umask in the shell that runs the command.</p><h2 id="topic-sec-6">Practice in the lab</h2><p>The lab reads the current umask, creates a private file inside a subshell with a restricted umask, and saves the resulting mode. The checks compare the mode with the value that the umask predicts, and they do not require any particular starting umask.</p></div></article>
+        <div class="takeaways" id="topic-takeaways-umask-and-default-permissions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Files are requested with mode 666 and directories with 777, and the umask removes bits from those defaults.</div><div class="takeaways__item">The umask does not affect chmod, and it does not change files that already exist.</div><div class="takeaways__item">A subshell lets you create private files with umask 077 without changing the umask of your interactive shell.</div><div class="takeaways__item">A child process cannot change its parent umask, so set it in the shell that runs the commands.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/sudo.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> sudo(8) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/umask.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> umask(2): set file mode creation mask</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: the umask builtin</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-umask-and-default-permissions">
@@ -896,6 +956,38 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The default before the umask</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Reading the umask in symbolic form</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Changing the umask</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">The umask and directories</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Choosing a sensible umask</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-umask-and-default-permissions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1092,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

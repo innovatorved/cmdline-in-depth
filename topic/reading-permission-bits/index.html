@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Reading Permission Bits — Command Line In Depth</title>
-  <meta name="description" content="Reading Permission Bits: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Every file and directory has nine permission bits, split into three classes: the owner, the group, and everyone else. Each class has read, write, and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Reading Permission Bits — Command Line In Depth">
-  <meta property="og:description" content="Reading Permission Bits: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Every file and directory has nine permission bits, split into three classes: the owner, the group, and everyone else. Each class has read, write, and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/reading-permission-bits/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/reading-permission-bits.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Reading Permission Bits — Command Line In Depth">
-  <meta name="twitter:description" content="Reading Permission Bits: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Every file and directory has nine permission bits, split into three classes: the owner, the group, and everyone else. Each class has read, write, and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/reading-permission-bits.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Reading Permission Bits",
-  "description": "Reading Permission Bits: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Every file and directory has nine permission bits, split into three classes: the owner, the group, and everyone else. Each class has read, write, and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/reading-permission-bits.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/reading-permission-bits/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="reading-permission-bits" data-draft>
+    <div class="main__content" id="reader" data-prerendered="reading-permission-bits">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Reading Permission Bits</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every file and directory has nine permission bits, split into three classes: the owner, the group, and everyone else. Each class has read, write, and execute. The kernel picks one class for each process, then checks only that class. Reading the string in <code>ls -l</code> and the octal number from <code>stat</code> is the basic skill of this module, and it is worth learning until it is automatic.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,20 +855,75 @@
             
             
             
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-reading-permission-bits" data-action="quick-jump" data-target="topic-takeaways-reading-permission-bits">
+                <span>Key takeaways</span>
+              </a>
+            
           </div>
+          
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
           
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The ten-character string</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Octal is the compact form</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Which class applies</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Permissions for files and directories</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Reading a permission problem</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 5: Users, Permissions & sudo.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The ten-character string</h2><p>The first column of a long listing has ten characters. The first is the file type, which the earlier module described. The next nine are the permission bits, read in three groups of three. The first triple belongs to the owner, the second to the group, and the third to others. In each triple the positions are read, write, and execute. A letter means the bit is set, and a hyphen means it is clear. The string <code>rw-r-----</code> means that the owner can read and write, the group can read, and others have no access.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+touch sample<span class="tok-op">.</span>txt
+chmod <span class="tok-num">640</span> sample<span class="tok-op">.</span>txt
+ls <span class="tok-op">-</span>l sample<span class="tok-op">.</span>txt</code></pre></div><p>The listing shows <code>-rw-r-----</code>. The number 640 is the same information in octal. Each triple becomes one digit: read is four, write is two, and execute is one, and a digit is the sum of the bits set. Owner read and write is six, the group read is four, and others get zero.</p><h2 id="topic-sec-2">Octal is the compact form</h2><p>Octal is the usual way to write permissions in scripts and in documentation, because one digit describes one triple exactly. The table below shows the common values and their meanings for a regular file.</p><table><thead><tr><th>Octal</th><th>Symbolic</th><th>Typical use</th></tr></thead><tbody><tr><td>644</td><td>rw-r--r--</td><td>Ordinary shared file: owner writes, everyone reads</td></tr><tr><td>600</td><td>rw-------</td><td>Private file, such as a key or a token</td></tr><tr><td>755</td><td>rwxr-xr-x</td><td>Program or directory that everyone may enter and run</td></tr><tr><td>700</td><td>rwx------</td><td>Private program or directory</td></tr><tr><td>444</td><td>r--r--r--</td><td>Read-only for everyone, including the owner</td></tr></tbody></table><p>The table makes it clear that the owner can have fewer rights than the group or others. The owner class is checked for the owner, and the owner is not automatically allowed everything. A file that the owner made read-only can still be deleted by the owner if the directory allows it, which is a separate question covered later.</p><h2 id="topic-sec-3">Which class applies</h2><p>The kernel makes one choice. If the process effective user ID equals the file owner, the owner triple is used and nothing else is checked. If it does not match, but the process belongs to the file group, the group triple is used. If neither matches, the others triple is used. The classes are not added together. A file with mode 060 gives the group read and write, and an owner who is not in the group gets no access at all, even though the owner triple is more permissive than others. The owner class is chosen first and is final.</p><p>This rule surprises people and causes real problems. A file that is owned by you with mode 0 is unreadable to you, and a file with mode 777 owned by someone else is writable by everyone. Read the owner, then the group, then the others, and stop at the first class that matches.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A %U:%G %n&#039;</span> sample<span class="tok-op">.</span>txt</code></pre></div><p>The output shows the octal mode, the symbolic mode, the owner and group, and the name in one line. Use this format when you need to read a file's permissions precisely.</p><h2 id="topic-sec-4">Permissions for files and directories</h2><p>The bits mean slightly different things for a regular file and for a directory. For a file, read allows reading the contents, write allows changing them, and execute allows running it as a program. For a directory, read allows listing the names, write allows adding, removing, or renaming entries, and execute allows entering the directory and accessing the entries inside it. The directory meanings are the most often misunderstood, and the directory permissions unit explains them fully. For now, note that the same three letters carry different rights depending on what the inode is.</p><h2 id="topic-sec-5">Reading a permission problem</h2><p>When a command fails with permission denied, the first question is which class applied. Check the owner and group with stat, check your identity with id, and then compare. If you are the owner and the owner bits lack the right you need, the group bits do not help. If you are not the owner but you are in the group, the group bits decide. The error is rarely a mystery once you walk the classes in order.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When you see a permission you did not expect, print the octal mode, the owner, the group, and your id together. Four pieces of information answer almost every permission question.</p></div><h2 id="topic-sec-6">Practice in the lab</h2><p>The lab creates a file with a known mode, reads its octal and symbolic forms, and reads the mode of a directory. The checks compare the output with the expected strings, so you can see how the bits map onto the text.</p></div></article>
+        <div class="takeaways" id="topic-takeaways-reading-permission-bits">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The ten-character listing is the file type followed by three triples for owner, group, and others, each read as rwx.</div><div class="takeaways__item">Octal digits are sums: read is 4, write is 2, and execute is 1, so 640 means rw- r-- ---.</div><div class="takeaways__item">The kernel chooses one class, owner then group then others, and does not add the classes together.</div><div class="takeaways__item">For directories, the same letters mean list, change entries, and enter, which differs from their meaning on files.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/sudo.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> sudo(8) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2): get file status, including the mode</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: File permissions</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-reading-permission-bits">
@@ -896,6 +955,38 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The ten-character string</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Octal is the compact form</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Which class applies</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Permissions for files and directories</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Reading a permission problem</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-reading-permission-bits">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1091,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

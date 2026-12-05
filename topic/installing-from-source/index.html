@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Installing from Source: configure, make &amp; install — Command Line In Depth</title>
-  <meta name="description" content="Installing from Source: configure, make &amp; install: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Some software is not packaged for your system, or the packaged version is too old. In that case you can build it from its source code, which is the usual.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Installing from Source: configure, make &amp; install — Command Line In Depth">
-  <meta property="og:description" content="Installing from Source: configure, make &amp; install: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Some software is not packaged for your system, or the packaged version is too old. In that case you can build it from its source code, which is the usual.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/installing-from-source/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/installing-from-source.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Installing from Source: configure, make &amp; install — Command Line In Depth">
-  <meta name="twitter:description" content="Installing from Source: configure, make &amp; install: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Some software is not packaged for your system, or the packaged version is too old. In that case you can build it from its source code, which is the usual.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/installing-from-source.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Installing from Source: configure, make & install",
-  "description": "Installing from Source: configure, make & install: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Some software is not packaged for your system, or the packaged version is too old. In that case you can build it from its source code, which is the usual.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/installing-from-source.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/installing-from-source/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="installing-from-source" data-draft>
+    <div class="main__content" id="reader" data-prerendered="installing-from-source">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Some software is not packaged for your system, or the packaged version is too old. In that case you can build it from its source code, which is the usual route for open-source C programs. The classic sequence is configure, make, and make install. Configure checks the machine and writes a build recipe, make compiles according to that recipe, and install copies the results into place. Each step is separate, so you can read the output of each one and stop when something does not fit.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,340 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-installing-from-source" data-action="quick-jump" data-target="check-slider-installing-from-source">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-installing-from-source" data-action="quick-jump" data-target="topic-takeaways-installing-from-source">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Why build from source</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The three steps</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading configure output</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Make and parallel builds</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Install, uninstall, and tracking</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>This lab machine</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: write a build plan</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why build from source</h2><p>A package manager is the preferred way to install software, because it tracks files, versions, and dependencies. Building from source is what you do when no package exists, when you need a patched version, or when you want a build with particular options. You take on the work the package maintainer normally does: finding the dependencies, choosing the options, and placing the files. The trade-off is that the package manager no longer knows about the files you install, so you must keep track of them yourself.</p><h2 id="topic-sec-2">The three steps</h2><p>Most projects that use the GNU build system follow the same three steps. The first is <code>./configure</code>, a script generated by autoconf. It inspects the compiler, the libraries, and the headers on the machine, and it writes a file called Makefile that records what it found. The second is <code>make</code>, which reads the Makefile and runs the compiler on each source file in the right order. The third is <code>make install</code>, which copies the built programs, libraries, and documentation to the install location.</p><p>A common shape for the whole process is shown below. It is a sketch for a real project, not a command to run on this machine, which has no compiler and no source tree to build.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-op">./</span>configure <span class="tok-op">--</span>prefix<span class="tok-op">=</span><span class="tok-str">&quot;$HOME/.local&quot;</span>
+make
+make install</code></pre></div><p>The <code>--prefix</code> option sets the top of the install tree. With a prefix inside your home directory, the files go into <code>$HOME/.local/bin</code> and the other standard subdirectories, and you need no administrative rights. Without a prefix, the default is usually <code>/usr/local</code>, which requires root.</p><h2 id="topic-sec-3">Reading configure output</h2><p>Configure prints a long list of checks, such as whether a C compiler works, whether a header exists, and which version of a library it found. The last lines are the most useful. A failed check that the project requires ends the run with an error message that names the missing item. The fix is almost always to install the named development package and run configure again.</p><p>To see the options a project accepts, read its help text rather than its documentation. The option list is generated from the same script that performs the checks, so it is the authoritative list for that version.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-op">./</span>configure <span class="tok-op">--</span>help <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">20</span></code></pre></div><h2 id="topic-sec-4">Make and parallel builds</h2><p>The make program decides what to rebuild by comparing the time stamps of the source files with the time stamps of the outputs. A file is rebuilt only when its source is newer than the object file that came from it. This is why a second run of make after a small change is fast. The <code>-j</code> option runs several compile steps at once, which speeds up large builds on machines with several cores. The number after <code>-j</code> is the count of jobs, and <code>-j</code> alone asks for as many as the make program allows.</p><p>A dry run prints the commands that make would run without running them. The <code>-n</code> option is the safe way to inspect a build you did not write.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">make <span class="tok-op">-</span>n <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">5</span></code></pre></div><h2 id="topic-sec-5">Install, uninstall, and tracking</h2><p>The install step copies files, and it does not record them anywhere that the package manager can read. If you want to remove the software later, you must either run an uninstall target that the project provides, or keep a list of the files it installed. A simple habit is to install into a dedicated prefix directory, so that removing the software means removing that one directory. Another useful habit is to keep the build directory around until the install is verified.</p><p>The DESTDIR variable makes make install copy into a staging directory instead of the real prefix. Package builders use it so that they can capture the exact files before they move them into place.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Do not run make install as root for software you have not read. The install step writes to system directories, and a bad install script can overwrite files that the package manager owns.</p></div><p>Source builds also depend on the environment in ways that a package hides from you. The configure script records the compiler flags, the library paths, and the optional features it found, and it stores them in the generated files. If you change the machine, such as by installing a new library, run configure again so the recipe matches the machine. A stale Makefile is a common cause of a build that succeeds but produces a program that fails at run time.</p><p>Before a build, it is worth reading the README and the install notes that ship with the source. Many projects list the required libraries and the minimum versions, and those notes are usually more accurate than the error messages from a failed configure run. Keep the source tarball and its checksum next to the build, so that you can prove later which source produced which program.</p><h2 id="topic-sec-6">This lab machine</h2><p>The lab does not have make, a C compiler, or a source tree, so you cannot run the build in it. The lab does have the tools that the build steps rely on, such as the shell, the file utilities, and the library inspection tools that the next unit covers. The hands-on part of this unit asks you to write the build plan as a file and to check whether make is installed, so you can see the answer for yourself.</p><h2 id="topic-sec-7">Hands-on: write a build plan</h2><p>Write the three build commands into a plan file, in the order they must run. Then test whether make exists on this machine and save the answer.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;./configure --prefix=$HOME/.local&quot;</span> make <span class="tok-str">&quot;make install&quot;</span> <span class="tok-op">&gt;</span> plan<span class="tok-op">.</span>txt
+<span class="tok-kw">if</span> command <span class="tok-op">-</span>v make <span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span><span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> yes<span class="tok-op">;</span> <span class="tok-kw">else</span> <span class="tok-kw">echo</span> no<span class="tok-op">;</span> <span class="tok-kw">fi</span> <span class="tok-op">&gt;</span> make<span class="tok-op">.</span>txt</code></pre></div><p>The file <code>plan.txt</code> lists the three steps in order, and <code>make.txt</code> holds yes or no. The answer for this lab is no, which is the reason you cannot run the build here.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-installing-from-source" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Write a build plan and check for make</h2>
+            <p class="build-lab-card__desc">Record the three build commands in order, then check whether make exists on this machine.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="installing-from-source" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Write the three build steps in order</div>
+                <div class="build-lab-step-card__concept">Write the configure, make, and install commands into plan.txt, one per line, in the order they must run. Keep the prefix in your home directory. ``<code>bash
+printf &quot;%s\n&quot; &quot;./configure --prefix=$HOME/.local&quot; make &quot;make install&quot; &gt; plan.txt
+</code>`` Read the file with cat plan.txt. The first line must start with ./configure.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use printf with one argument per line. The second line is make and the third is make install.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="installing-from-source" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Check whether make is installed</div>
+                <div class="build-lab-step-card__concept">The command -v builtin prints a path when a program exists and nothing when it does not. Turn that into a yes or no answer and save it in make.txt. ``<code>bash
+if command -v make &gt;/dev/null 2&gt;&amp;1; then echo yes; else echo no; fi &gt; make.txt
+</code>`` The file holds yes or no. On this lab machine the answer is no.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use if with command -v make, and send the echo output to make.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="installing-from-source" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-installing-from-source">
+      <section class="check-slider" data-slug="installing-from-source" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Script that writes the Makefile" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Installing without root" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Dry run" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the rebuild is fast" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-installing-from-source-q1" data-type="mcq" data-slug="installing-from-source" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Script that writes the Makefile</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which script in a GNU-style source tree checks the system and writes the Makefile?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-installing-from-source-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q1" value="0" />
+            <span>make</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q1" value="1" />
+            <span>dpkg</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q1" value="2" />
+            <span>install</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q1" value="3" />
+            <span>configure</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="installing-from-source-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-installing-from-source-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">configure is generated by autoconf and checks compilers, libraries, and headers before writing the Makefile. make reads the Makefile, and install is a make target, not a script.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-installing-from-source-q2" data-type="mcq" data-slug="installing-from-source" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Installing without root</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which pair of commands installs a project into a prefix in your home directory without needing root?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-installing-from-source-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q2" value="0" />
+            <span>./configure --prefix=/usr and make</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q2" value="1" />
+            <span>make prefix=/usr</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q2" value="2" />
+            <span>./configure --prefix=$HOME/.local and make install</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q2" value="3" />
+            <span>sudo make install</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="installing-from-source-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-installing-from-source-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Setting --prefix to a directory in your home lets make install write there with your own rights. Prefixes under /usr need root, and sudo is not available on this machine.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-installing-from-source-q3" data-type="mcq" data-slug="installing-from-source" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Dry run</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does make -n do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-installing-from-source-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q3" value="0" />
+            <span>Runs make in parallel with the number of cores</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q3" value="1" />
+            <span>Prints the commands it would run without running them</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q3" value="2" />
+            <span>Skips the install step only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q3" value="3" />
+            <span>Removes all built files</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="installing-from-source-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-installing-from-source-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -n option is a dry run that prints the commands. The -j option is the one that runs jobs in parallel, and -n does not remove anything.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-installing-from-source-q4" data-type="mcq" data-slug="installing-from-source" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the rebuild is fast</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After you edit one source file, make rebuilds quickly. Which rule explains that?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-installing-from-source-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q4" value="0" />
+            <span>make rebuilds an output only when its source is newer than the output</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q4" value="1" />
+            <span>make recompiles every file anyway, because it is fast</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q4" value="2" />
+            <span>make skips compilation whenever a Makefile exists</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-installing-from-source-q4" value="3" />
+            <span>make caches objects only in memory, so a restart is needed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="installing-from-source-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-installing-from-source-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">make compares time stamps and rebuilds outputs whose sources are newer. The other options describe behavior that make does not have.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-installing-from-source">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The classic build is ./configure to write a Makefile, make to compile, and make install to copy the results.</div><div class="takeaways__item">Use --prefix inside your home directory to install without root, and read configure --help for the real option list.</div><div class="takeaways__item">make rebuilds only files whose sources are newer than their outputs, and make -n prints the commands without running them.</div><div class="takeaways__item">Software installed by make install is not tracked by the package manager, so keep a separate prefix to make removal easy.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/make/manual/make.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Make Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-installing-from-source">
@@ -896,6 +1219,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Why build from source</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The three steps</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading configure output</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Make and parallel builds</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Install, uninstall, and tracking</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">This lab machine</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: write a build plan</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-installing-from-source">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-installing-from-source">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-installing-from-source">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1367,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

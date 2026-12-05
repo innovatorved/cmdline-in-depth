@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>The /proc Filesystem — Command Line In Depth</title>
-  <meta name="description" content="The /proc Filesystem: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="/proc is not a real disk. It is a window into the kernel&#39;s live state, with one directory for each process and a set of files for the system as a whole.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="The /proc Filesystem — Command Line In Depth">
-  <meta property="og:description" content="The /proc Filesystem: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="/proc is not a real disk. It is a window into the kernel&#39;s live state, with one directory for each process and a set of files for the system as a whole.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/the-proc-filesystem/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/the-proc-filesystem.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The /proc Filesystem — Command Line In Depth">
-  <meta name="twitter:description" content="The /proc Filesystem: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="/proc is not a real disk. It is a window into the kernel&#39;s live state, with one directory for each process and a set of files for the system as a whole.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/the-proc-filesystem.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "The /proc Filesystem",
-  "description": "The /proc Filesystem: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "/proc is not a real disk. It is a window into the kernel's live state, with one directory for each process and a set of files for the system as a whole.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/the-proc-filesystem.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/the-proc-filesystem/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="the-proc-filesystem" data-draft>
+    <div class="main__content" id="reader" data-prerendered="the-proc-filesystem">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>/proc is not a real disk. It is a window into the kernel's live state, with one directory for each process and a set of files for the system as a whole. Reading a file there asks the kernel to generate the answer at that moment, so the numbers are always current. Once you know its layout, you can inspect any process without installing a tool.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,368 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-the-proc-filesystem" data-action="quick-jump" data-target="check-slider-the-proc-filesystem">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-the-proc-filesystem" data-action="quick-jump" data-target="topic-takeaways-the-proc-filesystem">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>A filesystem that generates its contents</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The per-process directory</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The self link</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Reading the command line</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>System-wide files</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Permissions and privacy</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Practice habit</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Parsing /proc in scripts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Why /proc is not a backup target</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 17: Syscalls, Namespaces & cgroups.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A filesystem that generates its contents</h2><p>Most files live on a disk, and their bytes were written when someone saved them. The files under <code>/proc</code> work differently. The kernel creates them in memory when they are read and forgets them afterward. When you run <code>cat /proc/loadavg</code>, the kernel computes the three load averages and returns them as text. The file has no size on disk, and running <code>ls -l</code> on it often reports a size of zero.</p><p>The filesystem is mounted as type <code>proc</code>. It holds two kinds of entries. The numbered directories, one per process ID, describe a single process. The other files, such as <code>meminfo</code>, <code>cpuinfo</code>, and <code>mounts</code>, describe the whole system. A third group, such as <code>sys</code>, holds tunable kernel settings that you can read and sometimes write.</p><h2 id="topic-sec-2">The per-process directory</h2><p>Each process has a directory named by its PID. Inside it, several files and links expose the state of that process. <code>status</code> is a readable list of fields such as the name, state, parent PID, user IDs, and memory use. <code>cmdline</code> holds the arguments the process was started with. <code>cwd</code> is a link to the directory the process is working in, and <code>exe</code> links to the program file. <code>fd</code> is a directory of open files, and <code>maps</code> describes the memory layout. The man page <code>proc(5)</code> lists every entry.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>E <span class="tok-str">&quot;^(Name|PPid|Uid):&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status</code></pre></div><p>The dollar-dollar parameter expands to the PID of the current shell, so this command prints the name, parent, and user ID of bash. The three fields are written as a key, a colon, and a value, which makes them easy to filter with grep.</p><h2 id="topic-sec-3">The self link</h2><p>Writing the PID of a process into a path is awkward when the process is the one doing the reading. The link <code>/proc/self</code> points at the directory of the process that opens it. A program that reads <code>/proc/self/status</code> sees its own status, not the status of the shell that started it. This is why the examples in this module use <code>self</code> rather than a fixed number.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">readlink <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>cwd</code></pre></div><p>The <code>readlink</code> command prints the target of a link. Run this way, it prints the directory where the command runs, because the link <code>cwd</code> under <code>readlink</code> points at that working directory.</p><h2 id="topic-sec-4">Reading the command line</h2><p>The <code>cmdline</code> file stores the arguments separated by NUL bytes, not spaces. A terminal shows NUL as nothing, so the output runs together. Translating the NUL bytes with <code>tr</code> makes the file readable. It is a good example of a file whose format is designed for programs and not for people.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>cmdline <span class="tok-op">|</span> tr <span class="tok-str">&quot;\0&quot;</span> <span class="tok-str">&quot; &quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span></code></pre></div><p>The pattern is worth remembering. Many /proc files use simple text, but some use NUL separators, and <code>environ</code> works the same way. Knowing which format a file uses saves a lot of confusion.</p><h2 id="topic-sec-5">System-wide files</h2><p><code>/proc/meminfo</code> reports memory totals, including the amount available for new programs. <code>/proc/loadavg</code> holds the three load averages, followed by the running and total process counts and the most recent PID. <code>/proc/mounts</code> and <code>/proc/self/mountinfo</code> list the mounted filesystems, which the chroot lesson uses. <code>/proc/sys</code> holds kernel settings, and most of them need extra privileges to change.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a tool such as <code>ps</code> or <code>top</code> looks wrong, read the same numbers directly from /proc. The tools are only readers, so the file is the primary source.</p></div><h2 id="topic-sec-6">Permissions and privacy</h2><p>A process can read its own directory fully. Reading another user's process is restricted: some files, such as <code>environ</code>, are readable only by the process owner, and the <code>hidepid</code> mount option can hide other users' processes entirely. Because the lab runs as an unprivileged user, you see your own processes and the public system files, which is enough for the exercises.</p><p>Reading /proc is also cheap. The files are generated on demand, so a script that polls a status file does not write to a disk. This is one reason monitoring tools read /proc directly.</p><h2 id="topic-sec-7">Practice habit</h2><p>Whenever a command reports a number you do not trust, look for the file that holds it. Most of the numbers that ps, free, and top print come from /proc. Learning the paths makes those tools feel like thin wrappers around the kernel.</p><h2 id="topic-sec-8">Parsing /proc in scripts</h2><p>Because /proc files are text with a stable layout, scripts read them with the same tools used on any text. The status file separates each key from its value with a colon, so cut with the colon delimiter picks out one value, and awk can compare numbers. A monitoring script might read the VmRSS line of a process and print it in megabytes. The fields are documented in proc(5), and the names stay the same across kernel versions even when new fields are added.</p><p>Two cautions apply. First, a process can exit between the moment you list its PID and the moment you read its file, so a read can fail with a no such file error. A careful script treats that as normal and moves on. Second, /proc numbers are a snapshot. Two readings taken a second apart differ, and a rate needs the difference between readings divided by the interval, not a single number.</p><h2 id="topic-sec-9">Why /proc is not a backup target</h2><p>Copying /proc with cp does not give you a copy of the system. The files are regenerated on every read, and many of them report a size of zero. A tool that needs to capture a state should read each file in one go and save the text, which is what the exercises in this module do with redirection.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-the-proc-filesystem" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read the process view in /proc</h2>
+            <p class="build-lab-card__desc">Read the status, working directory, and command line of the process that is reading them.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="the-proc-filesystem" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the status file</div>
+                <div class="build-lab-step-card__concept">/proc/self is a link to the directory of the process that opens it. Filter its status file for the name and user lines and save them: ``<code>bash
+grep -E &quot;^(Name|Uid):&quot; /proc/self/status &gt; proc-status.txt
+</code>`` Open proc-status.txt. The Name line is the program that read the file, which is grep.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The fields in /proc/PID/status are written as Key: value. Use a regular expression that matches both key names at the start of a line.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="the-proc-filesystem" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the working directory link</div>
+                <div class="build-lab-step-card__concept">The cwd entry in /proc/PID is a link to the directory the process is working in. Read it with readlink: ``<code>bash
+readlink /proc/self/cwd &gt; cwd.txt
+</code>`` Open cwd.txt. It should contain the directory you started in.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>readlink prints the target of a symbolic link. The process that runs readlink is the one whose cwd it reads.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="the-proc-filesystem" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the command line</div>
+                <div class="build-lab-step-card__concept">The cmdline file stores the arguments of a process separated by NUL bytes. Translate the NUL bytes to spaces so the file is readable: ``<code>bash
+cat /proc/self/cmdline | tr &quot;\0&quot; &quot; &quot; &gt; cmdline.txt
+</code>`` Open cmdline.txt. It shows the cat command that wrote it.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The NUL bytes are the separators. tr can map them to spaces. The file is read by cat, so its command line starts with cat.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="the-proc-filesystem" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-the-proc-filesystem">
+      <section class="check-slider" data-slug="the-proc-filesystem" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The arguments file" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Finding the working directory" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: What self means" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the command line runs together" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-the-proc-filesystem-q1" data-type="mcq" data-slug="the-proc-filesystem" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The arguments file</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which file in /proc/PID holds the arguments of a process, separated by NUL bytes?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-the-proc-filesystem-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q1" value="0" />
+            <span>status</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q1" value="1" />
+            <span>cmdline</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q1" value="2" />
+            <span>maps</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q1" value="3" />
+            <span>cwd</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="the-proc-filesystem-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-the-proc-filesystem-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The cmdline file stores the argument vector with NUL separators. The status file holds named fields, maps lists memory regions, and cwd is a link to the working directory.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-the-proc-filesystem-q2" data-type="mcq" data-slug="the-proc-filesystem" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Finding the working directory</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints the directory that a process is working in?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-the-proc-filesystem-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q2" value="0" />
+            <span>cat /proc/self/status</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q2" value="1" />
+            <span>ls /proc/self/fd</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q2" value="2" />
+            <span>readlink /proc/self/cwd</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q2" value="3" />
+            <span>cat /proc/self/cmdline</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="the-proc-filesystem-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-the-proc-filesystem-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">cwd is a symbolic link to the working directory, and readlink prints its target. The status and cmdline files do not hold a path, and fd lists descriptors rather than the working directory.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-the-proc-filesystem-q3" data-type="mcq" data-slug="the-proc-filesystem" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What self means</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the path /proc/self/status show a different process depending on which program opens it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-the-proc-filesystem-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q3" value="0" />
+            <span>It always points to PID 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q3" value="1" />
+            <span>It is updated only at boot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q3" value="2" />
+            <span>It is a fixed copy of the init PID</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q3" value="3" />
+            <span>It links to the directory of the process that opens it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="the-proc-filesystem-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-the-proc-filesystem-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The self entry is a link that resolves to the calling process. A program that reads it sees its own status, which is why grep and cat show different PIDs when they read the same path.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-the-proc-filesystem-q4" data-type="mcq" data-slug="the-proc-filesystem" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the command line runs together</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">When you run cat /proc/self/cmdline in a terminal, the arguments appear run together. What explains that?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-the-proc-filesystem-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q4" value="0" />
+            <span>The file stores only the first argument</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q4" value="1" />
+            <span>The kernel removes all spaces from the file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q4" value="2" />
+            <span>The file uses NUL bytes between arguments, which the terminal does not show as spaces</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-the-proc-filesystem-q4" value="3" />
+            <span>The file is written as one line with no separators</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="the-proc-filesystem-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-the-proc-filesystem-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The arguments are separated by NUL bytes, and a terminal displays those as nothing rather than as spaces. The file holds every argument, so the first option is wrong, and the separators exist, which rules out the last option.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-the-proc-filesystem">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">/proc is a generated view of kernel state, and its files are created when they are read rather than stored on disk.</div><div class="takeaways__item">Each numbered directory describes one process, with status, cmdline, cwd, exe, fd, and maps files inside.</div><div class="takeaways__item">/proc/self is a link to the process that opens it, which lets a program inspect itself without knowing its PID.</div><div class="takeaways__item">Some /proc files, such as cmdline and environ, separate fields with NUL bytes, so translate them before reading.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/cgroup-v2</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/proc.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation for /proc</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Parameters</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-the-proc-filesystem">
@@ -896,6 +1247,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">A filesystem that generates its contents</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The per-process directory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The self link</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Reading the command line</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">System-wide files</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Permissions and privacy</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Practice habit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Parsing /proc in scripts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Why /proc is not a backup target</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-the-proc-filesystem">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-the-proc-filesystem">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-the-proc-filesystem">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1403,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

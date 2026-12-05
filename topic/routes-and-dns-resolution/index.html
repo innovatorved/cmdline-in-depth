@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Routes &amp; DNS Resolution — Command Line In Depth</title>
-  <meta name="description" content="Routes &amp; DNS Resolution: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Before a program can connect to a name such as example.com, two things must happen: the name must become an IP address, and the kernel must know which.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Routes &amp; DNS Resolution — Command Line In Depth">
-  <meta property="og:description" content="Routes &amp; DNS Resolution: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Before a program can connect to a name such as example.com, two things must happen: the name must become an IP address, and the kernel must know which.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/routes-and-dns-resolution/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/routes-and-dns-resolution.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Routes &amp; DNS Resolution — Command Line In Depth">
-  <meta name="twitter:description" content="Routes &amp; DNS Resolution: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Before a program can connect to a name such as example.com, two things must happen: the name must become an IP address, and the kernel must know which.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/routes-and-dns-resolution.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Routes & DNS Resolution",
-  "description": "Routes & DNS Resolution: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Before a program can connect to a name such as example.com, two things must happen: the name must become an IP address, and the kernel must know which.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/routes-and-dns-resolution.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/routes-and-dns-resolution/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="routes-and-dns-resolution" data-draft>
+    <div class="main__content" id="reader" data-prerendered="routes-and-dns-resolution">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Routes & DNS Resolution</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 16: Networking Tools</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Before a program can connect to a name such as example.com, two things must happen: the name must become an IP address, and the kernel must know which interface and gateway to use for that address. The first step is name resolution, which reads /etc/hosts and the resolver configuration. The second is routing, which is a table the kernel consults for every packet. Both are small files or tables, and both explain many failures that look like a broken network.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,337 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-routes-and-dns-resolution" data-action="quick-jump" data-target="check-slider-routes-and-dns-resolution">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-routes-and-dns-resolution" data-action="quick-jump" data-target="topic-takeaways-routes-and-dns-resolution">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The routing table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Name resolution order</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The resolver configuration</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Reading the kernel routing table as a file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Failures and what they mean</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: read the name and route data</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 16: Networking Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The routing table</h2><p>The kernel keeps a routing table that maps destination networks to the interface and gateway that should carry the packet. The most specific match wins. A route for a /24 beats a route for a /8 that covers the same address, and the default route, written 0.0.0.0/0, matches everything that no other route matches. The default route usually points at a router, which is the gateway for traffic that leaves the local network.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ip route</code></pre></div><p>On a typical laptop, this prints a default route through the Wi-Fi interface and a route for the local subnet. On the lab machine there is no default route, so the command prints nothing. That is an accurate reading of the situation: the machine has no path to any other network, only to itself through loopback. A program that tries to reach an outside address will fail with a network unreachable error, which is what you would expect in this environment.</p><h2 id="topic-sec-2">Name resolution order</h2><p>The C library resolves names in an order set by /etc/nsswitch.conf. On most Linux systems the hosts line checks /etc/hosts first and then DNS. The /etc/hosts file is a plain table of addresses and names. Local names such as localhost come from it, and it overrides DNS when both have an entry.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">getent hosts localhost</code></pre></div><p>The getent command performs the same lookup a program would perform, using the configured order, so it is a more honest test than reading a file. The output shows the address or addresses for localhost, which can include the IPv6 loopback ::1 as well as 127.0.0.1.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a name does not resolve, run getent hosts name first. If getent fails too, the problem is in the system resolver or the network, not in the tool you were using.</p></div><h2 id="topic-sec-3">The resolver configuration</h2><p>DNS queries go to the servers listed in /etc/resolv.conf, with nameserver lines, and optional search domains that are appended to short names. A short name such as db is first tried as db with each search domain added. This explains why a name works on one network and fails on another when the search list differs.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">/</span>etc<span class="tok-op">/</span>resolv<span class="tok-op">.</span>conf</code></pre></div><p>If the file is absent or has no nameserver line, DNS lookups fail. On the lab machine the file is not useful for real names, because the machine has no network. Learn the format anyway, because it is the first file to check on any machine where names do not resolve.</p><h2 id="topic-sec-4">Reading the kernel routing table as a file</h2><p>The same routing table is exposed by the kernel under /proc/net/route. The file has a header line and one line per route, with fields in hexadecimal. The header is the most useful part for a reader, because it names the columns. Reading it is a good way to confirm that the ip tool is not hiding something.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">head <span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>net<span class="tok-op">/</span>route</code></pre></div><p>The first line names the columns: Iface, Destination, Gateway, and so on. Fields in this file are in hexadecimal and in the byte order of the host, so do not read addresses from it by eye. Use ip route for that.</p><h2 id="topic-sec-5">Failures and what they mean</h2><p>Three failure types are worth separating. A name that does not resolve points to resolution. A name that resolves to an address but times out points to routing or a firewall. A connection refused error means the address was reached and nothing listens on the port. The next units cover the ports and sockets involved in the last case.</p><h2 id="topic-sec-6">Hands-on: read the name and route data</h2><p>Run the lookup and the route listing below. Notice which one has output and which one is empty on this machine, and think about what each result says about the network.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">getent hosts localhost
+ip route
+head <span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>net<span class="tok-op">/</span>route</code></pre></div><p>The first command prints the loopback addresses. The second prints nothing, because there is no route. The third prints the column names. The lab asks you to save the lookup and the header line, so the results are in files you can read again.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-routes-and-dns-resolution" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Save a name lookup and the route header</h2>
+            <p class="build-lab-card__desc">Record the local name lookup and the column names of the kernel route table.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="routes-and-dns-resolution" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the localhost lookup</div>
+                <div class="build-lab-step-card__concept">Create lookup.txt in /workspace with the result of looking up localhost through the system resolver, using getent hosts: ``<code>bash
+getent hosts localhost &gt; lookup.txt
+</code>`` Open the file. It shows the loopback address or addresses for localhost.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>getent uses the same name service order that programs use, so it is the honest test. The file must contain the word localhost.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="routes-and-dns-resolution" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the route column names</div>
+                <div class="build-lab-step-card__concept">Create route-header.txt in /workspace with the first line of the kernel route table, which is the header that names the columns: ``<code>bash
+head -1 /proc/net/route &gt; route-header.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The first line of /proc/net/route is the column header. It is the only line you need.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="routes-and-dns-resolution" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-routes-and-dns-resolution">
+      <section class="check-slider" data-slug="routes-and-dns-resolution" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Default route" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: hosts file before DNS" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Empty ip route output" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Resolves but times out" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-routes-and-dns-resolution-q1" data-type="mcq" data-slug="routes-and-dns-resolution" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Default route</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which route matches every destination that no more specific route matches?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-routes-and-dns-resolution-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q1" value="0" />
+            <span>0.0.0.0/0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q1" value="1" />
+            <span>10.0.0.0/8</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q1" value="2" />
+            <span>The loopback interface route</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q1" value="3" />
+            <span>127.0.0.0/8</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="routes-and-dns-resolution-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-routes-and-dns-resolution-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The default route 0.0.0.0/0 has a prefix length of zero, so it matches every address. The loopback range matches only 127.x.x.x, and the 10.0.0.0/8 range matches only private addresses in that block.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-routes-and-dns-resolution-q2" data-type="mcq" data-slug="routes-and-dns-resolution" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">hosts file before DNS</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">/etc/hosts maps example.test to 10.0.0.5, and DNS would return 203.0.113.9 for the same name. With the usual nsswitch order, what does getent hosts example.test return?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-routes-and-dns-resolution-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q2" value="0" />
+            <span>203.0.113.9</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q2" value="1" />
+            <span>10.0.0.5</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q2" value="2" />
+            <span>Both, chosen at random</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q2" value="3" />
+            <span>An error, because the names conflict</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="routes-and-dns-resolution-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-routes-and-dns-resolution-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">On most systems nsswitch checks files, which means /etc/hosts, before dns, so the local entry wins. The tempting DNS answer is correct only when the hosts file has no entry for the name.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-routes-and-dns-resolution-q3" data-type="mcq" data-slug="routes-and-dns-resolution" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Empty ip route output</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">On the lab machine, ip route prints nothing. What does that tell you?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-routes-and-dns-resolution-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q3" value="0" />
+            <span>The command is broken</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q3" value="1" />
+            <span>DNS is down</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q3" value="2" />
+            <span>No route exists beyond loopback, so addresses outside the machine are unreachable</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q3" value="3" />
+            <span>The firewall has blocked the ip tool</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="routes-and-dns-resolution-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-routes-and-dns-resolution-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An empty route table means the kernel has no path for outside addresses. Loopback traffic does not need a route entry in this output, so the machine can only reach itself.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-routes-and-dns-resolution-q4" data-type="mcq" data-slug="routes-and-dns-resolution" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Resolves but times out</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A name resolves to an address, but connections to it time out. Which layer is the most likely cause?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-routes-and-dns-resolution-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q4" value="0" />
+            <span>The program&#039;s source code</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q4" value="1" />
+            <span>The local hosts file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q4" value="2" />
+            <span>The name itself</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-routes-and-dns-resolution-q4" value="3" />
+            <span>Routing or a firewall between the machine and the address</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="routes-and-dns-resolution-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-routes-and-dns-resolution-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A successful lookup rules out name resolution. A timeout means packets are sent but no answer returns, which points at routing or a firewall. A refused connection would point at a missing listener instead.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-routes-and-dns-resolution">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The kernel routing table picks the most specific matching route, and the default route 0.0.0.0/0 handles traffic that no other route matches.</div><div class="takeaways__item">Name resolution follows nsswitch order, usually /etc/hosts before DNS, and getent hosts performs the same lookup a program would do.</div><div class="takeaways__item">/etc/resolv.conf lists the DNS servers and search domains that short names use.</div><div class="takeaways__item">An empty ip route on this lab machine is accurate, because the machine has no route beyond loopback.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ip.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ip(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ss.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ss(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> socket(7) man page</a><a class="further-reading__link" href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> curl.se/docs/manpage.html</a>
+            <a class="further-reading__link" href="https://docs.kernel.org/networking/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel documentation: networking</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/man-pages.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: hosts(5), resolv.conf(5) and nsswitch.conf(5) index</a><a class="further-reading__link" href="https://www.gnu.org/software/libc/manual/html_node/Name-Service-Switch.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU C Library: Name Service Switch</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-routes-and-dns-resolution">
@@ -896,6 +1216,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The routing table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Name resolution order</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The resolver configuration</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Reading the kernel routing table as a file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Failures and what they mean</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: read the name and route data</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-routes-and-dns-resolution">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-routes-and-dns-resolution">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-routes-and-dns-resolution">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1360,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

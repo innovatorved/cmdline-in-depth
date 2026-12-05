@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Text Encodings, UTF-8 &amp; Line Endings — Command Line In Depth</title>
-  <meta name="description" content="Text Encodings, UTF-8 &amp; Line Endings: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A text file is a sequence of bytes, and an encoding is the agreement about which bytes stand for which characters. Linux uses UTF-8 almost everywhere, in.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Text Encodings, UTF-8 &amp; Line Endings — Command Line In Depth">
-  <meta property="og:description" content="Text Encodings, UTF-8 &amp; Line Endings: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A text file is a sequence of bytes, and an encoding is the agreement about which bytes stand for which characters. Linux uses UTF-8 almost everywhere, in.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/encodings-utf8-and-line-endings/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/encodings-utf8-and-line-endings.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Text Encodings, UTF-8 &amp; Line Endings — Command Line In Depth">
-  <meta name="twitter:description" content="Text Encodings, UTF-8 &amp; Line Endings: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A text file is a sequence of bytes, and an encoding is the agreement about which bytes stand for which characters. Linux uses UTF-8 almost everywhere, in.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/encodings-utf8-and-line-endings.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Text Encodings, UTF-8 & Line Endings",
-  "description": "Text Encodings, UTF-8 & Line Endings: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A text file is a sequence of bytes, and an encoding is the agreement about which bytes stand for which characters. Linux uses UTF-8 almost everywhere, in.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/encodings-utf8-and-line-endings.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/encodings-utf8-and-line-endings/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="encodings-utf8-and-line-endings" data-draft>
+    <div class="main__content" id="reader" data-prerendered="encodings-utf8-and-line-endings">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A text file is a sequence of bytes, and an encoding is the agreement about which bytes stand for which characters. Linux uses UTF-8 almost everywhere, in which ASCII letters take one byte and other characters take up to four. Line endings are a second agreement: Unix ends a line with one newline byte, while Windows uses a carriage return and a newline. Most surprises in text processing come from these two agreements disagreeing.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,361 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-encodings-utf8-and-line-endings" data-action="quick-jump" data-target="check-slider-encodings-utf8-and-line-endings">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-encodings-utf8-and-line-endings" data-action="quick-jump" data-target="topic-takeaways-encodings-utf8-and-line-endings">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Bytes first, characters second</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Seeing the bytes of a UTF-8 file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Line endings: LF, CRLF and the rest</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Byte order marks</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Choosing a practical rule</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Invalid bytes and what tools do with them</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 3: Viewing Files & Text.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Bytes first, characters second</h2><p>A disk stores bytes. A text editor or a program decides how to interpret them. In ASCII, each byte from 0 to 127 is one character, and the first 128 code points are the same in almost every encoding in common use. UTF-8 keeps those 128 values as single bytes, so an ASCII file is also a valid UTF-8 file. For any other character, UTF-8 uses a sequence of two to four bytes, with a pattern in the high bits that tells a decoder where each character starts.</p><p>This design has two practical consequences. First, a tool that counts bytes and a tool that counts characters will disagree on any file with non-ASCII text. Second, a tool that splits a file at a fixed byte offset can break a character in half, leaving bytes that are not valid text. The fix is to work with characters when the meaning matters and with bytes only when the format is binary or the count is about storage.</p><h2 id="topic-sec-2">Seeing the bytes of a UTF-8 file</h2><p>The lab can show you the bytes directly. The letter e with an acute accent is written in UTF-8 as two bytes, 0xC3 followed by 0xA9. The command <code>printf</code> can write those bytes with octal escapes, and <code>wc -c</code> then counts them.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+printf <span class="tok-str">&#039;caf\303\251\n&#039;</span> <span class="tok-op">&gt;</span> cafe<span class="tok-op">.</span>txt
+wc <span class="tok-op">-</span>c cafe<span class="tok-op">.</span>txt
+od <span class="tok-op">-</span>c cafe<span class="tok-op">.</span>txt</code></pre></div><p>The word has four letters and a newline, so it is five characters, but the byte count is six, because the accented letter takes two bytes. The <code>od -c</code> output shows the bytes as escape sequences. Octal values, which the next unit covers, make such bytes easy to read.</p><h2 id="topic-sec-3">Line endings: LF, CRLF and the rest</h2><p>Unix tools end a line with a single line feed, which is byte 0x0A. Windows text traditionally ends a line with a carriage return and a line feed, bytes 0x0D and 0x0A. The carriage return is invisible in most terminals, so a file with CRLF endings looks normal until you ask a tool that counts or compares bytes. A shell script with CRLF endings often fails with an error that mentions a command not found, because the interpreter name ends in an invisible carriage return.</p><p>Old Mac files used only a carriage return, which is rare today. Most current editors can read all three forms, but programs that do not expect them may not. The file utility reports which style a file uses, and the od command shows the raw bytes if you need to be certain.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+printf <span class="tok-str">&#039;dos line\r\n&#039;</span> <span class="tok-op">&gt;</span> dos<span class="tok-op">.</span>txt
+file dos<span class="tok-op">.</span>txt
+tr <span class="tok-op">-</span>cd <span class="tok-str">&#039;\r&#039;</span> <span class="tok-op">&lt;</span> dos<span class="tok-op">.</span>txt <span class="tok-op">|</span> wc <span class="tok-op">-</span>c</code></pre></div><p>The first command reports the line terminators. The second deletes everything except carriage returns and counts what is left, which is the number of carriage returns in the file.</p><h2 id="topic-sec-4">Byte order marks</h2><p>Some editors write a byte order mark at the start of a UTF-8 file. It is the three bytes 0xEF 0xBB 0xBF, which decode as the zero-width character U+FEFF. Many Unix tools do not expect it. A script whose first line begins with a byte order mark fails at the interpreter line, because the kernel sees the mark before the hash-bang. Remove the mark when you see an odd first-line error, using an editor that saves without it.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Do not convert line endings with a blunt search and replace that changes every carriage return in a binary file. Check first with <code>file</code> that the file is text, and keep a backup before any conversion.</p></div><h2 id="topic-sec-5">Choosing a practical rule</h2><p>Keep your own files in UTF-8 with LF line endings, which is the default on Linux. When you receive a file from another system, check it with <code>file</code> before you process it. When a tool misbehaves on a file that looks fine, look for CRLF, a byte order mark, or a stray non-ASCII character, in that order. Most problems are one of these three.</p><p>Locale settings determine how tools interpret characters. A tool running under the C locale treats each byte as a character, which is fast and predictable for ASCII data. Under a UTF-8 locale, it counts multibyte characters. The lab environment is set up in a simple way, so the byte counts in the examples are the same as the character counts for ASCII data.</p><h2 id="topic-sec-6">Invalid bytes and what tools do with them</h2><p>A file can claim to be UTF-8 and still contain bytes that are not valid UTF-8, for example a Latin-1 accented letter saved by an old program. Tools handle such bytes differently. grep may report that a file is binary and print only a summary, while cat copies the bytes unchanged. The option <code>-a</code> of grep forces it to treat the file as text, which is useful when you need to see the lines around the invalid bytes.</p><p>When you need to convert between encodings, the iconv program does the work if it is installed, and it takes the source and target encodings as options. Convert a copy, never the original, and check the result with file afterward. A conversion that silently drops characters is worse than no conversion, so read the warnings it prints.</p><p>The safest approach is to fix the source of the problem. Ask the program that produces the file to write UTF-8, and keep the conversion for files that you cannot regenerate. A pipeline that handles encodings well is short, and each stage has a clear encoding on its input and output.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab creates a UTF-8 file and a file with CRLF endings, then asks you to count the bytes, count the carriage returns, and identify the file with the file utility. Each result goes into a text file for the checker to compare.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-encodings-utf8-and-line-endings" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Measure bytes and line endings</h2>
+            <p class="build-lab-card__desc">Count the bytes of a UTF-8 word, count carriage returns, and identify a CRLF file.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="encodings-utf8-and-line-endings" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Count bytes of a UTF-8 word</div>
+                <div class="build-lab-step-card__concept">The file utf8.txt holds the word café and a newline. Save its size in bytes: ``<code>bash
+wc -c &lt; utf8.txt &gt; bytes.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The accented letter takes two bytes in UTF-8.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="encodings-utf8-and-line-endings" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Count carriage returns</div>
+                <div class="build-lab-step-card__concept">The file dos.txt uses CRLF endings. Count its carriage returns by deleting every other byte and counting what is left: ``<code>bash
+tr -cd &#039;\r&#039; &lt; dos.txt | wc -c &gt; cr.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>tr -cd keeps only the characters you name, and the complement option makes that set the ones to delete.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="encodings-utf8-and-line-endings" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Identify the line endings</div>
+                <div class="build-lab-step-card__concept">Save the report that file gives for dos.txt: ``<code>bash
+file dos.txt &gt; kind.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>file names the line terminators it finds.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="encodings-utf8-and-line-endings" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-encodings-utf8-and-line-endings">
+      <section class="check-slider" data-slug="encodings-utf8-and-line-endings" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Unix line ending" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Detecting CRLF" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: CRLF in a shebang" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Byte order mark before the shebang" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-encodings-utf8-and-line-endings-q1" data-type="mcq" data-slug="encodings-utf8-and-line-endings" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unix line ending</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which byte sequence ends a line in ordinary Unix text?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-encodings-utf8-and-line-endings-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q1" value="0" />
+            <span>0x0A</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q1" value="1" />
+            <span>0x0D 0x0A</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q1" value="2" />
+            <span>0x00</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q1" value="3" />
+            <span>0xFF</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="encodings-utf8-and-line-endings-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-encodings-utf8-and-line-endings-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Unix text ends a line with a single line feed, byte 0x0A. The pair 0x0D 0x0A is the CRLF ending used by Windows text.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-encodings-utf8-and-line-endings-q2" data-type="mcq" data-slug="encodings-utf8-and-line-endings" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Detecting CRLF</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command reports that dos.txt has CRLF line terminators?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-encodings-utf8-and-line-endings-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q2" value="0" />
+            <span>file dos.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q2" value="1" />
+            <span>wc dos.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q2" value="2" />
+            <span>cat dos.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q2" value="3" />
+            <span>tac dos.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="encodings-utf8-and-line-endings-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-encodings-utf8-and-line-endings-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">file inspects the content and reports line terminators along with the type. wc counts, cat copies, and tac reverses, so none of those names the line style.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-encodings-utf8-and-line-endings-q3" data-type="mcq" data-slug="encodings-utf8-and-line-endings" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">CRLF in a shebang</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script whose first line is #!/bin/sh with CRLF endings fails with an error that names /bin/sh followed by a carriage return. Why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-encodings-utf8-and-line-endings-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q3" value="0" />
+            <span>The interpreter path ends in a carriage return that is part of the name the kernel looks for</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q3" value="1" />
+            <span>The file is not executable</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q3" value="2" />
+            <span>The kernel reads only LF files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q3" value="3" />
+            <span>The shebang must be written in uppercase</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="encodings-utf8-and-line-endings-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-encodings-utf8-and-line-endings-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel reads the interpreter path up to the newline, so the carriage return becomes part of the path. The path /bin/sh followed by a carriage return does not exist, which produces the error.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-encodings-utf8-and-line-endings-q4" data-type="mcq" data-slug="encodings-utf8-and-line-endings" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Byte order mark before the shebang</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script begins with the bytes EF BB BF and then #!/bin/bash. Why might running it fail?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-encodings-utf8-and-line-endings-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q4" value="0" />
+            <span>The byte order mark comes before #!, so the kernel does not see the interpreter line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q4" value="1" />
+            <span>EF BB BF is a syntax error in bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q4" value="2" />
+            <span>The file must use CRLF endings to run</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-encodings-utf8-and-line-endings-q4" value="3" />
+            <span>Unix tools ignore byte order marks</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="encodings-utf8-and-line-endings-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-encodings-utf8-and-line-endings-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel requires the two characters #! to be the first bytes of the file. The byte order mark sits in front of them, so the file is not recognized as a script with an interpreter line.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-encodings-utf8-and-line-endings">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">UTF-8 keeps ASCII as single bytes, and other characters take two to four bytes, so byte and character counts can differ.</div><div class="takeaways__item">Unix lines end with LF, while Windows text ends with CRLF, and a stray carriage return can break scripts.</div><div class="takeaways__item">A byte order mark at the start of a file can break a script whose first line must be a hash-bang.</div><div class="takeaways__item">The file utility identifies the encoding and line style, and od shows raw bytes when you need certainty.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/less.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> less(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/utf-8.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> utf-8(7) man page</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a>
+            <a class="further-reading__link" href="https://www.rfc-editor.org/rfc/rfc3629" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> RFC 3629: UTF-8, a transformation format of ISO 10646</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/file.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> file manual page on man7.org</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-encodings-utf8-and-line-endings">
@@ -896,6 +1240,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Bytes first, characters second</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Seeing the bytes of a UTF-8 file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Line endings: LF, CRLF and the rest</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Byte order marks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Choosing a practical rule</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Invalid bytes and what tools do with them</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-encodings-utf8-and-line-endings">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-encodings-utf8-and-line-endings">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-encodings-utf8-and-line-endings">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1388,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

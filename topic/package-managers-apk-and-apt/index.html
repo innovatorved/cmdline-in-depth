@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Package Managers: apk and apt — Command Line In Depth</title>
-  <meta name="description" content="Package Managers: apk and apt: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="A package manager is a database plus a set of rules. The database records which files belong to which package, which versions are installed, and which other.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Package Managers: apk and apt — Command Line In Depth">
-  <meta property="og:description" content="Package Managers: apk and apt: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="A package manager is a database plus a set of rules. The database records which files belong to which package, which versions are installed, and which other.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/package-managers-apk-and-apt/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/package-managers-apk-and-apt.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Package Managers: apk and apt — Command Line In Depth">
-  <meta name="twitter:description" content="Package Managers: apk and apt: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="A package manager is a database plus a set of rules. The database records which files belong to which package, which versions are installed, and which other.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/package-managers-apk-and-apt.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Package Managers: apk and apt",
-  "description": "Package Managers: apk and apt: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "A package manager is a database plus a set of rules. The database records which files belong to which package, which versions are installed, and which other.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/package-managers-apk-and-apt.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/package-managers-apk-and-apt/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="package-managers-apk-and-apt" data-draft>
+    <div class="main__content" id="reader" data-prerendered="package-managers-apk-and-apt">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Package Managers: apk and apt</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 11: Packages, Services & Scheduled Jobs</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A package manager is a database plus a set of rules. The database records which files belong to which package, which versions are installed, and which other packages each one needs. The tool uses that database to install, upgrade, and remove software without leaving orphaned files behind. Alpine uses apk, Debian and Ubuntu use apt on top of dpkg, and the ideas are the same. Once you know where the database lives, you can answer most questions about installed software without a network connection.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,332 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-package-managers-apk-and-apt" data-action="quick-jump" data-target="check-slider-package-managers-apk-and-apt">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-package-managers-apk-and-apt" data-action="quick-jump" data-target="topic-takeaways-package-managers-apk-and-apt">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What a package manager keeps</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>apk on Alpine</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>apt on Debian and Ubuntu</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Ownership: which package owns this file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Dependencies and why removal is safe</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: read the installed database</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What a package manager keeps</h2><p>A package is an archive of files plus metadata. The metadata includes a name, a version, an architecture, a list of dependencies, and often a list of the files it installs. The package manager keeps a local copy of that metadata for everything installed on the machine. It also keeps an index of the packages available from remote repositories, so it can find an update or a dependency that is not yet on disk.</p><p>Those two pieces explain most of the behavior you see. The installed database answers questions about this machine. The repository index answers questions about what could be installed. A command that changes the system needs both, and a command that only reads the installed database can work offline.</p><h2 id="topic-sec-2">apk on Alpine</h2><p>Alpine Linux uses <code>apk</code>. Its main subcommands are <code>add</code> to install, <code>del</code> to remove, <code>upgrade</code> to update, and <code>info</code> to query. Repositories are listed in <code>/etc/apk/repositories</code>. Installing and removing need administrative rights, so an ordinary user runs only the query commands.</p><p>The installed database is a plain text file, <code>/lib/apk/db/installed</code>. Each package is a block of lines. A line that starts with <code>P:</code> gives the package name, a <code>V:</code> line gives its version, an <code>A:</code> line gives the architecture, and an <code>S:</code> line gives the compressed size. You can read the block for one package directly, which is useful when a query command is not available.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>c <span class="tok-str">&quot;^P:&quot;</span> <span class="tok-op">/</span>lib<span class="tok-op">/</span>apk<span class="tok-op">/</span>db<span class="tok-op">/</span>installed
+grep <span class="tok-op">-</span>A1 <span class="tok-str">&quot;^P:bash$&quot;</span> <span class="tok-op">/</span>lib<span class="tok-op">/</span>apk<span class="tok-op">/</span>db<span class="tok-op">/</span>installed</code></pre></div><p>The first command counts the installed packages, one <code>P:</code> line each. The second prints the name line for bash and the line after it, which holds the version. The output is the same for every user, and it needs no network.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Some apk query subcommands consult the repository index, and when the machine has no network they print a warning about fetching it. Read the local database when you only need facts about installed software. Keep the repository commands for machines that are online and that you are allowed to change.</p></div><h2 id="topic-sec-3">apt on Debian and Ubuntu</h2><p>Debian and Ubuntu use <code>apt-get</code> and <code>apt</code> for the same kinds of work, with <code>dpkg</code> underneath as the low-level tool that unpacks a single package. The installed database is <code>/var/lib/dpkg/status</code>, which has a similar block format. The <code>dpkg -S</code> command finds the package that owns a file, and <code>dpkg -L</code> lists the files of a package. Those two commands answer the questions you usually ask of apk.</p><p>This course machine uses apk, so the commands above are the ones you can run. The apt commands are described here so that you recognize them on other systems. A command written for one distribution rarely runs unchanged on another, because the package names, the repository layout, and the database paths differ.</p><h2 id="topic-sec-4">Ownership: which package owns this file</h2><p>The most useful question to ask about a file is which package installed it. If a file is missing or changed, you need to know whether the package manager put it there, so that you can reinstall the package rather than guess. On Alpine the answer comes from the <code>F:</code> and <code>R:</code> lines of the installed database, where a directory line is followed by file lines. On Debian the same question is answered by <code>dpkg -S</code>.</p><p>You can find the package for bash in the database by reading its block. Its files are listed below its header, which is useful when you want to know what a package has placed on disk.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>A3 <span class="tok-str">&quot;^P:bash$&quot;</span> <span class="tok-op">/</span>lib<span class="tok-op">/</span>apk<span class="tok-op">/</span>db<span class="tok-op">/</span>installed</code></pre></div><p>The block contains a few header lines, and the file lists appear further down. The exact lines depend on the package version, so read them in the lab instead of memorizing them.</p><p>It helps to think of the installed database as a ledger that the package manager writes to in a single careful step. When you install a package, the manager adds its file list, its version, and its dependency links in one transaction. When you remove one, it removes the entries in the reverse order. A half-finished change leaves the ledger inconsistent, which is why package managers take a lock while they work and why a second command may wait or refuse to run. If you find a lock file left behind after an interrupted run, do not delete it until you have checked that no manager process is still running.</p><p>Version numbers deserve a note too. A version such as 5.3.9-r1 has two parts: the upstream version of bash and a revision number that the Alpine maintainers add when they rebuild the package. Two installed packages with the same upstream version but different revisions are not the same build, so compare the whole string when you check whether a fix is present.</p><h2 id="topic-sec-5">Dependencies and why removal is safe</h2><p>A package can depend on other packages, and the package manager refuses to remove a package that other installed packages need. That is the reason a removal may report that a second package must go too. The database records each dependency, so the manager can answer the question before it changes anything. Reading the database gives you the same picture, although you will need to follow the links by hand.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Before you remove a package on a real system, ask the manager what depends on it. The answer is cheaper than repairing a system that lost a library it needed.</p></div><h2 id="topic-sec-6">Hands-on: read the installed database</h2><p>Work through the database from the outside in. Count the packages, read the block for one package, and then save the count and the bash version to files. The checks in the lab read those files, so run the commands in /workspace.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>c <span class="tok-str">&quot;^P:&quot;</span> <span class="tok-op">/</span>lib<span class="tok-op">/</span>apk<span class="tok-op">/</span>db<span class="tok-op">/</span>installed <span class="tok-op">&gt;</span> count<span class="tok-op">.</span>txt
+grep <span class="tok-op">-</span>A1 <span class="tok-str">&quot;^P:bash$&quot;</span> <span class="tok-op">/</span>lib<span class="tok-op">/</span>apk<span class="tok-op">/</span>db<span class="tok-op">/</span>installed <span class="tok-op">&gt;</span> bash<span class="tok-op">-</span>pkg<span class="tok-op">.</span>txt
+cat count<span class="tok-op">.</span>txt bash<span class="tok-op">-</span>pkg<span class="tok-op">.</span>txt</code></pre></div><p>The first file holds one number, which is the count of installed packages. The second holds the package name and the line that starts with <code>V:</code>. Together they give you a small, offline inventory of the machine, which is the first step of most package investigations.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-package-managers-apk-and-apt" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read the installed package database</h2>
+            <p class="build-lab-card__desc">Count the installed packages and read one package block, using only the local database.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="package-managers-apk-and-apt" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Count the installed packages</div>
+                <div class="build-lab-step-card__concept">Each installed package has one P: line in the Alpine database. grep -c counts those lines, and the result goes into count.txt. ``<code>bash
+grep -c &quot;^P:&quot; /lib/apk/db/installed &gt; count.txt
+</code>`` The file holds a single number, which is the count of installed packages.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use grep -c with the anchored pattern ^P: and redirect the count to count.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="package-managers-apk-and-apt" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the block for bash</div>
+                <div class="build-lab-step-card__concept">Save the name line for bash and the line after it, which holds the version, in bash-pkg.txt. ``<code>bash
+grep -A1 &quot;^P:bash$&quot; /lib/apk/db/installed &gt; bash-pkg.txt
+</code>`` The file should show P:bash and then a V: line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use grep -A1 with the exact pattern ^P:bash$ so that only the bash block matches.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="package-managers-apk-and-apt" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-package-managers-apk-and-apt">
+      <section class="check-slider" data-slug="package-managers-apk-and-apt" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Alpine installed database" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Version line of a package block" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Counting packages offline" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Warning about fetching" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-package-managers-apk-and-apt-q1" data-type="mcq" data-slug="package-managers-apk-and-apt" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Alpine installed database</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which file is the installed-package database on Alpine Linux?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-package-managers-apk-and-apt-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q1" value="0" />
+            <span>/etc/apk/repositories</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q1" value="1" />
+            <span>/var/cache/apk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q1" value="2" />
+            <span>/var/lib/dpkg/status</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q1" value="3" />
+            <span>/lib/apk/db/installed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="package-managers-apk-and-apt-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-package-managers-apk-and-apt-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The installed database is /lib/apk/db/installed, a plain text file. The repositories file lists servers, and /var/lib/dpkg/status is the Debian equivalent, not Alpine.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-package-managers-apk-and-apt-q2" data-type="mcq" data-slug="package-managers-apk-and-apt" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Version line of a package block</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the installed database, a block begins with the line P:bash. Which line holds the version of that package?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-package-managers-apk-and-apt-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q2" value="0" />
+            <span>A:</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q2" value="1" />
+            <span>S:</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q2" value="2" />
+            <span>V:</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q2" value="3" />
+            <span>P:</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="package-managers-apk-and-apt-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-package-managers-apk-and-apt-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The V: line holds the version. A: is the architecture, S: is the size, and P: is the package name that starts the block.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-package-managers-apk-and-apt-q3" data-type="mcq" data-slug="package-managers-apk-and-apt" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting packages offline</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command counts the installed packages on this Alpine machine without using the network?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-package-managers-apk-and-apt-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q3" value="0" />
+            <span>apk add --count</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q3" value="1" />
+            <span>grep -c &quot;^P:&quot; /lib/apk/db/installed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q3" value="2" />
+            <span>ls /etc/apk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q3" value="3" />
+            <span>apt list --installed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="package-managers-apk-and-apt-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-package-managers-apk-and-apt-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each installed package has one P: line in the database, so grep -c counts them locally. The apt command is for Debian, and ls of /etc/apk lists configuration files, not packages.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-package-managers-apk-and-apt-q4" data-type="mcq" data-slug="package-managers-apk-and-apt" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Warning about fetching</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A query command on an offline machine prints a warning about fetching an index. What is the best fallback for a fact about installed software?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-package-managers-apk-and-apt-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q4" value="0" />
+            <span>Read the installed database directly, because it holds the local facts without needing the index</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q4" value="1" />
+            <span>Reinstall the package, because the warning means it is corrupt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q4" value="2" />
+            <span>Run the command as root so it can reach the network</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-package-managers-apk-and-apt-q4" value="3" />
+            <span>Delete the repositories file and run again</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="package-managers-apk-and-apt-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-package-managers-apk-and-apt-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Index-based queries need the repository data, but the installed database holds the facts about this machine. Reinstalling or deleting the repositories file does not address the cause, and root does not give network access here.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-package-managers-apk-and-apt">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A package manager keeps an installed database and a repository index, and the two answer different questions.</div><div class="takeaways__item">On Alpine, /lib/apk/db/installed is a plain text file in which each P: line starts a package block with its V: version.</div><div class="takeaways__item">Some apk query commands consult the repository index, so read the installed database when the machine is offline.</div><div class="takeaways__item">dpkg -S and dpkg -L answer the ownership and file-list questions on Debian and Ubuntu.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Alpine Linux package management (apk)</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-package-managers-apk-and-apt">
@@ -896,6 +1211,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What a package manager keeps</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">apk on Alpine</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">apt on Debian and Ubuntu</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Ownership: which package owns this file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Dependencies and why removal is safe</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: read the installed database</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-package-managers-apk-and-apt">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-package-managers-apk-and-apt">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-package-managers-apk-and-apt">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1355,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CPU &amp; Memory Pressure: top, free &amp; vmstat — Command Line In Depth</title>
-  <meta name="description" content="CPU &amp; Memory Pressure: top, free &amp; vmstat: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A slow machine is usually short of one resource: CPU time, memory, or the ability to read and write storage. top, free, and vmstat show those resources at a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="CPU &amp; Memory Pressure: top, free &amp; vmstat — Command Line In Depth">
-  <meta property="og:description" content="CPU &amp; Memory Pressure: top, free &amp; vmstat: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A slow machine is usually short of one resource: CPU time, memory, or the ability to read and write storage. top, free, and vmstat show those resources at a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/cpu-and-memory-pressure/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/cpu-and-memory-pressure.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="CPU &amp; Memory Pressure: top, free &amp; vmstat — Command Line In Depth">
-  <meta name="twitter:description" content="CPU &amp; Memory Pressure: top, free &amp; vmstat: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A slow machine is usually short of one resource: CPU time, memory, or the ability to read and write storage. top, free, and vmstat show those resources at a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/cpu-and-memory-pressure.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "CPU & Memory Pressure: top, free & vmstat",
-  "description": "CPU & Memory Pressure: top, free & vmstat: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A slow machine is usually short of one resource: CPU time, memory, or the ability to read and write storage. top, free, and vmstat show those resources at a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/cpu-and-memory-pressure.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/cpu-and-memory-pressure/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="cpu-and-memory-pressure" data-draft>
+    <div class="main__content" id="reader" data-prerendered="cpu-and-memory-pressure">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">CPU & Memory Pressure: top, free & vmstat</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 18: Performance, Debugging & Power Tools</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A slow machine is usually short of one resource: CPU time, memory, or the ability to read and write storage. top, free, and vmstat show those resources at a glance. Reading them in the right order, from the load to the memory to the swap and I/O columns, tells you which resource to look at next.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,371 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-cpu-and-memory-pressure" data-action="quick-jump" data-target="check-slider-cpu-and-memory-pressure">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-cpu-and-memory-pressure" data-action="quick-jump" data-target="topic-takeaways-cpu-and-memory-pressure">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Load is a queue, not a percentage</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Memory: free and available</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>vmstat: a sample over time</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>top: the process table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Pressure stall information</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Reading the three together</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Caches make free look full</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Swap is not always a symptom</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Reading the processes that use memory</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 18: Performance, Debugging & Power Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Load is a queue, not a percentage</h2><p>The load average is the number of processes that are running or waiting for a CPU, averaged over one, five, and fifteen minutes. The kernel also counts processes that are in uninterruptible sleep, usually waiting for the disk. The number is not a percentage. A load of 4 on a four-core machine means the queue is about as long as the number of cores, and a load of 8 means that half of the work is waiting.</p><p>The current load is in the file /proc/loadavg, and the uptime command prints the same three numbers with the time since boot. Compare the load with the core count, which you can read from the nproc command. A load that stays above the core count for minutes is a sign of CPU pressure.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">/</span>proc<span class="tok-op">/</span>loadavg<span class="tok-op">;</span> nproc</code></pre></div><h2 id="topic-sec-2">Memory: free and available</h2><p>free reports the memory of the whole machine. The -m option prints megabytes, which is easier to read than kibibytes. The most important column is available, not free. Linux uses spare memory as a cache for files, so free memory is normally small on a healthy machine. Available memory is the estimate of how much a new program could get without swapping, and it is the number that tells you whether memory is short.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">free <span class="tok-op">-</span>m</code></pre></div><p>The row labelled Mem shows the physical memory, and the Swap row shows the swap space on disk. Any use of swap is a sign that the machine once ran short, and heavy swap use while the machine is busy is a sign of real memory pressure.</p><h2 id="topic-sec-3">vmstat: a sample over time</h2><p>vmstat prints a line of statistics for each interval, which makes it the best tool for seeing change. Give it an interval and a count. The first line is an average since boot, and the following lines cover the interval. The columns are grouped under headings. Under procs, r is the number of runnable processes and b is the number blocked on I/O. Under memory, swpd is swap in use. Under swap, si and so are the amounts swapped in and out per second. Under io, bi and bo are blocks read and written. Under cpu, us, sy, id, wa, and st are the shares of user, system, idle, I/O wait, and stolen time.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">vmstat <span class="tok-num">1</span> <span class="tok-num">2</span></code></pre></div><p>Read the line for the interval, not the average. Persistent r values above the core count point at CPU pressure. A persistent wa value shows the CPU waiting for storage, and nonzero si and so values show memory pressure that forces swapping.</p><h2 id="topic-sec-4">top: the process table</h2><p>top shows the same resources and then ranks the processes that use them. Interactive top refreshes the screen, which is awkward in a file. The -b option selects batch mode, which writes plain text, and -n 1 asks for a single frame. Batch mode is the form you want in scripts and in reports.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">top <span class="tok-op">-</span>b <span class="tok-op">-</span>n <span class="tok-num">1</span> <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">12</span></code></pre></div><p>The header lines repeat the load, the task counts, the CPU shares, and the memory totals. The table below it has one row for each process, with the PID, the user, the CPU and memory percentages, and the command. Sort order matters. The interactive keys choose the sort column, and in batch mode the process list is in the default order, so read the %CPU and %MEM columns for the largest values.</p><h2 id="topic-sec-5">Pressure stall information</h2><p>Newer kernels expose pressure stall information in /proc/pressure. Each file reports the share of time that tasks waited because of a resource, as averages over ten, sixty, and three hundred seconds. A value near zero means no waiting, and a high value means that tasks were stalled. The lab kernel may or may not provide these files, so check that they exist before you rely on them.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Read the resources in a fixed order each time: load first, then memory, then swap, then I/O wait. A habit of the same order makes it easy to see which number changed.</p></div><h2 id="topic-sec-6">Reading the three together</h2><p>A machine with a high load, a small available value, and steady swap activity is short of memory, and the processes that use the most memory are the first suspects. A machine with a high load, plenty of available memory, and low I/O wait is short of CPU. A machine with high wait and a long b column is waiting on storage. The three numbers select the next tool to use, which is the purpose of this lesson.</p><p>The lab machine has no man pages. Use the --help option of each command to check the flags, and read the proc filesystem lesson in the Linux module for the files that these commands read.</p><h2 id="topic-sec-7">Caches make free look full</h2><p>Linux keeps recently used file data in memory, and it gives that memory back as soon as a program asks for it. As a result, a healthy machine often shows little free memory and a large buff/cache column. The used column in free excludes the cache, and the available column adds back the part of the cache that can be dropped at once. Reading the free column alone is the most common way to mistake a busy but healthy machine for one that is out of memory.</p><h2 id="topic-sec-8">Swap is not always a symptom</h2><p>Some swap use is normal on a machine that has been busy for a long time, because the kernel moves rarely used pages out of memory to make room for the cache. The question is whether swap activity is happening now. A nonzero swpd with zero si and so is old, and it is harmless. Nonzero si and so values during a slow task mean that the machine is swapping under load, which is the pressure that makes everything feel slow.</p><h2 id="topic-sec-9">Reading the processes that use memory</h2><p>When top shows a process with a large %MEM value, check whether the value grows over time or stays flat. A flat value is a large but stable program, and it may be fine. A value that rises between two samples is the one to investigate, because a leak or a runaway cache looks like that. Two batch frames a few seconds apart are enough to see the trend, and the same method works with ps sorted by memory.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-cpu-and-memory-pressure" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Sample memory and CPU pressure</h2>
+            <p class="build-lab-card__desc">Save snapshots from free, vmstat, and top, then read the columns that show memory and CPU pressure.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="cpu-and-memory-pressure" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Save a memory summary</div>
+                <div class="build-lab-step-card__concept">free reports total, used, and free memory. The -m option shows megabytes. Save the output: ``<code>bash
+free -m &gt; memory.txt
+</code>`` Open memory.txt. The Mem: row shows the total and available memory. The available column is the one to watch.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The row labelled Mem: is the physical memory. Its columns are total, used, free, shared, buff/cache, and available.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="cpu-and-memory-pressure" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Take two vmstat samples</div>
+                <div class="build-lab-step-card__concept">vmstat prints one line per interval. The first line is an average since boot, so a second line shows recent activity. Take two samples one second apart: ``<code>bash
+vmstat 1 2 &gt; vmstat.txt
+</code>`` Open vmstat.txt. The column headers include r, b, swpd, and free, and the cpu columns us, sy, id, and wa.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The first sample is an average since boot. The second line describes the last second, which is closer to what is happening now.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="cpu-and-memory-pressure" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Take one top snapshot</div>
+                <div class="build-lab-step-card__concept">top normally refreshes the screen, which is awkward in a file. The -b option makes it batch mode and -n 1 asks for one frame. Save the frame: ``<code>bash
+top -b -n 1 &gt; top.txt
+</code>`` Open top.txt. The header lines show the load and the memory totals, followed by a table whose first column is PID.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Batch mode writes plain text, so the frame can go to a file. The table header starts with PID.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="cpu-and-memory-pressure" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-cpu-and-memory-pressure">
+      <section class="check-slider" data-slug="cpu-and-memory-pressure" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: What available memory means" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Spotting CPU pressure" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Swap activity in vmstat" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Judging a growing process" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-cpu-and-memory-pressure-q1" data-type="mcq" data-slug="cpu-and-memory-pressure" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What available memory means</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the available column in free -m estimate?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cpu-and-memory-pressure-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q1" value="0" />
+            <span>Memory that is completely unused, including cache</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q1" value="1" />
+            <span>How much a new program could get without swapping</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q1" value="2" />
+            <span>Total swap space still unused</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q1" value="3" />
+            <span>Memory used only by the kernel</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cpu-and-memory-pressure-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cpu-and-memory-pressure-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Available is the estimate of memory a new program could get without swapping, and it counts reclaimable cache. The free column alone is misleading because Linux uses spare memory for caching.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-cpu-and-memory-pressure-q2" data-type="mcq" data-slug="cpu-and-memory-pressure" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Spotting CPU pressure</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which reading most clearly points to CPU pressure?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cpu-and-memory-pressure-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q2" value="0" />
+            <span>free shows only 50 MB free while buff/cache is large</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q2" value="1" />
+            <span>Load stays near 8 on a 4-core machine for several minutes, with plenty of available memory and low wa</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q2" value="2" />
+            <span>swpd is 200 MB but si and so are both zero</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q2" value="3" />
+            <span>A single top frame lists one process at 100 percent CPU</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cpu-and-memory-pressure-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cpu-and-memory-pressure-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A load that stays above the core count for minutes, with memory available and little I/O wait, is CPU pressure. Small free memory with large cache and old swap with zero si and so are normal on a healthy machine.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-cpu-and-memory-pressure-q3" data-type="mcq" data-slug="cpu-and-memory-pressure" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Swap activity in vmstat</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In vmstat output during a slow task, persistent nonzero si and so values indicate what?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cpu-and-memory-pressure-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q3" value="0" />
+            <span>CPU pressure from runnable processes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q3" value="1" />
+            <span>A full disk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q3" value="2" />
+            <span>A network stall</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q3" value="3" />
+            <span>Memory pressure forcing the machine to swap</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cpu-and-memory-pressure-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cpu-and-memory-pressure-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">si and so are the amounts swapped in and out per second. Nonzero values during a slow task mean the machine is swapping under load, which is memory pressure, not CPU or network pressure.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-cpu-and-memory-pressure-q4" data-type="mcq" data-slug="cpu-and-memory-pressure" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Judging a growing process</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Two top frames a few seconds apart show one process with a rising %MEM. What is the best conclusion?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cpu-and-memory-pressure-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q4" value="0" />
+            <span>It is a large but stable program, so it is fine</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q4" value="1" />
+            <span>Swap is harmless, so ignore it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q4" value="2" />
+            <span>A rising value is the pattern to investigate, such as a leak or runaway cache, rather than a stable large program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cpu-and-memory-pressure-q4" value="3" />
+            <span>The load averages must be wrong</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cpu-and-memory-pressure-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cpu-and-memory-pressure-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A flat large value may be fine, but a value that rises between samples is the one to investigate, because a leak or runaway cache looks like that. The trend across samples is what separates the two cases.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-cpu-and-memory-pressure">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The load average counts runnable and waiting processes, so compare it with the number of cores from nproc.</div><div class="takeaways__item">free -m reports memory in megabytes, and the available column is the one that shows how much room a new program has.</div><div class="takeaways__item">vmstat with an interval shows what changes over time, with r and b for queues and si and so for swapping.</div><div class="takeaways__item">top -b -n 1 writes one frame of the process table to a file, which makes it usable in reports and scripts.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man.openbsd.org/tmux.1" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> man.openbsd.org/tmux.1</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a><a class="further-reading__link" href="https://git-scm.com/docs" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> git-scm.com/docs</a><a class="further-reading__link" href="https://jqlang.org/manual/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> jqlang.org/manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/proc.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation for /proc</a><a class="further-reading__link" href="https://docs.kernel.org/accounting/psi.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Pressure Stall Information - Linux kernel documentation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-cpu-and-memory-pressure">
@@ -896,6 +1250,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Load is a queue, not a percentage</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Memory: free and available</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">vmstat: a sample over time</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">top: the process table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Pressure stall information</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Reading the three together</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Caches make free look full</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Swap is not always a symptom</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Reading the processes that use memory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-cpu-and-memory-pressure">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-cpu-and-memory-pressure">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-cpu-and-memory-pressure">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1406,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

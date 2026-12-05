@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>File Types: Regular, Directory, Device, FIFO &amp; Socket — Command Line In Depth</title>
-  <meta name="description" content="File Types: Regular, Directory, Device, FIFO &amp; Socket: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Every name in the tree refers to an inode of some type, and the type decides what reads and writes mean. A regular file holds bytes.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="File Types: Regular, Directory, Device, FIFO &amp; Socket — Command Line In Depth">
-  <meta property="og:description" content="File Types: Regular, Directory, Device, FIFO &amp; Socket: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Every name in the tree refers to an inode of some type, and the type decides what reads and writes mean. A regular file holds bytes.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/file-types-devices-fifos-sockets/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/file-types-devices-fifos-sockets.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="File Types: Regular, Directory, Device, FIFO &amp; Socket — Command Line In Depth">
-  <meta name="twitter:description" content="File Types: Regular, Directory, Device, FIFO &amp; Socket: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Every name in the tree refers to an inode of some type, and the type decides what reads and writes mean. A regular file holds bytes.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/file-types-devices-fifos-sockets.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "File Types: Regular, Directory, Device, FIFO & Socket",
-  "description": "File Types: Regular, Directory, Device, FIFO & Socket: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Every name in the tree refers to an inode of some type, and the type decides what reads and writes mean. A regular file holds bytes.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/file-types-devices-fifos-sockets.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/file-types-devices-fifos-sockets/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="file-types-devices-fifos-sockets" data-draft>
+    <div class="main__content" id="reader" data-prerendered="file-types-devices-fifos-sockets">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">File Types: Regular, Directory, Device, FIFO & Socket</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 2: Filesystem Navigation & Inodes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every name in the tree refers to an inode of some type, and the type decides what reads and writes mean. A regular file holds bytes. A directory holds names. A device file connects to a driver. A FIFO is a pipe with a name, and a socket is an endpoint for communication between processes. The type lives in the inode mode bits, and the first character of <code>ls -l</code> shows it.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,369 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-file-types-devices-fifos-sockets" data-action="quick-jump" data-target="check-slider-file-types-devices-fifos-sockets">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-file-types-devices-fifos-sockets" data-action="quick-jump" data-target="topic-takeaways-file-types-devices-fifos-sockets">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The type is part of the inode</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Regular files and directories</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Symbolic links</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Device files</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Named pipes (FIFOs)</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Sockets</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Why the type matters to a program</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Finding files by type</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 2: Filesystem Navigation & Inodes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The type is part of the inode</h2><p>The mode field of an inode contains a few bits that identify the file type, and the rest of the mode holds the permissions. The kernel checks the type before it applies a system call. Opening a directory for writing as if it were a file fails, and reading a socket with <code>cat</code> does not give you a file. The file type is set when the inode is created and does not change for the life of the inode.</p><p>The long listing shows the type as the first character of each line. The most common values are the hyphen for a regular file, the letter <code>d</code> for a directory, and the letter <code>l</code> for a symbolic link. The others are <code>c</code> for a character device, <code>b</code> for a block device, <code>p</code> for a named pipe, and <code>s</code> for a socket. The command <code>stat -c %F</code> prints the same information as words.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%F&#039;</span> <span class="tok-op">/</span>etc <span class="tok-op">/</span>dev<span class="tok-op">/</span>null <span class="tok-op">/</span>etc<span class="tok-op">/</span>hostname <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null
+ls <span class="tok-op">-</span>l <span class="tok-op">/</span>dev<span class="tok-op">/</span>null</code></pre></div><p>The directory <code>/etc</code> is reported as a directory. The device <code>/dev/null</code> is a character special file. Its listing starts with <code>c</code>, and the two numbers before the date are its major and minor device numbers, which identify the driver and the particular device.</p><h2 id="topic-sec-2">Regular files and directories</h2><p>A regular file is the type most people mean by a file. Its data is a sequence of bytes, and the filesystem maps those bytes to blocks. Most programs work only with regular files, which is why many tools fail or behave oddly when given a device or a FIFO. A directory is also a file to the kernel, but its contents are records of names and inode numbers, as the earlier unit explained. The kernel allows only a few operations on a directory, such as listing it and looking up names within it.</p><h2 id="topic-sec-3">Symbolic links</h2><p>A symbolic link is a file whose data is a path. It is listed with the type <code>l</code>, and it can point at any type of inode, including a directory or a device. The kernel follows it during path lookup, so most programs never see the link as a link unless they ask. Tools such as <code>ls -l</code>, <code>stat</code>, and <code>find -type l</code> can tell them apart. The option <code>-L</code> in many commands tells them to follow links.</p><h2 id="topic-sec-4">Device files</h2><p>A character device transfers data one byte at a time, such as a terminal or a random number generator, and a block device transfers fixed-size blocks, such as a disk. Each device file contains a major number, which selects the driver, and a minor number, which selects the specific device that the driver manages. You rarely create device files by hand on a modern system, because the kernel and the device manager create them when hardware appears. Creating one requires privileges. The unprivileged lab cannot make new device nodes, but it can read the existing ones.</p><p>The device <code>/dev/null</code> is the simplest example. It accepts writes and discards them, and reads return end of file. The device <code>/dev/zero</code> returns an endless stream of zero bytes, which is useful for making test files of a chosen size. Both are character devices.</p><h2 id="topic-sec-5">Named pipes (FIFOs)</h2><p>A named pipe is created with <code>mkfifo</code>. It appears in the directory tree with the type <code>p</code>, but it holds no data on disk. Opening it for reading blocks until a writer opens it, and the reverse. The kernel moves bytes from the writer to the reader through memory. A FIFO gives two unrelated programs a rendezvous point in the filesystem, which an anonymous pipe made by the shell cannot do. Anonymous pipes, the vertical bar between commands, are covered in the process module.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+mkfifo demo<span class="tok-op">-</span>pipe
+ls <span class="tok-op">-</span>l demo<span class="tok-op">-</span>pipe
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%F&#039;</span> demo<span class="tok-op">-</span>pipe</code></pre></div><h2 id="topic-sec-6">Sockets</h2><p>A Unix domain socket is an endpoint for communication between processes on the same machine. It appears as a file of type <code>s</code>, and programs connect to it by name. The Docker client and many system services use this mechanism, and you will often see sockets under <code>/run</code>. The socket file does not contain the messages. The kernel handles them in memory, and the file is only the rendezvous point. A socket exists only while a process has it open, so a stale socket file left behind by a crashed program can block a new one from starting.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a command reports that it expected a regular file and got something else, run <code>stat -c %F</code> on the path first. It tells you immediately whether you have a device, a pipe, a socket, or a link.</p></div><h2 id="topic-sec-7">Why the type matters to a program</h2><p>Most programs check the type before they act, and many fail with a message that looks confusing until you know the type. A tool that copies a file reads from it until end of file, so pointing it at a FIFO blocks until a writer appears, and pointing it at a character device may read forever. A program that expects a directory and finds a symbolic link to a file must decide whether to follow the link. The type therefore decides whether a command is safe to run on a given path, and checking it first is a good habit in scripts.</p><p>The same reasoning applies to device files. Writing to the wrong device can destroy data, so a script that accepts a path from a user should check the type before it writes. The test <code>-f</code> accepts only regular files, which is a safer default than testing for existence alone.</p><h2 id="topic-sec-8">Finding files by type</h2><p>Later modules use <code>find -type</code> with the letters f, d, l, p, s, c, and b to select entries by type. The same letters appear in the long listing, so the vocabulary carries over. Use the type test whenever you want to act on files of one kind and leave the others alone.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>In the lab you will create a named pipe, read the type of a device file, and then find a symbolic link by type. The checks look at the output that you save, so the evidence matches the type the kernel reports.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-file-types-devices-fifos-sockets" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Find entries by type</h2>
+            <p class="build-lab-card__desc">Create a named pipe, a symbolic link, and a regular file, then find each one by type.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="file-types-devices-fifos-sockets" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the named pipe</div>
+                <div class="build-lab-step-card__concept">The directory types holds a regular file, a named pipe, and a symbolic link. Save the names of the pipes: ``<code>bash
+find types -maxdepth 1 -type p &gt; fifos.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The find test -type p selects named pipes.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="file-types-devices-fifos-sockets" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the type of a device</div>
+                <div class="build-lab-step-card__concept">Save the type of /dev/null as a word: ``<code>bash
+stat -c %F /dev/null &gt; device.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>stat -c %F prints the file type. /dev/null is a device file.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="file-types-devices-fifos-sockets" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the symbolic link</div>
+                <div class="build-lab-step-card__concept">Save the names of the symbolic links in types: ``<code>bash
+find types -maxdepth 1 -type l &gt; links.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The find test -type l selects symbolic links.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="file-types-devices-fifos-sockets" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-file-types-devices-fifos-sockets">
+      <section class="check-slider" data-slug="file-types-devices-fifos-sockets" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Named pipe in ls" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Type of /dev/null" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: find by type" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why a program hangs on a FIFO" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-file-types-devices-fifos-sockets-q1" data-type="mcq" data-slug="file-types-devices-fifos-sockets" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Named pipe in ls</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which character starts the ls -l line for a named pipe?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-file-types-devices-fifos-sockets-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q1" value="0" />
+            <span>p</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q1" value="1" />
+            <span>s</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q1" value="2" />
+            <span>l</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q1" value="3" />
+            <span>c</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="file-types-devices-fifos-sockets-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-file-types-devices-fifos-sockets-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The first column uses p for a FIFO. s is a socket, l is a symbolic link, and c is a character device.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-file-types-devices-fifos-sockets-q2" data-type="mcq" data-slug="file-types-devices-fifos-sockets" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Type of /dev/null</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does stat -c %F /dev/null print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-file-types-devices-fifos-sockets-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q2" value="0" />
+            <span>regular empty file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q2" value="1" />
+            <span>character special file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q2" value="2" />
+            <span>directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q2" value="3" />
+            <span>symbolic link</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="file-types-devices-fifos-sockets-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-file-types-devices-fifos-sockets-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">/dev/null is a device file that connects to a character driver, so stat reports it as a character special file. Its contents are not stored on disk, so it is not a regular empty file.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-file-types-devices-fifos-sockets-q3" data-type="mcq" data-slug="file-types-devices-fifos-sockets" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">find by type</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which entries does find -type s select?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-file-types-devices-fifos-sockets-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q3" value="0" />
+            <span>Sockets</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q3" value="1" />
+            <span>Symbolic links</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q3" value="2" />
+            <span>Sparse files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q3" value="3" />
+            <span>Setuid files</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="file-types-devices-fifos-sockets-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-file-types-devices-fifos-sockets-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The type letter s selects Unix domain sockets. Symbolic links use l, sparse files are regular files and have no type letter, and setuid is a permission bit rather than a type.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-file-types-devices-fifos-sockets-q4" data-type="mcq" data-slug="file-types-devices-fifos-sockets" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why a program hangs on a FIFO</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A program that reads a named pipe appears to hang until something else runs. What explains this?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-file-types-devices-fifos-sockets-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q4" value="0" />
+            <span>Opening a FIFO blocks until the other end is opened, so the reader waits for a writer</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q4" value="1" />
+            <span>FIFOs cannot hold any data at all</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q4" value="2" />
+            <span>FIFOs are always empty device files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-file-types-devices-fifos-sockets-q4" value="3" />
+            <span>The kernel refuses to read any named file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="file-types-devices-fifos-sockets-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-file-types-devices-fifos-sockets-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A FIFO is a rendezvous point, and the kernel makes an open for reading wait until a writer opens the other end. The reader is not broken; it is waiting for a writer, which is the intended behavior.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-file-types-devices-fifos-sockets">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The file type is stored in the inode, and the first character of ls -l shows it: - regular, d directory, l link, c and b devices, p FIFO, s socket.</div><div class="takeaways__item">Device files connect a name to a driver through major and minor numbers, and /dev/null discards everything written to it.</div><div class="takeaways__item">A named pipe is a rendezvous point with no data on disk, and a socket is an in-memory channel between processes.</div><div class="takeaways__item">stat -c %F prints the type as a word, and find -type selects entries by type.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Filesystem Hierarchy Standard</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) and FIFOs: man7 overview</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> unix(7): sockets for local interprocess communication</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-file-types-devices-fifos-sockets">
@@ -896,6 +1248,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The type is part of the inode</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Regular files and directories</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Symbolic links</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Device files</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Named pipes (FIFOs)</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Sockets</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Why the type matters to a program</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Finding files by type</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-file-types-devices-fifos-sockets">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-file-types-devices-fifos-sockets">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-file-types-devices-fifos-sockets">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1404,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

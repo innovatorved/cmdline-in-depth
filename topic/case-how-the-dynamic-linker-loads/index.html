@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How the Dynamic Linker Loads a Program — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: How the Dynamic Linker Loads a Program: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware.">
+  <meta name="description" content="When you type a command, the kernel does not run the program directly. It maps the program file, notices that the file names an interpreter, and starts the.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How the Dynamic Linker Loads a Program — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: How the Dynamic Linker Loads a Program: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware.">
+  <meta property="og:description" content="When you type a command, the kernel does not run the program directly. It maps the program file, notices that the file names an interpreter, and starts the.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-the-dynamic-linker-loads/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-dynamic-linker-loads.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How the Dynamic Linker Loads a Program — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: How the Dynamic Linker Loads a Program: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware.">
+  <meta name="twitter:description" content="When you type a command, the kernel does not run the program directly. It maps the program file, notices that the file names an interpreter, and starts the.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-dynamic-linker-loads.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How the Dynamic Linker Loads a Program",
-  "description": "System Deep-Dive: How the Dynamic Linker Loads a Program: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware.",
+  "description": "When you type a command, the kernel does not run the program directly. It maps the program file, notices that the file names an interpreter, and starts the.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-dynamic-linker-loads.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-the-dynamic-linker-loads/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-how-the-dynamic-linker-loads" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-how-the-dynamic-linker-loads">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When you type a command, the kernel does not run the program directly. It maps the program file, notices that the file names an interpreter, and starts the dynamic loader first. The loader then finds every shared library the program needs, maps them, resolves the symbols that connect them, and finally jumps to the program entry point. This case follows those steps for a single run of ls, so that a loader error or a slow start makes sense.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,266 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-how-the-dynamic-linker-loads" data-action="quick-jump" data-target="check-slider-case-how-the-dynamic-linker-loads">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-the-dynamic-linker-loads" data-action="quick-jump" data-target="topic-takeaways-case-how-the-dynamic-linker-loads">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The problem</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Step one: the kernel reads the header</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Step two: the kernel starts the loader</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Step three: the loader finds the libraries</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Step four: relocation and symbol resolution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Step five: run initializers and jump to main</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Where the time goes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>What to check when a program will not start</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem</h2><p>A program starts quickly, but a few of them start slowly, and some fail at launch with a message about a missing shared object. Both problems happen before the program runs its own code, so they are invisible to a debugger attached at main. To understand them, you need to follow the work the kernel and the loader do between the execve call and the first line of the program. This case uses ls on the lab machine as the example.</p><h2 id="topic-sec-2">Step one: the kernel reads the header</h2><p>The execve system call opens the file and reads its header. An ELF file starts with a fixed header that names the type of the file and its entry point, and a program header table that describes the segments to map. The kernel also looks for a segment called the interpreter, which holds the path of the dynamic loader. For a dynamic program, that path is the loader, not the program.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">file <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls</code></pre></div><p>The output names the type of the file and says it is dynamically linked. The interpreter path is recorded in the file itself, and the kernel uses it to decide what to run first. A statically linked program has no interpreter, and the kernel jumps to its entry point directly.</p><h2 id="topic-sec-3">Step two: the kernel starts the loader</h2><p>The kernel maps the program segments into the new address space and then maps the loader. It places the program arguments and environment on the stack, and it starts execution at the loader entry point, not at the program. From this point, the loader is the first code that runs in the process, and it runs with the same PID that execve kept.</p><h2 id="topic-sec-4">Step three: the loader finds the libraries</h2><p>The loader reads the dynamic section of the program, which lists the names of the libraries it needs. For each name, it searches the embedded RPATH and RUNPATH directories, the LD_LIBRARY_PATH variable, and then the configured system directories. The first match is mapped into memory. The loader then looks at each library in turn, because a library can need others, and it builds the complete list.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ldd <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls</code></pre></div><p>The ldd output is the list the loader built, shown with the path where each library was found. On this machine the loader is the musl loader, and the C library it provides is part of the same file. The order of the lines shows the order of discovery, which is useful when two copies of a library exist.</p><h2 id="topic-sec-5">Step four: relocation and symbol resolution</h2><p>A shared library does not know the address where it will be mapped, so the loader adjusts the code and data that refer to addresses. This process is called relocation. The loader also resolves symbols, which are names such as the function that prints a string. A call from the program to a library function is bound to the address of the function in the library that provides it.</p><p>Binding can be done at load time or at the first call. Lazy binding delays the work until a function is used, which speeds up the start. Some hardened programs choose eager binding, so that every symbol is resolved at start and a missing one fails at once.</p><h2 id="topic-sec-6">Step five: run initializers and jump to main</h2><p>Before control reaches the program, the loader runs the constructor functions of each library, in dependency order. The C library uses this step to set up its state. Only then does the loader jump to the program entry point, which calls main. The program sees its arguments, its environment, and a working C library.</p><h2 id="topic-sec-7">Where the time goes</h2><p>A slow start usually spends its time in relocation, in searching many directories for a library, or in reading many files from a cold disk. A failure at start usually happens in the search step, and the loader prints the name of the library it could not find. Both costs grow with the number of libraries, which is why a program that links many optional libraries starts more slowly than one that does not.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a program fails at start with a loader error, compare the missing name with the output of ldd for that program. The name is the library the search could not satisfy, and the fix is to make it visible on the search path.</p></div><h2 id="topic-sec-8">What to check when a program will not start</h2><p>Start with the interpreter line from file, then list the libraries with ldd, and look for the word not found. Check the runpath and LD_LIBRARY_PATH if the library exists somewhere else on disk. Finally, read the loaded libraries of a running process from its maps file, because that shows what the loader actually mapped.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>c <span class="tok-str">&quot;\.so&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>maps</code></pre></div><p>The command counts the shared objects that the current shell has mapped. A running process shows its real libraries, which is the ground truth when the static view from ldd is not enough.</p></div></article><div id="check-slider-case-how-the-dynamic-linker-loads">
+      <section class="check-slider" data-slug="case-how-the-dynamic-linker-loads" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: First code to run" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Who maps the libraries" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Same PID after execve" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Diagnosing a start failure" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-dynamic-linker-loads-q1" data-type="mcq" data-slug="case-how-the-dynamic-linker-loads" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">First code to run</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">For a dynamically linked executable, which code does the kernel start first after execve?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-dynamic-linker-loads-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q1" value="0" />
+            <span>The dynamic loader named by the ELF interpreter</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q1" value="1" />
+            <span>The program main function</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q1" value="2" />
+            <span>The shell that started the program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q1" value="3" />
+            <span>The C library init file on disk</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-dynamic-linker-loads-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-dynamic-linker-loads-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel finds the interpreter in the ELF file and starts the dynamic loader, which later jumps to the program entry point. main runs after the loader has finished its work.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-dynamic-linker-loads-q2" data-type="mcq" data-slug="case-how-the-dynamic-linker-loads" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Who maps the libraries</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which component maps the shared libraries and resolves the symbols that connect them to the program?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-dynamic-linker-loads-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q2" value="0" />
+            <span>The kernel directly, during execve</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q2" value="1" />
+            <span>The dynamic loader</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q2" value="2" />
+            <span>The shell that started the program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q2" value="3" />
+            <span>ldd, when the program runs</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-dynamic-linker-loads-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-dynamic-linker-loads-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The dynamic loader does the mapping and the relocation work. The kernel only maps the program and the loader, and ldd is a tool that reports the result rather than performing the load.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-dynamic-linker-loads-q3" data-type="mcq" data-slug="case-how-the-dynamic-linker-loads" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Same PID after execve</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A process calls execve and keeps the same PID afterward. Why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-dynamic-linker-loads-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q3" value="0" />
+            <span>execve creates a new process with a new PID</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q3" value="1" />
+            <span>The loader assigns a fresh PID to the program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q3" value="2" />
+            <span>execve keeps the PID and replaces the program image</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q3" value="3" />
+            <span>The shell renumbers the process</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-dynamic-linker-loads-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-dynamic-linker-loads-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">execve replaces the memory image of the existing process and keeps its PID. A new PID comes only from fork.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-the-dynamic-linker-loads-q4" data-type="mcq" data-slug="case-how-the-dynamic-linker-loads" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Diagnosing a start failure</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A program fails at start with a message that a library is missing. What is the most direct first step?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-the-dynamic-linker-loads-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q4" value="0" />
+            <span>Rebuild the kernel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q4" value="1" />
+            <span>Change the TERM variable</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q4" value="2" />
+            <span>Raise the process limits with ulimit</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-the-dynamic-linker-loads-q4" value="3" />
+            <span>Compare the missing name with the ldd output for that program, and check where the loader searched</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-the-dynamic-linker-loads-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-the-dynamic-linker-loads-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The missing name is the library the loader could not satisfy, and ldd shows what the loader resolved. The other steps do not affect library search.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-how-the-dynamic-linker-loads">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The kernel reads the ELF interpreter path and starts the dynamic loader first, with the same PID that execve kept.</div><div class="takeaways__item">The loader searches embedded RPATH and RUNPATH directories, LD_LIBRARY_PATH, and then the system directories, and maps each library it finds.</div><div class="takeaways__item">Relocation and symbol binding connect the program to the library code before main runs.</div><div class="takeaways__item">A loader failure names the missing library, and /proc/PID/maps shows what a running process actually loaded.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/elf.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> elf(5) man page</a><a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/elf.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> elf(5) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-the-dynamic-linker-loads">
@@ -896,6 +1145,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The problem</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Step one: the kernel reads the header</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Step two: the kernel starts the loader</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Step three: the loader finds the libraries</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Step four: relocation and symbol resolution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Step five: run initializers and jump to main</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Where the time goes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">What to check when a program will not start</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-how-the-dynamic-linker-loads">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-how-the-dynamic-linker-loads">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1293,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

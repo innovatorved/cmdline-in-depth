@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tracing System Calls with strace — Command Line In Depth</title>
-  <meta name="description" content="Tracing System Calls with strace: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Every program you run asks the kernel for help: open a file, allocate memory, write to a terminal, create a process. Those requests are system calls. strace.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Tracing System Calls with strace — Command Line In Depth">
-  <meta property="og:description" content="Tracing System Calls with strace: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Every program you run asks the kernel for help: open a file, allocate memory, write to a terminal, create a process. Those requests are system calls. strace.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/tracing-syscalls-with-strace/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/tracing-syscalls-with-strace.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tracing System Calls with strace — Command Line In Depth">
-  <meta name="twitter:description" content="Tracing System Calls with strace: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Every program you run asks the kernel for help: open a file, allocate memory, write to a terminal, create a process. Those requests are system calls. strace.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/tracing-syscalls-with-strace.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Tracing System Calls with strace",
-  "description": "Tracing System Calls with strace: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Every program you run asks the kernel for help: open a file, allocate memory, write to a terminal, create a process. Those requests are system calls. strace.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/tracing-syscalls-with-strace.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/tracing-syscalls-with-strace/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="tracing-syscalls-with-strace" data-draft>
+    <div class="main__content" id="reader" data-prerendered="tracing-syscalls-with-strace">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Tracing System Calls with strace</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 17: Syscalls, Namespaces & cgroups</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every program you run asks the kernel for help: open a file, allocate memory, write to a terminal, create a process. Those requests are system calls. strace stands between a program and the kernel and prints each request and its result, so you can see what a command does without reading its source.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,366 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-tracing-syscalls-with-strace" data-action="quick-jump" data-target="check-slider-tracing-syscalls-with-strace">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-tracing-syscalls-with-strace" data-action="quick-jump" data-target="topic-takeaways-tracing-syscalls-with-strace">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Programs ask the kernel for everything</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>What strace prints</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Filtering the noise</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Summaries and counts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Limits you should know</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Where this leads</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Reading one line carefully</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Questions strace answers well</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 17: Syscalls, Namespaces & cgroups.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Programs ask the kernel for everything</h2><p>A user program cannot touch the disk, the network card, or another process's memory directly. It has to ask the kernel. The request goes through a fixed set of entry points called system calls, and each one has a name and a number. <code>openat</code> opens a file, <code>read</code> and <code>write</code> move bytes, <code>execve</code> replaces the program image, and <code>mmap</code> maps memory into the address space. The C library wraps these calls in functions that look ordinary, so <code>fopen</code> eventually becomes a system call that you never see in the source.</p><p>When a command misbehaves, the system calls usually tell the story faster than the code. If a program reports that a file is missing, the trace shows which path it tried and what the kernel answered. If a program hangs, the trace shows the call it is blocked in. strace is the tool that prints that conversation.</p><h2 id="topic-sec-2">What strace prints</h2><p>strace starts a command, uses the ptrace interface to stop it at each system call entry and exit, and prints one line per call. A line contains the call name, its arguments in a readable form, and the return value after the equals sign. A failed call returns -1 and sets an error number, and strace prints both the number and its name, such as <code>ENOENT</code>, which means no such file or directory.</p><p>strace writes its report to standard error, not standard output. That matters when you pipe or redirect a command. The program's own output stays on standard output, and the trace lands on the terminal beside it, which is usually what you want. The option <code>-o</code> sends the trace to a file instead, which keeps the terminal clean.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>o trace<span class="tok-op">.</span>txt ls <span class="tok-op">/</span>workspace</code></pre></div><p>The listing appears on the terminal, and trace.txt holds the system calls. The first line of the trace is an <code>execve</code> call that started <code>ls</code>. The last line reports the exit status, such as <code>+++ exited with 0 +++</code>.</p><h2 id="topic-sec-3">Filtering the noise</h2><p>A simple program makes a few dozen system calls, and a shell pipeline can make hundreds. Most are not interesting for a given question. The <code>-e</code> option selects which calls to trace. The expression <code>-e trace=openat</code> keeps only file opens, and <code>-e trace=file</code> keeps every call that takes a path name. Other classes include <code>network</code>, <code>process</code>, and <code>memory</code>. The strace manual page describes the full set of classes.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>file ls <span class="tok-op">/</span>nope</code></pre></div><p>This run shows the path lookups that <code>ls</code> attempts. The failed lookup on <code>/nope</code> ends with <code>ENOENT</code>, and the program then prints its error message and exits with status 2. The trace explains the message: the kernel said the path does not exist, and the program reported that fact.</p><h2 id="topic-sec-4">Summaries and counts</h2><p>Reading every line is not always practical. The <code>-c</code> option counts calls instead of printing them. It prints a table with the time spent in each call, the number of calls, the number of errors, and the call name, with a total row at the bottom. This summary answers questions such as whether a program spends its time reading small chunks or waiting on the network.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>c <span class="tok-op">-</span>o summary<span class="tok-op">.</span>txt ls <span class="tok-op">/</span>workspace</code></pre></div><p>Summary mode is also a fast way to compare two versions of a tool. If one version makes many more <code>read</code> calls, its buffering is probably smaller, and that often explains a slowdown.</p><h2 id="topic-sec-5">Limits you should know</h2><p>strace slows the traced program down, because every call stops the process twice. Timing numbers from a traced run are useful for relative comparisons, not for absolute speed. strace also sees only the calls a process makes. A program that asks a library for work, and the library asks the kernel, still shows only the kernel side, so the trace is accurate but can be harder to connect to the code.</p><p>Attaching to a running process with <code>-p</code> requires permission to trace that process. On many systems the kernel's Yama policy limits attaching to processes that are not your own children. The lab only traces commands it starts, which is the common case.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab has no man pages. Use <code>strace --help</code> for the option list, and read the strace and system call pages on man7.org for the details of each call.</p></div><h2 id="topic-sec-6">Where this leads</h2><p>The rest of this module uses the same idea. The <code>/proc</code> filesystem shows the state that the kernel keeps for each process, file descriptors show which files are open, and namespaces and cgroups show how the kernel isolates a process. Each of those sections can be checked with strace, which makes the kernel side of a command visible.</p><h2 id="topic-sec-7">Reading one line carefully</h2><p>A typical trace line for a file open looks like the sample below. It is output, not a command to type.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-fn">openat</span>(AT_FDCWD<span class="tok-op">,</span> <span class="tok-str">&quot;/etc/passwd&quot;</span><span class="tok-op">,</span> O_RDONLY) <span class="tok-op">=</span> <span class="tok-num">3</span></code></pre></div><p>Read it from left to right. The name is the system call, and the arguments follow in parentheses. AT_FDCWD means a relative path is resolved from the current working directory. The quoted string is the path, and O_RDONLY is the flag set. The number after the equals sign is the return value, which here is the new file descriptor 3, because 0, 1, and 2 were already open. A return value of -1 followed by an error name means the call failed. Learning to read those four parts of a line is most of the skill, and the rest is knowing which calls matter for your problem.</p><p>When you only want to know whether a program read a file at all, search the trace for the path. The trace is plain text with one call on each line, so grep returns the call together with its result.</p><h2 id="topic-sec-8">Questions strace answers well</h2><p>Three questions come up again and again. Why did a command fail with a vague message? Look for the last call that returned an error, because the message usually reflects it. Which configuration file did a program read? Filter for openat and read the paths in order. Why is a program slow? Read the summary and see whether the time sits in a few calls, such as a long read or a blocking wait. Each question maps to one option, and remembering that mapping saves a lot of time.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-tracing-syscalls-with-strace" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Watch system calls with strace</h2>
+            <p class="build-lab-card__desc">Use strace to record execve calls, count system calls, and catch a failed open.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="tracing-syscalls-with-strace" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the execve call</div>
+                <div class="build-lab-step-card__concept">Run ls under strace and keep only the execve system call. Write strace output to a file with -o so the listing and the trace do not mix on the terminal: ``<code>bash
+strace -o execve.txt -e trace=execve ls /workspace &gt; /dev/null
+</code>`` Open execve.txt and find the line that starts with execve(. The last line should say the process exited with 0.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>strace writes its report to the file named after -o. The filter -e trace=execve keeps the report short.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="tracing-syscalls-with-strace" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Count the system calls</div>
+                <div class="build-lab-step-card__concept">The -c option replaces the per-call trace with a summary table, one row for each system call and a total row at the bottom: ``<code>bash
+strace -c -o summary.txt ls /workspace &gt; /dev/null
+</code>`` Open summary.txt. Find the row for openat and the row labelled total.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use -c, not -e. The header of the table names the columns, and the last row is labelled total.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="tracing-syscalls-with-strace" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Catch a failed path lookup</div>
+                <div class="build-lab-step-card__concept">Trace file-related calls for a path that does not exist. Send the trace to errors.txt and discard the error text that ls prints to the terminal: ``<code>bash
+strace -o errors.txt -e trace=file ls /nope &gt; /dev/null 2&gt;&amp;1
+</code>`` Search errors.txt for ENOENT. That is the error number the kernel returns when a path does not exist.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Each failed call ends with = -1 followed by an error name. Search for the name ENOENT.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="tracing-syscalls-with-strace" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-tracing-syscalls-with-strace">
+      <section class="check-slider" data-slug="tracing-syscalls-with-strace" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Writing the trace to a file" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Showing only path lookups" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Reading a failed call" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Where the trace goes in a pipeline" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-tracing-syscalls-with-strace-q1" data-type="mcq" data-slug="tracing-syscalls-with-strace" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Writing the trace to a file</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which strace option sends the trace to a file instead of the terminal?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tracing-syscalls-with-strace-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q1" value="0" />
+            <span>-c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q1" value="1" />
+            <span>-o</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q1" value="2" />
+            <span>-e</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q1" value="3" />
+            <span>-p</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tracing-syscalls-with-strace-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tracing-syscalls-with-strace-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -o option names an output file for the trace. The -c option switches to a summary table, -e selects which calls to trace, and -p attaches to a running process.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-tracing-syscalls-with-strace-q2" data-type="mcq" data-slug="tracing-syscalls-with-strace" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Showing only path lookups</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run strace ls /nope and want to see only the calls that take a path name. Which option does that?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tracing-syscalls-with-strace-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q2" value="0" />
+            <span>-e trace=file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q2" value="1" />
+            <span>-c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q2" value="2" />
+            <span>-p 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q2" value="3" />
+            <span>-e trace=network</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tracing-syscalls-with-strace-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tracing-syscalls-with-strace-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The file class in -e trace=file selects every call that takes a path. The -c option only prints counts, and -e trace=network selects socket calls, which ls does not make for a missing path.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-tracing-syscalls-with-strace-q3" data-type="mcq" data-slug="tracing-syscalls-with-strace" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading a failed call</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A trace line ends with = -1 ENOENT. What does that line tell you?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tracing-syscalls-with-strace-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q3" value="0" />
+            <span>The call succeeded and returned one byte</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q3" value="1" />
+            <span>The process was killed by signal 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q3" value="2" />
+            <span>The call failed because the path or file does not exist</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q3" value="3" />
+            <span>File descriptor 1 was closed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tracing-syscalls-with-strace-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tracing-syscalls-with-strace-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A return value of -1 with an error name means the call failed, and ENOENT means no such file or directory. The other answers describe a successful return or a signal, which do not match the error name.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-tracing-syscalls-with-strace-q4" data-type="mcq" data-slug="tracing-syscalls-with-strace" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where the trace goes in a pipeline</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run strace ls /workspace | wc -l. Which statement about the output is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tracing-syscalls-with-strace-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q4" value="0" />
+            <span>The trace is counted, because strace writes to standard output</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q4" value="1" />
+            <span>The count includes the trace lines, because both go to the pipe</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q4" value="2" />
+            <span>The count only includes the listing lines, because strace writes its report to standard error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tracing-syscalls-with-strace-q4" value="3" />
+            <span>The count is zero, because strace blocks the pipe</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tracing-syscalls-with-strace-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tracing-syscalls-with-strace-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">strace writes its report to standard error, which stays on the terminal, so the pipe receives only what ls prints to standard output. The other answers assume strace writes to standard output or blocks the pipe, and neither is true.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-tracing-syscalls-with-strace">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A system call is the request a program makes to the kernel for any action on files, memory, processes, or the network.</div><div class="takeaways__item">strace prints each system call with its arguments and return value, and writes the trace to standard error unless you use -o.</div><div class="takeaways__item">-e trace= filters the calls you see, and -c replaces the trace with a summary table of counts and time.</div><div class="takeaways__item">A failed call returns -1 and an error name such as ENOENT, which usually explains a failure faster than the program's message.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/cgroup-v2</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-tracing-syscalls-with-strace">
@@ -896,6 +1245,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Programs ask the kernel for everything</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">What strace prints</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Filtering the noise</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Summaries and counts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Limits you should know</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Where this leads</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Reading one line carefully</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Questions strace answers well</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-tracing-syscalls-with-strace">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-tracing-syscalls-with-strace">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-tracing-syscalls-with-strace">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1397,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

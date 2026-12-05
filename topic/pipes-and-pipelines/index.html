@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pipes &amp; Pipelines — Command Line In Depth</title>
-  <meta name="description" content="Pipes &amp; Pipelines: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="A pipe joins the standard output of one command to the standard input of the next, so data flows through a chain of small programs.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pipes &amp; Pipelines — Command Line In Depth">
-  <meta property="og:description" content="Pipes &amp; Pipelines: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="A pipe joins the standard output of one command to the standard input of the next, so data flows through a chain of small programs.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/pipes-and-pipelines/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/pipes-and-pipelines.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pipes &amp; Pipelines — Command Line In Depth">
-  <meta name="twitter:description" content="Pipes &amp; Pipelines: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="A pipe joins the standard output of one command to the standard input of the next, so data flows through a chain of small programs.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/pipes-and-pipelines.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Pipes & Pipelines",
-  "description": "Pipes & Pipelines: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "A pipe joins the standard output of one command to the standard input of the next, so data flows through a chain of small programs.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/pipes-and-pipelines.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/pipes-and-pipelines/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="pipes-and-pipelines" data-draft>
+    <div class="main__content" id="reader" data-prerendered="pipes-and-pipelines">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A pipe joins the standard output of one command to the standard input of the next, so data flows through a chain of small programs. Each command reads, transforms, and writes, and none of them needs to know about the others. The pipeline is the central idea of the Unix command line, and it works because of the three standard streams you have already met.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,373 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-pipes-and-pipelines" data-action="quick-jump" data-target="check-slider-pipes-and-pipelines">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-pipes-and-pipelines" data-action="quick-jump" data-target="topic-takeaways-pipes-and-pipelines">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What a pipe is</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Building a pipeline</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Exit status of a pipeline</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Pipes are not files</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Early exit and SIGPIPE</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Each stage runs in a subshell</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: a three-stage pipeline</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 7: Streams, Redirection & Pipes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What a pipe is</h2><p>The vertical bar <code>|</code> creates an anonymous pipe. The kernel allocates a buffer that has a write end and a read end. The shell gives the write end to the left command as its standard output, and the read end to the right command as its standard input. Neither program sees a file. They read and write bytes, and the kernel carries the bytes between them.</p><p>A pipe holds only a limited amount of data at a time. If the reader is slow, the writer blocks when the buffer is full, and if the reader is fast, it blocks waiting for more. This flow control is automatic, which means a pipeline can process far more data than fits in memory.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;pear\napple\nfig\n&#039;</span> <span class="tok-op">|</span> sort</code></pre></div><p>The output is <code>apple</code>, <code>fig</code>, <code>pear</code>. The <code>printf</code> builtin wrote the three lines into the pipe, and <code>sort</code> read them all, sorted them, and wrote the result to the terminal.</p><h2 id="topic-sec-2">Building a pipeline</h2><p>A pipeline is two or more commands joined by pipes. Each command in the chain runs concurrently, not one after another, so the producer and consumer work at the same time. The shell waits for all of them to finish before it shows the next prompt.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;b\na\nb\na\nb\n&#039;</span> <span class="tok-op">|</span> sort <span class="tok-op">|</span> uniq <span class="tok-op">-</span>c <span class="tok-op">|</span> sort <span class="tok-op">-</span>rn</code></pre></div><p>The output lists the distinct lines with their counts, highest count first. The first command produces the input, the second groups equal lines, the third counts them, and the last ranks the counts. Each stage is small and does one job, which is what makes the whole chain easy to test and to change.</p><h2 id="topic-sec-3">Exit status of a pipeline</h2><p>The exit status of a pipeline is the status of its last command. Earlier commands may fail without changing that result. This is a frequent source of silent errors in scripts, because a failing first stage can produce partial output that the last stage accepts happily.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-op">|</span> wc <span class="tok-op">-</span>l<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The count is <code>0</code>, and the status is <code>0</code> as well, even though <code>ls</code> failed. The status belongs to <code>wc</code>, which succeeded. To see every stage, read the <code>PIPESTATUS</code> array, which holds one status per command in the most recent pipeline.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-op">|</span> wc <span class="tok-op">-</span>l<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;${PIPESTATUS[@]}&quot;</span></code></pre></div><p>The printed statuses are <code>2 0</code>, showing that <code>ls</code> failed with 2 and <code>wc</code> succeeded. Inside a script you can also set <code>set -o pipefail</code>, which makes the pipeline status the rightmost non-zero status. That is usually what you want when any failure should count.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Without pipefail, a failing producer is hidden behind a successful consumer. Enable <code>set -o pipefail</code> in scripts that depend on the data being complete.</p></div><h2 id="topic-sec-4">Pipes are not files</h2><p>A pipe has no name, no size, and no stored contents. Once a reader takes bytes out of the buffer, they are gone, and a second reader cannot read them again. This is the main difference from a file, and it is why a pipeline cannot be rewound. If a later stage needs the data twice, the data must be saved somewhere first, which is the job of tee.</p><p>A pipe also does not have an end-of-file marker of its own. The reader sees end of file only when every writer has closed its write end. Forgetting that a background process still holds the write end can make a reader wait forever, and this is a common cause of pipelines that hang.</p><h2 id="topic-sec-5">Early exit and SIGPIPE</h2><p>Sometimes the reader stops before the writer has finished. The classic example is <code>head</code>, which reads a few lines and then exits. When the writer next tries to write to a pipe with no reader, the kernel sends it SIGPIPE, and the writer normally dies quietly. This is why commands such as <code>yes</code> end cleanly when piped into <code>head</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">yes <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">3</span></code></pre></div><p>The output is three lines of <code>y</code>. The <code>yes</code> command would otherwise write forever, but it stops when <code>head</code> closes the read end. The exit status of this pipeline is the status of <code>head</code>, which is 0.</p><h2 id="topic-sec-6">Each stage runs in a subshell</h2><p>In bash, every command in a pipeline runs in its own subshell by default. A variable assigned inside a pipeline stage is therefore lost when the pipeline ends. This surprises people who write a loop at the end of a pipe and expect it to update a counter.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">count<span class="tok-op">=</span><span class="tok-num">0</span>
+printf <span class="tok-str">&#039;a\nb\n&#039;</span> <span class="tok-op">|</span> <span class="tok-kw">while</span> read <span class="tok-op">-</span>r x<span class="tok-op">;</span> <span class="tok-kw">do</span> count<span class="tok-op">=</span>$((count<span class="tok-op">+</span><span class="tok-num">1</span>))<span class="tok-op">;</span> <span class="tok-kw">done</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$count&quot;</span></code></pre></div><p>The output is <code>count=0</code>, because the loop ran in a subshell and its changes disappeared. A fix is to avoid the pipe, for example by redirecting from a file or using process substitution, which a later lesson covers.</p><h2 id="topic-sec-7">Hands-on: a three-stage pipeline</h2><p>Build a small report from a list of words. The pipeline below splits the words onto separate lines, sorts them, and counts the distinct entries with the most frequent first.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;the cat the dog\n&#039;</span> <span class="tok-op">|</span> tr <span class="tok-str">&#039; &#039;</span> <span class="tok-str">&#039;\n&#039;</span> <span class="tok-op">|</span> sort <span class="tok-op">|</span> uniq <span class="tok-op">-</span>c <span class="tok-op">|</span> sort <span class="tok-op">-</span>rn</code></pre></div><p>The first line of output is <code>2 the</code>. Try replacing <code>sort -rn</code> with <code>sort</code> and observe that the most frequent word is no longer first. The order of stages is part of the design, and each change in a pipeline changes the meaning of the output.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-pipes-and-pipelines" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build and inspect pipelines</h2>
+            <p class="build-lab-card__desc">Build a counting pipeline, read PIPESTATUS, and stop a writer with head.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="pipes-and-pipelines" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Count distinct lines</div>
+                <div class="build-lab-step-card__concept">Sort the three lines of the input, count the distinct ones, and save the result: ``<code>bash
+printf &#039;b\na\nb\n&#039; | sort | uniq -c &gt; counts.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Pipe the output of sort into uniq -c.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="pipes-and-pipelines" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the status of the first stage</div>
+                <div class="build-lab-step-card__concept">The ls fails, but wc succeeds and becomes the pipeline status. Save the status of the first stage: ``<code>bash
+ls /no/such 2&gt;/dev/null | wc -l
+echo &quot;${PIPESTATUS[0]}&quot; &gt; status.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>PIPESTATUS is an array, and its first element is the status of the first command in the last pipeline.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="pipes-and-pipelines" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Stop a writer with head</div>
+                <div class="build-lab-step-card__concept">yes writes forever. Send its output through head so that only three lines are kept: ``<code>bash
+yes | head -n 3 &gt; three.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>When head exits, yes receives SIGPIPE and stops.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="pipes-and-pipelines" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-pipes-and-pipelines">
+      <section class="check-slider" data-slug="pipes-and-pipelines" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Pipeline exit status" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Hidden failure" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Variables in a pipeline" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why yes stops" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-pipes-and-pipelines-q1" data-type="mcq" data-slug="pipes-and-pipelines" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Pipeline exit status</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What exit status does a pipeline report by default?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-pipes-and-pipelines-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q1" value="0" />
+            <span>The status of the first command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q1" value="1" />
+            <span>The status of the last command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q1" value="2" />
+            <span>The highest status of any command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q1" value="3" />
+            <span>Always 0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="pipes-and-pipelines-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-pipes-and-pipelines-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">By default the status of a pipeline is the status of its last command. PIPESTATUS or set -o pipefail reveal the other stages.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-pipes-and-pipelines-q2" data-type="mcq" data-slug="pipes-and-pipelines" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Hidden failure</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run ls /no/such | wc -l; echo $?. What does the final line print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-pipes-and-pipelines-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q2" value="0" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q2" value="1" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q2" value="2" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q2" value="3" />
+            <span>127</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="pipes-and-pipelines-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-pipes-and-pipelines-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">ls fails, but wc succeeds and is the last command, so the pipeline reports 0. The failure is visible only in PIPESTATUS or with pipefail enabled.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-pipes-and-pipelines-q3" data-type="mcq" data-slug="pipes-and-pipelines" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Variables in a pipeline</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run count=0; printf &#039;a\nb\n&#039; | while read x; do count=$((count+1)); done; echo $count. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-pipes-and-pipelines-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q3" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q3" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q3" value="3" />
+            <span>An error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="pipes-and-pipelines-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-pipes-and-pipelines-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each stage of a bash pipeline runs in a subshell, so the loop increments a copy of count. The variable in the parent shell stays at 0.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-pipes-and-pipelines-q4" data-type="mcq" data-slug="pipes-and-pipelines" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why yes stops</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does yes | head -n 3 end instead of running forever?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-pipes-and-pipelines-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q4" value="0" />
+            <span>The shell kills yes after a fixed time</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q4" value="1" />
+            <span>head closes the read end, and yes then receives SIGPIPE when it writes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q4" value="2" />
+            <span>yes stops after three lines by design</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-pipes-and-pipelines-q4" value="3" />
+            <span>head sends yes a stop signal through the file system</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="pipes-and-pipelines-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-pipes-and-pipelines-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Once head exits, nothing reads the pipe, and the next write by yes triggers SIGPIPE, which ends the writer. The other options describe mechanisms that do not exist here.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-pipes-and-pipelines">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A pipe connects the standard output of the left command to the standard input of the right command, and both run at the same time.</div><div class="takeaways__item">The exit status of a pipeline is the status of its last command, so use PIPESTATUS to inspect every stage and set -o pipefail to catch failures earlier in the chain.</div><div class="takeaways__item">A writer that outlives its reader receives SIGPIPE, which is why yes stops when head exits.</div><div class="takeaways__item">Each stage of a bash pipeline runs in a subshell, so variables assigned inside a pipeline do not persist after it finishes.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Pipelines</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-pipes-and-pipelines">
@@ -896,6 +1252,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What a pipe is</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Building a pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Exit status of a pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Pipes are not files</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Early exit and SIGPIPE</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Each stage runs in a subshell</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: a three-stage pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-pipes-and-pipelines">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-pipes-and-pipelines">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-pipes-and-pipelines">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1400,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

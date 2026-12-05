@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Shared Libraries &amp; ldd — Command Line In Depth</title>
-  <meta name="description" content="Shared Libraries &amp; ldd: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Most programs do not carry their own copy of the C library or the other common code they use. They list the shared libraries they need, and a dynamic loader.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Shared Libraries &amp; ldd — Command Line In Depth">
-  <meta property="og:description" content="Shared Libraries &amp; ldd: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Most programs do not carry their own copy of the C library or the other common code they use. They list the shared libraries they need, and a dynamic loader.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/shared-libraries-and-ldd/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/shared-libraries-and-ldd.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shared Libraries &amp; ldd — Command Line In Depth">
-  <meta name="twitter:description" content="Shared Libraries &amp; ldd: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Most programs do not carry their own copy of the C library or the other common code they use. They list the shared libraries they need, and a dynamic loader.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/shared-libraries-and-ldd.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Shared Libraries & ldd",
-  "description": "Shared Libraries & ldd: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Most programs do not carry their own copy of the C library or the other common code they use. They list the shared libraries they need, and a dynamic loader.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/shared-libraries-and-ldd.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/shared-libraries-and-ldd/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="shared-libraries-and-ldd" data-draft>
+    <div class="main__content" id="reader" data-prerendered="shared-libraries-and-ldd">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Most programs do not carry their own copy of the C library or the other common code they use. They list the shared libraries they need, and a dynamic loader finds those libraries and maps them into the process before the program starts. The <code>ldd</code> command shows that list. When a program fails with a message about a missing shared object, the list tells you exactly which file the loader could not find, which is faster than guessing.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,335 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-shared-libraries-and-ldd" data-action="quick-jump" data-target="check-slider-shared-libraries-and-ldd">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-shared-libraries-and-ldd" data-action="quick-jump" data-target="topic-takeaways-shared-libraries-and-ldd">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Static and dynamic linking</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>What ldd shows</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Where the loader looks</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>A missing library</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Libraries in a running process</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: inspect the loader</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Static and dynamic linking</h2><p>When a program is linked statically, all of its library code is copied into the executable file, and the program can run without any other library present. When a program is linked dynamically, the executable records the names of the shared libraries it needs, and the loader connects them at startup. Dynamic linking saves disk space and memory, because many programs can share one copy of a library in memory. It also means that a program depends on the libraries that exist on the machine where it runs.</p><p>Most of the programs in a Linux system are dynamically linked. You can tell by reading the first bytes of the file with the file command, which names the interpreter for dynamic binaries.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">file <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls</code></pre></div><p>The output says the file is an ELF executable and that it is dynamically linked, and it names the interpreter. The interpreter is the dynamic loader itself, and on this machine it is the musl loader for aarch64.</p><h2 id="topic-sec-2">What ldd shows</h2><p>The <code>ldd</code> program prints the shared libraries that a dynamic executable would load, and where each one was found. It does this by asking the loader to resolve the dependencies. Each line has a library name, an arrow, the path where it was found, and a load address. A line with only a path, starting with a slash, is the loader itself.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ldd <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls</code></pre></div><p>The output lists the C library and the loader, which are the two libraries almost every program needs. On this machine the loader is <code>/lib/ld-musl-aarch64.so.1</code>, because the Alpine base uses the musl C library. A Debian or Ubuntu system would show glibc instead. The format is the same either way.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>ldd works by running the program loader with special settings, and on some systems it can execute the program. Do not run ldd on a binary you do not trust. Use objdump or readelf for untrusted files, when those tools are installed.</p></div><h2 id="topic-sec-3">Where the loader looks</h2><p>The loader searches a fixed set of directories, in an order that is easy to state. First come directories embedded in the program as an RPATH, when the program has one and no RUNPATH. Then come the directories in the LD_LIBRARY_PATH environment variable, then directories embedded as a RUNPATH, then the system library directories listed in the loader configuration, and finally the default library directories. The first match wins. That order explains why setting LD_LIBRARY_PATH can change which copy of a library a program uses, and why doing so is a common source of confusion.</p><p>Setting LD_LIBRARY_PATH is a quick test, but it is a poor permanent fix. It affects every program started from that shell, and it bypasses the normal rules of the system. The better habit is to install the library where the loader already looks, or to set a runpath when you build the program.</p><h2 id="topic-sec-4">A missing library</h2><p>When a library is missing, ldd prints a line that says not found in place of a path. That line is the answer to the question that caused the program to fail. The usual fixes are to install the package that provides the library, to correct the path in LD_LIBRARY_PATH, or to rebuild the program against the library that is actually installed.</p><p>A program that fails at startup with a loader error usually prints the name of the missing file. You can confirm the diagnosis by comparing that name with the output of ldd for the same program.</p><p>Two details trip people up. The first is that the loader search order applies to every library, including those that other libraries load. A library can be found through a path that you did not expect, because the directory that holds it was listed in a runpath baked into a different program. The second is that the same library name can refer to different files on different machines, and only the path shown by ldd tells you which one a program will use. When you debug a library problem, record the full path, not only the name.</p><p>A program that works in your terminal but fails under a service often has a different environment. The service may not set LD_LIBRARY_PATH, may run with a different working directory, or may use a different user with different file permissions. Compare the environment of the two runs before you change the libraries, because the cause is usually an environment difference rather than a missing file.</p><h2 id="topic-sec-5">Libraries in a running process</h2><p>The loaded libraries are not only visible through ldd. A running process maps them into its address space, and the kernel records the mappings in <code>/proc/PID/maps</code>. Reading that file shows the libraries for one live process, including any that were loaded later with the dlopen call, which ldd cannot see.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>c <span class="tok-str">&quot;\.so&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>maps</code></pre></div><p>The command counts the mappings in your shell whose name contains .so, which is the usual suffix of a shared object. The count varies, but it is never zero for a bash process, because bash loads its own libraries at startup.</p><h2 id="topic-sec-6">Hands-on: inspect the loader</h2><p>Save the library list of two programs in files. The first is ls, and the second is bash, which is a larger program with more dependencies. Compare the two outputs afterward.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ldd <span class="tok-op">/</span>bin<span class="tok-op">/</span>ls <span class="tok-op">&gt;</span> ldd<span class="tok-op">-</span>ls<span class="tok-op">.</span>txt
+ldd <span class="tok-op">/</span>bin<span class="tok-op">/</span>bash <span class="tok-op">&gt;</span> ldd<span class="tok-op">-</span>bash<span class="tok-op">.</span>txt
+wc <span class="tok-op">-</span>l ldd<span class="tok-op">-</span>ls<span class="tok-op">.</span>txt ldd<span class="tok-op">-</span>bash<span class="tok-op">.</span>txt</code></pre></div><p>The line counts show how many libraries each program needs. Open the files and look for the loader line in each, which is the one that starts with a slash and has no arrow.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-shared-libraries-and-ldd" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">List the shared libraries of two programs</h2>
+            <p class="build-lab-card__desc">Save the ldd output for ls and bash, and confirm each lists the dynamic loader.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="shared-libraries-and-ldd" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the library list for ls</div>
+                <div class="build-lab-step-card__concept">Run ldd on /bin/ls and save its output in ldd-ls.txt. The output includes the dynamic loader, which is the line that has no arrow. ``<code>bash
+ldd /bin/ls &gt; ldd-ls.txt
+</code>`` Open the file with cat. The loader line names a file with ld- in its name.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Redirect the output of ldd /bin/ls to ldd-ls.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shared-libraries-and-ldd" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Compare with bash</div>
+                <div class="build-lab-step-card__concept">Run ldd on /bin/bash and save its output in ldd-bash.txt. Bash is larger and usually lists at least two entries. ``<code>bash
+ldd /bin/bash &gt; ldd-bash.txt
+wc -l ldd-bash.txt
+</code>`` The wc command counts the lines, so you can compare the two files.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Redirect ldd /bin/bash to ldd-bash.txt. Then count the lines with wc -l.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="shared-libraries-and-ldd" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-shared-libraries-and-ldd">
+      <section class="check-slider" data-slug="shared-libraries-and-ldd" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Tool that lists libraries" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Not found line" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Environment variable for search" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Effect of setting LD_LIBRARY_PATH" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-shared-libraries-and-ldd-q1" data-type="mcq" data-slug="shared-libraries-and-ldd" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Tool that lists libraries</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists the shared libraries that a dynamic program needs, with the path where each was found?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shared-libraries-and-ldd-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q1" value="0" />
+            <span>file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q1" value="1" />
+            <span>strace -c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q1" value="2" />
+            <span>ldd</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q1" value="3" />
+            <span>dmesg</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shared-libraries-and-ldd-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shared-libraries-and-ldd-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">ldd prints the resolved list of shared libraries. file reports the type of a file, strace -c summarizes system calls, and dmesg prints the kernel buffer.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shared-libraries-and-ldd-q2" data-type="mcq" data-slug="shared-libraries-and-ldd" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Not found line</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">ldd prints a line that reads libexample.so.1 =&gt; not found. What does that tell you?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shared-libraries-and-ldd-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q2" value="0" />
+            <span>The program binary is corrupt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q2" value="1" />
+            <span>The program has a bug on its first line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q2" value="2" />
+            <span>The kernel has no module for the program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q2" value="3" />
+            <span>The loader could not find that library on any search path</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shared-libraries-and-ldd-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shared-libraries-and-ldd-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The not found line means the loader searched its paths and did not find the library. The fix is to make the library visible to the loader, not to repair the program binary.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shared-libraries-and-ldd-q3" data-type="mcq" data-slug="shared-libraries-and-ldd" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Environment variable for search</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which environment variable adds directories to the loader search path for programs started from a shell?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shared-libraries-and-ldd-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q3" value="0" />
+            <span>PATH</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q3" value="1" />
+            <span>LD_LIBRARY_PATH</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q3" value="2" />
+            <span>LIBPATH</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q3" value="3" />
+            <span>HOME</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shared-libraries-and-ldd-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shared-libraries-and-ldd-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">LD_LIBRARY_PATH is read by the dynamic loader. PATH is for finding programs, not libraries, and the other names are not loader search variables on this system.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-shared-libraries-and-ldd-q4" data-type="mcq" data-slug="shared-libraries-and-ldd" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Effect of setting LD_LIBRARY_PATH</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why can exporting LD_LIBRARY_PATH in one shell change which library a program loads?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-shared-libraries-and-ldd-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q4" value="0" />
+            <span>It edits the library files on disk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q4" value="1" />
+            <span>It affects only the shell and not the programs it starts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q4" value="2" />
+            <span>It applies to every program started from that shell, so it can select a different copy of a library</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-shared-libraries-and-ldd-q4" value="3" />
+            <span>It deletes the libraries the program does not need</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="shared-libraries-and-ldd-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-shared-libraries-and-ldd-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The variable is inherited by child processes, and the loader consults it before the system directories. That is why it can select another copy, and why exporting it is a poor permanent fix.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-shared-libraries-and-ldd">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A dynamically linked program lists its shared libraries, and the dynamic loader maps them in before the program starts.</div><div class="takeaways__item">ldd prints each needed library and the path where the loader found it, and a line that says not found names a missing library.</div><div class="takeaways__item">The loader searches embedded RPATH and RUNPATH directories, LD_LIBRARY_PATH, and then the configured system directories, and the first match wins.</div><div class="takeaways__item">/proc/PID/maps shows the libraries that a live process has mapped, including those loaded later by dlopen.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-shared-libraries-and-ldd">
@@ -896,6 +1214,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Static and dynamic linking</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">What ldd shows</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Where the loader looks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">A missing library</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Libraries in a running process</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: inspect the loader</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-shared-libraries-and-ldd">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-shared-libraries-and-ldd">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-shared-libraries-and-ldd">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1358,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

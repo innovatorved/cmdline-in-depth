@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: Signal Delivery to a Running Script — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: Signal Delivery to a Running Script: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="When you press Ctrl-C while a script runs, the script does not get a keystroke. The kernel sends it a signal, and what happens next depends on who is in the.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: Signal Delivery to a Running Script — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: Signal Delivery to a Running Script: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="When you press Ctrl-C while a script runs, the script does not get a keystroke. The kernel sends it a signal, and what happens next depends on who is in the.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-signal-delivery-to-a-script/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-signal-delivery-to-a-script.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: Signal Delivery to a Running Script — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: Signal Delivery to a Running Script: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="When you press Ctrl-C while a script runs, the script does not get a keystroke. The kernel sends it a signal, and what happens next depends on who is in the.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-signal-delivery-to-a-script.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: Signal Delivery to a Running Script",
-  "description": "System Deep-Dive: Signal Delivery to a Running Script: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "When you press Ctrl-C while a script runs, the script does not get a keystroke. The kernel sends it a signal, and what happens next depends on who is in the.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-signal-delivery-to-a-script.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-signal-delivery-to-a-script/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-signal-delivery-to-a-script" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-signal-delivery-to-a-script">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">System Deep-Dive: Signal Delivery to a Running Script</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 15: Robust Scripts, Traps & Debugging</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When you press Ctrl-C while a script runs, the script does not get a keystroke. The kernel sends it a signal, and what happens next depends on who is in the foreground, whether the script is in a pipeline, and what the script has trapped. Following one Ctrl-C through the process groups explains why a script sometimes exits immediately, why a child keeps running, and why a background job ignores the key entirely.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,269 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-signal-delivery-to-a-script" data-action="quick-jump" data-target="check-slider-case-signal-delivery-to-a-script">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-signal-delivery-to-a-script" data-action="quick-jump" data-target="topic-takeaways-case-signal-delivery-to-a-script">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Signals are asynchronous messages</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Who receives the Ctrl-C</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>How a script handles the signal</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Signals sent to one process</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Background jobs and SIGINT</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Race conditions around signals</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: trap a signal you send yourself</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 15: Robust Scripts, Traps & Debugging.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Signals are asynchronous messages</h2><p>A signal is a small numbered message the kernel delivers to a process. It can arrive at any moment, interrupting whatever the process was doing. A process can handle it with a function, ignore it, or accept the default action, which for most signals ends the process. The number and the name refer to the same thing: SIGINT is 2, SIGTERM is 15, and SIGKILL is 9. The exit status of a process that died from a signal is 128 plus the number.</p><h2 id="topic-sec-2">Who receives the Ctrl-C</h2><p>The terminal does not send a signal to one process. It sends SIGINT to the foreground process group of the terminal. A process group is a set of processes started together, such as the stages of a pipeline. So when you run a pipeline in the foreground and press Ctrl-C, every stage receives the signal at about the same time. The kernel does this as the line discipline on the terminal reads the control character.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">100</span> <span class="tok-op">|</span> cat
+<span class="tok-comment"># press Ctrl-C here, both stages receive SIGINT</span></code></pre></div><p>Pressing Ctrl-C ends both <code>sleep</code> and <code>cat</code> and returns the prompt. Neither program had to know about the other. The shell waits for the whole pipeline, then sets <code>$?</code> from the last stage, which for a pipeline killed by SIGINT is 130.</p><h2 id="topic-sec-3">How a script handles the signal</h2><p>A script runs in the foreground process group like any other program. When SIGINT arrives, bash itself receives it. If bash is waiting for a foreground child, it waits for the child to finish dying, then reacts. If the script has a trap on INT, the trap runs after the child is gone, and the script may continue or exit as the trap says. Without a trap, the default action ends bash, and the script stops.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;trap &quot;echo interrupted; exit 130&quot; INT; sleep 100&#039;</span>
+<span class="tok-comment"># press Ctrl-C; the trap prints interrupted and the script exits 130</span></code></pre></div><p>The trap runs when the sleep ends, which happens because the signal reached the sleep too. The status 130 is the one a well-behaved script chooses for an interruption, because it matches the value a shell reports for death by SIGINT.</p><h2 id="topic-sec-4">Signals sent to one process</h2><p>The <code>kill</code> command sends a signal to a process ID, and by default it sends SIGTERM. A process that receives SIGTERM can clean up, which is why SIGTERM is the polite way to ask a program to stop. SIGKILL cannot be trapped or ignored, so the kernel removes the process without asking it. Use SIGKILL only when a process does not respond to SIGTERM.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">100</span> <span class="tok-op">&amp;</span>
+pid<span class="tok-op">=</span>$<span class="tok-op">!</span>
+kill <span class="tok-op">-</span>TERM <span class="tok-str">&quot;$pid&quot;</span>
+wait <span class="tok-str">&quot;$pid&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The status is 143, which is 128 plus 15. The <code>$!</code> variable holds the process ID of the last background job, and <code>wait</code> reports how it ended.</p><h2 id="topic-sec-5">Background jobs and SIGINT</h2><p>A background job started by a non-interactive script has SIGINT and SIGQUIT ignored by default, as POSIX requires when job control is off. That is why Ctrl-C does not stop a background job started in a script, while the same command started in the foreground stops immediately. The behavior is deliberate, so that a background job can finish its own cleanup.</p><h2 id="topic-sec-6">Race conditions around signals</h2><p>A signal can arrive between two lines of your script, so state can be half written when it does. Cleanup traps should be idempotent, meaning running them twice is harmless, and writes that must be atomic should go to a temporary file that is then renamed into place. Renaming within one file system is atomic, so a reader sees either the old file or the new one.</p><h2 id="topic-sec-7">Hands-on: trap a signal you send yourself</h2><p>Run the block below. It sends TERM to a child bash that traps the signal. You can run it without a terminal, which makes it a repeatable test of the mechanism.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;bash -c &quot;trap \&quot;echo got term; exit 0\&quot; TERM; sleep 30 &amp; wait&quot; &amp; pid=$!; sleep 1; kill -TERM &quot;$pid&quot;; wait &quot;$pid&quot;; echo &quot;status=$?&quot;&#039;</span></code></pre></div><p>The child prints <code>got term</code> and exits with status 0. The outer script then prints the status of the child. The pause of one second gives the child time to start and set its trap before the signal arrives.</p></div></article><div id="check-slider-case-signal-delivery-to-a-script">
+      <section class="check-slider" data-slug="case-signal-delivery-to-a-script" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The signal from Ctrl-C" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Which processes get the signal" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Status after TERM" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Ctrl-C and background jobs" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-signal-delivery-to-a-script-q1" data-type="mcq" data-slug="case-signal-delivery-to-a-script" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The signal from Ctrl-C</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which signal does the terminal send to the foreground process group when you press Ctrl-C?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-signal-delivery-to-a-script-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q1" value="0" />
+            <span>SIGINT</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q1" value="1" />
+            <span>SIGKILL</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q1" value="2" />
+            <span>SIGHUP</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q1" value="3" />
+            <span>SIGTERM</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-signal-delivery-to-a-script-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-signal-delivery-to-a-script-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Ctrl-C produces SIGINT, which the kernel sends to the foreground process group. SIGTERM is the default for kill, and SIGKILL cannot be caught at all.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-signal-delivery-to-a-script-q2" data-type="mcq" data-slug="case-signal-delivery-to-a-script" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Which processes get the signal</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A foreground pipeline sleep 100 | cat runs and the user presses Ctrl-C. Which processes receive SIGINT?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-signal-delivery-to-a-script-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q2" value="0" />
+            <span>Neither, because pipelines ignore Ctrl-C</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q2" value="1" />
+            <span>Both sleep and cat, because they are in the foreground process group</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q2" value="2" />
+            <span>Only cat</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q2" value="3" />
+            <span>Only sleep</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-signal-delivery-to-a-script-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-signal-delivery-to-a-script-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Both stages of the pipeline belong to the same foreground process group, so the kernel delivers SIGINT to both. Pipelines do not ignore Ctrl-C, which is what stops them.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-signal-delivery-to-a-script-q3" data-type="mcq" data-slug="case-signal-delivery-to-a-script" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status after TERM</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs sleep 100 &amp;, saves its PID, runs kill -TERM on that PID, then wait on it and echoes $?. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-signal-delivery-to-a-script-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q3" value="1" />
+            <span>15</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q3" value="2" />
+            <span>143</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q3" value="3" />
+            <span>130</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-signal-delivery-to-a-script-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-signal-delivery-to-a-script-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A process killed by signal N reports 128 plus N, and TERM is 15, so the status is 143. The value 15 is the signal number itself, not the status bash reports.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-signal-delivery-to-a-script-q4" data-type="mcq" data-slug="case-signal-delivery-to-a-script" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ctrl-C and background jobs</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A non-interactive script starts a long command in the background with &amp;. The user presses Ctrl-C at the terminal. What happens to that background command?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-signal-delivery-to-a-script-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q4" value="0" />
+            <span>It is restarted by the shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q4" value="1" />
+            <span>It receives SIGKILL</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q4" value="2" />
+            <span>It stops immediately</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-signal-delivery-to-a-script-q4" value="3" />
+            <span>It ignores SIGINT, because POSIX shells ignore SIGINT and SIGQUIT for asynchronous lists when job control is off</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-signal-delivery-to-a-script-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-signal-delivery-to-a-script-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Asynchronous lists in a non-interactive shell ignore SIGINT and SIGQUIT, so the background command keeps running. The user must stop it with kill, which is the reason to track its PID.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-signal-delivery-to-a-script">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Ctrl-C sends SIGINT to every process in the foreground process group, so every stage of a pipeline receives it.</div><div class="takeaways__item">A script that traps INT runs its trap after the foreground child has ended, and the exit status 130 matches death by SIGINT.</div><div class="takeaways__item">kill sends SIGTERM by default, which a process can trap for cleanup, while SIGKILL cannot be trapped or ignored.</div><div class="takeaways__item">Background jobs started from a non-interactive script ignore SIGINT, so cleanup traps must not rely on Ctrl-C reaching them.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://www.shellcheck.net/wiki/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.shellcheck.net/wiki</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/flock.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> flock(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/mktemp.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mktemp(1) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Signals</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: kill(2) and signal delivery</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/_exit.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: _exit(2)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-signal-delivery-to-a-script">
@@ -896,6 +1148,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Signals are asynchronous messages</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Who receives the Ctrl-C</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">How a script handles the signal</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Signals sent to one process</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Background jobs and SIGINT</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Race conditions around signals</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: trap a signal you send yourself</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-signal-delivery-to-a-script">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-signal-delivery-to-a-script">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1292,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

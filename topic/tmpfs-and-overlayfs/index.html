@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>tmpfs &amp; overlayfs — Command Line In Depth</title>
-  <meta name="description" content="tmpfs &amp; overlayfs: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="Not every filesystem lives on a disk. A tmpfs keeps its files in memory and forgets them when it is unmounted or the machine stops.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="tmpfs &amp; overlayfs — Command Line In Depth">
-  <meta property="og:description" content="tmpfs &amp; overlayfs: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="Not every filesystem lives on a disk. A tmpfs keeps its files in memory and forgets them when it is unmounted or the machine stops.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/tmpfs-and-overlayfs/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/tmpfs-and-overlayfs.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="tmpfs &amp; overlayfs — Command Line In Depth">
-  <meta name="twitter:description" content="tmpfs &amp; overlayfs: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="Not every filesystem lives on a disk. A tmpfs keeps its files in memory and forgets them when it is unmounted or the machine stops.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/tmpfs-and-overlayfs.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "tmpfs & overlayfs",
-  "description": "tmpfs & overlayfs: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "Not every filesystem lives on a disk. A tmpfs keeps its files in memory and forgets them when it is unmounted or the machine stops.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/tmpfs-and-overlayfs.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/tmpfs-and-overlayfs/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="tmpfs-and-overlayfs" data-draft>
+    <div class="main__content" id="reader" data-prerendered="tmpfs-and-overlayfs">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Not every filesystem lives on a disk. A tmpfs keeps its files in memory and forgets them when it is unmounted or the machine stops. An overlay filesystem stacks a read-only layer under a writable one and presents the result as a single tree. Both are ordinary mounts, and both explain behavior that surprises people who assume that every write goes to a durable disk.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,333 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-tmpfs-and-overlayfs" data-action="quick-jump" data-target="check-slider-tmpfs-and-overlayfs">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-tmpfs-and-overlayfs" data-action="quick-jump" data-target="topic-takeaways-tmpfs-and-overlayfs">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>tmpfs: files in memory</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Overlay: stacking layers</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Finding the overlay in the lab</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Writing in a layered tree</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Why this matters when you debug</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: classify the mounts</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">tmpfs: files in memory</h2><p>A tmpfs is a filesystem whose contents live in the kernel page cache and swap, not on a block device. Files you create there are fast to read and write, and they disappear at unmount or at shutdown. The directory <code>/tmp</code> is commonly a tmpfs for this reason: scratch files do not need to survive a reboot, and they should not leave debris on the disk.</p><p>A tmpfs has a size limit, which defaults to a fraction of physical memory. Writing past the limit fails with "No space left on device" even if the underlying system has free memory elsewhere. The size is a property of the mount, not of the files, and the kernel enforces it on every write.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039;$2 == &quot;/tmp&quot; { print $1, $3 }&#039;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>mounts</code></pre></div><p>The source of a tmpfs is the word <code>tmpfs</code>, because there is no device behind it. In the lab, <code>/tmp</code> is a tmpfs, and that is why anything you put there vanishes when you reload the page. Use <code>/workspace</code> for files you want to keep for the rest of the session.</p><p>Choosing tmpfs has real trade-offs. Because the data lives in RAM and swap, heavy writes can push the system into memory pressure, and the kernel may move pages to swap, which is slower than RAM but often faster than a disk. A tmpfs is therefore well suited to scratch space, temporary build output, and lock files. It is a poor place for a database or a long download that you cannot afford to lose.</p><p>The same reasoning explains why a tmpfs has permissions and a size limit but no journal. There is no disk to protect and no crash to recover from, so the filesystem does not carry the structures that a disk filesystem needs to survive a power loss.</p><h2 id="topic-sec-2">Overlay: stacking layers</h2><p>An overlay filesystem merges several directory trees into one view. It has a set of lower layers, which are read-only, and one upper layer, which is writable. A lookup finds a file in the upper layer first and then the lower layers. A write to a file that exists only in a lower layer first copies the file up into the upper layer, and then the write happens there. The lower layer is never changed.</p><p>Deletion works through whiteouts. When you delete a file that exists in a lower layer, the overlay cannot remove it from that read-only layer, so it records a special marker in the upper layer that hides the lower file. The file still exists in the lower layer. It is merely invisible through the merged view.</p><p>This model is why container images are cheap. Many containers share the same read-only image layers, and each container adds its own small writable layer. The overlay merges them into a single root. The Linux kernel documentation describes the exact rules, and the lesson links to it below.</p><h2 id="topic-sec-3">Finding the overlay in the lab</h2><p>The root of this lab is an overlay. You can see the source, the type, and the options with one command. The options name the lower directories and the upper directory, which is the detail that shows the layering.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">findmnt <span class="tok-op">-</span>n <span class="tok-op">-</span>o SOURCE<span class="tok-op">,</span>FSTYPE <span class="tok-op">/</span> <span class="tok-op">|</span> cut <span class="tok-op">-</span>c1<span class="tok-op">-</span><span class="tok-num">70</span></code></pre></div><p>The type is <code>overlay</code>. The full options list is long, because it names several directories, but its first part reads like a list of lower and upper paths. You do not need to memorize those paths. What matters is the principle: reads come through the stack, writes land in the upper layer, and the lower layers stay fixed.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A lower layer on this machine is a read-only disk image, so the files that came with the system cannot be edited in place. Writes to them land in a writable layer above, and that layer lives in memory. A reload of the lab page returns the root to its starting state.</p></div><h2 id="topic-sec-4">Writing in a layered tree</h2><p>Files that come with the system live in the lower layer, and your user cannot change them. Writes to new paths always land in the writable layer. A file you create in <code>/workspace</code> therefore lives in the upper layer from the first byte, and the demonstration below uses such a file. The copy-up rule still applies to any lower file that a process with the right permissions edits, because the overlay copies the file up before the first write.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> hello <span class="tok-op">&gt;</span> notes<span class="tok-op">.</span>txt
+findmnt <span class="tok-op">-</span>n <span class="tok-op">-</span>o FSTYPE <span class="tok-op">-</span>T notes<span class="tok-op">.</span>txt</code></pre></div><p>The second command reports <code>overlay</code>, because the file lives in the merged root. Reading the same information from the mount table gives the same answer, and that is the point: the path tells you nothing about the layer, but the mount does.</p><h2 id="topic-sec-5">Why this matters when you debug</h2><p>Knowing the layering changes how you investigate a problem. If a file is "missing" after an update, the upper layer may hide a lower file through a whiteout. If a change disappears after a reboot, you were probably writing to a tmpfs or to the upper layer of a stateless system. If a write fails on a read-only disk, look at the lower layer, not at the permissions of the file.</p><h2 id="topic-sec-6">Hands-on: classify the mounts</h2><p>Build a short report that lists each mount point with its type for the two kinds of filesystem in this lesson. The report separates the durable overlay root from the memory-backed tmpfs, so you can see which paths will survive a reload.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039;$3 == &quot;tmpfs&quot; || $3 == &quot;overlay&quot; { print $2, $3 }&#039;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>mounts</code></pre></div><p>The output lists <code>/</code> with <code>overlay</code> and <code>/tmp</code> with <code>tmpfs</code>, and it may list more tmpfs mounts. Read each line and ask whether the data behind it would survive a reload. That question is the practical test for any mount you meet.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-tmpfs-and-overlayfs" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Classify the root and /tmp</h2>
+            <p class="build-lab-card__desc">Find which mount is the overlay root and which is the memory-backed tmpfs.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="tmpfs-and-overlayfs" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the type of /tmp</div>
+                <div class="build-lab-step-card__concept">Use findmnt to print the type of the filesystem that holds /tmp, and save it in tmp-type.txt. ``<code>bash
+findmnt -n -o FSTYPE /tmp &gt; tmp-type.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>findmnt -n -o FSTYPE /tmp prints only the type. Redirect it into tmp-type.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="tmpfs-and-overlayfs" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the type of the root</div>
+                <div class="build-lab-step-card__concept">Do the same for the root directory. The answer is the layered filesystem described in this lesson. Save it in root-type.txt. ``<code>bash
+findmnt -n -o FSTYPE / &gt; root-type.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Ask about / rather than /tmp. The lesson names the type of the merged root.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="tmpfs-and-overlayfs" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-tmpfs-and-overlayfs">
+      <section class="check-slider" data-slug="tmpfs-and-overlayfs" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Where tmpfs data lives" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Editing a lower-layer file" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Type of /tmp in the lab" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Deleting a file from a lower layer" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-tmpfs-and-overlayfs-q1" data-type="mcq" data-slug="tmpfs-and-overlayfs" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where tmpfs data lives</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What happens to the files on a tmpfs when it is unmounted?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tmpfs-and-overlayfs-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q1" value="0" />
+            <span>They are written to a disk automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q1" value="1" />
+            <span>They are lost, because the contents live in memory and swap</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q1" value="2" />
+            <span>They are moved into /tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q1" value="3" />
+            <span>They are compressed and kept</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tmpfs-and-overlayfs-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tmpfs-and-overlayfs-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A tmpfs stores its contents in the page cache and swap, not on a block device, so unmounting discards them. Nothing is written to disk or moved to another directory.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-tmpfs-and-overlayfs-q2" data-type="mcq" data-slug="tmpfs-and-overlayfs" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Editing a lower-layer file</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In an overlay, you write to a file that exists only in the read-only lower layer. What does the kernel do first?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tmpfs-and-overlayfs-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q2" value="0" />
+            <span>It copies the file up into the upper layer, then applies the write there</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q2" value="1" />
+            <span>It writes the change into the lower layer</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q2" value="2" />
+            <span>It refuses the write and returns a read-only error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q2" value="3" />
+            <span>It deletes the lower file and creates a new one in /tmp</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tmpfs-and-overlayfs-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tmpfs-and-overlayfs-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Copy-up places a writable copy in the upper layer before the first write, and the lower layer is never changed. The lower layer is read-only, so writing into it directly is not possible, and /tmp is unrelated to the overlay.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-tmpfs-and-overlayfs-q3" data-type="mcq" data-slug="tmpfs-and-overlayfs" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Type of /tmp in the lab</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints the filesystem type of /tmp in the lab?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tmpfs-and-overlayfs-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q3" value="0" />
+            <span>ls -l /tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q3" value="1" />
+            <span>lsblk /tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q3" value="2" />
+            <span>findmnt -n -o FSTYPE /tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q3" value="3" />
+            <span>stat /dev/wda</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tmpfs-and-overlayfs-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tmpfs-and-overlayfs-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">findmnt -n -o FSTYPE prints only the type of the mount that holds the path, which is tmpfs for /tmp. The listing, the block device tool, and the device stat do not report the filesystem type of /tmp.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-tmpfs-and-overlayfs-q4" data-type="mcq" data-slug="tmpfs-and-overlayfs" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Deleting a file from a lower layer</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You delete a file in the merged root that exists in the read-only lower image. Which statement best describes the result?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-tmpfs-and-overlayfs-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q4" value="0" />
+            <span>The file is erased from the lower image</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q4" value="1" />
+            <span>A whiteout hides the file in the merged view, and the lower image still contains it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q4" value="2" />
+            <span>The file moves into /tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-tmpfs-and-overlayfs-q4" value="3" />
+            <span>The file is renamed with a tilde suffix</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="tmpfs-and-overlayfs-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-tmpfs-and-overlayfs-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The overlay cannot remove a file from a read-only layer, so it records a whiteout in the upper layer that hides the file. The lower image is unchanged, which is why the file reappears after the writable layer is discarded.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-tmpfs-and-overlayfs">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A tmpfs keeps files in memory, has a size limit set by the mount, and loses its contents at unmount or shutdown.</div><div class="takeaways__item">An overlay merges read-only lower layers with one writable upper layer, copies a file up before a write, and uses whiteouts to hide deleted lower files.</div><div class="takeaways__item">In the lab, the root is an overlay and /tmp is a tmpfs, so files in /workspace persist for the session and files in /tmp do not survive a reload.</div><div class="takeaways__item">Use findmnt -T or the mount table to decide whether a path is durable before you trust it with important data.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation: overlayfs</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/tmpfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation: tmpfs</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-tmpfs-and-overlayfs">
@@ -896,6 +1212,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">tmpfs: files in memory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Overlay: stacking layers</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Finding the overlay in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Writing in a layered tree</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Why this matters when you debug</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: classify the mounts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-tmpfs-and-overlayfs">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-tmpfs-and-overlayfs">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-tmpfs-and-overlayfs">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1356,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

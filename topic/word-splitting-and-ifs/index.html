@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Word Splitting &amp; IFS — Command Line In Depth</title>
-  <meta name="description" content="Word Splitting &amp; IFS: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="After expansion, bash cuts the unquoted results of parameters, command substitutions, and arithmetic into words. The characters that cut the text are listed.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Word Splitting &amp; IFS — Command Line In Depth">
-  <meta property="og:description" content="Word Splitting &amp; IFS: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="After expansion, bash cuts the unquoted results of parameters, command substitutions, and arithmetic into words. The characters that cut the text are listed.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/word-splitting-and-ifs/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/word-splitting-and-ifs.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Word Splitting &amp; IFS — Command Line In Depth">
-  <meta name="twitter:description" content="Word Splitting &amp; IFS: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="After expansion, bash cuts the unquoted results of parameters, command substitutions, and arithmetic into words. The characters that cut the text are listed.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/word-splitting-and-ifs.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Word Splitting & IFS",
-  "description": "Word Splitting & IFS: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "After expansion, bash cuts the unquoted results of parameters, command substitutions, and arithmetic into words. The characters that cut the text are listed.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/word-splitting-and-ifs.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/word-splitting-and-ifs/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="word-splitting-and-ifs" data-draft>
+    <div class="main__content" id="reader" data-prerendered="word-splitting-and-ifs">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>After expansion, bash cuts the unquoted results of parameters, command substitutions, and arithmetic into words. The characters that cut the text are listed in a special variable called <code>IFS</code>, the internal field separator. Most scripting bugs with spaces come from splitting that you did not expect, and most of the fixes come from knowing exactly which characters split and which ones do not.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,426 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-word-splitting-and-ifs" data-action="quick-jump" data-target="check-slider-word-splitting-and-ifs">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-word-splitting-and-ifs" data-action="quick-jump" data-target="topic-takeaways-word-splitting-and-ifs">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What gets split</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The default separators</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Non-whitespace separators make empty fields</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Setting IFS for one command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Splitting in loops and arguments</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Positional parameters and splitting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Turning splitting off</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Splitting and globbing together</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">What gets split</h2>
+<p>Word splitting applies to the results of unquoted parameter expansion, command substitution, and arithmetic expansion. It does not apply to literal text that you typed, and it does not apply to anything inside double quotes. Spaces that you type without quotes are separators before any expansion happens, which is why printf '[%s]\n' a  b passes two arguments. Word splitting is a separate step that applies only to the text that expansions produce. The rule matters because it tells you where to look for trouble: an unquoted variable or substitution is the usual suspect.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">v<span class="tok-op">=</span><span class="tok-str">&#039;a  b&#039;</span>
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> $v
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$v&quot;</span>
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> a  b</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">[a]
+[b]
+[a  b]
+[a]
+[b]</code></pre></div>
+<h2 id="topic-sec-2">The default separators</h2>
+<p>When <code>IFS</code> is unset, bash uses three characters: space, tab, and newline. Any run of those characters separates two fields, and leading or trailing runs produce no empty fields. This is why <code>set -- $v</code> with a value that starts and ends with spaces gives you only the words in the middle. The sequence of whitespace is treated as one separator, so two spaces and six spaces both count as a single break.</p>
+<p>The <code>set --</code> builtin is a good way to watch splitting, because it replaces the positional parameters and then <code>$#</code> tells you how many words the expansion produced. The lab for this lesson uses it to count words in both the quoted and unquoted forms.</p>
+<h2 id="topic-sec-3">Non-whitespace separators make empty fields</h2>
+<p>A character in <code>IFS</code> that is not whitespace behaves differently. Each occurrence of such a character ends a field, and two of them in a row produce an empty field between them. Colon-separated values such as <code>PATH</code> rely on this rule, and so do many data formats. The example below sets <code>IFS</code> to a colon for a single command group, so the change does not leak into the rest of the shell.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">p<span class="tok-op">=</span><span class="tok-str">&#039;a::c&#039;</span>
+( IFS<span class="tok-op">=:;</span> <span class="tok-kw">set</span> <span class="tok-op">--</span> $p<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;$# [$2]&quot;</span> )</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-num">3</span> []</code></pre></div>
+<p>The three fields are <code>a</code>, an empty field, and <code>c</code>. The empty field is the one that often disappears by surprise. A mixed separator such as a colon and a space is also possible, and the whitespace characters in the set collapse while the other separators keep their empty fields.</p>
+<h2 id="topic-sec-4">Setting IFS for one command</h2>
+<p>You rarely need to change <code>IFS</code> for the whole shell. Prefix the assignment to a single command, as in <code>IFS=: read -r a b c</code>, and the change applies only to that command. The <code>read</code> builtin uses <code>IFS</code> to split the line it reads. Pair it with <code>-r</code>, which stops backslashes from being treated as escape characters. The last variable receives whatever is left of the line, so the field boundaries are preserved for the names that come first.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">IFS<span class="tok-op">=:</span> read <span class="tok-op">-</span>r user shell rest <span class="tok-op">&lt;&lt;&lt;</span> <span class="tok-str">&#039;root:x:0:0:root:/root:/bin/bash&#039;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$user $shell&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">root x</code></pre></div>
+<h2 id="topic-sec-5">Splitting in loops and arguments</h2>
+<p>A <code>for</code> loop is one of the most common places where splitting surprises people. The list after <code>in</code> is subject to word splitting, so a variable that holds several words produces several iterations. Quoting the variable inside the list keeps the value as one item, which is usually what you want for a path or a message. The same reasoning applies to the arguments of any command. An unquoted variable that holds a directory name with a space becomes two arguments, and the command may fail or act on the wrong file.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">list<span class="tok-op">=</span><span class="tok-str">&#039;one two&#039;</span>
+<span class="tok-kw">for</span> w <span class="tok-kw">in</span> $list<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;[$w]&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span>
+<span class="tok-kw">for</span> w <span class="tok-kw">in</span> <span class="tok-str">&quot;$list&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;[$w]&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">[one]
+[two]
+[one two]</code></pre></div>
+<p>Splitting also breaks the <code>test</code> command in a subtle way. If the unquoted variable is empty, it disappears entirely, so <code>[ $x = y ]</code> becomes <code>[ = y ]</code> and the test receives the wrong number of arguments. If the variable holds a space, the test receives extra arguments. Quote the variable in every test, as in <code>[ "$x" = y ]</code>, and the test always receives exactly three words.</p>
+<h2 id="topic-sec-6">Positional parameters and splitting</h2>
+<p>The positional parameters follow the same rules. The quoted form <code>"$@"</code> expands to one word per argument, even when an argument contains spaces, which is why it is the form to use when passing a script's arguments on to another command. The quoted <code>"$*"</code> joins all the arguments into one word, separated by the first character of IFS. An unquoted <code>$@</code> or <code>$*</code> is split again, so the arguments that held spaces are broken apart. The rule of thumb is to write <code>"$@"</code> whenever you forward arguments.</p>
+<h2 id="topic-sec-7">Turning splitting off</h2>
+<p>Setting <code>IFS</code> to an empty string disables word splitting entirely. Unquoted expansions then produce one word each, which is convenient but unusual. The more common idiom is the empty assignment in front of <code>read</code>, as in <code>IFS= read -r line</code>. It preserves leading and trailing whitespace in the line, which the default separators would strip. Use it whenever you read a line that might contain significant spaces.</p>
+<h2 id="topic-sec-8">Splitting and globbing together</h2>
+<p>Splitting runs before filename expansion, so a pattern that appears in the value of an unquoted variable is split and then matched. A value such as <code>*.log</code> becomes a list of matching names, and a value with spaces becomes several patterns, each of which is matched separately. Quoting the expansion stops both steps at once, which is a good reason to quote by default. The next lessons show how the same reasoning applies to file names that contain spaces, newlines, or leading dashes.
+
+<p>A practical habit follows. Look at every unquoted expansion in a script and ask whether it could ever contain a space, a tab, or a newline. If the answer is yes, quote it. If the answer is no, the quotes are harmless, and they make the next reader more confident. Most people find that the quoting habit removes an entire category of failures, and the cost is only a pair of characters.</p></p>
+</div>
+</article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-word-splitting-and-ifs" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Count fields and split on separators</h2>
+            <p class="build-lab-card__desc">Compare quoted and unquoted expansions, split on a non-whitespace separator, and use read with a custom IFS.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="word-splitting-and-ifs" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Compare unquoted and quoted counts</div>
+                <div class="build-lab-step-card__concept">Store a value with extra spaces. The unquoted expansion splits it into three words, and the quoted expansion stays one word. Run these lines in /workspace. ``<code>bash
+s=&#039; alpha   beta gamma &#039;
+set -- $s; echo $# &gt; unquoted.txt
+set -- &quot;$s&quot;; echo $# &gt; quoted.txt
+</code>`` The first file should contain 3 and the second should contain 1.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Set s with spaces around the words, then count with set -- once unquoted and once quoted. Redirect each count to a file.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="word-splitting-and-ifs" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Keep the empty field between colons</div>
+                <div class="build-lab-step-card__concept">Set IFS inside parentheses so the change ends with the subshell. Then set the positional parameters from the value and print the count and the second field. ``<code>bash
+p=&#039;a::c&#039;
+( IFS=:; set -- $p; echo &quot;$# [$2]&quot; &gt; colon.txt )
+</code>`` The file should contain 3 followed by an empty pair of brackets.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Run the split in a subshell with IFS set to a colon, so the change does not leak. Write the output to colon.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="word-splitting-and-ifs" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Split a passwd-style line with read</div>
+                <div class="build-lab-step-card__concept">The read builtin splits the here-string at each colon. The last name, rest, takes the remaining text. Write the first two names to a file. ``<code>bash
+IFS=: read -r user shell rest &lt;&lt;&lt; &#039;root:x:0:0:root:/root:/bin/bash&#039;
+echo &quot;$user $shell&quot; &gt; passwd.txt
+</code>`` The file should contain root x.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Prefix the read command with IFS=: and give it three names. Write the first two fields to passwd.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="word-splitting-and-ifs" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-word-splitting-and-ifs">
+      <section class="check-slider" data-slug="word-splitting-and-ifs" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Default separators" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Words from an unquoted value" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Colon fields" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why read keeps the rest of the line" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-word-splitting-and-ifs-q1" data-type="mcq" data-slug="word-splitting-and-ifs" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Default separators</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With IFS unset, which characters does word splitting use to separate fields?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-word-splitting-and-ifs-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q1" value="0" />
+            <span>Only the space character</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q1" value="1" />
+            <span>Space, tab, and newline</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q1" value="2" />
+            <span>Comma, space, and tab</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q1" value="3" />
+            <span>Every punctuation character</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="word-splitting-and-ifs-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-word-splitting-and-ifs-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When IFS is unset, bash uses space, tab, and newline. Comma is not included, so option C is false for the default. Option A forgets tab and newline, which are part of the default set.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-word-splitting-and-ifs-q2" data-type="mcq" data-slug="word-splitting-and-ifs" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Words from an unquoted value</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With v=&#039;a  b&#039; and no change to IFS, what does printf &#039;[%s]\n&#039; $v print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-word-splitting-and-ifs-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q2" value="0" />
+            <span>[a  b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q2" value="1" />
+            <span>[a] and [b] on separate lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q2" value="2" />
+            <span>[a], [], [b]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q2" value="3" />
+            <span>Nothing, because the value has two spaces</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="word-splitting-and-ifs-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-word-splitting-and-ifs-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Two spaces in a row count as one separator for default whitespace IFS, so the value splits into two words, a and b. Option C assumes each space is a separate separator, which is true only for non-whitespace IFS characters.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-word-splitting-and-ifs-q3" data-type="mcq" data-slug="word-splitting-and-ifs" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Colon fields</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With p=&#039;a::c&#039; and IFS set to a colon in a subshell, what does echo &quot;$# [$2]&quot; print after set -- $p?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-word-splitting-and-ifs-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q3" value="0" />
+            <span>2 [c]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q3" value="1" />
+            <span>3 [c]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q3" value="2" />
+            <span>3 []</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q3" value="3" />
+            <span>2 []</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="word-splitting-and-ifs-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-word-splitting-and-ifs-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each colon is a separator, so the fields are a, an empty field, and c. That gives three positional parameters, and $2 is the empty field. Option B has the right count but the wrong second field.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-word-splitting-and-ifs-q4" data-type="mcq" data-slug="word-splitting-and-ifs" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why read keeps the rest of the line</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After IFS=: read -r user shell rest runs on the line root:x:0:0:root, what do shell and rest contain?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-word-splitting-and-ifs-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q4" value="0" />
+            <span>shell is x and rest is 0:0:root</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q4" value="1" />
+            <span>shell is x:0 and rest is empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q4" value="2" />
+            <span>shell is x and rest is empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-word-splitting-and-ifs-q4" value="3" />
+            <span>shell is 0 and rest is 0:root</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="word-splitting-and-ifs-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-word-splitting-and-ifs-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">read assigns one field to each name in order, and the last name receives everything that remains of the line. Here shell gets x, and rest gets the remaining text, 0:0:root, with its colons intact.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-word-splitting-and-ifs">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Word splitting applies only to unquoted parameter, command substitution, and arithmetic results, never to typed literal text or to quoted expansions.</div><div class="takeaways__item">By default IFS is space, tab, and newline, and runs of those characters act as one separator.</div><div class="takeaways__item">A non-whitespace character in IFS makes an empty field each time it appears twice in a row.</div><div class="takeaways__item">Prefix IFS to a single read command, and use IFS= read -r to keep leading and trailing spaces.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Word Splitting</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language: Field Splitting</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-word-splitting-and-ifs">
@@ -896,6 +1305,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What gets split</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The default separators</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Non-whitespace separators make empty fields</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Setting IFS for one command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Splitting in loops and arguments</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Positional parameters and splitting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Turning splitting off</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Splitting and globbing together</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-word-splitting-and-ifs">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-word-splitting-and-ifs">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-word-splitting-and-ifs">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1457,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

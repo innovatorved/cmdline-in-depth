@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Listing Files with ls: The Flags That Matter — Command Line In Depth</title>
-  <meta name="description" content="Listing Files with ls: The Flags That Matter: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="ls is the most used command in the terminal, and its output is built from metadata that the kernel stores for every file. The default view shows names.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Listing Files with ls: The Flags That Matter — Command Line In Depth">
-  <meta property="og:description" content="Listing Files with ls: The Flags That Matter: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="ls is the most used command in the terminal, and its output is built from metadata that the kernel stores for every file. The default view shows names.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/listing-files-with-ls/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/listing-files-with-ls.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Listing Files with ls: The Flags That Matter — Command Line In Depth">
-  <meta name="twitter:description" content="Listing Files with ls: The Flags That Matter: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="ls is the most used command in the terminal, and its output is built from metadata that the kernel stores for every file. The default view shows names.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/listing-files-with-ls.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Listing Files with ls: The Flags That Matter",
-  "description": "Listing Files with ls: The Flags That Matter: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "ls is the most used command in the terminal, and its output is built from metadata that the kernel stores for every file. The default view shows names.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/listing-files-with-ls.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/listing-files-with-ls/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="listing-files-with-ls" data-draft>
+    <div class="main__content" id="reader" data-prerendered="listing-files-with-ls">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>ls</code> is the most used command in the terminal, and its output is built from metadata that the kernel stores for every file. The default view shows names. The long view shows the type, permissions, link count, owner, group, size, and modification time. Flags such as <code>-a</code>, <code>-h</code>, <code>-S</code>, and <code>-d</code> change which entries appear and how they are ordered, and they all work by asking the filesystem for the same data.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,363 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-listing-files-with-ls" data-action="quick-jump" data-target="check-slider-listing-files-with-ls">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-listing-files-with-ls" data-action="quick-jump" data-target="topic-takeaways-listing-files-with-ls">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What ls prints by default</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Reading the long listing column by column</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Hidden files, all files, and directories</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Sorting and sizes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Reading times and sizes correctly</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Why scripts should not parse ls</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 2: Filesystem Navigation & Inodes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What ls prints by default</h2><p>Run <code>ls</code> with no arguments and it lists the entries in the current directory, skipping names that start with a dot. When the output goes to a terminal, the names are arranged in columns, sorted alphabetically by the current locale, and often colored by file type. When the output goes to a pipe or a file, <code>ls</code> prints one name per line. This difference is deliberate. The program checks whether standard output is a terminal before it decides how to format the list.</p><p>The default view is for people. Its names are useful, but they do not tell you what kind of entry each name is, how large it is, or who may change it. For that you need the long format.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls
+ls <span class="tok-op">-</span>l <span class="tok-op">/</span>etc <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">5</span></code></pre></div><h2 id="topic-sec-2">Reading the long listing column by column</h2><p>The flag <code>-l</code> asks for one line per entry with these fields in order: the file type and permission bits, the number of hard links, the owner name, the group name, the size in bytes, the modification time, and the name. A symbolic link shows the target after an arrow. The first line of output is often a total in blocks, which you can ignore for now.</p><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td>First character</td><td>File type: <code>-</code> regular, <code>d</code> directory, <code>l</code> symbolic link, and others covered later in this unit</td></tr><tr><td>Next nine characters</td><td>Permission bits for owner, group, and others, read in threes</td></tr><tr><td>Second field</td><td>Hard link count. For a directory, it counts subdirectories plus two</td></tr><tr><td>Owner and group</td><td>Names looked up from the numeric user and group IDs stored in the inode</td></tr><tr><td>Size</td><td>Length in bytes. For a directory it is the size of the entry table, not the contents</td></tr><tr><td>Time</td><td>Modification time by default, shown in your locale</td></tr></tbody></table><p>Every column comes from the inode, except the name, which comes from the directory entry. The next units explain why that split matters.</p><h2 id="topic-sec-3">Hidden files, all files, and directories</h2><p>A name that starts with a dot is hidden by convention. The flag <code>-a</code> shows every entry, including <code>.</code> and <code>..</code>. The flag <code>-A</code> shows the hidden entries but leaves out <code>.</code> and <code>..</code>, which is usually what you want. When you pass a directory as an argument, <code>ls</code> lists its contents. The flag <code>-d</code> changes that: it shows the directory entry itself, which is necessary when you want to read the permissions of a directory rather than the files inside it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>ld <span class="tok-op">/</span>workspace
+ls <span class="tok-op">-</span>lA <span class="tok-op">/</span>workspace</code></pre></div><h2 id="topic-sec-4">Sorting and sizes</h2><p>By default the entries are sorted by name. The flag <code>-S</code> sorts by size, largest first, and <code>-t</code> sorts by modification time, newest first. Add <code>-r</code> to reverse any order. The flag <code>-h</code> prints sizes in human units such as K and M, but it changes only the presentation, not the order. These options combine: <code>ls -lhtr</code> shows the newest entry last, which is convenient at the bottom of a long listing.</p><p>The flag <code>-R</code> recurses into subdirectories. For a large tree, the find command from a later module is more precise, because it gives you tests on names, sizes, and times and it does not print the directory headers that make recursive output hard to parse.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>ls -1</code> when you want one name per line in a predictable format, for example to pipe into <code>wc -l</code> or <code>grep</code>. Even so, scripts should prefer globs or find over parsing <code>ls</code>, because file names can contain spaces and newlines.</p></div><h2 id="topic-sec-5">Reading times and sizes correctly</h2><p>The time column in a long listing is the modification time, and its format changes with the age of the file. Recent files show the time of day, while older files show the date and the year. The rule is intentional, and it helps a person scan a listing. It does not help a script, which should ask for an exact value with stat instead. The option <code>--time-style</code> in GNU ls lets you choose a fixed format, such as full ISO times, when you need the output to be stable to read.</p><p>Sizes need the same care. The number in the size column is the length of the file in bytes, which is the logical size. It is not the amount of disk space the file occupies. A file of one byte still occupies at least one block, and a file with holes may occupy much less than its logical size. The flag <code>-s</code> prints the allocated size in blocks, and the difference between the two numbers is a quick way to see whether a file is sparse. Combine <code>-s</code> with <code>-h</code> when you want a readable allocation.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+truncate <span class="tok-op">-</span>s 10M sparse<span class="tok-op">.</span>img
+ls <span class="tok-op">-</span>lh sparse<span class="tok-op">.</span>img
+ls <span class="tok-op">-</span>sh sparse<span class="tok-op">.</span>img</code></pre></div><p>The first listing shows a logical size of ten megabytes, while the second shows how much space is actually allocated, which is close to zero because the file has no written data. This distinction explains why copying a sparse file without special options can make it much larger.</p><h2 id="topic-sec-6">Why scripts should not parse ls</h2><p>The output of <code>ls -l</code> is designed for a person, and its format is not a stable interface. Column widths change with the data, the time format depends on the locale and on how old the file is, and a name that contains a newline breaks any line-based parser. A safe script uses a glob such as <code>*.txt</code>, which the shell expands before the program runs, or it uses <code>find -print0</code> with a null-delimited consumer. Use <code>ls</code> for looking at things and the other tools for doing things with them.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>In the lab you will create a small directory, list it three ways, sort it by size, and save each result in <code>/workspace</code>. Notice how the hidden file appears only with <code>-a</code> or <code>-A</code>, and how the order changes with <code>-S</code>.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-listing-files-with-ls" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read ls output three ways</h2>
+            <p class="build-lab-card__desc">Produce a long listing, reveal hidden entries, and sort by size.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="listing-files-with-ls" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Make a long listing</div>
+                <div class="build-lab-step-card__concept">The directory listing holds two files and one hidden file. Save the long listing: ``<code>bash
+ls -l listing &gt; long.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Each line of the long listing ends with the name of one entry.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="listing-files-with-ls" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Show hidden entries</div>
+                <div class="build-lab-step-card__concept">Save a listing that includes hidden entries and the dot entries: ``<code>bash
+ls -la listing &gt; all.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The -a option includes names that start with a dot.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="listing-files-with-ls" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Sort by size</div>
+                <div class="build-lab-step-card__concept">Save a long listing sorted by size, largest first: ``<code>bash
+ls -lS listing &gt; by-size.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The -S option sorts by size with the largest entry first.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="listing-files-with-ls" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-listing-files-with-ls">
+      <section class="check-slider" data-slug="listing-files-with-ls" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Showing hidden entries" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Largest first" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Inspecting a directory itself" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why not parse ls" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-listing-files-with-ls-q1" data-type="mcq" data-slug="listing-files-with-ls" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Showing hidden entries</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which ls option shows every entry, including the names . and ..?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-files-with-ls-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q1" value="0" />
+            <span>-l</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q1" value="1" />
+            <span>-a</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q1" value="2" />
+            <span>-d</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q1" value="3" />
+            <span>-S</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-files-with-ls-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-files-with-ls-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-a shows all entries, including dot entries. -A shows hidden names but omits . and .. . -d shows a directory itself rather than its contents, and -S sorts by size.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-listing-files-with-ls-q2" data-type="mcq" data-slug="listing-files-with-ls" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Largest first</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists the files in the current directory in the long format, largest first?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-files-with-ls-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q2" value="0" />
+            <span>ls -t</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q2" value="1" />
+            <span>ls -lS</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q2" value="2" />
+            <span>ls -lr</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q2" value="3" />
+            <span>ls -d</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-files-with-ls-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-files-with-ls-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-S sorts by size with the largest first, and -l selects the long format. -t sorts by time, -r only reverses the current order, and -d shows directory entries themselves rather than sorting.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-listing-files-with-ls-q3" data-type="mcq" data-slug="listing-files-with-ls" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Inspecting a directory itself</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does ls -ld /etc print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-files-with-ls-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q3" value="0" />
+            <span>The contents of /etc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q3" value="1" />
+            <span>One long-format line describing /etc itself</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q3" value="2" />
+            <span>The names of hidden files in /etc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q3" value="3" />
+            <span>An error, because -d needs -R</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-files-with-ls-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-files-with-ls-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-d tells ls to treat a directory argument as an ordinary entry, so it prints the metadata of /etc in one line. Without -d, ls would list the contents of /etc instead.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-listing-files-with-ls-q4" data-type="mcq" data-slug="listing-files-with-ls" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why not parse ls</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script reads ls -l output line by line and takes the eighth field as a file name. Why is this unsafe?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-files-with-ls-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q4" value="0" />
+            <span>ls -l cannot print permissions</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q4" value="1" />
+            <span>A file name can contain spaces or newlines, and the output format is meant for people and can change</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q4" value="2" />
+            <span>The eighth field is always the owner</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-files-with-ls-q4" value="3" />
+            <span>ls -l output is always sorted by inode number</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-files-with-ls-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-files-with-ls-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A name with a space splits into several fields, and a name with a newline splits across lines. The human format also changes with locale, age, and column widths. A glob or find avoids all of these problems.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-listing-files-with-ls">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">ls reads metadata from each inode, and the long format shows type, permissions, links, owner, group, size, and time.</div><div class="takeaways__item">-a shows hidden entries including . and .., -A shows hidden entries without those two, and -d shows a directory itself.</div><div class="takeaways__item">-S sorts by size, -t sorts by time, and -r reverses either order.</div><div class="takeaways__item">Scripts should use globs or find instead of parsing the human-readable output of ls.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Filesystem Hierarchy Standard</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: ls invocation</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Utility Conventions</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-listing-files-with-ls">
@@ -896,6 +1242,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What ls prints by default</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Reading the long listing column by column</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Hidden files, all files, and directories</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Sorting and sizes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Reading times and sizes correctly</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Why scripts should not parse ls</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-listing-files-with-ls">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-listing-files-with-ls">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-listing-files-with-ls">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1390,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

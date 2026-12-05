@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How ls Reads a Directory — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: How ls Reads a Directory: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="When you run ls , the program does not read your files. It asks the kernel for the names in a directory, sorts them, and asks for metadata one entry at a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How ls Reads a Directory — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: How ls Reads a Directory: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="When you run ls , the program does not read your files. It asks the kernel for the names in a directory, sorts them, and asks for metadata one entry at a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-ls-reads-a-directory/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-ls-reads-a-directory.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How ls Reads a Directory — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: How ls Reads a Directory: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="When you run ls , the program does not read your files. It asks the kernel for the names in a directory, sorts them, and asks for metadata one entry at a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-ls-reads-a-directory.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How ls Reads a Directory",
-  "description": "System Deep-Dive: How ls Reads a Directory: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "When you run ls , the program does not read your files. It asks the kernel for the names in a directory, sorts them, and asks for metadata one entry at a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-ls-reads-a-directory.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-ls-reads-a-directory/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-how-ls-reads-a-directory" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-how-ls-reads-a-directory">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When you run <code>ls</code>, the program does not read your files. It asks the kernel for the names in a directory, sorts them, and asks for metadata one entry at a time. The only system call that returns names is a directory read, and everything else is library code and formatting. Tracing one run shows how the abstractions from this unit fit together, and why some listings are fast while others are slow.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,255 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-how-ls-reads-a-directory" data-action="quick-jump" data-target="check-slider-case-how-ls-reads-a-directory">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-ls-reads-a-directory" data-action="quick-jump" data-target="topic-takeaways-case-how-ls-reads-a-directory">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The program is a small pipeline</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Opening a directory</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading the entries</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Asking for metadata</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Sorting and formatting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>What the kernel does not know</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Lessons for your own tools</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 2: Filesystem Navigation & Inodes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The program is a small pipeline</h2><p>The GNU <code>ls</code> program does four jobs in order. First it parses its options and its arguments. Then it opens each directory it must list. For every entry it reads, it may ask for the metadata. Finally it sorts the entries and writes them in the chosen format. Each job depends on the kernel for something different. The opening and reading depend on the directory operations of the filesystem. The metadata depends on the inode. The formatting depends only on the program, and it is the part most people look at.</p><p>The program is not a special case. Other directory tools, such as <code>find</code>, follow the same basic steps. What differs is how much of the metadata each one needs, and that difference is the main source of the performance gap between listing names and listing full details.</p><h2 id="topic-sec-2">Opening a directory</h2><p>The C library call <code>opendir</code> opens the directory with the <code>openat</code> system call and returns a handle. The kernel checks the read permission on the directory and returns a file descriptor. Notice that the check is on the directory itself. A directory with read permission but without execute permission lets you read the names but not follow them, which is the source of a subtle rule that the permissions module covers in detail.</p><h2 id="topic-sec-3">Reading the entries</h2><p>The library call <code>readdir</code> is built on the system call <code>getdents64</code>. The kernel fills a buffer with records, and each record holds an inode number, an offset, a type byte, and the name. The type byte is a hint that comes from the directory entry itself, which lets a program learn the type without a separate call on most filesystems. The names come back in the order the filesystem stores them, which is rarely alphabetical and is not stable across runs. That is why sorting must happen in the program.</p><p>A single call returns as many records as fit in the buffer, so a large directory takes several calls. The program repeats the call until the kernel returns zero bytes, which signals the end of the directory.</p><h2 id="topic-sec-4">Asking for metadata</h2><p>If the chosen format needs more than the name, the program calls <code>lstat</code> or the related <code>fstatat</code> for each entry. The "l" means that the call does not follow a symbolic link, so the program sees the link itself. For a long listing, this means one system call and one inode lookup per file. For a directory of ten thousand entries, that is ten thousand calls, and each one may read an inode from disk if it is not cached. This is the reason <code>ls -l</code> can feel slow on network filesystems and on very large directories.</p><p>The flag <code>-f</code> in GNU ls turns off sorting, implies <code>-a</code>, and skips the metadata calls when no long format is requested. The result is much faster for huge directories, and it is the right choice when you only need the names and their order does not matter.</p><h2 id="topic-sec-5">Sorting and formatting</h2><p>After the entries are collected, the program sorts them. The default comparison uses the collation rules of the current locale, which is why <code>ls</code> can produce a different order in different environments. Then it measures the widths of the columns, chooses how many columns fit the terminal width, and writes the output. When standard output is a terminal, colors are added by looking up file types and modes in a table that the environment can change.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Setting the variable <code>LS_COLORS</code> changes the colors that ls uses. Setting <code>TERM</code> or redirecting output changes whether colors are used at all. None of these settings change the files on disk.</p></div><h2 id="topic-sec-6">What the kernel does not know</h2><p>The directory read does not give the program a path. Names are relative to the directory handle, and the program combines them with the directory name to build a path for stat calls. A name that contains a slash cannot occur, because the kernel forbids it inside a directory record. A name can contain a newline, however, and that is the reason line-oriented parsers of ls output are unsafe.</p><h2 id="topic-sec-7">Lessons for your own tools</h2><p>If you write a script that needs the names in a directory, a glob is the simplest and safest choice, because the shell does the directory read and the sorting for you and passes the names as separate arguments. If you need metadata for each entry, <code>find</code> with an action such as <code>-printf</code> or a single <code>stat</code> call over many names is far more efficient than a loop that runs one command per file. The principle is the same one that governs ls: pay for metadata only when you use it.</p><p>You can watch this sequence with strace in the lab. Trace only the system calls you care about, and notice that the names arrive before the metadata calls begin.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat<span class="tok-op">,</span>getdents64 ls <span class="tok-op">/</span>workspace <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">|</span> tail <span class="tok-op">-</span>n <span class="tok-num">4</span></code></pre></div></div></article><div id="check-slider-case-how-ls-reads-a-directory">
+      <section class="check-slider" data-slug="case-how-ls-reads-a-directory" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The system call behind directory reads" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Skipping sort and metadata" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Cost of the long format" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Who sorts the names" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ls-reads-a-directory-q1" data-type="mcq" data-slug="case-how-ls-reads-a-directory" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The system call behind directory reads</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which system call returns batches of directory entries to a program?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ls-reads-a-directory-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q1" value="0" />
+            <span>execve</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q1" value="1" />
+            <span>getdents64</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q1" value="2" />
+            <span>fork</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q1" value="3" />
+            <span>wait4</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ls-reads-a-directory-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ls-reads-a-directory-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">getdents64 fills a buffer with directory records. execve starts a program, fork creates a child process, and wait4 waits for a child to finish.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ls-reads-a-directory-q2" data-type="mcq" data-slug="case-how-ls-reads-a-directory" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Skipping sort and metadata</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which ls option turns off sorting and skips the per-file metadata lookups, which speeds up a huge directory when you only want names?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ls-reads-a-directory-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q2" value="0" />
+            <span>-l</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q2" value="1" />
+            <span>-S</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q2" value="2" />
+            <span>-R</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q2" value="3" />
+            <span>-f</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ls-reads-a-directory-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ls-reads-a-directory-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-f disables sorting and implies -a, and without a long format it does not call stat for each entry. -l and -S require metadata, and -R recurses, which makes the work larger.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ls-reads-a-directory-q3" data-type="mcq" data-slug="case-how-ls-reads-a-directory" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Cost of the long format</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does ls -l take longer than plain ls on a directory with fifty thousand files?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ls-reads-a-directory-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q3" value="0" />
+            <span>It reads the disk ten times over</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q3" value="1" />
+            <span>It sorts the names by size only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q3" value="2" />
+            <span>It needs a lstat call for each entry to read its metadata</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q3" value="3" />
+            <span>It starts a different shell for each file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ls-reads-a-directory-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ls-reads-a-directory-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The names come from one batch of directory reads, but the long format asks the kernel for each inode, so the cost grows with the number of entries. Sorting by size is only one option and does not explain the difference.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ls-reads-a-directory-q4" data-type="mcq" data-slug="case-how-ls-reads-a-directory" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Who sorts the names</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which statement correctly divides the work between ls and the filesystem when listing a directory?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ls-reads-a-directory-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q4" value="0" />
+            <span>ls sorts the names with the current locale rules; the filesystem returns them in its own storage order</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q4" value="1" />
+            <span>The filesystem sorts the names, and ls only prints them</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q4" value="2" />
+            <span>Both sort alphabetically inside the kernel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ls-reads-a-directory-q4" value="3" />
+            <span>ls sorts the entries by inode number</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ls-reads-a-directory-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ls-reads-a-directory-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Directory reads return names in whatever order the filesystem stores them, which is not stable and not necessarily alphabetical. The program sorts them, which is why the same directory can list differently in different locales.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-how-ls-reads-a-directory">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">ls opens a directory, reads its entries with getdents64, optionally calls lstat for each one, then sorts and formats the result.</div><div class="takeaways__item">Names come back in storage order, so any sorting happens in the program using the current locale.</div><div class="takeaways__item">A long listing costs one metadata lookup per entry, which is why ls -f and find are faster when metadata is not needed.</div><div class="takeaways__item">Parsing ls output is unsafe because names may contain newlines; globs and find are the safer tools.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/getdents.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> getdents(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/statx.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> statx(2) man page</a><a class="further-reading__link" href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Filesystem Hierarchy Standard</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/getdents.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> getdents(2): get directory entries</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2): lstat and fstatat</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-ls-reads-a-directory">
@@ -896,6 +1134,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The program is a small pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Opening a directory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading the entries</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Asking for metadata</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Sorting and formatting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">What the kernel does not know</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Lessons for your own tools</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-how-ls-reads-a-directory">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-how-ls-reads-a-directory">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1278,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

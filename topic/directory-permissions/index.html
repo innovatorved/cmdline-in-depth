@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Directory Permissions: What x Means on a Folder — Command Line In Depth</title>
-  <meta name="description" content="Directory Permissions: What x Means on a Folder: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Directory Permissions: What x Means on a Folder — Command Line In Depth">
-  <meta property="og:description" content="Directory Permissions: What x Means on a Folder: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/directory-permissions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/directory-permissions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Directory Permissions: What x Means on a Folder — Command Line In Depth">
-  <meta name="twitter:description" content="Directory Permissions: What x Means on a Folder: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/directory-permissions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Directory Permissions: What x Means on a Folder",
-  "description": "Directory Permissions: What x Means on a Folder: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/directory-permissions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/directory-permissions/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="directory-permissions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="directory-permissions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Directory Permissions: What x Means on a Folder</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A directory is a table of names, and its permissions control three different actions: reading the table, changing the table, and passing through it to the entries inside. The execute bit on a directory is not about running anything. It decides whether you can reach an inode through that directory at all. Most surprising permission errors come from misreading one of those three meanings.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,20 +855,81 @@
             
             
             
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-directory-permissions" data-action="quick-jump" data-target="topic-takeaways-directory-permissions">
+                <span>Key takeaways</span>
+              </a>
+            
           </div>
+          
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
           
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Three rights, not three letters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Read without execute</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Write controls deletion, not the file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Traversal: why execute matters for every path</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Default permissions for new directories</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 5: Users, Permissions & sudo.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Three rights, not three letters</h2><p>For a directory, read permission allows you to list its names. Write permission allows you to create, delete, and rename entries, because those operations change the table. Execute permission allows you to look up a name in the directory and to pass through it to the inode the name refers to. The letter x is confusing because it is not about running a program. A directory with mode 644 lets you list its names, but you cannot enter it, and you cannot open any file inside it, because you cannot pass through.</p><p>The distinction is between seeing the names and reaching the contents. Read gives you the first, and execute gives you the second. A common setup for a shared folder that people should be able to read by name but not browse is a directory with read and no execute, which is rarely used but demonstrates the logic clearly.</p><h2 id="topic-sec-2">Read without execute</h2><p>Create a directory with mode 644 and put a file inside it. Listing the directory works, because read is present. Reading the file by its path fails, because the path must pass through the directory, and execute is missing. The error is Permission denied, even though the file itself has permissions that would allow reading.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+mkdir <span class="tok-op">-</span>p lockdir
+<span class="tok-kw">echo</span> hi <span class="tok-op">&gt;</span> lockdir<span class="tok-op">/</span>note<span class="tok-op">.</span>txt
+chmod <span class="tok-num">644</span> lockdir
+ls lockdir
+cat lockdir<span class="tok-op">/</span>note<span class="tok-op">.</span>txt</code></pre></div><p>The listing shows the name, and the cat command fails. Restoring execute with chmod u+x lockdir makes the file readable again. The file has not changed; only the path to it has changed.</p><h2 id="topic-sec-3">Write controls deletion, not the file</h2><p>Deleting a file does not require write permission on the file itself. It requires write and execute permission on the directory that holds the name, because the deletion changes the directory table. A file with mode 000 owned by you can still be removed if the directory allows it. This is the reason a read-only file in a writable directory is not protected from deletion, and it is the reason the sticky bit exists for shared directories.</p><p>The same rule applies to renaming. Moving a file inside a directory requires write on that directory, and moving it between two directories requires write on both. This is why a directory without write permission freezes its contents even when every file in it is writable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+mkdir <span class="tok-op">-</span>p guarded
+touch guarded<span class="tok-op">/</span>item<span class="tok-op">.</span>txt
+chmod <span class="tok-num">555</span> guarded
+rm guarded<span class="tok-op">/</span>item<span class="tok-op">.</span>txt <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;delete refused&quot;</span>
+chmod <span class="tok-num">755</span> guarded</code></pre></div><p>The directory is read-only, so the deletion fails. The chmod at the end restores write so that the directory can be cleaned up.</p><h2 id="topic-sec-4">Traversal: why execute matters for every path</h2><p>The kernel checks execute on every directory along a path, not just the last one. To read /workspace/a/b/c.txt, you need execute on /workspace, on a, and on b, and then read on c.txt. A single directory on the path that denies execute blocks everything under it. Administrators sometimes use this to hide a subtree, and it is also a common cause of an access error that appears only for a deep file.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a deep path is refused, check execute on every directory from the start to the file. A short loop with stat over the path components finds the one that denies you.</p></div><h2 id="topic-sec-5">Default permissions for new directories</h2><p>New directories are created with mode 777 minus the umask, which is usually 755. Because the default includes execute, the owner can always enter a directory they made. Changing the umask to a restrictive value can produce a directory without execute, so be careful when you set a strict umask in a shared environment. The umask unit covers the mechanics.</p><h2 id="topic-sec-6">Practice in the lab</h2><p>The lab creates a directory, removes execute from it, shows that listing works while reading a file through it fails, and then restores the bit. The checks record the failure status and confirm that the mode is correct after the restore.</p></div></article>
+        <div class="takeaways" id="topic-takeaways-directory-permissions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Directory read lists names, write adds or removes names, and execute passes through the directory to reach its entries.</div><div class="takeaways__item">Deleting a file needs write and execute on the containing directory, not write on the file.</div><div class="takeaways__item">The kernel checks execute on every directory along a path, so one blocked directory denies everything beneath it.</div><div class="takeaways__item">A directory with read but no execute shows the names but refuses access to the files inside.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/sudo.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> sudo(8) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> path_resolution(7): how pathnames are resolved</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2): change permissions of a file</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-directory-permissions">
@@ -896,6 +961,38 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Three rights, not three letters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Read without execute</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Write controls deletion, not the file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Traversal: why execute matters for every path</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Default permissions for new directories</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-directory-permissions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1097,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

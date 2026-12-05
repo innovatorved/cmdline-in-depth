@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: A Process Supervisor That Restarts on Crash — Command Line In Depth</title>
-  <meta name="description" content="Build: A Process Supervisor That Restarts on Crash: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="A supervisor is a small program that starts another program, watches its exit status, and starts it again if it fails. Real supervisors do much more, but the.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: A Process Supervisor That Restarts on Crash — Command Line In Depth">
-  <meta property="og:description" content="Build: A Process Supervisor That Restarts on Crash: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="A supervisor is a small program that starts another program, watches its exit status, and starts it again if it fails. Real supervisors do much more, but the.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-process-supervisor/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-process-supervisor.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: A Process Supervisor That Restarts on Crash — Command Line In Depth">
-  <meta name="twitter:description" content="Build: A Process Supervisor That Restarts on Crash: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="A supervisor is a small program that starts another program, watches its exit status, and starts it again if it fails. Real supervisors do much more, but the.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-process-supervisor.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: A Process Supervisor That Restarts on Crash",
-  "description": "Build: A Process Supervisor That Restarts on Crash: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "A supervisor is a small program that starts another program, watches its exit status, and starts it again if it fails. Real supervisors do much more, but the.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-process-supervisor.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-process-supervisor/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-process-supervisor" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-process-supervisor">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Build: A Process Supervisor That Restarts on Crash</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 10: Processes, Signals & Job Control</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A supervisor is a small program that starts another program, watches its exit status, and starts it again if it fails. Real supervisors do much more, but the core loop is short. Building it forces you to use everything from this module: fork and wait to run the child, exit statuses to decide what happened, and a restart limit so a broken program does not loop forever. The reference solution is under thirty lines of bash.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,357 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-process-supervisor" data-action="quick-jump" data-target="check-slider-build-process-supervisor">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-process-supervisor" data-action="quick-jump" data-target="topic-takeaways-build-process-supervisor">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The specification</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Design decisions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>What the solution must demonstrate</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Reference solution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Extensions to try</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: write and run the supervisor</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>Write a script named <code>supervise.sh</code> in <code>/workspace</code>. It takes a maximum restart count as its first argument and the command to run as the remaining arguments. It runs the command in the foreground. If the command exits with status 0, the supervisor prints nothing extra, exits 0, and stops. If the command fails, the supervisor prints a line to standard error that says which restart it is about to make, waits a short time, and runs the command again. After the maximum number of restarts, it prints a final message and exits with the last status of the command.</p><p>The script must keep the exit status of the child, not the status of the echo or the sleep. It must not restart a command that succeeded. It must refuse to run without a command. These rules are small, but they are the place where most first attempts go wrong.</p><h2 id="topic-sec-2">Design decisions</h2><p>The supervisor runs the child directly, not through a string. Using the arguments as an array of words avoids quoting problems, and the child receives exactly the arguments you passed. The script saves the status right after the command runs, because every later command overwrites <code>$?</code>. The restart count lives in a plain variable, which the loop compares to the maximum before each new attempt.</p><p>A short pause between restarts keeps a crashing program from using all the CPU. The pause in this specification is a tenth of a second, which is short enough for a lab and long enough for a real program to show up as a repeated failure. A production supervisor would use an exponential backoff, which doubles the pause after each failure.</p><h2 id="topic-sec-3">What the solution must demonstrate</h2><p>A correct supervisor passes three simple tests. First, a command that succeeds on the first try runs once, and the supervisor exits 0. Second, a command that always fails is run exactly one more time than the maximum allows, and the supervisor exits with that command status. Third, the messages on standard error show the restart numbers in order, which lets you check the count without reading the code.</p><p>To test the second rule, use the command <code>false</code>, which always exits with status 1. With a maximum of two restarts, the program runs three times in total: once at the start and twice more. The supervisor then exits 1. The three attempts are visible as two restart messages followed by the final message.</p><h2 id="topic-sec-4">Reference solution</h2><p>The reference below is one way to satisfy the specification. It uses a function-free loop, a saved status, and a counter. Read it line by line, and compare each line with the rule it implements.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">19 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+<span class="tok-comment"># usage: supervise.sh MAX_RESTARTS COMMAND [ARGS...]</span>
+max<span class="tok-op">=</span>$<span class="tok-num">1</span><span class="tok-op">;</span> shift
+<span class="tok-kw">if</span> [ <span class="tok-str">&quot;$#&quot;</span> <span class="tok-op">-</span>eq <span class="tok-num">0</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;no command&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">exit</span> <span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
+restarts<span class="tok-op">=</span><span class="tok-num">0</span>
+<span class="tok-kw">while</span> true<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-str">&quot;$@&quot;</span>
+  status<span class="tok-op">=</span>$<span class="tok-op">?</span>
+  <span class="tok-kw">if</span> [ <span class="tok-str">&quot;$status&quot;</span> <span class="tok-op">-</span>eq <span class="tok-num">0</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+    <span class="tok-kw">exit</span> <span class="tok-num">0</span>
+  <span class="tok-kw">fi</span>
+  <span class="tok-kw">if</span> [ <span class="tok-str">&quot;$restarts&quot;</span> <span class="tok-op">-</span>ge <span class="tok-str">&quot;$max&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+    <span class="tok-kw">echo</span> <span class="tok-str">&quot;giving up after $restarts restarts, status $status&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span>
+    <span class="tok-kw">exit</span> <span class="tok-str">&quot;$status&quot;</span>
+  <span class="tok-kw">fi</span>
+  restarts<span class="tok-op">=</span>$((restarts <span class="tok-op">+</span> <span class="tok-num">1</span>))
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;restart $restarts after status $status&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span>
+  sleep <span class="tok-num">0.1</span>
+<span class="tok-kw">done</span></code></pre></div><p>The first line after the shebang shifts the maximum off the argument list, so <code>"$@"</code> holds only the command. The check for an empty command runs before the loop. Inside the loop the command runs, its status is saved, and a zero status exits at once. The restart branch compares the counter to the maximum, and it either gives up with the last status or increments the counter and pauses.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Write the script before you test it. Then run it once with a command that succeeds, once with a command that fails, and once with no command. Each run shows a different branch of the code.</p></div><h2 id="topic-sec-5">Extensions to try</h2><p>Once the basic version works, you can extend it. Record each restart in a log file that is passed as an environment variable. Stop restarting when the child runs for longer than a set time, which tells the supervisor the failure was transient. Forward SIGTERM to the child so that stopping the supervisor also stops the program. Each change adds one rule, so test each one before you add the next.</p><h2 id="topic-sec-6">Hands-on: write and run the supervisor</h2><p>In the lab, create the script in <code>/workspace</code>, make it executable, and run it with a command that always fails. The messages go to standard error, which you can capture in a file for the check.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash supervise<span class="tok-op">.</span>sh <span class="tok-num">2</span> false <span class="tok-num">2</span><span class="tok-op">&gt;</span> supervise<span class="tok-op">.</span>log<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status $?&quot;</span></code></pre></div><p>The log should contain two restart messages and one giving-up message. The status printed at the end is 1, because <code>false</code> exits with 1. Run the same script with <code>true</code> and check that the status is 0 with no restart messages at all.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-process-supervisor" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build a supervisor that restarts a failing command</h2>
+            <p class="build-lab-card__desc">Write supervise.sh to the spec, then run it with a failing command and check its log.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-process-supervisor" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Write supervise.sh to the spec</div>
+                <div class="build-lab-step-card__concept">Create supervise.sh in /workspace. Its first argument is the maximum number of restarts and the rest is the command. Print each restart as a line on standard error. Exit with the status of the command. The reference solution from the unit is the model. Write it with a heredoc, then run it once with a command that succeeds. ``<code>bash
+cat &gt; supervise.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+max=$1; shift
+restarts=0
+while true; do
+  &quot;$@&quot;
+  status=$?
+  if [ &quot;$status&quot; -eq 0 ]; then exit 0; fi
+  if [ &quot;$restarts&quot; -ge &quot;$max&quot; ]; then exit &quot;$status&quot;; fi
+  restarts=$((restarts + 1))
+  echo &quot;restart $restarts after status $status&quot; &gt;&amp;2
+  sleep 0.1
+done
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Shift the max value off the arguments, then loop. Save $? right after the command runs. Print restart messages with &gt;&amp;2.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-process-supervisor" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Run a failing command and read the log</div>
+                <div class="build-lab-step-card__concept">Run supervise.sh with a maximum of two restarts and the command false. Send its standard error to supervise.log, and write the final status in run.txt in the form status N. ``<code>bash
+bash supervise.sh 2 false 2&gt; supervise.log; echo &quot;status $?&quot; &gt; run.txt
+</code>`` The log should show two restart lines and one giving-up line. The status is 1.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Redirect only standard error with 2&gt; to supervise.log. Then echo the status of the command right after it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-process-supervisor" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-process-supervisor">
+      <section class="check-slider" data-slug="build-process-supervisor" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Status of a first-try success" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: How many runs" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Why the status is saved" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: What the reference guarantees" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-process-supervisor-q1" data-type="mcq" data-slug="build-process-supervisor" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status of a first-try success</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the reference supervise.sh, what exit status does it return when the command succeeds on the first attempt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-process-supervisor-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q1" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q1" value="1" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q1" value="2" />
+            <span>The restart count</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q1" value="3" />
+            <span>2</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-process-supervisor-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-process-supervisor-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A zero status from the child triggers exit 0 at once, before any restart is counted. The restart count is printed to standard error only when a restart happens.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-process-supervisor-q2" data-type="mcq" data-slug="build-process-supervisor" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">How many runs</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run bash supervise.sh 2 false. How many times does false run in total?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-process-supervisor-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q2" value="0" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q2" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q2" value="2" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q2" value="3" />
+            <span>3</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-process-supervisor-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-process-supervisor-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The first run is followed by two restarts because the maximum is 2, so false runs three times. The restart count is compared before each new run, and the run that exceeds the limit does not happen.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-process-supervisor-q3" data-type="mcq" data-slug="build-process-supervisor" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the status is saved</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the reference solution copy the child exit status into status=$? right after running the command?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-process-supervisor-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q3" value="0" />
+            <span>Because echo would otherwise be the last command in the script</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q3" value="1" />
+            <span>Because $? is overwritten by each later command, such as the test in the if statement</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q3" value="2" />
+            <span>Because $? cannot be read inside a while loop</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q3" value="3" />
+            <span>Because false sets $? to 2</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-process-supervisor-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-process-supervisor-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Every command, including the test in the if statement, replaces $?. Saving the status first keeps the child status available for both the zero check and the final exit.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-process-supervisor-q4" data-type="mcq" data-slug="build-process-supervisor" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What the reference guarantees</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which statement about the reference supervise.sh is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-process-supervisor-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q4" value="0" />
+            <span>It restarts the command even after a zero status</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q4" value="1" />
+            <span>It gives up after the maximum restarts and exits with the last child status</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q4" value="2" />
+            <span>It runs the command through a shell string so that arguments are split</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-process-supervisor-q4" value="3" />
+            <span>It never prints the restart count</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-process-supervisor-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-process-supervisor-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">After the limit is reached, it exits with the last status of the child. It stops after a zero status, passes the command as words rather than a string, and prints each restart count to standard error.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-process-supervisor">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A supervisor runs the child, saves its exit status at once, and restarts it only when the status is nonzero.</div><div class="takeaways__item">A restart limit makes the supervisor stop, and it exits with the last status of the child, not the status of its own messages.</div><div class="takeaways__item">Pass the command as an array of words using quoted $@ so that arguments are not split or globbed.</div><div class="takeaways__item">Test each branch separately: a command that succeeds, a command that fails until the limit, and a missing command.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Special Parameters</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/wait.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wait(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-process-supervisor">
@@ -896,6 +1236,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The specification</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Design decisions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">What the solution must demonstrate</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Reference solution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Extensions to try</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: write and run the supervisor</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-process-supervisor">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-process-supervisor">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-process-supervisor">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1380,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

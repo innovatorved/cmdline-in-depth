@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>stat, Timestamps &amp; File Metadata — Command Line In Depth</title>
-  <meta name="description" content="stat, Timestamps &amp; File Metadata: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="ls -l shows you a summary of a file, but stat shows the full metadata that the kernel holds in the inode. That includes the three timestamps, which record.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="stat, Timestamps &amp; File Metadata — Command Line In Depth">
-  <meta property="og:description" content="stat, Timestamps &amp; File Metadata: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="ls -l shows you a summary of a file, but stat shows the full metadata that the kernel holds in the inode. That includes the three timestamps, which record.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/stat-timestamps-and-metadata/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/stat-timestamps-and-metadata.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="stat, Timestamps &amp; File Metadata — Command Line In Depth">
-  <meta name="twitter:description" content="stat, Timestamps &amp; File Metadata: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="ls -l shows you a summary of a file, but stat shows the full metadata that the kernel holds in the inode. That includes the three timestamps, which record.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/stat-timestamps-and-metadata.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "stat, Timestamps & File Metadata",
-  "description": "stat, Timestamps & File Metadata: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "ls -l shows you a summary of a file, but stat shows the full metadata that the kernel holds in the inode. That includes the three timestamps, which record.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/stat-timestamps-and-metadata.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/stat-timestamps-and-metadata/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="stat-timestamps-and-metadata" data-draft>
+    <div class="main__content" id="reader" data-prerendered="stat-timestamps-and-metadata">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>ls -l</code> shows you a summary of a file, but <code>stat</code> shows the full metadata that the kernel holds in the inode. That includes the three timestamps, which record different events and are easy to confuse. The modification time changes when the data changes, the change time changes when the metadata changes, and the access time records reads. Knowing which is which tells you what really happened to a file.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,361 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-stat-timestamps-and-metadata" data-action="quick-jump" data-target="check-slider-stat-timestamps-and-metadata">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-stat-timestamps-and-metadata" data-action="quick-jump" data-target="topic-takeaways-stat-timestamps-and-metadata">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What stat reports</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The three timestamps</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Why access time is usually lazy</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Setting times with touch</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Which operations update which time</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Comparing timestamps in practice</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 2: Filesystem Navigation & Inodes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What stat reports</h2><p>The command <code>stat</code> asks the kernel for the attributes of an inode and prints them. With no options it shows the file name, size, number of blocks, I/O block size, device and inode numbers, link count, the access rights in octal and symbolic form, the owner and group, and the three timestamps. The output is long because it is complete. For scripts, the <code>-c</code> option takes a format string, so you can request exactly the fields you need.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;twelve bytes&quot;</span> <span class="tok-op">&gt;</span> sample<span class="tok-op">.</span>txt
+stat sample<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;size=%s mode=%a type=%F&#039;</span> sample<span class="tok-op">.</span>txt</code></pre></div><p>Useful format directives include <code>%s</code> for size in bytes, <code>%a</code> for permissions in octal, <code>%A</code> for them in symbolic form, <code>%F</code> for the file type as a word, <code>%i</code> for the inode number, <code>%h</code> for the link count, and <code>%y</code> or <code>%Y</code> for the modification time in readable or epoch form.</p><h2 id="topic-sec-2">The three timestamps</h2><table><thead><tr><th>Timestamp</th><th>Changes when</th><th>Shown by</th></tr></thead><tbody><tr><td>Access (atime)</td><td>The file contents are read</td><td><code>stat -c %x</code>, <code>ls -lu</code></td></tr><tr><td>Modification (mtime)</td><td>The file contents are written or truncated</td><td><code>stat -c %y</code>, default <code>ls -l</code></td></tr><tr><td>Change (ctime)</td><td>The inode changes: permissions, owner, link count, or contents</td><td><code>stat -c %z</code>, <code>ls -lc</code></td></tr></tbody></table><p>The change time is the one people misread. It is not the time the file was created, and it is not the time of the last edit to a name. Chmod, chown, and a new hard link all update it, and so does writing to the data. A file can have an old modification time and a recent change time after someone changed its permissions. The kernel also has a birth time on some filesystems, which stat reports as <code>%w</code> when it is available. Do not depend on it, because many tools and filesystems do not record it.</p><h2 id="topic-sec-3">Why access time is usually lazy</h2><p>Updating the access time on every read would require a disk write for every read, which is expensive. Most Linux filesystems mount with the option <code>relatime</code>, which updates the access time only when it is older than the modification time or more than a day old. The result is that atime is a rough signal, not a precise log of reads. Do not use it to decide whether a file is safe to delete.</p><p>A common question is whether a time can be trusted at all. The answer depends on who wrote it. The kernel sets the timestamps itself, using its own clock, so they are reliable for ordinary work on one machine. A program can ask the kernel to set a modification time to an arbitrary value, which is what touch does, so a timestamp copied from an archive or set by a tool is only as trustworthy as the tool. Forensic work and build systems therefore look at several fields and at the source of each value, rather than at one number.</p><h2 id="topic-sec-4">Setting times with touch</h2><p>The command <code>touch</code> updates the access and modification times of a file, and it creates the file if it does not exist. The option <code>-d</code> sets an exact time, and an at-sign followed by a number of seconds since the Unix epoch is accepted by GNU touch. This is useful for building test files with known dates. Changing the times with touch also updates the change time, because the inode has been modified.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+touch <span class="tok-op">-</span>d @<span class="tok-num">1000000000</span> sample<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%Y %n&#039;</span> sample<span class="tok-op">.</span>txt</code></pre></div><p>The output shows the epoch value, which is independent of your time zone. Epoch seconds are the best format for comparing times in scripts, because they are plain integers.</p><h2 id="topic-sec-5">Which operations update which time</h2><p>It helps to walk through common operations and note which timestamps they touch. Reading a file with <code>cat</code> normally updates only the access time, and only under the lazy rule described above. Writing to a file updates the modification time and, because the inode changed, the change time as well. Changing permissions with <code>chmod</code> updates only the change time, since the contents are untouched. Renaming a file updates the change time of the file and of the directory that holds it, because the directory contents changed.</p><p>Copying with <code>cp</code> gives the new file the current time for all three timestamps, unless you ask it to preserve the originals with <code>-p</code>. Note that <code>-p</code> preserves the modification time and the access time, but the change time always reflects the moment of the copy, because the kernel records that the new inode was created. A backup that must keep the original change time cannot be made with an ordinary copy, which is one reason backup tools work at a lower level.</p><p>When you debug a build, the modification time usually answers "did the source change" and the change time answers "did anything about this file change". Using the right one prevents false alarms, such as a rebuild triggered by a permission change that does not affect the output.</p><h2 id="topic-sec-6">Comparing timestamps in practice</h2><p>The command <code>find</code> from a later module can select files by time with options such as <code>-newer</code> and <code>-mtime</code>. For a single file, comparing two epoch values with stat is enough. The most common need is to know whether one file changed after another was built. Compare modification times for content and change times for metadata, and remember that copying a file with <code>cp</code> without preserve options gives the copy a new modification time.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The times shown by stat are in the timezone of the process, and the format of the default output includes fractional seconds on Linux. For scripts, prefer <code>%Y</code> and compare integers. Avoid parsing the default text.</p></div><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab asks you to record the size of a file, the type of a directory, and an epoch timestamp that you set yourself. Each value goes into its own file in <code>/workspace</code> so that the checker can compare it exactly.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-stat-timestamps-and-metadata" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read metadata with stat</h2>
+            <p class="build-lab-card__desc">Read a file size, identify a directory with a format string, and set an exact epoch time.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="stat-timestamps-and-metadata" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the size in bytes</div>
+                <div class="build-lab-step-card__concept">Save only the size of meta/data.txt in bytes: ``<code>bash
+stat -c %s meta/data.txt &gt; size.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The format directive %s prints the size in bytes.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="stat-timestamps-and-metadata" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Identify the type</div>
+                <div class="build-lab-step-card__concept">Save the file type of the meta directory as a word: ``<code>bash
+stat -c %F meta &gt; type.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The directive %F prints the type, such as regular file or directory.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="stat-timestamps-and-metadata" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Set and read an exact time</div>
+                <div class="build-lab-step-card__concept">Set the modification time of meta/data.txt to the epoch second 1000000000, then save that value: ``<code>bash
+touch -d @1000000000 meta/data.txt
+stat -c %Y meta/data.txt &gt; epoch.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The at sign in front of a number tells touch -d to read seconds since the epoch.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="stat-timestamps-and-metadata" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-stat-timestamps-and-metadata">
+      <section class="check-slider" data-slug="stat-timestamps-and-metadata" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Change time" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Printing only the size" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Epoch seconds" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Old content, recent change" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-stat-timestamps-and-metadata-q1" data-type="mcq" data-slug="stat-timestamps-and-metadata" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Change time</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which timestamp changes when only the permissions of a file are changed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stat-timestamps-and-metadata-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q1" value="0" />
+            <span>Access time</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q1" value="1" />
+            <span>Modification time</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q1" value="2" />
+            <span>Change time</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q1" value="3" />
+            <span>Epoch time of the directory</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stat-timestamps-and-metadata-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stat-timestamps-and-metadata-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A permission change modifies the inode, so the change time is updated. The modification time tracks the contents, and the access time tracks reads, so neither changes when only the mode changes.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-stat-timestamps-and-metadata-q2" data-type="mcq" data-slug="stat-timestamps-and-metadata" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Printing only the size</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints only the size of file f in bytes?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stat-timestamps-and-metadata-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q2" value="0" />
+            <span>stat -c %s f</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q2" value="1" />
+            <span>stat -c %F f</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q2" value="2" />
+            <span>ls -i f</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q2" value="3" />
+            <span>du -h f</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stat-timestamps-and-metadata-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stat-timestamps-and-metadata-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The format directive %s prints the size in bytes. %F prints the file type, ls -i prints the inode number, and du -h reports allocated space in human units rather than the byte length.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-stat-timestamps-and-metadata-q3" data-type="mcq" data-slug="stat-timestamps-and-metadata" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Epoch seconds</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run touch -d @1000000000 f and then stat -c %Y f. What does it print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stat-timestamps-and-metadata-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q3" value="1" />
+            <span>1000000000</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q3" value="2" />
+            <span>1 Sep 2001</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q3" value="3" />
+            <span>f</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stat-timestamps-and-metadata-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stat-timestamps-and-metadata-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The at sign with touch -d sets the time to that many seconds since the epoch, and %Y prints the modification time in the same form. The output is the number itself, independent of time zone.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-stat-timestamps-and-metadata-q4" data-type="mcq" data-slug="stat-timestamps-and-metadata" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Old content, recent change</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file has an old modification time, but its change time is from this morning. Which event best explains this?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stat-timestamps-and-metadata-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q4" value="0" />
+            <span>Its permissions or owner changed this morning without the contents changing</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q4" value="1" />
+            <span>The system clock was reset to the past</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q4" value="2" />
+            <span>The file was created this morning with an old date</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stat-timestamps-and-metadata-q4" value="3" />
+            <span>Its access time was reset</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stat-timestamps-and-metadata-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stat-timestamps-and-metadata-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The change time moves with any inode change, while the modification time moves only when the data changes. A chmod or chown this morning gives exactly this pattern, and it is the reason a rebuild should not depend on ctime alone.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-stat-timestamps-and-metadata">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">stat prints the full inode metadata, and -c takes a format string for the fields you need.</div><div class="takeaways__item">mtime changes with the data, ctime changes with any inode change, and atime records reads but is updated lazily.</div><div class="takeaways__item">touch -d @SECONDS sets an exact time, and epoch seconds are the safest format for scripts.</div><div class="takeaways__item">The change time is not the creation time, and birth time is not available on every filesystem.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Filesystem Hierarchy Standard</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: stat invocation</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2): get file status</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-stat-timestamps-and-metadata">
@@ -896,6 +1240,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What stat reports</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The three timestamps</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Why access time is usually lazy</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Setting times with touch</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Which operations update which time</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Comparing timestamps in practice</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-stat-timestamps-and-metadata">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-stat-timestamps-and-metadata">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-stat-timestamps-and-metadata">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1388,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Regular Expressions: BRE vs ERE — Command Line In Depth</title>
-  <meta name="description" content="Regular Expressions: BRE vs ERE: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="A regular expression is a compact description of a set of strings. Almost every text tool on Linux uses one, but there are two main dialects, basic BRE and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Regular Expressions: BRE vs ERE — Command Line In Depth">
-  <meta property="og:description" content="Regular Expressions: BRE vs ERE: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="A regular expression is a compact description of a set of strings. Almost every text tool on Linux uses one, but there are two main dialects, basic BRE and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/regular-expressions-bre-ere/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/regular-expressions-bre-ere.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Regular Expressions: BRE vs ERE — Command Line In Depth">
-  <meta name="twitter:description" content="Regular Expressions: BRE vs ERE: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="A regular expression is a compact description of a set of strings. Almost every text tool on Linux uses one, but there are two main dialects, basic BRE and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/regular-expressions-bre-ere.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Regular Expressions: BRE vs ERE",
-  "description": "Regular Expressions: BRE vs ERE: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "A regular expression is a compact description of a set of strings. Almost every text tool on Linux uses one, but there are two main dialects, basic BRE and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/regular-expressions-bre-ere.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/regular-expressions-bre-ere/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="regular-expressions-bre-ere" data-draft>
+    <div class="main__content" id="reader" data-prerendered="regular-expressions-bre-ere">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Regular Expressions: BRE vs ERE</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 6: Text Processing: grep, sed & awk</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A regular expression is a compact description of a set of strings. Almost every text tool on Linux uses one, but there are two main dialects, basic (BRE) and extended (ERE), and they disagree about which characters are special. Once you know which symbols need a backslash in each dialect, the same pattern behaves the same way in grep, sed, and awk.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,345 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-regular-expressions-bre-ere" data-action="quick-jump" data-target="check-slider-regular-expressions-bre-ere">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-regular-expressions-bre-ere" data-action="quick-jump" data-target="topic-takeaways-regular-expressions-bre-ere">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Why there are two dialects</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Literal characters and the shared operators</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>BRE: the operators need a backslash</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>ERE: the operators are plain</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Anchors, classes, and alternation</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Reading a pattern piece by piece</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: one pattern, two dialects</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 6: Text Processing: grep, sed & awk.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why there are two dialects</h2><p>Regular expressions were standardized in the POSIX utilities long before most people used them daily. The original design made the basic operators, such as grouping and repetition, plain characters that needed a backslash to become special. Later, the extended dialect made those operators special by default, because they are used far more often than the literal parentheses and braces they would otherwise conflict with. Both dialects still exist. grep uses BRE unless you pass <code>-E</code>, sed uses BRE unless you pass <code>-E</code> or <code>-r</code>, and awk always uses ERE.</p><p>A regex engine reads a pattern and decides, for each position in a line, whether the pattern can match starting there. The engine does not look for the whole pattern at once. It walks the text and tries the pattern at every starting point. For most lines this is fast enough that you never think about it, but the rules for reading the pattern are exact, so you need them.</p><h2 id="topic-sec-2">Literal characters and the shared operators</h2><p>Most characters match themselves. The letters <code>c</code>, <code>a</code>, and <code>t</code> in a pattern match those letters in the text. Four characters have a special meaning in both dialects. The dot <code>.</code> matches any single character. The star <code>*</code> means zero or more of the item before it. The caret <code>^</code> anchors the match to the start of a line, and the dollar sign <code>$</code> anchors it to the end. Square brackets <code>[ ]</code> form a bracket expression that matches one character from a set.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;at\ncaat\ncaaat\ndog\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-str">&#039;a*t&#039;</span></code></pre></div><p>This prints <code>cat</code>, <code>caat</code>, and <code>caaat</code>. The star applies to the single <code>a</code> before it, so <code>a*</code> accepts zero, one, or many a characters. The line <code>dog</code> has no c, so it does not match.</p><h2 id="topic-sec-3">BRE: the operators need a backslash</h2><p>In a basic regular expression, the grouping parentheses, the interval braces, the plus sign, the question mark, and the alternation bar are ordinary characters. To use them as operators you write a backslash in front of them. GNU grep and GNU sed accept <code>\+</code>, <code>\?</code>, and <code>\|</code> as extensions in BRE, but the portable forms are <code>\{m,n\}</code> for intervals and <code>\(...\)</code> for groups.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;+b\naab\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-str">&#039;+b&#039;</span>
+printf <span class="tok-str">&#039;bab\nab\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-op">-</span>x <span class="tok-str">&#039;(ab\)\{2\}&#039;</span></code></pre></div><p>The first command prints <code>a+b</code> only, because in BRE the plus sign is an ordinary character. The second prints <code>abab</code>, because <code>\(ab\)\{2\}</code> is the group <code>ab</code> repeated exactly twice, and <code>-x</code> requires the whole line to match.</p><h2 id="topic-sec-4">ERE: the operators are plain</h2><p>In an extended regular expression, the operators <code>+</code>, <code>?</code>, <code>|</code>, <code>(</code>, <code>)</code>, <code>{m,n}</code> are special without a backslash. To match a literal one you escape it. The same two examples become shorter in ERE.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;+b\naab\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-op">-</span>E <span class="tok-str">&#039;\+b&#039;</span>
+printf <span class="tok-str">&#039;bab\nab\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-op">-</span>Ex <span class="tok-str">&#039;ab){2}&#039;</span></code></pre></div><p>The first line now needs <code>a\+b</code> to match a literal plus sign, and it prints only <code>a+b</code>. The second line prints <code>abab</code>. Keeping both dialects in mind is a common source of errors, because a pattern copied from one tool into another can silently change meaning. The safest habit is to pass <code>-E</code> explicitly whenever you use an operator, and to read the pattern as if the other dialect were in effect.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>GNU tools also define shortcuts such as <code>\w</code> for a word character, <code>\b</code> for a word boundary, and <code>\&lt;</code> and <code>\&gt;</code> for word starts and ends. They are not in every POSIX implementation, so use them only when you know the tool is GNU.</p></div><h2 id="topic-sec-5">Anchors, classes, and alternation</h2><p>Anchors match positions rather than characters. <code>^cat</code> matches a line that begins with cat, and <code>cat$</code> matches a line that ends with it. Bracket expressions accept ranges such as <code>[0-9]</code> and named classes such as <code>[[:digit:]]</code>, <code>[[:space:]]</code>, and <code>[[:upper:]]</code>. Named classes are safer than ranges, because a range like <code>[a-z]</code> depends on the locale in some setups.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;at\nscat\ncats\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-str">&#039;cat&#039;</span>
+printf <span class="tok-str">&#039;at\nscat\ncats\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-str">&#039;at$&#039;</span></code></pre></div><p>The first command prints <code>cat</code> and <code>cats</code>. The second prints <code>cat</code> and <code>scat</code>. Alternation is the last operator to know. In ERE you write <code>cat|dog</code>. In BRE, GNU grep accepts <code>cat\|dog</code>, which is why a pattern that works in one tool may fail in another.</p><h2 id="topic-sec-6">Reading a pattern piece by piece</h2><p>A long pattern is easier to trust when you read it in pieces. Start with the anchors, because they define where a match may begin and end. Then read each bracket expression as one unit, since everything inside the brackets is a set of characters and the brackets themselves end at the first closing bracket. After that, look at the operators that apply to the item just before them. A star or an interval always attaches to the closest item, which is a single character, a bracket expression, or a parenthesized group.</p><p>Consider the pattern <code>^[0-9]+ ERROR$</code> in ERE. The caret requires a match at the start of the line, the bracket expression and the plus sign describe one or more digits, the space and the word ERROR are literal, and the dollar sign requires the match to reach the end of the line. Reading it this way tells you that a line such as <code>42 ERROR</code> matches, while <code>x 42 ERROR</code> and <code>42 ERROR now</code> do not.</p><p>Every match a regex finds is the leftmost match, and among matches that start at the same position the longest one wins. This is the POSIX rule, and it explains why sed and grep -o can print a longer piece of text than you expected when the pattern contains a star. When a result looks surprising, test the pattern on a short input and add one character at a time until the behavior makes sense.</p><h2 id="topic-sec-7">Hands-on: one pattern, two dialects</h2><p>Run the commands below in your lab home directory. Each one prints the same two lines, and the point is to see which symbols need the <code>-E</code> flag to behave as operators.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;olor\ncolour\ncolr\n&#039;</span><span class="tok-op">&gt;</span> words<span class="tok-op">.</span>txt
+grep <span class="tok-str">&#039;olou\?r&#039;</span>words<span class="tok-op">.</span>txt
+grep <span class="tok-op">-</span>E <span class="tok-str">&#039;olou?r&#039;</span>words<span class="tok-op">.</span>txt</code></pre></div><p>The BRE version uses <code>\?</code>, which GNU grep supports, and the ERE version writes the question mark plainly. Both print <code>color</code> and <code>colour</code>. Try changing <code>-E</code> out and watch the second command stop matching <code>colour</code>. You will see the same effect in every tool in this module.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-regular-expressions-bre-ere" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Match with BRE and ERE</h2>
+            <p class="build-lab-card__desc">Run one pattern in each dialect and save the results to files in /workspace.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="regular-expressions-bre-ere" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Match with a BRE star</div>
+                <div class="build-lab-step-card__concept">The file words.txt already exists. In BRE, the star means zero or more of the previous character. Save the lines that match ca*t: ``<code>bash
+grep &#039;ca*t&#039; words.txt &gt; bre.txt
+</code>`` Then bre.txt should contain cat, caat, and caaat.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use the pattern exactly as written, in single quotes, and redirect the output with &gt;.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="regular-expressions-bre-ere" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Use ERE for an optional letter</div>
+                <div class="build-lab-step-card__concept">The file colors.txt contains color, colour, and colr. Pass -E so that the question mark is an operator, and save the matches: ``<code>bash
+grep -E &#039;colou?r&#039; colors.txt &gt; ere.txt
+</code>`` Without -E the question mark is a literal and nothing matches.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The -E flag switches grep to extended regular expressions.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="regular-expressions-bre-ere" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-regular-expressions-bre-ere">
+      <section class="check-slider" data-slug="regular-expressions-bre-ere" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Ordinary character in BRE" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Matching colour and color" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Anchoring to the start" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Alternation in BRE" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-regular-expressions-bre-ere-q1" data-type="mcq" data-slug="regular-expressions-bre-ere" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ordinary character in BRE</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In a basic regular expression (BRE) without any backslash, which character is an ordinary literal rather than an operator?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-regular-expressions-bre-ere-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q1" value="0" />
+            <span>*</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q1" value="1" />
+            <span>+</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q1" value="2" />
+            <span>^</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q1" value="3" />
+            <span>.</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="regular-expressions-bre-ere-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-regular-expressions-bre-ere-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">In BRE the plus sign is an ordinary character, while the star, caret, and dot are special in both dialects. Writing a plus sign as an operator needs ERE with -E, or a backslash in GNU BRE.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-regular-expressions-bre-ere-q2" data-type="mcq" data-slug="regular-expressions-bre-ere" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Matching colour and color</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The file words.txt contains the lines color, colour, and colr. Which command prints color and colour?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-regular-expressions-bre-ere-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q2" value="0" />
+            <span>grep &#039;colou?r&#039; words.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q2" value="1" />
+            <span>grep -E &#039;colou?r&#039; words.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q2" value="2" />
+            <span>grep -x &#039;colo&#039; words.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q2" value="3" />
+            <span>grep &#039;colou+r&#039; words.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="regular-expressions-bre-ere-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-regular-expressions-bre-ere-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Only the ERE form with -E makes the question mark an operator, so u is optional. In BRE the question mark and plus sign are literal, so the first and last commands print nothing.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-regular-expressions-bre-ere-q3" data-type="mcq" data-slug="regular-expressions-bre-ere" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Anchoring to the start</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which BRE matches only lines that begin with the word cat?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-regular-expressions-bre-ere-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q3" value="0" />
+            <span>cat^</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q3" value="1" />
+            <span>^cat</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q3" value="2" />
+            <span>cat$</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q3" value="3" />
+            <span>[cat]</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="regular-expressions-bre-ere-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-regular-expressions-bre-ere-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The caret is an anchor only at the start of the pattern, so ^cat matches lines beginning with cat. The bracket expression [cat] matches one letter, and cat$ matches lines that end with cat.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-regular-expressions-bre-ere-q4" data-type="mcq" data-slug="regular-expressions-bre-ere" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Alternation in BRE</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs grep &#039;a|b&#039; file, and the author expected it to match lines containing either a or b. What does it actually match?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-regular-expressions-bre-ere-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q4" value="0" />
+            <span>Lines containing a or b, the same as grep -E &#039;a|b&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q4" value="1" />
+            <span>Lines containing the three literal characters a|b</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q4" value="2" />
+            <span>Nothing, because the command is an error in BRE</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-regular-expressions-bre-ere-q4" value="3" />
+            <span>Lines containing a, b, or an empty string</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="regular-expressions-bre-ere-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-regular-expressions-bre-ere-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">In BRE the vertical bar is ordinary, so the pattern looks for the literal text a|b. The correct BRE alternation in GNU grep is a backslash-bar, and the ERE form is grep -E &#039;a|b&#039;.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-regular-expressions-bre-ere">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">BRE treats the grouping, interval, plus, question mark, and alternation symbols as literals unless you escape them with a backslash.</div><div class="takeaways__item">ERE makes those operators special by default, and grep -E, sed -E, and awk all use ERE-style operators when you ask for them.</div><div class="takeaways__item">The dot, star, caret, dollar sign, and bracket expressions work the same in both dialects, and named classes such as [[:digit:]] are the portable choice.</div><div class="takeaways__item">When a pattern behaves oddly, check the dialect first: a missing -E or an unexpected backslash explains most surprises.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://www.gnu.org/software/sed/manual/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU sed manual</a><a class="further-reading__link" href="https://www.gnu.org/software/gawk/manual/gawk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU gawk manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/regex.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> regex(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual: Basic vs Extended Regular Expressions</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX sed utility</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/regex.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> regex(7) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-regular-expressions-bre-ere">
@@ -896,6 +1224,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Why there are two dialects</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Literal characters and the shared operators</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">BRE: the operators need a backslash</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">ERE: the operators are plain</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Anchors, classes, and alternation</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Reading a pattern piece by piece</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: one pattern, two dialects</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-regular-expressions-bre-ere">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-regular-expressions-bre-ere">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-regular-expressions-bre-ere">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1372,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

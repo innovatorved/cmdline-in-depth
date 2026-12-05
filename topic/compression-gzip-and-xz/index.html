@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Compression: gzip &amp; xz — Command Line In Depth</title>
-  <meta name="description" content="Compression: gzip &amp; xz: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Compression rewrites a stream into a shorter one that can be expanded back to the exact original bytes. gzip and xz are two standard compressors with.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Compression: gzip &amp; xz — Command Line In Depth">
-  <meta property="og:description" content="Compression: gzip &amp; xz: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Compression rewrites a stream into a shorter one that can be expanded back to the exact original bytes. gzip and xz are two standard compressors with.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/compression-gzip-and-xz/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/compression-gzip-and-xz.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Compression: gzip &amp; xz — Command Line In Depth">
-  <meta name="twitter:description" content="Compression: gzip &amp; xz: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Compression rewrites a stream into a shorter one that can be expanded back to the exact original bytes. gzip and xz are two standard compressors with.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/compression-gzip-and-xz.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Compression: gzip & xz",
-  "description": "Compression: gzip & xz: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Compression rewrites a stream into a shorter one that can be expanded back to the exact original bytes. gzip and xz are two standard compressors with.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/compression-gzip-and-xz.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/compression-gzip-and-xz/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="compression-gzip-and-xz" data-draft>
+    <div class="main__content" id="reader" data-prerendered="compression-gzip-and-xz">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Compression: gzip & xz</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 12: Disks, Mounts & Archives</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Compression rewrites a stream into a shorter one that can be expanded back to the exact original bytes. gzip and xz are two standard compressors with different trade-offs: gzip is quick and widely available, while xz usually produces smaller files at the cost of more time and memory. Both work on a single stream, so they pair naturally with tar.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,390 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-compression-gzip-and-xz" data-action="quick-jump" data-target="check-slider-compression-gzip-and-xz">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-compression-gzip-and-xz" data-action="quick-jump" data-target="topic-takeaways-compression-gzip-and-xz">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Lossless compression on a stream</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>gzip basics</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Decompressing and comparing</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>xz and its levels</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Compression and tar</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Choosing a level and a format</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Streams, pipes, and standard input</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Hands-on: compare two compressors</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Lossless compression on a stream</h2><p>A general compressor looks for repeated patterns in its input and encodes them more compactly. The output can be decoded to exactly the input, byte for byte, which is why these tools are called lossless. Text, logs, and source code compress very well because they repeat words and structures. Data that is already compressed, such as JPEG images or encrypted files, barely shrinks at all.</p><p>gzip uses the DEFLATE method, which combines a sliding window of recent data with Huffman coding. xz uses the LZMA2 method, which searches a larger window and produces a more compact encoding. The same input often becomes smaller with xz, and the price is more CPU time while compressing and more memory.</p><h2 id="topic-sec-2">gzip basics</h2><p>By default, <code>gzip</code> replaces the file you give it with a file that has a <code>.gz</code> suffix. The <code>-k</code> flag keeps the original, which is useful while you are learning. The <code>-c</code> flag writes the result to standard output instead, and it is the form you use in pipelines.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">seq <span class="tok-num">1</span> <span class="tok-num">1000</span> <span class="tok-op">&gt;</span> numbers<span class="tok-op">.</span>txt
+gzip <span class="tok-op">-</span>k numbers<span class="tok-op">.</span>txt
+ls <span class="tok-op">-</span>l numbers<span class="tok-op">.</span>txt numbers<span class="tok-op">.</span>txt<span class="tok-op">.</span>gz</code></pre></div><p>The listing shows both files. The compressed one is much smaller than the original, because the numbers in the file repeat digits and line endings in a regular pattern. To check the result without writing a copy of the file, use the test mode <code>-t</code>, which decodes the stream and verifies its internal checksum.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">gzip <span class="tok-op">-</span>t numbers<span class="tok-op">.</span>txt<span class="tok-op">.</span>gz <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> intact</code></pre></div><h2 id="topic-sec-3">Decompressing and comparing</h2><p>Use <code>-d</code> to decompress, or call <code>gunzip</code>, which is the same program under another name. To prove that a round trip is exact, decompress to standard output and compare it with the original using <code>cmp</code>, which prints nothing when the files are identical.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">gzip <span class="tok-op">-</span>dc numbers<span class="tok-op">.</span>txt<span class="tok-op">.</span>gz <span class="tok-op">|</span> cmp <span class="tok-op">-</span> numbers<span class="tok-op">.</span>txt <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> identical</code></pre></div><p>The dash tells <code>cmp</code> to read its first file from standard input. The round trip is the strongest test you can run, because a compressor that loses even one byte would fail it.</p><h2 id="topic-sec-4">xz and its levels</h2><p><code>xz</code> has the same basic options. The <code>-k</code> flag keeps the original, <code>-d</code> decompresses, and <code>-c</code> writes to standard output. It also takes a compression level from <code>-0</code> to <code>-9</code>, where a higher number uses more memory and time for a smaller result. The default is <code>-6</code>. On this lab machine, level 9 needs more memory than the guest has, so the examples below use level 6, and a run at level 9 here stops with an out-of-memory error. The level affects the size of the output, not whether the output decompresses correctly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">xz <span class="tok-op">-</span>k <span class="tok-op">-</span><span class="tok-num">6</span> numbers<span class="tok-op">.</span>txt
+xz <span class="tok-op">-</span>t numbers<span class="tok-op">.</span>txt<span class="tok-op">.</span>xz <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> intact
+ls <span class="tok-op">-</span>l numbers<span class="tok-op">.</span>txt<span class="tok-op">.</span>gz numbers<span class="tok-op">.</span>txt<span class="tok-op">.</span>xz</code></pre></div><p>Compare the sizes of the two compressed files. For a file of 1000 short lines, the difference between the two methods can be small, and in a few cases gzip wins. Measure the actual files instead of trusting a rule of thumb, and remember that the test that matters is the round trip.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>stat -c %s FILE</code> when you want only the size in bytes, which is easier to compare in a script than the long listing from <code>ls -l</code>.</p></div><h2 id="topic-sec-5">Compression and tar</h2><p>A tar archive is already a stream, so it is simple to compress it as a whole. The command <code>tar -cf - project | gzip -c</code> writes the archive to standard output and pipes it through gzip. The GNU tar options <code>-z</code> for gzip and <code>-J</code> for xz do the same thing in one step, and the archive then has a name such as <code>project.tar.gz</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>czf project<span class="tok-op">.</span>tar<span class="tok-op">.</span>gz project
+tar <span class="tok-op">-</span>tzf project<span class="tok-op">.</span>tar<span class="tok-op">.</span>gz</code></pre></div><p>The listing mode needs the same compression flag as the create mode, because tar cannot know the format of an archive without being told. Reading a compressed archive with the wrong flag produces an error that looks like a corrupt file.</p><h2 id="topic-sec-6">Choosing a level and a format</h2><p>The level you pick is a trade-off between time, memory, and size. A high xz level can need a lot of memory to decompress as well as to compress, which matters on small machines. For a one-time archive that is read rarely, a high level is worth the cost. For a file that is rewritten often, such as a log rotated every hour, a low level keeps each run cheap.</p><p>The format matters too. gzip is available almost everywhere and is the default in many protocols that carry compressed content. xz is common for source tarballs and packages, where the smaller download repays the extra CPU time. Choose a format your reader can open, and use xz when size is the priority and both ends support it.</p><p>Compression never replaces integrity checks. A compressed file that is damaged on disk may decompress to garbage or fail partway through. Both formats carry internal checks, so <code>gzip -t</code> and <code>xz -t</code> catch many errors. For a file you must keep for years, a separate digest from the checksum lesson is the stronger test.</p><h2 id="topic-sec-7">Streams, pipes, and standard input</h2><p>Both tools read standard input when no file is named, and both write to standard output with <code>-c</code>. That lets you compress data as it is produced, without a temporary file on disk. The pipeline below compresses and decompresses a stream and counts its lines, which is the same mechanism log tools use to inspect large compressed files.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">seq <span class="tok-num">1</span> <span class="tok-num">500</span> <span class="tok-op">|</span> gzip <span class="tok-op">-</span>c <span class="tok-op">|</span> gzip <span class="tok-op">-</span>dc <span class="tok-op">|</span> wc <span class="tok-op">-</span>l</code></pre></div><p>The output is 500. The data was compressed, decompressed, and counted without touching the disk, and the same pattern lets a backup pipeline avoid intermediate copies entirely.</p><h2 id="topic-sec-8">Hands-on: compare two compressors</h2><p>Create a text file with 1000 lines, compress it with both tools, verify both results, and record which one is smaller. The check is that each compressed file decodes to the original and that you can say which is smaller with evidence.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">seq <span class="tok-num">1</span> <span class="tok-num">1000</span> <span class="tok-op">&gt;</span> log<span class="tok-op">.</span>txt
+gzip <span class="tok-op">-</span>k <span class="tok-op">-</span><span class="tok-num">9</span> log<span class="tok-op">.</span>txt
+xz <span class="tok-op">-</span>k <span class="tok-op">-</span><span class="tok-num">6</span> log<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%n %s&quot;</span> log<span class="tok-op">.</span>txt<span class="tok-op">.</span>gz log<span class="tok-op">.</span>txt<span class="tok-op">.</span>xz</code></pre></div><p>The last command prints the name and size of each compressed file. Pick the smaller one, then confirm the round trip with <code>cmp</code> for that method. A size comparison is only useful when the output decodes correctly.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-compression-gzip-and-xz" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Compress and verify with gzip and xz</h2>
+            <p class="build-lab-card__desc">Create a numbered file, compress it two ways, verify each result, and pick the smaller one.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="compression-gzip-and-xz" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Compress with gzip</div>
+                <div class="build-lab-step-card__concept">Create numbers.txt with 1000 lines from seq. Compress it with gzip -k so the original stays. Then decompress to standard output and compare it with the original using cmp. ``<code>bash
+seq 1 1000 &gt; numbers.txt
+gzip -k -f numbers.txt
+gzip -dc numbers.txt.gz | cmp - numbers.txt &amp;&amp; echo identical
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>-k keeps the original. cmp prints nothing when the two inputs are identical.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="compression-gzip-and-xz" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Compress with xz</div>
+                <div class="build-lab-step-card__concept">Compress the same numbers.txt with xz at its default level, 6, keeping the original. Level 9 needs more memory than this guest has, so do not use it here. Verify the result with xz -t and compare the decompressed output with the original. ``<code>bash
+xz -k -6 -f numbers.txt
+xz -t numbers.txt.xz &amp;&amp; xz -dc numbers.txt.xz | cmp - numbers.txt &amp;&amp; echo identical
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>xz uses the same -k flag as gzip. xz -dc decompresses to standard output.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="compression-gzip-and-xz" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the smaller result</div>
+                <div class="build-lab-step-card__concept">Compare the byte sizes of numbers.txt.gz and numbers.txt.xz with stat. Write the name of the smaller file into smaller.txt. Use the actual sizes, not a guess. ``<code>bash
+if [ &quot;$(stat -c %s numbers.txt.gz)&quot; -lt &quot;$(stat -c %s numbers.txt.xz)&quot; ]; then
+  echo numbers.txt.gz
+else
+  echo numbers.txt.xz
+fi &gt; smaller.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>stat -c %s prints a size in bytes. Compare the two numbers with -lt inside [ ].</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="compression-gzip-and-xz" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-compression-gzip-and-xz">
+      <section class="check-slider" data-slug="compression-gzip-and-xz" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Keeping the original file" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Testing without writing" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Proving an exact round trip" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Comparing the two compressors" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-compression-gzip-and-xz-q1" data-type="mcq" data-slug="compression-gzip-and-xz" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Keeping the original file</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which gzip flag keeps the original file when it compresses a file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-compression-gzip-and-xz-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q1" value="0" />
+            <span>-c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q1" value="1" />
+            <span>-k</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q1" value="2" />
+            <span>-d</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q1" value="3" />
+            <span>-t</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="compression-gzip-and-xz-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-compression-gzip-and-xz-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-k keeps the input file. -c writes to standard output, -d decompresses, and -t tests a compressed file without writing it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-compression-gzip-and-xz-q2" data-type="mcq" data-slug="compression-gzip-and-xz" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Testing without writing</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You want to check that notes.gz is a valid gzip stream without writing any output file. Which command does this?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-compression-gzip-and-xz-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q2" value="0" />
+            <span>gzip -d notes.gz</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q2" value="1" />
+            <span>gzip -c notes.gz &gt; notes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q2" value="2" />
+            <span>gzip -9 notes.gz</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q2" value="3" />
+            <span>gzip -t notes.gz</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="compression-gzip-and-xz-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-compression-gzip-and-xz-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">gzip -t decodes the stream and verifies it without writing the result. The other commands either decompress, write a new file, or compress again.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-compression-gzip-and-xz-q3" data-type="mcq" data-slug="compression-gzip-and-xz" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Proving an exact round trip</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command proves that numbers.txt.gz decompresses to exactly the bytes of numbers.txt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-compression-gzip-and-xz-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q3" value="0" />
+            <span>gzip -t numbers.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q3" value="1" />
+            <span>xz -t numbers.txt.gz</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q3" value="2" />
+            <span>gzip -dc numbers.txt.gz | cmp - numbers.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q3" value="3" />
+            <span>cmp numbers.txt.gz numbers.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="compression-gzip-and-xz-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-compression-gzip-and-xz-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Decompressing to standard output and comparing with cmp checks the decoded bytes against the original, which is the real round-trip test. A compressed file never matches the original byte for byte, so comparing the raw files fails by design.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-compression-gzip-and-xz-q4" data-type="mcq" data-slug="compression-gzip-and-xz" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Comparing the two compressors</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which statement about gzip and xz is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-compression-gzip-and-xz-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q4" value="0" />
+            <span>Both are lossy, so round trips may change bytes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q4" value="1" />
+            <span>Both are lossless, and xz often compresses smaller at a higher CPU and memory cost</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q4" value="2" />
+            <span>xz is lossless and gzip is lossy</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-compression-gzip-and-xz-q4" value="3" />
+            <span>The compression level decides whether the output decompresses correctly</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="compression-gzip-and-xz-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-compression-gzip-and-xz-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Both formats reproduce the input exactly. xz often produces smaller output but uses more CPU time and memory, and the level changes size and cost, not the correctness of the round trip.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-compression-gzip-and-xz">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">gzip (DEFLATE) and xz (LZMA2) are lossless: decompressing the output gives back the exact input bytes.</div><div class="takeaways__item">gzip -k keeps the original and gzip -t tests a stream without writing it out; xz accepts the same flags and levels from -0 to -9.</div><div class="takeaways__item">Verify a compressed file with a round trip, for example gzip -dc FILE.gz | cmp - FILE, before you delete the original.</div><div class="takeaways__item">tar -z and tar -J compress an archive in one step, and the listing or extraction command must use the same compression flag.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/gzip.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> gzip(1) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/gzip/manual/gzip.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU gzip Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-compression-gzip-and-xz">
@@ -896,6 +1269,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Lossless compression on a stream</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">gzip basics</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Decompressing and comparing</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">xz and its levels</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Compression and tar</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Choosing a level and a format</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Streams, pipes, and standard input</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Hands-on: compare two compressors</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-compression-gzip-and-xz">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-compression-gzip-and-xz">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-compression-gzip-and-xz">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1421,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

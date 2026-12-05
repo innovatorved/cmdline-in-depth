@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Formatted Output with printf — Command Line In Depth</title>
-  <meta name="description" content="Formatted Output with printf: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="echo is fine for a line of text, but it has no width, no alignment, and different behavior between shells. The printf builtin takes a format string, the way.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Formatted Output with printf — Command Line In Depth">
-  <meta property="og:description" content="Formatted Output with printf: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="echo is fine for a line of text, but it has no width, no alignment, and different behavior between shells. The printf builtin takes a format string, the way.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/formatted-output-with-printf/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/formatted-output-with-printf.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Formatted Output with printf — Command Line In Depth">
-  <meta name="twitter:description" content="Formatted Output with printf: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="echo is fine for a line of text, but it has no width, no alignment, and different behavior between shells. The printf builtin takes a format string, the way.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/formatted-output-with-printf.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Formatted Output with printf",
-  "description": "Formatted Output with printf: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "echo is fine for a line of text, but it has no width, no alignment, and different behavior between shells. The printf builtin takes a format string, the way.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/formatted-output-with-printf.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/formatted-output-with-printf/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="formatted-output-with-printf" data-draft>
+    <div class="main__content" id="reader" data-prerendered="formatted-output-with-printf">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Formatted Output with printf</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 14: Functions, Arrays & Parameter Expansion</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>echo</code> is fine for a line of text, but it has no width, no alignment, and different behavior between shells. The <code>printf</code> builtin takes a format string, the way C does, and formats each argument. It is the tool to use when output has to line up in columns, when numbers need a fixed number of decimals, or when a value must be quoted so a shell can read it back.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,357 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-formatted-output-with-printf" data-action="quick-jump" data-target="check-slider-formatted-output-with-printf">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-formatted-output-with-printf" data-action="quick-jump" data-target="topic-takeaways-formatted-output-with-printf">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The format string</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Common conversions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Width and alignment</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>The format is reused</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Storing output in a variable</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Quoting a value for reuse</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: a formatted report</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 14: Functions, Arrays & Parameter Expansion.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The format string</h2><p><code>printf</code> takes a format string and a list of arguments. The format contains plain text and conversion specifications that begin with a percent sign. Each specification consumes one argument, converts it, and places it in the output. Nothing is added automatically: unlike <code>echo</code>, <code>printf</code> does not print a newline at the end, so you must include <code>\n</code> yourself.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s is %d years old\n&quot;</span> Ada <span class="tok-num">36</span></code></pre></div><p>The output is <code>Ada is 36 years old</code>. The first conversion, <code>%s</code>, prints a string, and <code>%d</code> prints a decimal integer. Because the escape <code>\n</code> is in the format, the cursor moves to the next line.</p><h2 id="topic-sec-2">Common conversions</h2><p>The conversions you will use most are <code>%s</code> for strings, <code>%d</code> for integers, <code>%f</code> for floating-point numbers, <code>%x</code> and <code>%o</code> for hexadecimal and octal, and <code>%%</code> for a literal percent sign. Bash converts <code>%f</code> with a precision such as <code>%.2f</code>, which fixes the number of digits after the point.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%.2f %x %o %%\n&quot;</span> <span class="tok-num">3.14159</span> <span class="tok-num">255</span> <span class="tok-num">8</span></code></pre></div><p>The output is <code>3.14 ff 10 %</code>. The number 255 is ff in hexadecimal and 8 is 10 in octal.</p><h2 id="topic-sec-3">Width and alignment</h2><p>A number between the percent sign and the conversion letter sets the minimum width. The value is right-aligned by default. A minus sign after the percent sign left-aligns it, and a zero before the width pads numbers with zeros. These options make tables that line up no matter how long the values are.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%-8s|%5s\n&quot;</span> name qty
+printf <span class="tok-str">&quot;%-8s|%5d\n&quot;</span> apple <span class="tok-num">3</span> pear <span class="tok-num">12</span></code></pre></div><p>The output is three lines. The header is <code>name    |  qty</code>, and the rows are <code>apple   |    3</code> and <code>pear    |   12</code>. The first column is padded to eight characters and the second is right-aligned to five. Every line has the same width, which is the whole point.</p><h2 id="topic-sec-4">The format is reused</h2><p>If there are more arguments than conversions, <code>printf</code> repeats the format for the remaining arguments. This is why the table example above works with a single format for several rows. The reuse makes it easy to print a list in pairs or triples.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s-%s\n&quot;</span> a b c d</code></pre></div><p>The output is <code>a-b</code> and <code>c-d</code>, one pair per line, because the format was applied twice. If you give an odd number of arguments, the last line is printed with the missing argument treated as empty.</p><h2 id="topic-sec-5">Storing output in a variable</h2><p>The <code>-v</code> option stores the result in a variable instead of printing it. That avoids a command substitution and keeps trailing newlines under your control. It is useful when you build a string piece by piece.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-op">-</span>v line <span class="tok-str">&quot;%05.1f&quot;</span> <span class="tok-num">3.14159</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;[$line]&quot;</span></code></pre></div><p>The output is <code>[003.1]</code>. The width is five, the precision is one decimal, and the zero flag fills the front with zeros.</p><h2 id="topic-sec-6">Quoting a value for reuse</h2><p>The <code>%q</code> conversion prints a value in a form that the shell reads back as the same value. It adds backslashes or quotes where needed. This is the right tool when you write a command line into a file, because a value with spaces or dollar signs would otherwise break the file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%q\n&quot;</span> <span class="tok-str">&quot;two words&quot;</span> plain</code></pre></div><p>The output is <code>two\ words</code> and <code>plain</code>. The first value has its space escaped, so that reading it back gives one word. The second value needs no quoting, so it is printed unchanged.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>printf</code> instead of <code>echo</code> whenever the text starts with a dash, contains backslashes, or must be exact. The <code>echo</code> builtin handles some of those differently across shells, while <code>printf</code> with a quoted format is predictable.</p></div><h2 id="topic-sec-7">Hands-on: a formatted report</h2><p>Run the block below and check that the columns line up. Then change one width and see the effect. The lab for this unit writes a similar table to a script and checks its lines, so the widths must be exact.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%-10s %6s\n&quot;</span> item price
+printf <span class="tok-str">&quot;%-10s %6.2f\n&quot;</span> coffee <span class="tok-num">3.5</span> tea <span class="tok-num">2.25</span></code></pre></div><p>The output is <code>item        price</code>, then <code>coffee      3.50</code>, and then <code>tea         2.25</code>. Every value is aligned in its column, and the prices always have two decimals.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-formatted-output-with-printf" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Print aligned columns with printf</h2>
+            <p class="build-lab-card__desc">Build an aligned table, then reuse a format and store a formatted value.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="formatted-output-with-printf" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Print an aligned table</div>
+                <div class="build-lab-step-card__concept">Create table.sh in /workspace. Print a header row with name left-aligned in eight columns and qty right-aligned in five, separated by a bar. Then print two rows, apple with 3 and pear with 12, using the same widths: ``<code>bash
+cat &gt; table.sh &lt;&lt;&#039;EOF&#039;
+printf &quot;%-8s|%5s\n&quot; name qty
+printf &quot;%-8s|%5d\n&quot; apple 3 pear 12
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use %-8s for left-aligned text and %5d for a right-aligned number. The format is reused for each row.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="formatted-output-with-printf" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Reuse a format and quote a value</div>
+                <div class="build-lab-step-card__concept">Create fmt.sh in /workspace. Print the pairs a-b and c-d with one format. Store 3.14159 in a variable named line, formatted as five characters wide with one decimal and zero padding, and print it. Finally print the value two words with %q: ``<code>bash
+cat &gt; fmt.sh &lt;&lt;&#039;EOF&#039;
+printf &quot;%s-%s\n&quot; a b c d
+printf -v line &quot;%05.1f&quot; 3.14159
+echo &quot;$line&quot;
+printf &quot;%q\n&quot; &quot;a b&quot;
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>printf -v stores the result in a variable. %q prints a space as a backslash followed by a space.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="formatted-output-with-printf" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-formatted-output-with-printf">
+      <section class="check-slider" data-slug="formatted-output-with-printf" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Fixed decimal places" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Left alignment" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Format reuse" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: A value that starts with a dash" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-formatted-output-with-printf-q1" data-type="mcq" data-slug="formatted-output-with-printf" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Fixed decimal places</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which printf conversion prints a number with exactly two digits after the decimal point?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-formatted-output-with-printf-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q1" value="0" />
+            <span>%.2f</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q1" value="1" />
+            <span>%x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q1" value="2" />
+            <span>%q</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q1" value="3" />
+            <span>%d</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="formatted-output-with-printf-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-formatted-output-with-printf-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">%.2f is a floating-point conversion with a precision of two, so it always prints two digits after the point. %d prints an integer and drops any fraction.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-formatted-output-with-printf-q2" data-type="mcq" data-slug="formatted-output-with-printf" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Left alignment</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does printf &quot;%-4s|\n&quot; ab print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-formatted-output-with-printf-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q2" value="0" />
+            <span>  ab|</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q2" value="1" />
+            <span>ab  |</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q2" value="2" />
+            <span>ab|  </span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q2" value="3" />
+            <span>ab|</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="formatted-output-with-printf-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-formatted-output-with-printf-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The minus sign left-aligns the string in a field of four characters, so ab is followed by two spaces before the bar. The option ab|  pads after the bar, which is not what the format says.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-formatted-output-with-printf-q3" data-type="mcq" data-slug="formatted-output-with-printf" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Format reuse</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does printf &quot;%s-%s\n&quot; a b c print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-formatted-output-with-printf-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q3" value="0" />
+            <span>a-b c-</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q3" value="1" />
+            <span>a-b, then c and a missing dash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q3" value="2" />
+            <span>a-b on one line and c- on the next line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q3" value="3" />
+            <span>An error, because the arguments are an odd number</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="formatted-output-with-printf-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-formatted-output-with-printf-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The format is applied again for the leftover argument c, which fills the first conversion and leaves the second empty. The output is a-b on one line and c- on the next. printf does not raise an error for a missing argument.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-formatted-output-with-printf-q4" data-type="mcq" data-slug="formatted-output-with-printf" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">A value that starts with a dash</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A variable v holds the text -n. Which command prints that exact text followed by a newline?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-formatted-output-with-printf-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q4" value="0" />
+            <span>echo -e &quot;$v&quot;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q4" value="1" />
+            <span>echo &quot;$v&quot;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q4" value="2" />
+            <span>echo -n &quot;$v&quot;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-formatted-output-with-printf-q4" value="3" />
+            <span>printf &quot;%s\n&quot; &quot;$v&quot;</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="formatted-output-with-printf-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-formatted-output-with-printf-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">echo treats -n as an option and prints nothing, while printf with a format string always prints the value as data. The options with echo either print nothing or change the meaning of the value.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-formatted-output-with-printf">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">printf formats its arguments with a format string and does not add a newline, so include \n yourself.</div><div class="takeaways__item">Width and alignment options such as %-8s, %5d, and %05.1f make columns line up and numbers padded.</div><div class="takeaways__item">The format is reused for extra arguments, so one format can print several rows or pairs.</div><div class="takeaways__item">printf -v stores the result in a variable, and %q quotes a value so the shell reads it back unchanged.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Builtin Commands (printf)</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/printf.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): printf</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-formatted-output-with-printf">
@@ -896,6 +1236,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The format string</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Common conversions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Width and alignment</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">The format is reused</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Storing output in a variable</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Quoting a value for reuse</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: a formatted report</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-formatted-output-with-printf">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-formatted-output-with-printf">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-formatted-output-with-printf">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1384,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

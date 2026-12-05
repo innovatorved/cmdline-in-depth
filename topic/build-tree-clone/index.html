@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: A tree Clone in Bash — Command Line In Depth</title>
-  <meta name="description" content="Build: A tree Clone in Bash: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Building a small version of a real command is the fastest way to find out whether you understand it. In this build you write mytree.sh , a script that prints.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: A tree Clone in Bash — Command Line In Depth">
-  <meta property="og:description" content="Build: A tree Clone in Bash: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Building a small version of a real command is the fastest way to find out whether you understand it. In this build you write mytree.sh , a script that prints.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-tree-clone/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-tree-clone.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: A tree Clone in Bash — Command Line In Depth">
-  <meta name="twitter:description" content="Build: A tree Clone in Bash: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Building a small version of a real command is the fastest way to find out whether you understand it. In this build you write mytree.sh , a script that prints.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-tree-clone.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: A tree Clone in Bash",
-  "description": "Build: A tree Clone in Bash: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Building a small version of a real command is the fastest way to find out whether you understand it. In this build you write mytree.sh , a script that prints.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-tree-clone.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-tree-clone/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-tree-clone" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-tree-clone">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Building a small version of a real command is the fastest way to find out whether you understand it. In this build you write <code>mytree.sh</code>, a script that prints a directory as an indented list, using only the shell and the tools you have already met. The task forces you to think about names, directories, sorting, and recursion, and the reference solution shows one clean way to combine them.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,350 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-tree-clone" data-action="quick-jump" data-target="check-slider-build-tree-clone">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-tree-clone" data-action="quick-jump" data-target="topic-takeaways-build-tree-clone">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The specification</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Start with the loop</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Recurse with a function</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Checking your work</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Common mistakes to watch for</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Reference solution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Extensions to try</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 2: Filesystem Navigation & Inodes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>Write a script named <code>/workspace/mytree.sh</code>. It takes exactly one argument, a directory, and prints every entry under that directory as an indented listing. The rules are short. Each level of nesting adds two spaces of indentation. Entries in a directory are printed in sorted order by name. A subdirectory is printed with a trailing slash, and its contents follow it, indented one level further. Hidden entries whose names start with a dot are skipped. Symbolic links are printed by name and are not followed, even when they point at a directory. If the number of arguments is wrong, the script prints a usage line to standard error and exits with status 2.</p><p>For the sample tree that the lab creates, the expected output has five lines. The file <code>a.txt</code> comes first, then the directory <code>sub/</code>, which contains <code>b.txt</code> and a deeper directory <code>deeper/</code> holding <code>c.txt</code>. The output must match exactly, including the spacing, because the checker compares the text.</p><h2 id="topic-sec-2">Start with the loop</h2><p>The core of the script is a loop over the entries in a directory. The shell glob <code>"$dir"/*</code> expands to the names in sorted order, and it omits names that start with a dot, which is the behavior the specification asks for. The loop must also handle an empty directory, where the glob does not match and the literal pattern is passed through. Testing that the entry exists, or that it is a symbolic link, handles that case cleanly.</p><p>Inside the loop, use <code>basename</code> or parameter expansion to strip the directory part from the name. Parameter expansion with <code>##*/</code> is faster and does not start another program. Then decide whether the entry is a real directory. The test <code>-d</code> follows symbolic links, so the test for a real directory must also check <code>-L</code> and reject links.</p><h2 id="topic-sec-3">Recurse with a function</h2><p>A recursive function is the natural fit. The function takes two arguments, the directory to walk and the current depth. It computes the indentation as a string of spaces with <code>printf</code> and a width specifier, then prints each entry. When an entry is a real directory, the function prints the name with a slash and calls itself with one more level of depth. Local variables keep the recursion from overwriting the outer loop's state, which is the reason for the <code>local</code> declaration in the reference solution.</p><h2 id="topic-sec-4">Checking your work</h2><p>Make the sample tree with the commands in the first lab step, then run the script with that tree as the argument. Compare the output with the expected listing in the lab. If a line is missing, check the glob and the empty directory case. If the order is wrong, check whether you sorted by the glob or by a command that uses a different collation. If a symbolic link is followed and its contents appear, the real-directory test is wrong.</p><h2 id="topic-sec-5">Common mistakes to watch for</h2><p>The first common mistake is forgetting that the glob omits hidden names, so a directory that contains only hidden files prints nothing. That may be correct under the specification, but it is worth noticing. The second is printing the top-level directory name in the listing. The specification asks for the entries inside the argument, not the argument itself, so the first loop must start from the contents.</p><p>The third mistake is building the indentation with a loop that appends spaces one at a time. It works, but it is slower and harder to read than a single printf with a width. The fourth is forgetting to quote the path in the glob. A directory name with a space in it breaks an unquoted expansion, and the quotes around the variable are what keep the walk correct. Test your script on a directory whose name contains a space before you consider it finished.</p><p>Finally, notice that the recursion depth is limited only by the length of the paths the kernel accepts. For a deep tree, the function could hit that limit, but for the sample tree in the lab, the depth is three and there is no concern.</p><h2 id="topic-sec-6">Reference solution</h2><p>The reference solution is short and uses only the shell builtins it needs. Read it after you have written your own version, and compare the choices. In particular, notice how the link test comes before the directory test, and how the function passes its depth as a plain integer.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">21 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+<span class="tok-comment"># mytree.sh DIR: print a tree-like listing of DIR, sorted, without following links</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>eu
+[ $<span class="tok-comment"># -eq 1 ] || { echo &quot;usage: mytree.sh DIR&quot; &gt;&amp;2; exit 2; }</span>
+
+<span class="tok-fn">walk</span>() {
+  <span class="tok-kw">local</span> dir<span class="tok-op">=</span>$<span class="tok-num">1</span> depth<span class="tok-op">=</span>$<span class="tok-num">2</span> entry name indent
+  indent<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;%*s&#039;</span> $((depth <span class="tok-op">*</span> <span class="tok-num">2</span>)) <span class="tok-str">&#039;&#039;</span>)
+  <span class="tok-kw">for</span> entry <span class="tok-kw">in</span> <span class="tok-str">&quot;$dir&quot;</span><span class="tok-comment">/*; do
+    [ -e &quot;$entry&quot; ] || [ -L &quot;$entry&quot; ] || continue
+    name=${entry##*/</span>}
+    <span class="tok-kw">if</span> [ <span class="tok-op">-</span>d <span class="tok-str">&quot;$entry&quot;</span> ] <span class="tok-op">&amp;&amp;</span> [ <span class="tok-op">!</span> <span class="tok-op">-</span>L <span class="tok-str">&quot;$entry&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+      printf <span class="tok-str">&#039;%s%s/\n&#039;</span> <span class="tok-str">&quot;$indent&quot;</span> <span class="tok-str">&quot;$name&quot;</span>
+      walk <span class="tok-str">&quot;$entry&quot;</span> $((depth <span class="tok-op">+</span> <span class="tok-num">1</span>))
+    <span class="tok-kw">else</span>
+      printf <span class="tok-str">&#039;%s%s\n&#039;</span> <span class="tok-str">&quot;$indent&quot;</span> <span class="tok-str">&quot;$name&quot;</span>
+    <span class="tok-kw">fi</span>
+  <span class="tok-kw">done</span>
+}
+
+walk <span class="tok-str">&quot;$1&quot;</span> <span class="tok-num">0</span></code></pre></div><p>The script runs as a normal program. Make it executable with <code>chmod</code> if you want to run it by name, but the lab runs it with <code>bash</code> so the permission bits are not needed for the check.</p><h2 id="topic-sec-7">Extensions to try</h2><p>Once the basic version works, try adding a depth limit as an optional second argument, or print a count of entries at the end. Each extension teaches a different skill. A depth limit makes you thread a value through the recursion, and a count makes you think about where state should live. Keep the script under thirty lines even as you extend it, which is a good sign that the design is clear.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-tree-clone" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build mytree.sh step by step</h2>
+            <p class="build-lab-card__desc">Create a sample tree, then write a script that prints it with indentation and sorted entries.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-tree-clone" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Create the sample tree</div>
+                <div class="build-lab-step-card__concept">Create this tree under /workspace: a.txt at the top, sub/b.txt, and sub/deeper/c.txt: ``<code>bash
+cd /workspace
+mkdir -p sample/sub/deeper
+echo one &gt; sample/a.txt
+echo two &gt; sample/sub/b.txt
+echo three &gt; sample/sub/deeper/c.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>mkdir -p creates the nested directories in one command.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-tree-clone" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write mytree.sh</div>
+                <div class="build-lab-step-card__concept">Write /workspace/mytree.sh. It takes one directory argument and prints the entries under it. Sort them, indent each level by two spaces, add a slash after each directory, skip names that start with a dot, and recurse into directories that are not symbolic links. Start with a for loop over the directory glob, then move the loop into a function that takes a depth argument. Run it with: bash mytree.sh sample</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Test -L before -d so a symbolic link is printed by name and never followed. Pass depth + 1 when you recurse.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-tree-clone" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-tree-clone">
+      <section class="check-slider" data-slug="build-tree-clone" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Symbolic links in the spec" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Indentation level" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Why the walk uses local" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Following a link by accident" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-tree-clone-q1" data-type="mcq" data-slug="build-tree-clone" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Symbolic links in the spec</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">According to the specification, how is a symbolic link printed by mytree.sh?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-tree-clone-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q1" value="0" />
+            <span>It is followed and its contents are expanded</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q1" value="1" />
+            <span>It is printed by name and not followed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q1" value="2" />
+            <span>It is skipped entirely</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q1" value="3" />
+            <span>It is printed with a trailing slash and followed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-tree-clone-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-tree-clone-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The specification says that links are printed by name and not followed. Following them could loop forever or list a directory twice, so the rule is stated explicitly.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-tree-clone-q2" data-type="mcq" data-slug="build-tree-clone" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Indentation level</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the expected output for the sample tree, which line is indented by four spaces?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-tree-clone-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q2" value="0" />
+            <span>a.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q2" value="1" />
+            <span>sub/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q2" value="2" />
+            <span>  b.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q2" value="3" />
+            <span>    c.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-tree-clone-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-tree-clone-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each level adds two spaces, and c.txt sits two levels below the top, inside sub/ and then deeper/. Its line therefore has four leading spaces. b.txt has two.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-tree-clone-q3" data-type="mcq" data-slug="build-tree-clone" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the walk uses local</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the reference solution declare its variables with local inside the walk function?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-tree-clone-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q3" value="0" />
+            <span>Each recursive call gets its own copy of dir, depth, entry, and name</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q3" value="1" />
+            <span>It makes the function run faster</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q3" value="2" />
+            <span>Bash cannot recurse without it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q3" value="3" />
+            <span>It exports the variables to child processes</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-tree-clone-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-tree-clone-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Without local, a recursive call overwrites the entry variable of the outer loop, and the outer loop then walks the wrong names. local gives each call a separate scope, which is what recursion needs.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-tree-clone-q4" data-type="mcq" data-slug="build-tree-clone" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Following a link by accident</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script tests only with -d and then recurses into any directory it finds. Which problem can this cause for a symbolic link to a directory elsewhere?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-tree-clone-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q4" value="0" />
+            <span>It lists the target&#039;s contents as if they were inside this tree, and can loop</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q4" value="1" />
+            <span>It cannot list hidden files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q4" value="2" />
+            <span>It prints the entire filesystem on every run</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-tree-clone-q4" value="3" />
+            <span>It fails on an empty directory</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-tree-clone-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-tree-clone-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -d test follows symbolic links, so a link to a directory looks like a real directory. Recursing into it can print unrelated files or loop back to an ancestor. The reference solution adds a -L check to prevent this.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-tree-clone">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A tree-like listing is a recursive walk over sorted directory entries, with indentation that grows by one level per directory.</div><div class="takeaways__item">Testing with -L before -d keeps a symbolic link from being followed and listed as a directory.</div><div class="takeaways__item">The glob that expands a directory returns names in sorted order and skips names that start with a dot.</div><div class="takeaways__item">Use local variables inside a recursive function so each call has its own state.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Filesystem Hierarchy Standard</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Pathname Expansion and the test builtin</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-tree-clone">
@@ -896,6 +1229,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The specification</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Start with the loop</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Recurse with a function</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Checking your work</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Common mistakes to watch for</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Reference solution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Extensions to try</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-tree-clone">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-tree-clone">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-tree-clone">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1377,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

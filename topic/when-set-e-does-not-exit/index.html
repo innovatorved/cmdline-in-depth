@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>When set -e Doesn&#39;t Exit — Command Line In Depth</title>
-  <meta name="description" content="When set -e Doesn&#39;t Exit: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Strict mode has a rulebook of exceptions. Some failures are expected by design, such as a test in an if or the left side of , and bash deliberately does not.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="When set -e Doesn&#39;t Exit — Command Line In Depth">
-  <meta property="og:description" content="When set -e Doesn&#39;t Exit: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Strict mode has a rulebook of exceptions. Some failures are expected by design, such as a test in an if or the left side of , and bash deliberately does not.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/when-set-e-does-not-exit/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/when-set-e-does-not-exit.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="When set -e Doesn&#39;t Exit — Command Line In Depth">
-  <meta name="twitter:description" content="When set -e Doesn&#39;t Exit: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Strict mode has a rulebook of exceptions. Some failures are expected by design, such as a test in an if or the left side of , and bash deliberately does not.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/when-set-e-does-not-exit.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "When set -e Doesn't Exit",
-  "description": "When set -e Doesn't Exit: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Strict mode has a rulebook of exceptions. Some failures are expected by design, such as a test in an if or the left side of , and bash deliberately does not.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/when-set-e-does-not-exit.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/when-set-e-does-not-exit/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="when-set-e-does-not-exit" data-draft>
+    <div class="main__content" id="reader" data-prerendered="when-set-e-does-not-exit">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">When set -e Doesn't Exit</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 15: Robust Scripts, Traps & Debugging</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Strict mode has a rulebook of exceptions. Some failures are expected by design, such as a test in an <code>if</code> or the left side of <code>||</code>, and bash deliberately does not exit for them. Other failures look like they should stop the script but do not, because they happen inside a context that ignores <code>set -e</code>. Knowing the list lets you trust strict mode, and it tells you where you must add checks yourself.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,359 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-when-set-e-does-not-exit" data-action="quick-jump" data-target="check-slider-when-set-e-does-not-exit">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-when-set-e-does-not-exit" data-action="quick-jump" data-target="topic-takeaways-when-set-e-does-not-exit">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The commands that do not trigger exit</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Arithmetic that returns a failure</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Functions called in a condition</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Command substitution and subshells</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Assignments hide the status of a command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: test the exceptions</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 15: Robust Scripts, Traps & Debugging.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The commands that do not trigger exit</h2><p>Bash ignores <code>set -e</code> for a command when the command is part of a condition that the script is testing on purpose. The main cases are the condition of an <code>if</code> or <code>while</code>, the commands on the left side of <code>&amp;&amp;</code> or <code>||</code>, and a command whose status is inverted with <code>!</code>. In each case the failure is information for the script, not an error.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+<span class="tok-kw">if</span> grep <span class="tok-op">-</span>q nothing <span class="tok-op">/</span>dev<span class="tok-op">/</span>null<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> found<span class="tok-op">;</span> <span class="tok-kw">else</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;not found&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
+false <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;handled&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;still running&quot;</span></code></pre></div><p>All three lines run without exiting. The grep fails inside the condition of the <code>if</code>, so the else branch runs. The <code>false</code> is on the left of <code>||</code>, so the script continues to the echo, and the last line prints too. This is what you want, and it is why strict mode can be used with ordinary tests.</p><h2 id="topic-sec-2">Arithmetic that returns a failure</h2><p>The most surprising exit under <code>set -e</code> comes from arithmetic. The command <code>(( expression ))</code> returns status 1 when the value of the expression is zero, and status 0 otherwise. So a post-increment of a counter that starts at zero evaluates to zero, and the command fails, which stops the script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+count<span class="tok-op">=</span><span class="tok-num">0</span>
+(( count<span class="tok-op">++</span> ))
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$count&quot;</span></code></pre></div><p>The script ends after the arithmetic line, without printing the count. The value of <code>count++</code> before the increment is zero, so the command reports failure. The fix is either to use the assignment form <code>count=$((count+1))</code>, which always returns status zero, or to add <code>|| true</code> to the arithmetic command.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Prefer <code>count=$((count + 1))</code> in strict scripts. An assignment that uses an arithmetic expansion does not report the arithmetic result as a status, so it cannot stop the script.</p></div><h2 id="topic-sec-3">Functions called in a condition</h2><p>When a function is called in a context where <code>set -e</code> is suspended, the suspension applies to everything the function does. So a function that contains a failing command keeps running after that command when it is called from an <code>if</code>, a <code>while</code> test, or the left side of <code>||</code>. This is one of the hardest cases to notice, because the function looks correct when you read it alone.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+<span class="tok-fn">step</span>() { false<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;step kept going&quot;</span><span class="tok-op">;</span> }
+<span class="tok-kw">if</span> step<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;step succeeded&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;end&quot;</span></code></pre></div><p>The output includes <code>step kept going</code>, and the function returns the status of its last command, which is the echo. The <code>if</code> then sees success, so the script goes on to print <code>step succeeded</code> and <code>end</code>. Calling the function on its own, outside any condition, would stop the script at the <code>false</code>.</p><h2 id="topic-sec-4">Command substitution and subshells</h2><p>A command substitution runs in a subshell. By default in bash, that subshell does not inherit <code>set -e</code>, so a failure inside <code>$(...)</code> does not stop it. The substitution simply returns whatever text it printed. Recent bash versions offer <code>shopt -s inherit_errexit</code>, which turns the inheritance on, and scripts that need reliable failures should enable it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+value<span class="tok-op">=</span>$(false<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;inside&quot;</span>)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;value=$value&quot;</span></code></pre></div><p>The output is <code>value=inside</code>. The failing <code>false</code> inside the substitution did not stop the subshell, and the assignment took the status of the substitution, which is the status of its last command. Writing the substitution as <code>value=$(cmd) || exit 1</code> adds the check explicitly.</p><h2 id="topic-sec-5">Assignments hide the status of a command</h2><p>When you declare a variable and assign it in one step, such as <code>local v=$(cmd)</code>, the status of the declaration is the status of <code>local</code>, not of <code>cmd</code>. That status is zero, so the failure is hidden. Declare the variable first, then assign it on a separate line, so that the failing command is the one bash checks.</p><h2 id="topic-sec-6">Hands-on: test the exceptions</h2><p>Run the block below. It checks the rules from this unit in a fresh bash with strict mode. Predict each line before reading the output. The lab asks you to write one script that survives the expected failure and one that does not.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -e; count=0; (( count++ )) || true; echo &quot;survived count=$count&quot;&#039;</span>
+bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -e; false || echo handled; echo after&#039;</span></code></pre></div><p>The first line prints <code>survived count=1</code>, because the OR suppresses the failing arithmetic. The second line prints <code>handled</code> and then <code>after</code>. Both scripts finish with status zero.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-when-set-e-does-not-exit" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Predict where set -e stops</h2>
+            <p class="build-lab-card__desc">Write one script that exits on an arithmetic failure and one that survives it with a guard.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="when-set-e-does-not-exit" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Watch arithmetic stop a script</div>
+                <div class="build-lab-step-card__concept">Create arith.sh in /workspace. It turns on set -e, sets count to 0, runs the post-increment (( count++ )), and then echoes survived: ``<code>bash
+cat &gt; arith.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+set -e
+count=0
+(( count++ ))
+echo survived
+EOF
+</code>`` Run it and confirm that survived is not printed.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The expression count++ has the value 0 before the increment, so the arithmetic command returns status 1.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="when-set-e-does-not-exit" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Keep the script alive with a guard</div>
+                <div class="build-lab-step-card__concept">Create guard.sh in /workspace. Keep set -e and the same counter, but add || true after the post-increment. Then echo survived count followed by the value of count: ``<code>bash
+cat &gt; guard.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+set -e
+count=0
+(( count++ )) || true
+echo &quot;survived count=$count&quot;
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The OR with true makes the arithmetic failure expected. The counter is 1 after the increment, so the output shows count=1.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="when-set-e-does-not-exit" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-when-set-e-does-not-exit">
+      <section class="check-slider" data-slug="when-set-e-does-not-exit" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Commands ignored by set -e" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Arithmetic on a zero counter" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: The OR suppresses the exit" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Substitution hides the failure" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-when-set-e-does-not-exit-q1" data-type="mcq" data-slug="when-set-e-does-not-exit" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Commands ignored by set -e</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Under set -e, which of these failures does bash deliberately not treat as an exit?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-when-set-e-does-not-exit-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q1" value="0" />
+            <span>A failing command in the condition of an if</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q1" value="1" />
+            <span>A failing command at the top level of a script</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q1" value="2" />
+            <span>A command that writes an error to standard error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q1" value="3" />
+            <span>A failing command in a pipeline when pipefail is on</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="when-set-e-does-not-exit-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-when-set-e-does-not-exit-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Commands in the condition of if and while, on the left of &amp;&amp; or ||, and those inverted with ! are expected checks, so set -e ignores them. The other options are ordinary failures that stop the script.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-when-set-e-does-not-exit-q2" data-type="mcq" data-slug="when-set-e-does-not-exit" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Arithmetic on a zero counter</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs set -e, count=0, then (( count++ )), then echo after. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-when-set-e-does-not-exit-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q2" value="0" />
+            <span>1 and then after</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q2" value="1" />
+            <span>nothing, because the script exits at the arithmetic command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q2" value="2" />
+            <span>0 and then after</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q2" value="3" />
+            <span>after</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="when-set-e-does-not-exit-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-when-set-e-does-not-exit-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The post-increment expression evaluates to zero before the increment, so (( )) returns status 1 and set -e ends the script. The echo never runs, which is why the arithmetic is a common surprise.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-when-set-e-does-not-exit-q3" data-type="mcq" data-slug="when-set-e-does-not-exit" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The OR suppresses the exit</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs set -e, then false || echo handled, then echo after. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-when-set-e-does-not-exit-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q3" value="0" />
+            <span>Nothing, because the script exits at false</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q3" value="1" />
+            <span>handled only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q3" value="2" />
+            <span>handled and then after</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q3" value="3" />
+            <span>after only</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="when-set-e-does-not-exit-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-when-set-e-does-not-exit-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A command on the left of || is exempt from set -e, so false does not exit. The right side runs and prints handled, and the script continues to print after.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-when-set-e-does-not-exit-q4" data-type="mcq" data-slug="when-set-e-does-not-exit" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Substitution hides the failure</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs set -e, then value=$(false; echo inside), then echo &quot;value=$value&quot;. What is printed, and why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-when-set-e-does-not-exit-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q4" value="0" />
+            <span>value= with a warning, because the assignment always fails</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q4" value="1" />
+            <span>An error about the substitution, and the script stops with status 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q4" value="2" />
+            <span>Nothing, because set -e is inherited and the script exits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-when-set-e-does-not-exit-q4" value="3" />
+            <span>value=inside, because the substitution does not inherit set -e by default and its last command succeeded</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="when-set-e-does-not-exit-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-when-set-e-does-not-exit-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Command substitution runs in a subshell that clears set -e unless inherit_errexit is enabled, so false does not stop it. The assignment takes the status of echo, which is zero. This is a reason to enable inherit_errexit in strict scripts.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-when-set-e-does-not-exit">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">set -e ignores failures in if and while tests, on the left of && and ||, and in commands inverted with !, because those failures are expected checks.</div><div class="takeaways__item">An arithmetic command such as (( count++ )) returns 1 when its value is zero, so it can stop a strict script; use count=$((count + 1)) instead.</div><div class="takeaways__item">A function called from a condition runs with set -e suspended, and command substitutions do not inherit set -e unless inherit_errexit is set.</div><div class="takeaways__item">Declaring and assigning in one step, as in local v=$(cmd), hides the status of cmd, so assign on a separate line.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://www.shellcheck.net/wiki/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.shellcheck.net/wiki</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/flock.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> flock(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/mktemp.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mktemp(1) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: The Set Builtin (errexit)</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Arithmetic Evaluation</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): Errors</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-when-set-e-does-not-exit">
@@ -896,6 +1238,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The commands that do not trigger exit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Arithmetic that returns a failure</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Functions called in a condition</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Command substitution and subshells</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Assignments hide the status of a command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: test the exceptions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-when-set-e-does-not-exit">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-when-set-e-does-not-exit">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-when-set-e-does-not-exit">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1382,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

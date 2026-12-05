@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Editing Files: nano and vim Survival Basics — Command Line In Depth</title>
-  <meta name="description" content="Editing Files: nano and vim Survival Basics: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="Two editors are installed in the lab, and you need only enough of each to save a file and get out. nano shows its shortcuts on screen and is the easiest for.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Editing Files: nano and vim Survival Basics — Command Line In Depth">
-  <meta property="og:description" content="Editing Files: nano and vim Survival Basics: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="Two editors are installed in the lab, and you need only enough of each to save a file and get out. nano shows its shortcuts on screen and is the easiest for.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/editing-with-nano-and-vim/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/editing-with-nano-and-vim.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Editing Files: nano and vim Survival Basics — Command Line In Depth">
-  <meta name="twitter:description" content="Editing Files: nano and vim Survival Basics: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="Two editors are installed in the lab, and you need only enough of each to save a file and get out. nano shows its shortcuts on screen and is the easiest for.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/editing-with-nano-and-vim.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Editing Files: nano and vim Survival Basics",
-  "description": "Editing Files: nano and vim Survival Basics: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "Two editors are installed in the lab, and you need only enough of each to save a file and get out. nano shows its shortcuts on screen and is the easiest for.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/editing-with-nano-and-vim.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/editing-with-nano-and-vim/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="editing-with-nano-and-vim" data-draft>
+    <div class="main__content" id="reader" data-prerendered="editing-with-nano-and-vim">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Two editors are installed in the lab, and you need only enough of each to save a file and get out. <code>nano</code> shows its shortcuts on screen and is the easiest for a first edit. <code>vim</code> is modal, which means the same key does different things in different modes, and it rewards the time you spend learning it. This unit covers the survival set for both, and it shows how to make scripted edits when no screen is available.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,355 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-editing-with-nano-and-vim" data-action="quick-jump" data-target="check-slider-editing-with-nano-and-vim">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-editing-with-nano-and-vim" data-action="quick-jump" data-target="topic-takeaways-editing-with-nano-and-vim">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Why an editor needs modes or shortcuts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>nano: the shortcuts on screen</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>vim: the three modes you need</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Scripted substitution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>nano version and checking the install</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Choosing an editor for the job</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 3: Viewing Files & Text.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why an editor needs modes or shortcuts</h2><p>A terminal sends every key press to the program that is running in front of it. An editor must therefore decide what each key means. Most editors use modifier keys, such as Control, to separate commands from text. <code>nano</code> does that, and shows the most common commands along the bottom of the screen. <code>vim</code> goes further and uses modes: in normal mode, letters are commands, and in insert mode, letters are text. The mode is shown in the status line.</p><p>Both editors write bytes to a file in the same way the shell does. They keep the file descriptor open, write the new contents, and close it. Some editors write a new file and rename it, which the hard link unit explained. Neither editor changes the encoding unless you tell it to, so a file in UTF-8 stays in UTF-8.</p><h2 id="topic-sec-2">nano: the shortcuts on screen</h2><p>Start nano with a file name. Type text as you would in a normal program. The caret notation in the bottom bar means Control. The most useful keys are Control-O to write the file out, Control-X to exit, Control-W to search, Control-K to cut a line, Control-U to paste it, and Control-G for help. Control-X asks whether to save if you have changed the file, so answer the prompt before you leave.</p><p>nano is a good editor for quick changes to configuration files and for notes. It does not offer the speed of vim for large edits, but it has no mode to learn, and the on-screen help covers the rest.</p><h2 id="topic-sec-3">vim: the three modes you need</h2><p>vim starts in normal mode. Normal mode moves the cursor with h, j, k, and l, and it runs commands. The key <code>i</code> enters insert mode, where letters are inserted as text, and the Escape key returns you to normal mode. The key <code>a</code> appends after the cursor, and <code>o</code> opens a new line below. Command-line mode begins with a colon, and it is where you save and quit: <code>:w</code> writes, <code>:q</code> quits, <code>:wq</code> does both, and <code>:q!</code> quits without saving.</p><p>Knowing these keys is enough to edit any file. A few more are worth learning early. The key <code>dd</code> deletes a line, <code>yy</code> copies it, <code>p</code> pastes below the cursor, and <code>u</code> undoes the last change. Searching uses a slash followed by a pattern, and the key <code>n</code> repeats the search.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+printf <span class="tok-str">&#039;hello\n&#039;</span> <span class="tok-op">&gt;</span> note<span class="tok-op">.</span>txt
+vim <span class="tok-op">-</span>es <span class="tok-op">-</span>c <span class="tok-str">&#039;normal A world&#039;</span> <span class="tok-op">-</span>c wq note<span class="tok-op">.</span>txt
+cat note<span class="tok-op">.</span>txt</code></pre></div><p>The command runs vim in silent Ex mode, which is how a script edits a file without a screen. It moves to the end of the first line, appends the word, and writes and quits. The output is hello world.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The -e and -s options put vim into Ex mode, which reads commands and does not need a terminal. Each -c option runs one command, in order. This is a reliable way to make repeatable edits in a script, and it avoids interactive prompts.</p></div><h2 id="topic-sec-4">Scripted substitution</h2><p>The same Ex mode can run substitutions. The command <code>%s/old/new/</code> replaces the first match on every line, and adding a trailing g replaces every match on each line. Scripted edits are useful when you need the same change in many files, and they are easier to review than a sequence of manual edits. Test on a copy first, because a bad pattern affects every match.</p><p>For plain text replacement in a pipeline, sed is often simpler. Vim in Ex mode is most useful when you want the editor's own commands, such as moving between windows or using its regular expressions with its settings.</p><h2 id="topic-sec-5">nano version and checking the install</h2><p>Both editors can print their version. The option <code>--version</code> for nano prints a line that starts with GNU nano and the release number. It is a quick check that the editor is installed before a script tries to run it, and it is the same habit as checking the help of any program when no manual is available.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Do not run vim with sudo on a file you are not sure about. Editing a system file as root can break a machine, and a stray save may replace a configuration that the system needs to boot. Make a copy first and edit the copy.</p></div><h2 id="topic-sec-6">Choosing an editor for the job</h2><p>nano is the right choice for a one-off change to a configuration file when you want the shortcuts visible and no modes to remember. vim is the right choice for repeated edits, for editing very large files, and for scripted changes. Use vim -R to open a file read-only when you want to look without the risk of saving a change by accident, and vim -d to show the differences between two files side by side.</p><p>Both editors create temporary swap or backup files while you edit. If the session ends badly, a swap file can remain and vim will warn you the next time you open the file. Read the warning, decide whether the swap holds unsaved work, and only then delete it. Ignoring the warning is the usual way to lose an edit.</p><p>Whatever editor you choose, save early and often, and check the result with cat or less before you close the terminal. The editor shows what you typed, but the file on disk is the thing that matters.</p><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab uses vim in Ex mode to make two edits to a file, and it asks you to save the version of nano. The checks read the final file contents and the version line, so you can see that the scripted edits did what they say.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-editing-with-nano-and-vim" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Edit a file without a screen</h2>
+            <p class="build-lab-card__desc">Run vim in silent Ex mode to append and substitute text, and save the nano version.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="editing-with-nano-and-vim" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Append a word with vim</div>
+                <div class="build-lab-step-card__concept">Run vim in silent Ex mode. It moves to the end of the first line, appends a word, then writes and quits: ``<code>bash
+vim -es -c &#039;normal A world&#039; -c wq note.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Each -c option runs one command. The normal command runs keys as if you had typed them in normal mode.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="editing-with-nano-and-vim" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Check the nano version</div>
+                <div class="build-lab-step-card__concept">Save the first line of nano&#039;s version output: ``<code>bash
+nano --version | head -n 1 &gt; nano-version.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The first line names the editor and its release.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="editing-with-nano-and-vim" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Substitute a word with vim</div>
+                <div class="build-lab-step-card__concept">Replace the first hello with HELLO, then write and quit: ``<code>bash
+vim -es -c &#039;%s/hello/HELLO/&#039; -c wq note.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>%s applies a substitution to every line, and the trailing slash ends the pattern.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="editing-with-nano-and-vim" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-editing-with-nano-and-vim">
+      <section class="check-slider" data-slug="editing-with-nano-and-vim" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Entering insert mode" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Save and quit in vim" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Saving in nano" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Editing without a screen" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-editing-with-nano-and-vim-q1" data-type="mcq" data-slug="editing-with-nano-and-vim" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Entering insert mode</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In vim&#039;s normal mode, which key enters insert mode before the cursor?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-editing-with-nano-and-vim-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q1" value="0" />
+            <span>i</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q1" value="1" />
+            <span>x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q1" value="2" />
+            <span>u</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q1" value="3" />
+            <span>p</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="editing-with-nano-and-vim-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-editing-with-nano-and-vim-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">i starts insert mode at the cursor. x deletes a character, u undoes, and p pastes.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-editing-with-nano-and-vim-q2" data-type="mcq" data-slug="editing-with-nano-and-vim" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Save and quit in vim</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command writes the file and quits vim?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-editing-with-nano-and-vim-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q2" value="0" />
+            <span>:q!</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q2" value="1" />
+            <span>:wq</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q2" value="2" />
+            <span>:w!q</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q2" value="3" />
+            <span>Ctrl-X</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="editing-with-nano-and-vim-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-editing-with-nano-and-vim-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">:wq writes the buffer and quits. :q! quits and discards changes, and Ctrl-X in vim is not the quit command.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-editing-with-nano-and-vim-q3" data-type="mcq" data-slug="editing-with-nano-and-vim" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Saving in nano</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In nano, which shortcut writes the file to disk?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-editing-with-nano-and-vim-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q3" value="0" />
+            <span>Control-X</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q3" value="1" />
+            <span>Control-O</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q3" value="2" />
+            <span>Control-K</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q3" value="3" />
+            <span>Control-U</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="editing-with-nano-and-vim-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-editing-with-nano-and-vim-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Control-O writes the file out. Control-X exits, Control-K cuts a line, and Control-U pastes it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-editing-with-nano-and-vim-q4" data-type="mcq" data-slug="editing-with-nano-and-vim" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Editing without a screen</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why can vim -es -c &#039;normal A world&#039; -c wq note.txt run in a script that has no terminal?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-editing-with-nano-and-vim-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q4" value="0" />
+            <span>-e and -s run vim in Ex mode, which reads commands without drawing a screen</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q4" value="1" />
+            <span>It hands the work to cat</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q4" value="2" />
+            <span>It runs as a background daemon</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-editing-with-nano-and-vim-q4" value="3" />
+            <span>It writes its output to /dev/null</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="editing-with-nano-and-vim-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-editing-with-nano-and-vim-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Ex mode reads commands from the -c options and does not need a full screen, which makes it suitable for scripts. The other options describe programs or behavior that vim does not use here.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-editing-with-nano-and-vim">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">nano shows its shortcuts on screen, with Control-O to save and Control-X to exit.</div><div class="takeaways__item">vim has normal and insert modes; i enters insert mode, Escape returns to normal mode, and :wq saves and quits.</div><div class="takeaways__item">vim -es with -c options runs editor commands from a script without a screen.</div><div class="takeaways__item">Substitution with %s is a fast way to make a repeatable change, and it should be tested on a copy first.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/less.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> less(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/utf-8.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> utf-8(7) man page</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a>
+            <a class="further-reading__link" href="https://www.nano-editor.org/docs.php" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU nano manual</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Vim documentation index</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-editing-with-nano-and-vim">
@@ -896,6 +1234,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Why an editor needs modes or shortcuts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">nano: the shortcuts on screen</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">vim: the three modes you need</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Scripted substitution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">nano version and checking the install</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Choosing an editor for the job</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-editing-with-nano-and-vim">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-editing-with-nano-and-vim">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-editing-with-nano-and-vim">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1382,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

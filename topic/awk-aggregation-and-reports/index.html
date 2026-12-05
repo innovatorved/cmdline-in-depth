@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>awk Aggregation &amp; Reports — Command Line In Depth</title>
-  <meta name="description" content="awk Aggregation &amp; Reports: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Once awk can select and print fields, the next step is to add things up. Associative arrays let awk keep a running total for each key, such as a user, a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="awk Aggregation &amp; Reports — Command Line In Depth">
-  <meta property="og:description" content="awk Aggregation &amp; Reports: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Once awk can select and print fields, the next step is to add things up. Associative arrays let awk keep a running total for each key, such as a user, a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/awk-aggregation-and-reports/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/awk-aggregation-and-reports.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="awk Aggregation &amp; Reports — Command Line In Depth">
-  <meta name="twitter:description" content="awk Aggregation &amp; Reports: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Once awk can select and print fields, the next step is to add things up. Associative arrays let awk keep a running total for each key, such as a user, a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/awk-aggregation-and-reports.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "awk Aggregation & Reports",
-  "description": "awk Aggregation & Reports: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Once awk can select and print fields, the next step is to add things up. Associative arrays let awk keep a running total for each key, such as a user, a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/awk-aggregation-and-reports.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/awk-aggregation-and-reports/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="awk-aggregation-and-reports" data-draft>
+    <div class="main__content" id="reader" data-prerendered="awk-aggregation-and-reports">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Once awk can select and print fields, the next step is to add things up. Associative arrays let awk keep a running total for each key, such as a user, a status code, or a day, and the END block prints the report. This turns awk into a small group-by engine that needs no database and no extra installs.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,345 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-awk-aggregation-and-reports" data-action="quick-jump" data-target="check-slider-awk-aggregation-and-reports">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-awk-aggregation-and-reports" data-action="quick-jump" data-target="topic-takeaways-awk-aggregation-and-reports">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Arrays keyed by text</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Counting by key</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Summing a column</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Averages and totals</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Ranking the result</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Counting distinct values</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Printing a report</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 6: Text Processing: grep, sed & awk.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Arrays keyed by text</h2><p>awk arrays are associative. An index can be a number or a string, and an array element is created the first time you assign to it. A line such as <code>count[$1]++</code> therefore keeps a counter for every distinct value in the first field. Unset elements read as empty, which is zero when used as a number, so you do not have to initialize them.</p><p>This is the building block for every report in this unit. The pattern is always the same: pick a key from the line, add a value to the array under that key, and then print the array in the END block.</p><h2 id="topic-sec-2">Counting by key</h2><p>The example counts how many lines each user has in a small access list. The first field is the key, and the program increments a counter for it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;nn GET\nbob POST\nann GET\nann POST\n&#039;</span><span class="tok-op">&gt;</span> requests<span class="tok-op">.</span>txt
+awk <span class="tok-str">&#039; n[$1]++ } END { for (u in n) print u, n[u] }&#039;</span>requests<span class="tok-op">.</span>txt</code></pre></div><p>The output lists <code>ann 3</code> and <code>bob 1</code>. The order of a <code>for (k in array)</code> loop is not defined by POSIX, so the lines may come out in either order. Pipe the output to sort when the order matters, which is the subject of the next step.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Do not rely on the order of a for-in loop. Two runs of the same program can print the keys in different orders, so sort the output explicitly.</p></div><h2 id="topic-sec-3">Summing a column</h2><p>A sum works the same way as a count, but it adds a field value instead of one. The example adds the byte counts in the second column for each path.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;index 512\n/about 128\n/index 1024\n&#039;</span><span class="tok-op">&gt;</span> bytes<span class="tok-op">.</span>txt
+awk <span class="tok-str">&#039; total[$1] += $2 } END { for (p in total) print p, total[p] }&#039;</span>bytes<span class="tok-op">.</span>txt <span class="tok-op">|</span> sort</code></pre></div><p>The output is <code>/about 128</code> and <code>/index 1536</code>, after sorting. The field value is converted to a number when it is used in arithmetic, so the values in the input can be plain text that looks like numbers.</p><h2 id="topic-sec-4">Averages and totals</h2><p>An average needs two arrays, or one array plus a count. The usual approach is to keep the sum and the count per key, and divide in the END block. Dividing by zero is an error in awk, so guard the division when a key may have no values.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;eb 120\nweb 80\ndb 300\n&#039;</span><span class="tok-op">|</span> awk <span class="tok-str">&#039; s[$1] += $2; c[$1]++ } END { for (k in s) printf &quot;%s avg=%.1f\n&quot;, k, s[k] / c[k] }&#039;</span><span class="tok-op">|</span> sort</code></pre></div><p>The output is <code>db avg=300.0</code> and <code>web avg=100.0</code>. The printf format <code>%.1f</code> rounds to one decimal place, which keeps report columns consistent.</p><h2 id="topic-sec-5">Ranking the result</h2><p>awk can rank inside the program, but a common shell approach is simpler to read: let awk produce key and value pairs, then sort them numerically. The example ranks users by request count, highest first.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039; n[$1]++ } END { for (u in n) print n[u], u }&#039;</span>requests<span class="tok-op">.</span>txt <span class="tok-op">|</span> sort <span class="tok-op">-</span>rn</code></pre></div><p>The count comes first in the output so that sort -rn can rank on it. The result is <code>3 ann</code> followed by <code>1 bob</code>. Putting the count first is the trick that makes numeric sorting of report lines easy.</p><h2 id="topic-sec-6">Counting distinct values</h2><p>An array also answers a different question: how many distinct values appear. The trick is to store each value as a key, and then count the keys with a loop. The array holds each value once, no matter how often it appears, so counting the entries counts the distinct values.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;ET\nPOST\nGET\nPUT\n&#039;</span><span class="tok-op">|</span> awk <span class="tok-str">&#039; seen[$1] = 1 } END { n = 0; for (m in seen) n++; print n, &quot;distinct methods&quot; }&#039;</span></code></pre></div><p>The output is <code>3 distinct methods</code>. The counting happens in the END block, because it is the only place where every line has been seen. This pattern is useful for questions such as how many distinct clients visited a site today.</p><p>Be aware of the memory cost. Every distinct key is kept in memory until the program ends, so a field with millions of unique values, such as a session identifier, can exhaust memory on a small machine. For those cases, a sort and uniq pipeline uses temporary files and scales further.</p><p>Think about the data before you choose the aggregate. A count tells you how often something happened, a sum tells you how much of a quantity there was, and an average can hide a few very large or very small values. When the average looks odd, print the count next to it, because a mean based on one sample can mislead as much as a wrong sum. Reporting the count with every aggregate makes the numbers easier to check.</p><h2 id="topic-sec-7">Printing a report</h2><p>A report is usually a heading, one line per key, and a total. Put the heading in BEGIN, the rows in the END loop, and the total after the loop. Use printf for aligned columns, as in the previous unit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039;EGIN { printf &quot;%-6s %5s\n&quot;, &quot;user&quot;, &quot;reqs&quot; } { n[$1]++; t++ } END { for (u in n) printf &quot;%-6s %5d\n&quot;, u, n[u]; printf &quot;%-6s %5d\n&quot;, &quot;total&quot;, t }&#039;</span>requests<span class="tok-op">.</span>txt <span class="tok-op">|</span> sort</code></pre></div><p>The sort in this pipeline sorts the heading along with the rows, so it is only a rough tidy-up for this example. In a real report you would sort the rows inside awk, or sort before printing the total. The point of the example is that a single awk program can produce a complete, aligned report from a raw log.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-awk-aggregation-and-reports" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Totals and averages in awk</h2>
+            <p class="build-lab-card__desc">Count requests per user and compute averages per key.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="awk-aggregation-and-reports" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Count lines per user</div>
+                <div class="build-lab-step-card__concept">requests.txt holds a user and a method on each line. Count the lines per user and sort the output: ``<code>bash
+awk &#039;{ n[$1]++ } END { for (u in n) print u, n[u] }&#039; requests.txt | sort &gt; counts.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use an array indexed by the first field, and print it in the END block.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="awk-aggregation-and-reports" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Average per key</div>
+                <div class="build-lab-step-card__concept">latency.txt holds a service name and a time on each line. Compute the average per service with one decimal place, sorted by name: ``<code>bash
+awk &#039;{ s[$1] += $2; c[$1]++ } END { for (k in s) printf &quot;%s avg=%.1f\n&quot;, k, s[k] / c[k] }&#039; latency.txt | sort &gt; avg.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Keep a sum and a count per key, and divide in the END block.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="awk-aggregation-and-reports" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-awk-aggregation-and-reports">
+      <section class="check-slider" data-slug="awk-aggregation-and-reports" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Unset array elements" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Counting requests per user" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Average per key" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the count comes first" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-awk-aggregation-and-reports-q1" data-type="mcq" data-slug="awk-aggregation-and-reports" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unset array elements</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In awk, what does an array element that was never assigned evaluate to when it is used as a number?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-awk-aggregation-and-reports-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q1" value="0" />
+            <span>An error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q1" value="1" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q1" value="2" />
+            <span>-1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q1" value="3" />
+            <span>The string undefined</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="awk-aggregation-and-reports-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-awk-aggregation-and-reports-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">awk creates and initializes an element the first time it is referenced, with an empty string that is zero in a numeric context. This is why counters such as n[$1]++ need no setup.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-awk-aggregation-and-reports-q2" data-type="mcq" data-slug="awk-aggregation-and-reports" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting requests per user</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The input lines are ann GET, bob POST, ann GET, and ann POST. What do the sorted results of awk &#039;{ n[$1]++ } END { for (u in n) print u, n[u] }&#039; show?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-awk-aggregation-and-reports-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q2" value="0" />
+            <span>bob 1 then ann 3 always</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q2" value="1" />
+            <span>ann 3 and bob 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q2" value="2" />
+            <span>ann 4 and bob 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q2" value="3" />
+            <span>ann 3 and bob 2</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="awk-aggregation-and-reports-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-awk-aggregation-and-reports-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">ann appears in three lines and bob in one, so the counts are ann 3 and bob 1. The order of a for-in loop is not defined, which is why the output is sorted before it is shown.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-awk-aggregation-and-reports-q3" data-type="mcq" data-slug="awk-aggregation-and-reports" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Average per key</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does printf &#039;web 120\nweb 80\ndb 300\n&#039; | awk &#039;{ s[$1]+=$2; c[$1]++ } END { for (k in s) printf &quot;%s avg=%.1f\n&quot;, k, s[k]/c[k] }&#039; | sort print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-awk-aggregation-and-reports-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q3" value="0" />
+            <span>web avg=100 and db avg=300</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q3" value="1" />
+            <span>db avg=300.0 and web avg=100.0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q3" value="2" />
+            <span>web avg=100.0 then db avg=300.0 always</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q3" value="3" />
+            <span>web avg=200.0 and db avg=300.0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="awk-aggregation-and-reports-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-awk-aggregation-and-reports-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">web has values 120 and 80, so its average is 100.0, and db has one value, 300.0. The sort puts db first, and the %.1f format keeps one decimal place.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-awk-aggregation-and-reports-q4" data-type="mcq" data-slug="awk-aggregation-and-reports" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the count comes first</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the ranking pipeline, the awk program prints the count before the name, and sort -rn follows. Why is the count placed first?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-awk-aggregation-and-reports-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q4" value="0" />
+            <span>awk cannot print the count after the name</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q4" value="1" />
+            <span>sort -rn ignores any field that is not first</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q4" value="2" />
+            <span>Without -k, sort compares the whole line from the start, so a leading number is what gets ranked</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-awk-aggregation-and-reports-q4" value="3" />
+            <span>uniq -c requires the key to be first</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="awk-aggregation-and-reports-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-awk-aggregation-and-reports-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">sort with no key option compares the line from its start, so a leading number is the value that sort -rn ranks. Placing the name first would make the sort compare text instead of counts.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-awk-aggregation-and-reports">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Associative arrays let awk keep a running count or sum for every distinct key, created the first time it is used.</div><div class="takeaways__item">Print aggregates in an END block, and sort the output explicitly because the order of for-in is not defined.</div><div class="takeaways__item">Put the count or sum first in each output line when you plan to rank with sort -rn.</div><div class="takeaways__item">Guard divisions in averages, and use printf to format numbers with a fixed number of decimal places.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://www.gnu.org/software/sed/manual/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU sed manual</a><a class="further-reading__link" href="https://www.gnu.org/software/gawk/manual/gawk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU gawk manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/regex.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> regex(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/gawk/manual/gawk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU awk (gawk) manual: Arrays</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/awk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX awk utility</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: sort</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-awk-aggregation-and-reports">
@@ -896,6 +1224,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Arrays keyed by text</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Counting by key</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Summing a column</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Averages and totals</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Ranking the result</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Counting distinct values</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Printing a report</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-awk-aggregation-and-reports">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-awk-aggregation-and-reports">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-awk-aggregation-and-reports">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1372,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

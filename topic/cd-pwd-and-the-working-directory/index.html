@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>cd, pwd &amp; the Working Directory — Command Line In Depth</title>
-  <meta name="description" content="cd, pwd &amp; the Working Directory: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Every process has a current working directory, and relative paths are resolved against it. The shell keeps its own copy of that location, which it reports.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="cd, pwd &amp; the Working Directory — Command Line In Depth">
-  <meta property="og:description" content="cd, pwd &amp; the Working Directory: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Every process has a current working directory, and relative paths are resolved against it. The shell keeps its own copy of that location, which it reports.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/cd-pwd-and-the-working-directory/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/cd-pwd-and-the-working-directory.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="cd, pwd &amp; the Working Directory — Command Line In Depth">
-  <meta name="twitter:description" content="cd, pwd &amp; the Working Directory: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Every process has a current working directory, and relative paths are resolved against it. The shell keeps its own copy of that location, which it reports.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/cd-pwd-and-the-working-directory.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "cd, pwd & the Working Directory",
-  "description": "cd, pwd & the Working Directory: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Every process has a current working directory, and relative paths are resolved against it. The shell keeps its own copy of that location, which it reports.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/cd-pwd-and-the-working-directory.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/cd-pwd-and-the-working-directory/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="cd-pwd-and-the-working-directory" data-draft>
+    <div class="main__content" id="reader" data-prerendered="cd-pwd-and-the-working-directory">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">cd, pwd & the Working Directory</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 2: Filesystem Navigation & Inodes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every process has a current working directory, and relative paths are resolved against it. The shell keeps its own copy of that location, which it reports through <code>pwd</code> and the variable <code>PWD</code>. The <code>cd</code> builtin changes the shell's copy, and only the shell's copy. Knowing that a child process inherits the directory but cannot change its parent's directory explains a lot of confusing behavior.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,366 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-cd-pwd-and-the-working-directory" data-action="quick-jump" data-target="check-slider-cd-pwd-and-the-working-directory">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-cd-pwd-and-the-working-directory" data-action="quick-jump" data-target="topic-takeaways-cd-pwd-and-the-working-directory">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The working directory belongs to the process</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>pwd and its two answers</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>cd and its options</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Subshells keep a directory change contained</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Why scripts should avoid relying on the current directory</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 2: Filesystem Navigation & Inodes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The working directory belongs to the process</h2><p>The kernel stores a current working directory for every process. When a program opens a relative path, the kernel resolves that path starting from this directory. The value is not a string kept by the program. It is a reference to an inode, and it stays valid even if the directory is later renamed or moved. If the directory is removed while a process sits in it, the process keeps the reference, and its relative paths continue to work until it asks for a path that goes outside the removed directory.</p><p>When you start a command, the child process inherits the working directory of the shell that launched it. Bash then passes its own environment to the child, and the child starts in the same place. Nothing that the child does with <code>cd</code> can affect the parent, because changing the directory is an action on the process itself. This is the reason a program cannot change your shell's directory for you. The shell has to make the change, and <code>cd</code> is a builtin for exactly that reason.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+bash <span class="tok-op">-</span>c <span class="tok-str">&#039;cd /etc &amp;&amp; pwd&#039;</span>
+pwd</code></pre></div><p>The inner bash changes to <code>/etc</code> and prints it. The outer shell still prints <code>/workspace</code>, because the inner shell changed only its own working directory. If you want a change that persists, you must run <code>cd</code> in the shell you are using, or source the script.</p><h2 id="topic-sec-2">pwd and its two answers</h2><p>The command <code>pwd</code> prints the working directory, but it can answer in two ways. By default, the bash builtin prints the logical path, which is the path as the shell understood it, including any symbolic links you passed through. The option <code>-P</code> prints the physical path, which is the real location after all links are resolved. The external program <code>/bin/pwd</code> behaves the same way with the same options. The logical path is stored in the variable <code>PWD</code>, and the physical path is what the kernel actually knows.</p><p>The difference is visible only when a link is involved. Create a link and move into it, then ask for both views. The logical view keeps the name you typed, which is usually what you want for prompts and for reading a path back. The physical view tells you where the files really are, which matters for backups, for comparing directories, and for any tool that must avoid following links.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+ln <span class="tok-op">-</span>sfn <span class="tok-op">/</span>etc shortcut
+cd shortcut
+pwd
+pwd <span class="tok-op">-</span>P</code></pre></div><p>The first pwd prints <code>/workspace/shortcut</code>. The second prints <code>/etc</code>. Both are correct answers to different questions.</p><h2 id="topic-sec-3">cd and its options</h2><p>With no argument, <code>cd</code> moves to <code>$HOME</code>. With a hyphen, it moves to <code>$OLDPWD</code> and prints the new location. Bash's <code>cd</code> accepts <code>-L</code> and <code>-P</code>. The default is <code>-L</code>, which keeps the logical path. The option <code>-P</code> asks for the physical location, which means that <code>..</code> is then resolved against the real directory rather than against the text. If you are in a logical directory reached through a link and you use <code>cd ..</code>, the shell may take you back up the name you typed, while <code>cd -P ..</code> takes you to the physical parent.</p><p>The variable <code>CDPATH</code> is a colon-separated list of directories that bash searches when a relative name does not start with <code>./</code> or <code>/</code>. It is convenient for jumping to a project from anywhere, but it also changes what a short name means, so scripts usually leave it unset. If bash uses a directory found through <code>CDPATH</code>, it prints the directory it changed to, which makes the effect visible.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Do not write <code>cd dir && rm -rf *</code> without checking that the directory change succeeded. If <code>cd</code> fails and the shell continues, the removal runs in the wrong directory. Write <code>cd dir || exit 1</code> in scripts, so that a failed move stops the script.</p></div><h2 id="topic-sec-4">Subshells keep a directory change contained</h2><p>Parentheses start a subshell, which is a copy of the shell with its own working directory. A cd inside parentheses changes only the copy, so the directory of the outer shell is unchanged when the group ends. This is a clean way to run a few commands in another directory without the need to remember where you came from. A typical use is <code>(cd build &amp;&amp; make)</code>, where the make command runs inside the build directory and your prompt stays where it was.</p><p>Braces group commands without starting a subshell, so a cd inside braces changes the current shell. Choosing between the two is a common source of bugs. If you want the change to persist, use braces or no grouping at all. If you want it to disappear, use parentheses. Both forms return the exit status of the last command, which lets you chain them with <code>||</code> to stop on failure.</p><p>The same idea applies to pushd and popd, which keep a stack of directories that you can return to. They are convenient at a prompt, but a script is easier to read when it uses subshells and absolute paths, because a reader can see the directory of every command without tracing a stack.</p><h2 id="topic-sec-5">Why scripts should avoid relying on the current directory</h2><p>A script that uses relative paths works only from the directory where its author ran it. A common pattern is to find the directory of the script and move there first. The idiom <code>cd "$(dirname "$0")"</code> does that, although it has edge cases with symbolic links. An even safer habit is to build absolute paths from a variable that you set once, so every line of the script names its files without depending on where the script was started.</p><h2 id="topic-sec-6">Practice in the lab</h2><p>Use the lab to change directories, record where you are, and confirm the difference between the logical and physical views. Each lab step writes its result into a file in <code>/workspace</code>, because the checker cannot see the state of your shell. The shell state disappears when the step ends, so the file is the evidence that counts.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-cd-pwd-and-the-working-directory" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Track the working directory</h2>
+            <p class="build-lab-card__desc">Record your directory, compare logical and physical paths through a link, and return with cd -.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="cd-pwd-and-the-working-directory" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Record where you are</div>
+                <div class="build-lab-step-card__concept">Make a directory, move into it, and save the output of pwd in /workspace: ``<code>bash
+cd /workspace
+mkdir -p demo/a
+cd demo/a
+pwd &gt; /workspace/where.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>pwd prints the absolute path of the directory you are in.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="cd-pwd-and-the-working-directory" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Compare logical and physical paths</div>
+                <div class="build-lab-step-card__concept">Create a symbolic link to the directory and move into the link. Save both views of the current directory: ``<code>bash
+cd /workspace
+ln -sfn /workspace/demo/a shortcut
+cd shortcut
+pwd &gt; /workspace/logical.txt
+pwd -P &gt; /workspace/physical.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The logical path keeps the name you used. The -P option resolves the link.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="cd-pwd-and-the-working-directory" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Return with cd minus</div>
+                <div class="build-lab-step-card__concept">Go to /tmp, then return with cd -, and save the directory you are in: ``<code>bash
+cd /workspace
+cd /tmp
+cd -
+pwd &gt; /workspace/back.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>cd - goes back to the directory you were in before the last cd.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="cd-pwd-and-the-working-directory" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-cd-pwd-and-the-working-directory">
+      <section class="check-slider" data-slug="cd-pwd-and-the-working-directory" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Physical working directory" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Child processes cannot change the parent" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Returning with cd minus" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why a subshell keeps the prompt put" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-cd-pwd-and-the-working-directory-q1" data-type="mcq" data-slug="cd-pwd-and-the-working-directory" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Physical working directory</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints the current directory with all symbolic links resolved?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cd-pwd-and-the-working-directory-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q1" value="0" />
+            <span>pwd -P</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q1" value="1" />
+            <span>pwd -L</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q1" value="2" />
+            <span>cd -</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q1" value="3" />
+            <span>echo $OLDPWD</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cd-pwd-and-the-working-directory-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cd-pwd-and-the-working-directory-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">pwd -P prints the physical path. pwd -L, which is the default, prints the logical path as the shell tracks it. cd - changes directory, and $OLDPWD holds the previous directory rather than the current one.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-cd-pwd-and-the-working-directory-q2" data-type="mcq" data-slug="cd-pwd-and-the-working-directory" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Child processes cannot change the parent</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Your interactive shell is in /workspace. You run bash -c &#039;cd /etc&#039; and it finishes. What does pwd print in your shell now?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cd-pwd-and-the-working-directory-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q2" value="0" />
+            <span>/etc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q2" value="1" />
+            <span>/workspace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q2" value="2" />
+            <span>/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q2" value="3" />
+            <span>An error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cd-pwd-and-the-working-directory-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cd-pwd-and-the-working-directory-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The inner bash changes only its own working directory, and it exits. The interactive shell keeps its directory, so pwd prints /workspace.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-cd-pwd-and-the-working-directory-q3" data-type="mcq" data-slug="cd-pwd-and-the-working-directory" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Returning with cd minus</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run cd /var/log, then cd /tmp, then cd -. Where are you afterwards?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cd-pwd-and-the-working-directory-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q3" value="0" />
+            <span>/var/log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q3" value="1" />
+            <span>/tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q3" value="2" />
+            <span>/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q3" value="3" />
+            <span>/var</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cd-pwd-and-the-working-directory-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cd-pwd-and-the-working-directory-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">cd - returns to the directory you were in before the last cd, which was /var/log. It does not go back two steps, so /tmp is not the answer.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-cd-pwd-and-the-working-directory-q4" data-type="mcq" data-slug="cd-pwd-and-the-working-directory" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why a subshell keeps the prompt put</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which statement explains why running (cd build &amp;&amp; make) leaves your interactive shell in its original directory?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-cd-pwd-and-the-working-directory-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q4" value="0" />
+            <span>The cd runs in a subshell that has its own working directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q4" value="1" />
+            <span>make moves the shell back to the start directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q4" value="2" />
+            <span>cd has no effect inside bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-cd-pwd-and-the-working-directory-q4" value="3" />
+            <span>Parentheses reset PWD to HOME</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="cd-pwd-and-the-working-directory-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-cd-pwd-and-the-working-directory-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Parentheses start a subshell, which is a separate process with its own working directory. The cd changes only that copy. Braces would not create a subshell, so cd inside braces would change the outer shell.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-cd-pwd-and-the-working-directory">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Each process has its own working directory, and a child process cannot change its parent's directory.</div><div class="takeaways__item">pwd prints the logical path by default, and pwd -P prints the physical path after links are resolved.</div><div class="takeaways__item">cd - returns to the previous directory, which bash stores in OLDPWD.</div><div class="takeaways__item">Scripts should check that cd succeeds before they run commands that change files.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Filesystem Hierarchy Standard</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> inode(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/stat.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Bourne Shell Builtins (cd, pwd)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-cd-pwd-and-the-working-directory">
@@ -896,6 +1245,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The working directory belongs to the process</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">pwd and its two answers</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">cd and its options</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Subshells keep a directory change contained</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Why scripts should avoid relying on the current directory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-cd-pwd-and-the-working-directory">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-cd-pwd-and-the-working-directory">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-cd-pwd-and-the-working-directory">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1389,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

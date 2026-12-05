@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Counting Lines, Words &amp; Bytes with wc — Command Line In Depth</title>
-  <meta name="description" content="Counting Lines, Words &amp; Bytes with wc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="wc counts three things: newline characters, words, and bytes. Those counts sound trivial, but they are the basis of many checks, from confirming a file was.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Counting Lines, Words &amp; Bytes with wc — Command Line In Depth">
-  <meta property="og:description" content="Counting Lines, Words &amp; Bytes with wc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="wc counts three things: newline characters, words, and bytes. Those counts sound trivial, but they are the basis of many checks, from confirming a file was.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/counting-with-wc/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/counting-with-wc.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Counting Lines, Words &amp; Bytes with wc — Command Line In Depth">
-  <meta name="twitter:description" content="Counting Lines, Words &amp; Bytes with wc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="wc counts three things: newline characters, words, and bytes. Those counts sound trivial, but they are the basis of many checks, from confirming a file was.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/counting-with-wc.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Counting Lines, Words & Bytes with wc",
-  "description": "Counting Lines, Words & Bytes with wc: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "wc counts three things: newline characters, words, and bytes. Those counts sound trivial, but they are the basis of many checks, from confirming a file was.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/counting-with-wc.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/counting-with-wc/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="counting-with-wc" data-draft>
+    <div class="main__content" id="reader" data-prerendered="counting-with-wc">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>wc</code> counts three things: newline characters, words, and bytes. Those counts sound trivial, but they are the basis of many checks, from confirming a file was copied completely to measuring the output of a pipeline. The tool is small, and the subtleties lie in what it means by a line and a word, and in how the same count can differ between a file and a pipe.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,365 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-counting-with-wc" data-action="quick-jump" data-target="check-slider-counting-with-wc">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-counting-with-wc" data-action="quick-jump" data-target="topic-takeaways-counting-with-wc">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What wc counts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Reading from standard input</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Bytes are not characters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Counting in a pipeline</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Verifying a copy</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>grep -c and the other counts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Counting in a log review</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 3: Viewing Files & Text.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What wc counts</h2><p>By default <code>wc</code> prints three numbers: the number of newline characters, the number of words, and the number of bytes, followed by the file name if you gave one. Each option selects one count. The option <code>-l</code> counts lines, <code>-w</code> counts words, <code>-c</code> counts bytes, and <code>-m</code> counts characters. The option <code>-L</code> reports the length of the longest line.</p><p>A line, for <code>wc</code>, is the text terminated by a newline. This means a file whose last line lacks a newline has one fewer line than the number of lines a person would see. A word is a sequence of non-whitespace characters separated by whitespace, where whitespace includes spaces, tabs, and newlines. The definition is simple and practical, but it is not the same as a natural-language word, because punctuation and hyphens are ordinary characters.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+printf <span class="tok-str">&#039;one two\nthree\n&#039;</span> <span class="tok-op">&gt;</span> words<span class="tok-op">.</span>txt
+wc words<span class="tok-op">.</span>txt
+wc <span class="tok-op">-</span>l words<span class="tok-op">.</span>txt</code></pre></div><p>The first command prints the counts for the file, which are two lines, three words, and fourteen bytes, followed by the name. The second prints only the line count, with the name.</p><h2 id="topic-sec-2">Reading from standard input</h2><p>When <code>wc</code> reads a file by name, it prints the name after the counts. When it reads standard input, it prints only the counts. This matters in scripts. If you redirect the input with <code>&lt;</code> instead of naming the file, the output is just the number, which is convenient for capturing into a variable. The GNU version of wc may pad the numbers with spaces on some systems, so a script should strip spaces before comparing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> words<span class="tok-op">.</span>txt
+ls <span class="tok-op">|</span> wc <span class="tok-op">-</span>l</code></pre></div><p>The first command prints the number two with no file name. The second counts the entries in the current directory, which is a common idiom for quick counts.</p><h2 id="topic-sec-3">Bytes are not characters</h2><p>The option <code>-c</code> counts bytes, and <code>-m</code> counts characters. For ASCII text the two numbers are the same, because each character is one byte. For UTF-8 text they differ, because a character such as an accented letter takes two or more bytes. The option <code>-m</code> depends on the locale, so its result depends on the environment in which the command runs. Use <code>-c</code> when you need a stable number, and use <code>-m</code> when you truly want characters.</p><h2 id="topic-sec-4">Counting in a pipeline</h2><p>Most uses of <code>wc</code> are at the end of a pipeline. Filter the output with grep, then count the matches with <code>wc -l</code>. This pattern answers questions such as how many errors a log contains, or how many files match a pattern. Be aware that the count is only as good as the filter. A pattern that matches part of a word, or a case-sensitive search that misses a capital letter, gives a number that looks right and is wrong.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When you count matches, print a few of the matches as well. A count alone cannot show you that the pattern matched something unexpected.</p></div><h2 id="topic-sec-5">Verifying a copy</h2><p>Counting bytes is a quick way to check that a copy finished. Compare <code>wc -c</code> on the source and the destination. Equal byte counts are a good sign, but they are not proof, because two different files can have the same length. For a real comparison use a checksum or <code>cmp</code>, which the comparison unit covers. A byte count is a fast first check that catches truncated copies.</p><p>The same idea applies to line counts for logs. If a generator writes a fixed number of records, counting the lines verifies the number. If the count is short, the process probably stopped early, which is useful information during an incident.</p><h2 id="topic-sec-6">grep -c and the other counts</h2><p>To count matching lines, you can pipe grep into wc, or you can ask grep directly with <code>grep -c</code>. The two forms give the same number in the common case, and grep -c is simpler because it avoids a pipe. The difference appears when a pattern matches nothing: grep exits with status one, so a script that uses the count in a condition must consider the exit status as well as the printed number.</p><p>The option <code>-L</code> of wc prints the length of the longest line, which is a quick way to check whether a file has lines that might break a fixed-width consumer. It counts characters that are displayed, and it treats tabs as advancing to the next tab stop, so the number is a display width rather than a byte count.</p><p>Counting is an approximation of understanding. A count tells you how much there is, and the sample lines tell you what it is. Always look at a few lines of the input before you trust a number from a long pipeline, and keep the pipeline short enough that a reader can check each stage.</p><h2 id="topic-sec-7">Counting in a log review</h2><p>Suppose a service restarted during the night and you want to know how often it reported timeouts. A useful first pass is <code>grep -c timeout service.log</code>, which gives one number. A second pass uses <code>grep timeout service.log | tail -n 5</code> to see the last few matching lines and their times. Only then do you decide whether the count is high or whether a single burst accounts for it. Counts and samples answer different questions, and the sample is the one that explains the count.</p><p>When the file is compressed, counting still works through a decompressor. The command <code>zcat service.log.gz | wc -l</code> streams the decompressed text into wc without writing a temporary file. The same approach works for any filter whose output you can produce as a stream, and it keeps large archives manageable on a small machine.</p><h2 id="topic-sec-8">Practice in the lab</h2><p>The lab creates a small file with two lines and three words and asks you to count each thing separately. Each answer goes into its own file, and the checker reads the number. Pay attention to the difference between reading from a name and reading from standard input.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-counting-with-wc" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Count lines, words and bytes</h2>
+            <p class="build-lab-card__desc">Count the lines, words and bytes of a small file and save each count.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="counting-with-wc" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Count lines</div>
+                <div class="build-lab-step-card__concept">Save the number of lines in words.txt, without the file name: ``<code>bash
+wc -l &lt; words.txt &gt; lines.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Redirect the file into wc instead of naming it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="counting-with-wc" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Count words</div>
+                <div class="build-lab-step-card__concept">Save the number of words in words.txt: ``<code>bash
+wc -w &lt; words.txt &gt; words-count.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The -w option counts whitespace-separated words.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="counting-with-wc" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Count bytes</div>
+                <div class="build-lab-step-card__concept">Save the number of bytes in words.txt: ``<code>bash
+wc -c &lt; words.txt &gt; bytes.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The -c option counts bytes, including the newlines.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="counting-with-wc" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-counting-with-wc">
+      <section class="check-slider" data-slug="counting-with-wc" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Option for bytes" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Reading from standard input" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Bytes versus characters" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Zero from a pipeline" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-counting-with-wc-q1" data-type="mcq" data-slug="counting-with-wc" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Option for bytes</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which wc option counts bytes?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-counting-with-wc-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q1" value="0" />
+            <span>-l</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q1" value="1" />
+            <span>-w</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q1" value="2" />
+            <span>-c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q1" value="3" />
+            <span>-L</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="counting-with-wc-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-counting-with-wc-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-c counts bytes. -l counts newlines, -w counts words, and -L reports the length of the longest line.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-counting-with-wc-q2" data-type="mcq" data-slug="counting-with-wc" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading from standard input</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file holds the two lines one two and three. What does wc -l &lt; file print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-counting-with-wc-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q2" value="0" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q2" value="1" />
+            <span>2 file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q2" value="2" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q2" value="3" />
+            <span>14</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="counting-with-wc-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-counting-with-wc-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Redirecting the input means wc has no file name to print, so it prints only the count of newlines, which is two. The name would appear only if the file were given as an argument.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-counting-with-wc-q3" data-type="mcq" data-slug="counting-with-wc" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Bytes versus characters</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file contains the UTF-8 word café followed by a newline. How many bytes does wc -c report?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-counting-with-wc-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q3" value="0" />
+            <span>5</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q3" value="1" />
+            <span>6</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q3" value="2" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q3" value="3" />
+            <span>7</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="counting-with-wc-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-counting-with-wc-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The letters c, a, and f take one byte each, the accented e takes two, and the newline takes one. That makes six bytes, although there are five characters before the newline.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-counting-with-wc-q4" data-type="mcq" data-slug="counting-with-wc" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Zero from a pipeline</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A pipeline grep error service.log | wc -l prints 0, but you can see error lines in the file. What is the most likely cause?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-counting-with-wc-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q4" value="0" />
+            <span>The lines use different text, such as Error with a capital letter, so grep matched nothing</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q4" value="1" />
+            <span>wc -l counts only bytes and ignores lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q4" value="2" />
+            <span>grep cannot read log files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-counting-with-wc-q4" value="3" />
+            <span>wc -l counts words instead of lines</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="counting-with-wc-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-counting-with-wc-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">grep is case-sensitive by default, so Error and error are different patterns. The count is correct for the pattern, which is the thing to change. wc -l counts lines, not bytes or words.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-counting-with-wc">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">wc counts newlines, words, and bytes, and -m counts characters in the current locale.</div><div class="takeaways__item">A line is terminated by a newline, so a final line without one may not be counted.</div><div class="takeaways__item">Redirecting input with < gives a bare number, which is convenient for scripts.</div><div class="takeaways__item">A byte count is a fast first check on a copy, but a checksum or cmp is needed for proof.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/less.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> less(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/utf-8.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> utf-8(7) man page</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: wc invocation</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/wc.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX wc utility</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-counting-with-wc">
@@ -896,6 +1244,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What wc counts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Reading from standard input</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Bytes are not characters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Counting in a pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Verifying a copy</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">grep -c and the other counts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Counting in a log review</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-counting-with-wc">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-counting-with-wc">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-counting-with-wc">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1396,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

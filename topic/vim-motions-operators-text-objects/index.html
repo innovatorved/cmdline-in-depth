@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>vim: Motions, Operators &amp; Text Objects — Command Line In Depth</title>
-  <meta name="description" content="vim: Motions, Operators &amp; Text Objects: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="vim is a modal editor. In normal mode, the keys are commands, and the grammar is the power: an operator such as d, c, or y takes a motion or a text object.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="vim: Motions, Operators &amp; Text Objects — Command Line In Depth">
-  <meta property="og:description" content="vim: Motions, Operators &amp; Text Objects: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="vim is a modal editor. In normal mode, the keys are commands, and the grammar is the power: an operator such as d, c, or y takes a motion or a text object.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/vim-motions-operators-text-objects/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/vim-motions-operators-text-objects.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="vim: Motions, Operators &amp; Text Objects — Command Line In Depth">
-  <meta name="twitter:description" content="vim: Motions, Operators &amp; Text Objects: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="vim is a modal editor. In normal mode, the keys are commands, and the grammar is the power: an operator such as d, c, or y takes a motion or a text object.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/vim-motions-operators-text-objects.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "vim: Motions, Operators & Text Objects",
-  "description": "vim: Motions, Operators & Text Objects: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "vim is a modal editor. In normal mode, the keys are commands, and the grammar is the power: an operator such as d, c, or y takes a motion or a text object.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/vim-motions-operators-text-objects.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/vim-motions-operators-text-objects/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="vim-motions-operators-text-objects" data-draft>
+    <div class="main__content" id="reader" data-prerendered="vim-motions-operators-text-objects">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>vim is a modal editor. In normal mode, the keys are commands, and the grammar is the power: an operator such as d, c, or y takes a motion or a text object that says what to act on. Learn the grammar once, and most editing tasks become a short sentence in keys.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,365 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-vim-motions-operators-text-objects" data-action="quick-jump" data-target="check-slider-vim-motions-operators-text-objects">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-vim-motions-operators-text-objects" data-action="quick-jump" data-target="topic-takeaways-vim-motions-operators-text-objects">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Modes and the grammar</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Motions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Text objects</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Batch mode for experiments</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Practice with a purpose</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Registers and repeating changes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Undo and the file on disk</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Searching and substituting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Visual selection</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 18: Performance, Debugging & Power Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Modes and the grammar</h2><p>vim has modes. Normal mode is where keys move the cursor and run commands, insert mode is where typed text goes into the file, and command mode is where you type a line that starts with a colon. Press Escape to return to normal mode from the other two. The editing grammar works in normal mode: a count, then an operator, then a motion or a text object. The count 3 with the operator d and the motion w means delete three words.</p><p>The operators act on a region. d deletes, c deletes and enters insert mode, y yanks into a register, and the greater-than and less-than signs indent. The region comes from a motion, which moves the cursor, or from a text object, which names a unit such as a word, a sentence, or the contents of quotes.</p><h2 id="topic-sec-2">Motions</h2><p>w moves to the start of the next word, b moves back to the start of the previous word, and e moves to the end of the word. A capital W does the same with words separated by spaces only. The zero key moves to column zero, the dollar sign to the end of the line, and f followed by a character moves to the next occurrence of that character on the same line. The t motion stops just before the character.</p><p>Because a motion is a region, you can see what an operator will do before you press it. dw deletes from the cursor up to the start of the next word, and dt followed by a comma deletes up to a comma. The motion is the noun, and the operator is the verb.</p><h2 id="topic-sec-3">Text objects</h2><p>Text objects are regions with a name. iw is the inner word, aw is the word with trailing space, and i followed by a quote is the text inside a pair of quotes. The difference between i and a is whether the delimiters are included. ci followed by a quote changes the text inside the quotes and leaves the quotes in place, which is often exactly what you want when you edit a string.</p><p>Text objects work with any operator. di followed by a parenthesis deletes what is inside the parentheses, and yi followed by a brace yanks the inside of a block. They make edits independent of where the cursor is inside the object.</p><h2 id="topic-sec-4">Batch mode for experiments</h2><p>vim can run without a terminal, which is useful for scripts and for teaching. The -e and -s options put vim in silent Ex mode, where it reads commands from standard input or from -c options. The -N option turns off compatibility with vi, and -u NONE skips your vimrc, so the result does not depend on your setup. Each -c option runs one command, and wq at the end writes the file and quits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">vim <span class="tok-op">-</span>Nes <span class="tok-op">-</span>u NONE <span class="tok-op">-</span>c <span class="tok-str">&quot;normal! wdw&quot;</span> <span class="tok-op">-</span>c <span class="tok-str">&quot;wq&quot;</span> words<span class="tok-op">.</span>txt</code></pre></div><p>The normal command runs normal-mode keys from an Ex command, and the exclamation mark stops the keys from using any mapping. In batch mode the cursor starts on the last line of the file, which is a surprise the first time. Use gg to jump to the first line before you rely on the cursor position.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>In batch mode, normal with insert text ends insert mode for you. In an interactive session, you must press Escape. Forgetting that difference is the usual reason a script hangs or a change is lost.</p></div><h2 id="topic-sec-5">Practice with a purpose</h2><p>Pick one motion or object per day and use it on real text until it is automatic. Use the dot command to repeat the last change, which makes an operator plus motion very cheap to repeat. The vim documentation at the project site lists every motion, operator, and object, and the vimtutor program that ships with vim teaches the basics interactively on a real terminal.</p><h2 id="topic-sec-6">Registers and repeating changes</h2><p>Every delete and yank goes into a register. The unnamed register holds the most recent change, and p puts its contents after the cursor. Named registers, written with a quote followed by a letter, keep several values at once. The dot command repeats the last change, so a dw followed by a few dots deletes several words in a row, and the count before the dot changes how many times the change repeats.</p><h2 id="topic-sec-7">Undo and the file on disk</h2><p>The u key undoes the last change, and Ctrl-r redoes it. Undo history lives in the session, so it is lost when you quit, unless you enable persistent undo in your configuration. Writing the file with a colon followed by w saves the changes to disk, and a colon followed by q quits. A colon followed by q with an exclamation mark quits without saving, which is the way out of an unwanted change.</p><h2 id="topic-sec-8">Searching and substituting</h2><p>A slash followed by a pattern searches forward through the file, and n repeats the search. The substitute command in command mode changes text across lines. A form such as substitute with the pattern, the replacement, and the g flag changes every match on each line, and a range before the command limits it to certain lines. Batch mode accepts the same substitute command with the -c option, so an edit can be applied by a script and checked afterward.</p><h2 id="topic-sec-9">Visual selection</h2><p>The v key starts a character selection and V starts a line selection. Motions extend the selection, and an operator then acts on the whole selected region. Visual mode is the easiest way to see the region an operator will use, and it is worth using while you learn the grammar, because it shows the boundaries before anything changes.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-vim-motions-operators-text-objects" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Edit files with vim in batch mode</h2>
+            <p class="build-lab-card__desc">Use vim motions, operators, and text objects to change files, run non-interactively with -Nes.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="vim-motions-operators-text-objects" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Combine a motion with an operator</div>
+                <div class="build-lab-step-card__concept">In vim, an operator such as d waits for a motion. dw deletes from the cursor to the start of the next word. Run it in batch mode on a file with three words, moving to the second word first: ``<code>bash
+printf &quot;alpha beta gamma\n&quot; &gt; words.txt
+vim -Nes -u NONE -c &quot;normal! wdw&quot; -c &quot;wq&quot; words.txt
+</code>`` Open words.txt. It should contain alpha gamma.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>w moves to the start of the next word. Operator plus motion is the pattern: d, c, y followed by w, e, $ and so on.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="vim-motions-operators-text-objects" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Change inside quotes with a text object</div>
+                <div class="build-lab-step-card__concept">A text object names a region, such as the inside of a quoted string. ci&quot; means change inside the double quotes. Move onto the first quote and change its contents to new: ``<code>bash
+printf &quot;say \&quot;old\&quot; now\n&quot; &gt; quote.txt
+vim -Nes -u NONE -c &quot;normal! f\&quot;ci\&quot;new&quot; -c &quot;wq&quot; quote.txt
+</code>`` Open quote.txt. It should read say &quot;new&quot; now.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>f&quot; moves the cursor to the next double quote. In batch mode :normal ends insert mode for you, so the text after ci&quot; is typed before the end.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="vim-motions-operators-text-objects" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Move a line with dd and p</div>
+                <div class="build-lab-step-card__concept">dd deletes the current line into the default register and p puts it back below the cursor. Together they move a line. Start with three lines and move the first one below the second. gg jumps to the first line of the file: ``<code>bash
+printf &quot;three\ntwo\none\n&quot; &gt; lines.txt
+vim -Nes -u NONE -c &quot;normal! ggddp&quot; -c &quot;wq&quot; lines.txt
+</code>`` Open lines.txt. The order should be two, three, one.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>In batch mode the cursor starts on the last line, so gg moves it to the first line. After dd the cursor is on the line that was second, and p puts the deleted line after it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="vim-motions-operators-text-objects" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-vim-motions-operators-text-objects">
+      <section class="check-slider" data-slug="vim-motions-operators-text-objects" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Reading the count, operator, motion" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Changing text inside quotes" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: What a batch command does" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why normal bang" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-vim-motions-operators-text-objects-q1" data-type="mcq" data-slug="vim-motions-operators-text-objects" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading the count, operator, motion</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In normal mode, what does the command 3dw do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-vim-motions-operators-text-objects-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q1" value="0" />
+            <span>Inserts three words at the cursor</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q1" value="1" />
+            <span>Yanks three lines into a register</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q1" value="2" />
+            <span>Deletes three words from the cursor</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q1" value="3" />
+            <span>Moves the cursor three words forward without changing text</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="vim-motions-operators-text-objects-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-vim-motions-operators-text-objects-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The count 3 repeats the motion w and the operator d deletes the region it covers. Moving without changing text would be 3w with no operator.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-vim-motions-operators-text-objects-q2" data-type="mcq" data-slug="vim-motions-operators-text-objects" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Changing text inside quotes</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With the cursor inside a double-quoted string, which keys change the text inside the quotes and leave the quotes in place?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-vim-motions-operators-text-objects-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q2" value="0" />
+            <span>d, a, then the double-quote key, which removes the quotes too</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q2" value="1" />
+            <span>y, i, then the double-quote key, which yanks the quotes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q2" value="2" />
+            <span>c, w, which changes only the next word</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q2" value="3" />
+            <span>c, i, then the double-quote key, which changes only the text inside the quotes</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="vim-motions-operators-text-objects-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-vim-motions-operators-text-objects-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">c starts a change, and i selects the inside of the text object named by the double-quote key. The delimiters stay in place, which is why ci followed by a quote is useful when you edit a string.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-vim-motions-operators-text-objects-q3" data-type="mcq" data-slug="vim-motions-operators-text-objects" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What a batch command does</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does vim -Nes -u NONE -c &#039;normal! wdw&#039; -c wq words.txt do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-vim-motions-operators-text-objects-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q3" value="0" />
+            <span>Opens words.txt for interactive editing with the user&#039;s vimrc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q3" value="1" />
+            <span>Runs vim without a terminal, applies normal-mode keys to the file, then writes and quits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q3" value="2" />
+            <span>Prints the word count of words.txt and exits without saving</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q3" value="3" />
+            <span>Deletes words.txt after saving a copy</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="vim-motions-operators-text-objects-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-vim-motions-operators-text-objects-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -e and -s options run vim in silent Ex mode, -c runs each command in order, and wq writes and quits. The -u NONE option skips the vimrc, so the result does not depend on the user&#039;s setup.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-vim-motions-operators-text-objects-q4" data-type="mcq" data-slug="vim-motions-operators-text-objects" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why normal bang</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the batch command use normal! instead of normal?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-vim-motions-operators-text-objects-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q4" value="0" />
+            <span>normal! ignores user mappings, so the result does not depend on the setup</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q4" value="1" />
+            <span>normal! keeps the cursor on the first line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q4" value="2" />
+            <span>normal! is needed to write the file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-vim-motions-operators-text-objects-q4" value="3" />
+            <span>normal! starts insert mode automatically</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="vim-motions-operators-text-objects-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-vim-motions-operators-text-objects-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The exclamation mark stops the keys from using any mapping, which matches the purpose of -u NONE in the same command. The cursor position and writing the file are controlled by other parts of the command.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-vim-motions-operators-text-objects">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">In normal mode, a command is a count, an operator, and a motion or text object, such as 3dw or ci followed by a quote.</div><div class="takeaways__item">w, b, e, dollar sign, and f followed by a character are the common motions, and each one defines the region an operator acts on.</div><div class="takeaways__item">Text objects such as iw and i followed by a quote select a unit independent of the cursor position inside it.</div><div class="takeaways__item">vim -Nes -u NONE with -c options runs normal-mode keys in batch mode, so an edit can be scripted and checked.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man.openbsd.org/tmux.1" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> man.openbsd.org/tmux.1</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a><a class="further-reading__link" href="https://git-scm.com/docs" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> git-scm.com/docs</a><a class="further-reading__link" href="https://jqlang.org/manual/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> jqlang.org/manual</a>
+            <a class="further-reading__link" href="https://www.vim.org/docs.php" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vim documentation</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Redirections</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-vim-motions-operators-text-objects">
@@ -896,6 +1244,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Modes and the grammar</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Motions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Text objects</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Batch mode for experiments</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Practice with a purpose</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Registers and repeating changes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Undo and the file on disk</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Searching and substituting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Visual selection</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-vim-motions-operators-text-objects">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-vim-motions-operators-text-objects">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-vim-motions-operators-text-objects">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1400,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

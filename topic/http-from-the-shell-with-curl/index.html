@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>HTTP from the Shell with curl — Command Line In Depth</title>
-  <meta name="description" content="HTTP from the Shell with curl: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="HTTP is a text protocol. A client sends a request line such as GET /index.html followed by headers, and the server answers with a status line, headers, and a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="HTTP from the Shell with curl — Command Line In Depth">
-  <meta property="og:description" content="HTTP from the Shell with curl: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="HTTP is a text protocol. A client sends a request line such as GET /index.html followed by headers, and the server answers with a status line, headers, and a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/http-from-the-shell-with-curl/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/http-from-the-shell-with-curl.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HTTP from the Shell with curl — Command Line In Depth">
-  <meta name="twitter:description" content="HTTP from the Shell with curl: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="HTTP is a text protocol. A client sends a request line such as GET /index.html followed by headers, and the server answers with a status line, headers, and a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/http-from-the-shell-with-curl.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "HTTP from the Shell with curl",
-  "description": "HTTP from the Shell with curl: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "HTTP is a text protocol. A client sends a request line such as GET /index.html followed by headers, and the server answers with a status line, headers, and a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/http-from-the-shell-with-curl.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/http-from-the-shell-with-curl/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="http-from-the-shell-with-curl" data-draft>
+    <div class="main__content" id="reader" data-prerendered="http-from-the-shell-with-curl">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">HTTP from the Shell with curl</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 16: Networking Tools</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>HTTP is a text protocol. A client sends a request line such as GET /index.html followed by headers, and the server answers with a status line, headers, and a body. The curl tool builds those messages for you and prints the answer. Knowing the raw text behind it makes curl's output readable, and lets you debug a server even when curl is not installed.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,337 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-http-from-the-shell-with-curl" data-action="quick-jump" data-target="check-slider-http-from-the-shell-with-curl">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-http-from-the-shell-with-curl" data-action="quick-jump" data-target="topic-takeaways-http-from-the-shell-with-curl">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The shape of a request</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The shape of a response</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading the status code in a shell script</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>What curl adds</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Local tests with bash</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: keep the status code</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 16: Networking Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The shape of a request</h2><p>An HTTP/1.1 request starts with a request line that names the method, the path, and the version. The headers follow, one per line, and a blank line ends the headers. Lines end with a carriage return and a line feed, written as \r\n. The Host header is required in HTTP/1.1, because one server can host many sites.</p><p>The raw request for a page is the text below. Each line is sent exactly as written, and the blank line at the end is what tells the server the request is complete.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">GET <span class="tok-op">/</span>index<span class="tok-op">.</span>html HTTP<span class="tok-op">/</span><span class="tok-num">1.1</span>\r\nHost<span class="tok-op">:</span> example<span class="tok-op">.</span>com\r\nUser<span class="tok-op">-</span>Agent<span class="tok-op">:</span> manual\r\nConnection<span class="tok-op">:</span> close\r\n\r\n</code></pre></div><h2 id="topic-sec-2">The shape of a response</h2><p>The response starts with a status line, such as HTTP/1.1 200 OK. The three-digit code is what programs check. Codes in the 200 range mean success, 300 range mean redirection, 400 range mean the client asked for something the server will not give, and 500 range mean the server failed. The reason phrase after the code is for people, and programs should not depend on it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">HTTP<span class="tok-op">/</span><span class="tok-num">1.1</span> <span class="tok-num">404</span> Not Found\r\nContent<span class="tok-op">-</span>Type<span class="tok-op">:</span> text<span class="tok-op">/</span>plain\r\n\r\nnot here\r\n</code></pre></div><p>This sample response means the path does not exist. The status line is the first line of the output, and the second field, 404, is the value a script should test.</p><h2 id="topic-sec-3">Reading the status code in a shell script</h2><p>To get the code from a saved response, take the first line and print the second field. The head command reads the first line, and awk prints the field. This works on any response file you have, including one that curl saved.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">head <span class="tok-op">-</span><span class="tok-num">1</span> response<span class="tok-op">.</span>txt <span class="tok-op">|</span> awk <span class="tok-str">&#039;{print $2}&#039;</span></code></pre></div><p>For the sample above, the command prints 404. A script can compare that value and decide what to do, which is the first step in checking a service in a health probe.</p><h2 id="topic-sec-4">What curl adds</h2><p>The curl tool performs the same steps with a real connection. Its common flags are <code>-s</code> for silent output, <code>-i</code> to include the headers, <code>-o</code> to write the body to a file, and <code>-I</code> to send a HEAD request that returns only the headers. A typical call looks like the command below, which is shown as reference text because curl is not part of this lab image and the lab machine has no network.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">curl <span class="tok-op">-</span>i https<span class="tok-op">://</span>example<span class="tok-op">.</span>com<span class="tok-op">/</span></code></pre></div><div class="callout callout--note"><div class="callout__title">Note</div><p>Run curl on your own machine when you want to reach real websites. Outside this lab, the commands in this unit work as written, but the lab image has no network and no curl.</p></div><h2 id="topic-sec-5">Local tests with bash</h2><p>When no HTTP client is available, the raw request can be sent through /dev/tcp to a server on the same machine. The server must already be listening, and the response comes back on the same connection. The lab image has no HTTP server, so this unit only shows the pattern: open the descriptor, write the request, and read the reply.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">exec <span class="tok-num">3</span><span class="tok-op">&lt;&gt;/</span>dev<span class="tok-op">/</span>tcp<span class="tok-op">/</span><span class="tok-num">127.0</span><span class="tok-op">.</span><span class="tok-num">0.1</span><span class="tok-op">/</span><span class="tok-num">8080</span>
+printf <span class="tok-str">&quot;GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">3</span>
+cat <span class="tok-op">&lt;&amp;</span><span class="tok-num">3</span></code></pre></div><h2 id="topic-sec-6">Hands-on: keep the status code</h2><p>The lab gives you a saved response with a 404 status. Your task is to extract the status code with the pipeline from this unit and write it to a file. The same pipeline works on any saved response, and on real responses from curl with the -i flag.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-http-from-the-shell-with-curl" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read a status code and write a request</h2>
+            <p class="build-lab-card__desc">Pull the status code out of a saved response and write a raw HTTP request with CRLF line endings.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="http-from-the-shell-with-curl" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Extract the status code</div>
+                <div class="build-lab-step-card__concept">The file response.txt in /workspace holds a saved HTTP response. Write its status code to status.txt, using head to take the first line and awk to print the second field: ``<code>bash
+head -1 response.txt | awk &#039;{print $2}&#039; &gt; status.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The first line is the status line. The second whitespace-separated field is the code.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="http-from-the-shell-with-curl" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a raw HTTP request</div>
+                <div class="build-lab-step-card__concept">Create request.txt in /workspace containing this HTTP/1.1 request. Every line ends with CRLF, and a blank line ends the headers. Use printf with \r\n escapes: ``<code>bash
+printf &#039;GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n&#039; &gt; request.txt
+</code>`` Count the carriage returns to check your work. There should be four.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Each escape \r is one carriage return. The request has a request line, two headers, and a blank line, so four lines end with CRLF.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="http-from-the-shell-with-curl" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-http-from-the-shell-with-curl">
+      <section class="check-slider" data-slug="http-from-the-shell-with-curl" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Where the status code lives" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Extracting the code" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: End of the request" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why check the code" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-http-from-the-shell-with-curl-q1" data-type="mcq" data-slug="http-from-the-shell-with-curl" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where the status code lives</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In an HTTP response, which line carries the three-digit status code?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-http-from-the-shell-with-curl-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q1" value="0" />
+            <span>The status line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q1" value="1" />
+            <span>The body</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q1" value="2" />
+            <span>The blank line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q1" value="3" />
+            <span>The headers</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="http-from-the-shell-with-curl-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-http-from-the-shell-with-curl-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The status line, such as HTTP/1.1 200 OK, is the first line of a response and holds the code. Headers, the body, and the blank line do not carry the status.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-http-from-the-shell-with-curl-q2" data-type="mcq" data-slug="http-from-the-shell-with-curl" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Extracting the code</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file&#039;s first line is HTTP/1.1 404 Not Found. What does head -1 file | awk &#039;{print $2}&#039; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-http-from-the-shell-with-curl-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q2" value="0" />
+            <span>HTTP/1.1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q2" value="1" />
+            <span>404</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q2" value="2" />
+            <span>Not</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q2" value="3" />
+            <span>Found</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="http-from-the-shell-with-curl-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-http-from-the-shell-with-curl-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">awk splits the line on spaces, and the second field is the code 404. The first field is the protocol version, and the words after the code are the reason phrase.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-http-from-the-shell-with-curl-q3" data-type="mcq" data-slug="http-from-the-shell-with-curl" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">End of the request</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which part of an HTTP request tells the server the headers are finished?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-http-from-the-shell-with-curl-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q3" value="0" />
+            <span>The Connection header</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q3" value="1" />
+            <span>The Host header</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q3" value="2" />
+            <span>A blank line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q3" value="3" />
+            <span>The request line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="http-from-the-shell-with-curl-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-http-from-the-shell-with-curl-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A blank line, which is a CRLF with nothing before it, ends the header section. The other lines are ordinary headers or the request line, and they do not end the request.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-http-from-the-shell-with-curl-q4" data-type="mcq" data-slug="http-from-the-shell-with-curl" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why check the code</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why should a script test the numeric status code and not the reason phrase?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-http-from-the-shell-with-curl-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q4" value="0" />
+            <span>Codes are optional in HTTP</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q4" value="1" />
+            <span>Phrases are longer and slower to parse</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q4" value="2" />
+            <span>The reason phrase is always empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-http-from-the-shell-with-curl-q4" value="3" />
+            <span>The code is the stable machine-readable value, while the phrase is text for people that can change</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="http-from-the-shell-with-curl-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-http-from-the-shell-with-curl-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Status codes are defined to be the reliable part of the response, and reason phrases are informational and can vary between servers. A script that matches a phrase is fragile for that reason.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-http-from-the-shell-with-curl">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">An HTTP request is plain text with a request line, headers, and a blank line, and lines end with CRLF.</div><div class="takeaways__item">The status line of a response carries the three-digit code, and scripts should test the code rather than the reason phrase.</div><div class="takeaways__item">head -1 with awk on the status line extracts the code from any saved response without an HTTP client.</div><div class="takeaways__item">curl is a reference tool here: the lab image has no curl and no network, so use the raw-text pattern to practice.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ip.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ip(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ss.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ss(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> socket(7) man page</a><a class="further-reading__link" href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> curl.se/docs/manpage.html</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: head</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Redirections</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: head and tail</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-http-from-the-shell-with-curl">
@@ -896,6 +1216,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The shape of a request</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The shape of a response</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading the status code in a shell script</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">What curl adds</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Local tests with bash</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: keep the status code</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-http-from-the-shell-with-curl">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-http-from-the-shell-with-curl">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-http-from-the-shell-with-curl">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1360,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

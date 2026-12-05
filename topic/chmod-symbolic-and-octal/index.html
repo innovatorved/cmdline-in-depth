@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>chmod: Symbolic and Octal Modes — Command Line In Depth</title>
-  <meta name="description" content="chmod: Symbolic and Octal Modes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="chmod changes the permission bits of a file. It accepts two notations, the octal form that sets every bit at once and the symbolic form that adds or removes.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="chmod: Symbolic and Octal Modes — Command Line In Depth">
-  <meta property="og:description" content="chmod: Symbolic and Octal Modes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="chmod changes the permission bits of a file. It accepts two notations, the octal form that sets every bit at once and the symbolic form that adds or removes.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/chmod-symbolic-and-octal/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/chmod-symbolic-and-octal.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="chmod: Symbolic and Octal Modes — Command Line In Depth">
-  <meta name="twitter:description" content="chmod: Symbolic and Octal Modes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="chmod changes the permission bits of a file. It accepts two notations, the octal form that sets every bit at once and the symbolic form that adds or removes.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/chmod-symbolic-and-octal.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "chmod: Symbolic and Octal Modes",
-  "description": "chmod: Symbolic and Octal Modes: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "chmod changes the permission bits of a file. It accepts two notations, the octal form that sets every bit at once and the symbolic form that adds or removes.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/chmod-symbolic-and-octal.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/chmod-symbolic-and-octal/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="chmod-symbolic-and-octal" data-draft>
+    <div class="main__content" id="reader" data-prerendered="chmod-symbolic-and-octal">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">chmod: Symbolic and Octal Modes</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>chmod</code> changes the permission bits of a file. It accepts two notations, the octal form that sets every bit at once and the symbolic form that adds or removes specific bits for specific classes. Both write the same inode field, so choosing between them is about readability: octal is exact and symbolic is safe for a change to one bit while leaving the rest alone.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,20 +855,86 @@
             
             
             
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-chmod-symbolic-and-octal" data-action="quick-jump" data-target="topic-takeaways-chmod-symbolic-and-octal">
+                <span>Key takeaways</span>
+              </a>
+            
           </div>
+          
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
           
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What chmod changes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Octal mode: set every bit at once</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Symbolic mode: change only what you name</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Choosing the form</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The X form and directories</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>chmod with a reference file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 5: Users, Permissions & sudo.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What chmod changes</h2><p>The command <code>chmod</code> calls the chmod system call, which replaces the permission bits of an inode. It changes the owner-only bits, the group bits, and the other bits, and it can also set the special bits for setuid, setgid, and the sticky bit, which the setuid unit explains. It does not change the file type, the owner, or the group. Only the owner of a file, or root, may change its mode, which is the first rule of permission management.</p><p>The change takes effect immediately for every process that checks the file afterward. An open file keeps the permissions it had when it was opened, because the kernel checked them at that time, so a process that already has a descriptor may continue to read or write after a chmod.</p><h2 id="topic-sec-2">Octal mode: set every bit at once</h2><p>The octal form gives three digits, one for each class, and sets the mode exactly. The command <code>chmod 640 file</code> makes the owner read and write, the group read, and others nothing, no matter what the previous mode was. Because the whole mode is replaced, octal is clear and repeatable, and it is the right choice for scripts that must produce a known result. A leading fourth digit sets the special bits when you need them.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+touch tool<span class="tok-op">.</span>sh
+chmod <span class="tok-num">700</span> tool<span class="tok-op">.</span>sh
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A&#039;</span> tool<span class="tok-op">.</span>sh</code></pre></div><p>The output shows 700 and rwx------, which is what the octal digits say.</p><h2 id="topic-sec-3">Symbolic mode: change only what you name</h2><p>The symbolic form has three parts: the class, the operator, and the permission. The classes are u for the user, g for the group, o for others, and a for all three. The operators are plus to add, minus to remove, and equals to set exactly. The permissions are r, w, and x, and also the special letters s and t. The command <code>chmod g+w file</code> adds write for the group and leaves every other bit as it was. The command <code>chmod o-rwx file</code> removes all access for others.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+chmod u<span class="tok-op">+</span>x tool<span class="tok-op">.</span>sh
+chmod go<span class="tok-op">-</span>w tool<span class="tok-op">.</span>sh
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%a %A&#039;</span> tool<span class="tok-op">.</span>sh</code></pre></div><p>The first line adds execute for the owner, and the second removes write from the group and others. The result is the same as the octal value you would write by hand, but the symbolic form states the intent: add execute for the owner, and take write away from the others.</p><h2 id="topic-sec-4">Choosing the form</h2><p>Use symbolic mode when you want a small change and you do not want to compute the whole value. Use octal when you want a specific, complete mode, such as a script that installs a file with 755. Symbolic changes depend on the current mode, so the same command can produce different results on different files. Octal does not depend on the starting point. That difference is the reason configuration management tools prefer octal.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Avoid chmod -R 777 on a tree. Recursive changes apply the same bits to every file and directory, and a world-writable tree is an invitation to tampering. Use chmod -R with a symbolic change, or use find with -type to change files and directories separately.</p></div><h2 id="topic-sec-5">The X form and directories</h2><p>The capital letter X in symbolic mode adds execute only where it already makes sense: on directories, and on files that already have execute for some class. That makes <code>chmod -R u+rwX tree</code> a safe way to give the owner access to every directory in a tree while leaving non-program files non-executable. It is one of the most useful forms in day-to-day administration, and it avoids the classic mistake of marking data files as programs.</p><h2 id="topic-sec-6">chmod with a reference file</h2><p>The option <code>--reference=file</code> copies the mode of another file. It is the safest way to match a mode without computing it, and it is clear in a script about what the target should look like. Combined with a known template file, it turns a permission requirement into a simple command.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+chmod <span class="tok-op">--</span>reference<span class="tok-op">=</span>tool<span class="tok-op">.</span>sh other<span class="tok-op">.</span>sh <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;other.sh is not created yet&quot;</span></code></pre></div><h2 id="topic-sec-7">Practice in the lab</h2><p>The lab sets a file to an octal mode, then changes it with two symbolic steps, and records the result after each one. The checks compare the octal output, so the symbolic changes must produce exactly the expected values.</p></div></article>
+        <div class="takeaways" id="topic-takeaways-chmod-symbolic-and-octal">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">chmod replaces the permission bits of an inode, and only the owner or root may run it on a file.</div><div class="takeaways__item">Octal sets all bits at once and is repeatable, while symbolic changes only the classes and bits you name.</div><div class="takeaways__item">chmod u+rwX applies execute to directories and to files that already have it, which avoids marking data as programs.</div><div class="takeaways__item">An open file keeps the permissions it had when it was opened, so a chmod does not revoke an existing descriptor.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/sudo.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> sudo(8) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: chmod invocation</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2): change permissions of a file</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-chmod-symbolic-and-octal">
@@ -896,6 +966,42 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What chmod changes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Octal mode: set every bit at once</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Symbolic mode: change only what you name</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Choosing the form</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The X form and directories</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">chmod with a reference file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-chmod-symbolic-and-octal">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1106,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Associative Arrays — Command Line In Depth</title>
-  <meta name="description" content="Associative Arrays: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="An associative array is a map from string keys to values. Instead of asking for element number 3, you ask for the element named red .">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Associative Arrays — Command Line In Depth">
-  <meta property="og:description" content="Associative Arrays: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="An associative array is a map from string keys to values. Instead of asking for element number 3, you ask for the element named red .">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/associative-arrays/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/associative-arrays.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Associative Arrays — Command Line In Depth">
-  <meta name="twitter:description" content="Associative Arrays: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="An associative array is a map from string keys to values. Instead of asking for element number 3, you ask for the element named red .">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/associative-arrays.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Associative Arrays",
-  "description": "Associative Arrays: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "An associative array is a map from string keys to values. Instead of asking for element number 3, you ask for the element named red .",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/associative-arrays.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/associative-arrays/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="associative-arrays" data-draft>
+    <div class="main__content" id="reader" data-prerendered="associative-arrays">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Associative Arrays</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 14: Functions, Arrays & Parameter Expansion</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>An associative array is a map from string keys to values. Instead of asking for element number 3, you ask for the element named <code>red</code>. Bash supports them since version 4, and they replace a lot of awkward code that used to loop over paired lists. They are declared explicitly, because a bare assignment with a string key would otherwise be treated as an index.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,372 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-associative-arrays" data-action="quick-jump" data-target="check-slider-associative-arrays">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-associative-arrays" data-action="quick-jump" data-target="topic-takeaways-associative-arrays">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Declaring the array</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Keys with spaces and special characters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Listing keys and values</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Checking whether a key exists</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Using a map as a counter</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: a lookup table</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 14: Functions, Arrays & Parameter Expansion.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Declaring the array</h2><p>You must declare an associative array with <code>declare -A</code> before you assign to it. Without the declaration, bash treats a key such as <code>apple</code> as an arithmetic expression, which usually evaluates to zero and silently stores the value in element zero of an ordinary array. This is the single most common mistake with associative arrays, so make the declaration a habit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+color[apple]<span class="tok-op">=</span>red
+color[lime]<span class="tok-op">=</span>green
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;apple is ${color[apple]}&quot;</span></code></pre></div><p>The output is <code>apple is red</code>. Keys are ordinary strings. They are not sorted and they are not numbered, and the order in which bash returns them is not something to rely on.</p><h2 id="topic-sec-2">Keys with spaces and special characters</h2><p>A key that contains a space or a character with meaning to the shell must be quoted in the subscript. The quotes protect the key from word splitting and globbing, in the same way they protect ordinary words. Inside the subscript of an associative array, quoting is the rule that makes the key exact.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+color[<span class="tok-str">&quot;light green&quot;</span>]<span class="tok-op">=</span>pale
+color[dark<span class="tok-op">*</span>]<span class="tok-op">=</span>star
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;${color[light green]}&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;${color[&quot;</span>light green<span class="tok-str">&quot;]}&quot;</span></code></pre></div><p>The last echo prints <code>pale</code>, because the subscript is quoted and names exactly one key. Writing the same key without quotes, as in <code>${color[light green]}</code>, does not name one key at all: the subscript is split at the space and the lookup fails or reads the wrong entry. The star key is stored safely because an assignment subscript is not globbed, but a read of the same key should also be quoted.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Always quote the subscript of an associative array in both assignments and reads, for example <code>"${color[$key]}"</code> when the key is in a variable. An unquoted key with a space is split into words, and the lookup fails silently.</p></div><h2 id="topic-sec-3">Listing keys and values</h2><p>The expansion <code>${!color[@]}</code> lists the keys, and <code>${color[@]}</code> lists the values. Both work with quoted forms that produce one word per item. The number of entries is <code>${#color[@]}</code>. Because the order is not guaranteed, sort the keys when you print them.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+color[apple]<span class="tok-op">=</span>red
+color[lime]<span class="tok-op">=</span>green
+<span class="tok-kw">for</span> k <span class="tok-kw">in</span> $(printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;${!color[@]}&quot;</span> <span class="tok-op">|</span> sort)<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;$k=${color[$k]}&quot;</span>
+<span class="tok-kw">done</span></code></pre></div><p>The loop prints <code>apple=red</code> and then <code>lime=green</code>. The keys are passed through <code>sort</code>, so the output order is stable. The inner <code>printf</code> prints one key per line, and the command substitution splits them into words that the <code>for</code> loop reads. That only works because the keys in this example contain no spaces. For keys with spaces, use a <code>while read</code> loop over the sorted output instead.</p><h2 id="topic-sec-4">Checking whether a key exists</h2><p>An empty value and a missing key look the same when you read them. To test for a key, use the <code>-v</code> test on the array element, which is true when the key is set even if the value is empty. Bash 4.3 and later support this form.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A color
+color[apple]<span class="tok-op">=</span>
+<span class="tok-kw">if</span> [[ <span class="tok-op">-</span>v color[apple] ]]<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;apple is set&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span>
+<span class="tok-kw">if</span> [[ <span class="tok-op">-</span>v color[pear] ]]<span class="tok-op">;</span> <span class="tok-kw">then</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;pear is set&quot;</span><span class="tok-op">;</span> <span class="tok-kw">else</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;pear is missing&quot;</span><span class="tok-op">;</span> <span class="tok-kw">fi</span></code></pre></div><p>The output is <code>apple is set</code> followed by <code>pear is missing</code>, even though the apple value is empty. Without the <code>-v</code> test, an empty value would look the same as a missing key and the script would make the wrong decision.</p><h2 id="topic-sec-5">Using a map as a counter</h2><p>A common use of an associative array is counting. Each time you see a word, you add one to the count stored under that word. The arithmetic form <code>((counts[$w]++))</code> works on associative arrays, so you do not need a separate lookup step.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A counts
+<span class="tok-kw">for</span> w <span class="tok-kw">in</span> red blue red green red<span class="tok-op">;</span> <span class="tok-kw">do</span> ((counts[$w]<span class="tok-op">++</span>))<span class="tok-op">;</span> <span class="tok-kw">done</span>
+<span class="tok-kw">for</span> k <span class="tok-kw">in</span> $(printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;${!counts[@]}&quot;</span> <span class="tok-op">|</span> sort)<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;$k ${counts[$k]}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div><p>The output is <code>blue 1</code>, <code>green 1</code>, and <code>red 3</code>. The same pattern works for counting log levels, file extensions, or any category, which is why associative arrays replace many uses of <code>sort | uniq -c</code> inside a script.</p><h2 id="topic-sec-6">Hands-on: a lookup table</h2><p>Type the block below. It declares a map of short codes to names and prints one entry. The lab for this unit writes the same map into a script and checks the output, so that you practice the declaration and the quoting outside your interactive shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">declare <span class="tok-op">-</span>A code
+code[US]<span class="tok-op">=</span><span class="tok-str">&quot;United States&quot;</span>
+code[IN]<span class="tok-op">=</span><span class="tok-str">&quot;India&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;${code[IN]} has ${#code[@]} entries in this map&quot;</span></code></pre></div><p>The output is <code>India has 2 entries in this map</code>. The count reflects the two keys that were set.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-associative-arrays" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Map keys to values</h2>
+            <p class="build-lab-card__desc">Build a sorted map from keys to values, then handle a key that contains a space.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="associative-arrays" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Print a sorted map</div>
+                <div class="build-lab-step-card__concept">Create map.sh in /workspace. It declares an associative array, sets apple to red and lime to green, and prints each key with its value in sorted key order: ``<code>bash
+cat &gt; map.sh &lt;&lt;&#039;EOF&#039;
+declare -A color
+color[apple]=red
+color[lime]=green
+for k in $(printf &quot;%s\n&quot; &quot;${!color[@]}&quot; | sort); do
+  echo &quot;$k=${color[$k]}&quot;
+done
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The declare -A line must come first. Without it, bash does not store the string keys.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="associative-arrays" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Quote a key with a space</div>
+                <div class="build-lab-step-card__concept">Create map2.sh in /workspace. It stores apple as red and the key light green as pale. It prints the number of entries, then the value of the light green key through a quoted variable: ``<code>bash
+cat &gt; map2.sh &lt;&lt;&#039;EOF&#039;
+declare -A color
+color[apple]=red
+color[&quot;light green&quot;]=pale
+echo &quot;count=${#color[@]}&quot;
+v=&quot;${color[&quot;light green&quot;]}&quot;
+echo &quot;light green=$v&quot;
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Put the key in double quotes inside the subscript so the space does not split it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="associative-arrays" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-associative-arrays">
+      <section class="check-slider" data-slug="associative-arrays" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Required declaration" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Counting keys with spaces" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Empty value versus missing key" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: What happens without declare -A" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-associative-arrays-q1" data-type="mcq" data-slug="associative-arrays" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Required declaration</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which declaration must come before assigning string keys to an array in bash?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-associative-arrays-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q1" value="0" />
+            <span>declare -A</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q1" value="1" />
+            <span>declare -i</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q1" value="2" />
+            <span>declare -x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q1" value="3" />
+            <span>declare -a</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="associative-arrays-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-associative-arrays-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">declare -A creates an associative array. Without it, a string key is treated as an arithmetic index, so the other declarations do not give string keys.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-associative-arrays-q2" data-type="mcq" data-slug="associative-arrays" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting keys with spaces</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After declare -A m; m[&quot;a b&quot;]=1; m[c]=2, what does echo ${#m[@]} print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-associative-arrays-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q2" value="0" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q2" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q2" value="2" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q2" value="3" />
+            <span>1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="associative-arrays-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-associative-arrays-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quoted key a b is one key, so there are two entries. A count of three would come from treating the key as two words, which the quotes prevent.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-associative-arrays-q3" data-type="mcq" data-slug="associative-arrays" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Empty value versus missing key</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After declare -A m and m[k]= (an empty value), what does [[ -v m[k] ]] &amp;&amp; echo yes || echo no print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-associative-arrays-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q3" value="0" />
+            <span>An error, because the value is empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q3" value="1" />
+            <span>An empty line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q3" value="2" />
+            <span>yes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q3" value="3" />
+            <span>no</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="associative-arrays-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-associative-arrays-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -v test checks whether the key is set, and an empty value still counts as set, so the result is yes. Testing the value with a plain emptiness check would have printed no, which is the tempting wrong answer.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-associative-arrays-q4" data-type="mcq" data-slug="associative-arrays" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What happens without declare -A</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In a script that never declares m as associative, and where apple is unset, what does m[apple]=red store?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-associative-arrays-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q4" value="0" />
+            <span>A syntax error on every run</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q4" value="1" />
+            <span>red in element 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q4" value="2" />
+            <span>red under the key apple</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-associative-arrays-q4" value="3" />
+            <span>red in element 0, because apple evaluates to 0 as an arithmetic index</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="associative-arrays-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-associative-arrays-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Without a declaration, bash treats the subscript as an arithmetic expression. An unset name evaluates to 0, so red is stored in element 0 of an indexed array. The key apple is never created.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-associative-arrays">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">declare -A must come before an assignment, or bash treats the string key as an arithmetic expression and stores the value in the wrong place.</div><div class="takeaways__item">Quote the subscript of an associative array, because keys with spaces or wildcards are otherwise split or expanded.</div><div class="takeaways__item">${!name[@]} lists the keys, ${name[@]} lists the values, and [[ -v name[key] ]] tests for a key even when its value is empty.</div><div class="takeaways__item">Associative arrays are useful for counting and lookup tables, and you should sort keys before printing them because their order is not guaranteed.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Arrays</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Conditional Expressions</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: sort</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-associative-arrays">
@@ -896,6 +1251,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Declaring the array</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Keys with spaces and special characters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Listing keys and values</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Checking whether a key exists</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Using a map as a counter</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: a lookup table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-associative-arrays">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-associative-arrays">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-associative-arrays">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1395,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

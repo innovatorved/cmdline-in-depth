@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How bash Parses One Command Line — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: How bash Parses One Command Line: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Take one ordinary line, printf &#39;%s\n&#39; &quot;$HOME&quot; &#39;x y&#39; wc -c &amp;gt; out.txt , and follow it from the keyboard to the kernel. Bash turns the text into words.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How bash Parses One Command Line — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: How bash Parses One Command Line: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Take one ordinary line, printf &#39;%s\n&#39; &quot;$HOME&quot; &#39;x y&#39; wc -c &amp;gt; out.txt , and follow it from the keyboard to the kernel. Bash turns the text into words.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-bash-parses-a-line/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-bash-parses-a-line.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How bash Parses One Command Line — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: How bash Parses One Command Line: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Take one ordinary line, printf &#39;%s\n&#39; &quot;$HOME&quot; &#39;x y&#39; wc -c &amp;gt; out.txt , and follow it from the keyboard to the kernel. Bash turns the text into words.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-bash-parses-a-line.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How bash Parses One Command Line",
-  "description": "System Deep-Dive: How bash Parses One Command Line: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Take one ordinary line, printf '%s\\n' \"$HOME\" 'x y' wc -c &gt; out.txt , and follow it from the keyboard to the kernel. Bash turns the text into words.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-bash-parses-a-line.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-bash-parses-a-line/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-how-bash-parses-a-line" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-how-bash-parses-a-line">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Take one ordinary line, <code>printf '%s\n' "$HOME" 'x y' | wc -c &gt; out.txt</code>, and follow it from the keyboard to the kernel. Bash turns the text into words, builds a pipeline with a redirection, performs the expansions, creates processes, wires their standard streams together, and waits. Each of those steps has a clear reason, and seeing them in order explains almost every surprise you will meet at the prompt.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,264 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-how-bash-parses-a-line" data-action="quick-jump" data-target="check-slider-case-how-bash-parses-a-line">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-bash-parses-a-line" data-action="quick-jump" data-target="topic-takeaways-case-how-bash-parses-a-line">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The line as typed</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Expansions run for each simple command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The pipe and the processes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>The redirection happens before the program starts</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Waiting and the status</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Tracing the whole sequence</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">The line as typed</h2>
+<p>Consider the line above. It contains two commands joined by a pipe, and the second command sends its output to a file. Nothing in the text says what runs first, so bash must read the line in stages. It first reads characters until it reaches a newline that is not inside quotes. Then it breaks the text into tokens. Some tokens are words, and some are operators such as the pipe symbol and the greater-than sign. The quoted strings stay as single tokens even when they contain spaces, which is why the value <code>'x y'</code> remains one unit.</p>
+<p>After tokenizing, bash parses the tokens into a structure. The line is a pipeline of two simple commands. The first simple command is <code>printf</code> with three words. The second is <code>wc</code> with the option <code>-c</code> and no file names, so it reads standard input, and it carries a redirection that sends standard output to <code>out.txt</code>. The redirection is attached to the command, not to the line. That detail matters later, because redirections are performed in the child process, after the fork.</p>
+<h2 id="topic-sec-2">Expansions run for each simple command</h2>
+<p>Before running either command, bash expands each word in the order described earlier in this module. The word <code>"$HOME"</code> is parameter-expanded, and because it is quoted, the result is not split. The word <code>'x y'</code> is a single-quoted string, so no expansion happens and quote removal leaves <code>x y</code>. The word <code>%s\n</code> contains no expansion, but the backslash-n inside the single-quoted format argument is read by printf, not by bash. The result is a list of three arguments for printf: the format, the home directory, and the value with a space.</p>
+<p>This is the point where a surprise would appear if a word were unquoted. An unquoted <code>$HOME</code> with a space in the directory name would become two arguments, and the printf output would change. Bash does the same work for every command, so the order of the steps is the same whether the command is a builtin or an external program.</p>
+<h2 id="topic-sec-3">The pipe and the processes</h2>
+<p>A pipeline needs more than one process. Bash creates a pipe with the <code>pipe</code> system call, which returns two file descriptors, one for reading and one for writing. Then it forks a child for each element of the pipeline. In the first child, the write end of the pipe becomes standard output, so the output of printf flows into the pipe. In the second child, the read end becomes standard input, so wc reads that output. Bash closes the spare ends in the parent and in both children, which is why the reader eventually sees end of file when the writer exits.</p>
+<p>Each child then calls <code>execve</code> to replace itself with the target program. The printf command is a builtin, so bash runs it without an exec, although it is still in a child process because it is part of a pipeline. The wc command is an external program, so bash searches <code>PATH</code> and runs the binary. The file descriptors survive the exec, which is why the new program inherits the pipe and the redirections.</p>
+<h2 id="topic-sec-4">The redirection happens before the program starts</h2>
+<p>The redirection to <code>out.txt</code> is set up in the child that runs wc, before the exec. Bash opens the file with truncation, and it attaches the file to standard output. If the file could not be opened, bash would report the error and wc would never start. This is also why running a command with a redirection to a file that you are reading from can empty the file before the command reads it. The truncation happens first, and no program can undo it.</p>
+<h2 id="topic-sec-5">Waiting and the status</h2>
+<p>The parent bash does not exec anything for the pipeline. It waits for the children with the <code>wait</code> family of system calls. When the pipeline finishes, the exit status of the last command becomes the value of <code>$?</code>, and each element of the pipeline has its own status in <code>PIPESTATUS</code>. Only after that does bash print the next prompt. If you watch the process table during a long pipeline, you see the shell waiting as a parent, with the two children below it, which is the same picture of parent and child processes that appeared earlier in this course.</p>
+<h2 id="topic-sec-6">Tracing the whole sequence</h2>
+<p>You can watch these steps with strace, which records system calls as a program runs. Run it on a short command and look for the calls named in this section: <code>pipe</code>, the process creation call, <code>execve</code>, <code>openat</code> for the redirection, and the wait call in the parent. The output is long, but the order is the important part. The lesson in this module is not about memorizing system calls. It is about recognizing that every line you type goes through the same stages, so you can name the stage where a problem occurs.</p>
+</div>
+</article><div id="check-slider-case-how-bash-parses-a-line">
+      <section class="check-slider" data-slug="case-how-bash-parses-a-line" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Where the redirection happens" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Quoted word stays one argument" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Status of a pipeline" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Truncation before the command" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-bash-parses-a-line-q1" data-type="mcq" data-slug="case-how-bash-parses-a-line" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where the redirection happens</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In printf ... | wc -c &gt; out.txt, in which process is the redirection to out.txt set up?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-bash-parses-a-line-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q1" value="0" />
+            <span>In the parent shell, before the pipeline starts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q1" value="1" />
+            <span>In the child process that runs wc, before execve</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q1" value="2" />
+            <span>In the printf process, after it finishes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q1" value="3" />
+            <span>In the kernel, without any process</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-bash-parses-a-line-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-bash-parses-a-line-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash sets up redirections in the child that will run the command, after the fork and before the exec. The parent does not open the file for that command, and the child does this work before the new program starts.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-bash-parses-a-line-q2" data-type="mcq" data-slug="case-how-bash-parses-a-line" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Quoted word stays one argument</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In printf &#039;%s\n&#039; &quot;$HOME&quot; &#039;x y&#039;, how many arguments reach printf after expansion, assuming HOME has no spaces?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-bash-parses-a-line-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q2" value="0" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q2" value="1" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q2" value="2" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q2" value="3" />
+            <span>5</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-bash-parses-a-line-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-bash-parses-a-line-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The format string, the expanded home directory, and the quoted value x y make three arguments. Option C would count the space in x y as a separator, which quoting prevents.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-bash-parses-a-line-q3" data-type="mcq" data-slug="case-how-bash-parses-a-line" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status of a pipeline</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After false | true runs, what does echo $? print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-bash-parses-a-line-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q3" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q3" value="1" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q3" value="2" />
+            <span>127</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q3" value="3" />
+            <span>2</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-bash-parses-a-line-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-bash-parses-a-line-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The status of a pipeline is the status of its last command, which is true, so echo prints 0. Option A reflects the status of false, which is the first command, and PIPESTATUS would show both.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-bash-parses-a-line-q4" data-type="mcq" data-slug="case-how-bash-parses-a-line" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Truncation before the command</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why can cat notes.txt &gt; notes.txt print nothing and leave the file empty?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-bash-parses-a-line-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q4" value="0" />
+            <span>cat refuses to read files that are also outputs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q4" value="1" />
+            <span>Bash opens notes.txt for writing with truncation before cat starts, so cat reads an empty file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q4" value="2" />
+            <span>The redirection is applied after cat exits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-bash-parses-a-line-q4" value="3" />
+            <span>cat reads from standard input when the file is an output</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-bash-parses-a-line-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-bash-parses-a-line-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash performs the redirection first, and opening with truncation empties the file before cat reads it. The redirection is not applied after the program runs, so option C is the reverse of the real order.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-how-bash-parses-a-line">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Bash tokenizes the line first, then parses it into a pipeline of simple commands, and only then performs expansions for each word.</div><div class="takeaways__item">Each element of a pipeline runs in a child process, connected by a pipe whose ends become standard input and output.</div><div class="takeaways__item">Redirections are performed in the child before execve, so a redirection to a file truncates it even if the command later fails.</div><div class="takeaways__item">The parent shell waits for the pipeline and sets $? to the status of the last command, while PIPESTATUS keeps each status.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/pipe.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: pipe(2)</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: execve(2)</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Pipelines</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-bash-parses-a-line">
@@ -896,6 +1143,42 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The line as typed</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Expansions run for each simple command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The pipe and the processes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">The redirection happens before the program starts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Waiting and the status</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Tracing the whole sequence</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-how-bash-parses-a-line">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-how-bash-parses-a-line">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1283,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: The Socket API on Loopback — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: The Socket API on Loopback: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Every network tool in this module sits on top of a small set of kernel calls: socket, bind, listen, accept, connect, send, and recv.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: The Socket API on Loopback — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: The Socket API on Loopback: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Every network tool in this module sits on top of a small set of kernel calls: socket, bind, listen, accept, connect, send, and recv.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-the-socket-api-on-loopback/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-the-socket-api-on-loopback.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: The Socket API on Loopback — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: The Socket API on Loopback: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Every network tool in this module sits on top of a small set of kernel calls: socket, bind, listen, accept, connect, send, and recv.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-the-socket-api-on-loopback.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: The Socket API on Loopback",
-  "description": "System Deep-Dive: The Socket API on Loopback: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Every network tool in this module sits on top of a small set of kernel calls: socket, bind, listen, accept, connect, send, and recv.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-the-socket-api-on-loopback.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-the-socket-api-on-loopback/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-the-socket-api-on-loopback" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-the-socket-api-on-loopback">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">System Deep-Dive: The Socket API on Loopback</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 16: Networking Tools</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every network tool in this module sits on top of a small set of kernel calls: socket, bind, listen, accept, connect, send, and recv. The loopback interface lets you watch that sequence without any real network, and a bash /dev/tcp connection performs the same calls that a server and client perform. Tracing one exchange shows where the kernel does the work and where your program only asks for it.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,253 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-the-socket-api-on-loopback" data-action="quick-jump" data-target="check-slider-case-the-socket-api-on-loopback">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-the-socket-api-on-loopback" data-action="quick-jump" data-target="topic-takeaways-case-the-socket-api-on-loopback">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The server side of the sequence</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The client side of the sequence</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Watching the calls with strace</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Loopback as a test bed</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Bind address matters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: trace a refused connection</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 16: Networking Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The server side of the sequence</h2><p>A listening server makes a socket, binds it to a local address and port, and calls listen to mark it as ready for connections. Each call to accept takes one completed connection from the queue and returns a new socket for that client. The listening socket stays in place, so the server can accept the next client at once. Binding to a port below 1024 requires privileges, which is why ordinary programs use high ports.</p><h2 id="topic-sec-2">The client side of the sequence</h2><p>A client makes a socket and calls connect with the server address. The kernel carries out the TCP handshake, a three-way exchange of packets, before connect returns successfully. If nothing listens, the kernel answers with a reset, and connect fails with connection refused. That refused error is the signal that reached the port but found no listener.</p><h2 id="topic-sec-3">Watching the calls with strace</h2><p>The strace tool records the system calls a process makes, as the first module showed. Tracing a short bash connection reveals the socket calls, even though bash hides them behind a redirection.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>socket<span class="tok-op">,</span>connect bash <span class="tok-op">-</span>c <span class="tok-str">&#039;exec 3&lt;&gt;/dev/tcp/127.0.0.1/9999&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">|</span> tail <span class="tok-op">-</span><span class="tok-num">3</span></code></pre></div><p>The output shows a socket call that creates the descriptor and a connect call to 127.0.0.1 on port 9999, which fails with ECONNREFUSED when nothing listens. The exact text varies by version, but the connect call is the one that matters. The strace tool writes to standard error, so the redirection merges it with the output.</p><h2 id="topic-sec-4">Loopback as a test bed</h2><p>Because the traffic never leaves the machine, loopback is ideal for testing. You can start a listener, connect to it, and read the bytes, all within one terminal. The unit on raw TCP showed the pattern with BusyBox nc, and the same test works with any program that listens. Do not rely on the address 127.0.0.1 being the only way to reach a service, because a server bound to 0.0.0.0 accepts connections on every local address.</p><h2 id="topic-sec-5">Bind address matters</h2><p>A server that binds to 127.0.0.1 accepts connections only from the same machine. A server bound to 0.0.0.0 accepts them from every interface. The difference is the most common reason a service is reachable from the network when the author meant it to be local. When you read a listening socket, look at the local address first.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>A service that listens on 0.0.0.0 is exposed to every network the machine is attached to. Bind to 127.0.0.1 for local-only tools unless you have a reason to expose them.</p></div><h2 id="topic-sec-6">Hands-on: trace a refused connection</h2><p>Run the strace command from this unit and read the connect line. Then think about what would change if a listener were running on port 9999. The lab asks you to write the result of a refused connection into a file, which is a practical way to record the behavior.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;exec 3&lt;&gt;/dev/tcp/127.0.0.1/9999&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The output is status=1 when nothing listens. A status of 0 would mean the handshake completed, which is what a live server would produce.</p></div></article><div id="check-slider-case-the-socket-api-on-loopback">
+      <section class="check-slider" data-slug="case-the-socket-api-on-loopback" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Call that marks a socket ready" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Server bound to loopback" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Refused connect in strace" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why accept returns a new socket" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-the-socket-api-on-loopback-q1" data-type="mcq" data-slug="case-the-socket-api-on-loopback" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Call that marks a socket ready</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which socket call marks a bound socket as ready to accept incoming connections?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-the-socket-api-on-loopback-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q1" value="0" />
+            <span>listen</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q1" value="1" />
+            <span>accept</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q1" value="2" />
+            <span>send</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q1" value="3" />
+            <span>connect</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-the-socket-api-on-loopback-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-the-socket-api-on-loopback-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">listen marks the socket as passive and sets the length of its pending connection queue. connect is the client side, accept takes a finished connection, and send transmits data.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-the-socket-api-on-loopback-q2" data-type="mcq" data-slug="case-the-socket-api-on-loopback" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Server bound to loopback</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A server is bound to 127.0.0.1 port 8080. A different machine tries to connect to this machine&#039;s network address on port 8080. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-the-socket-api-on-loopback-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q2" value="0" />
+            <span>The connection is accepted</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q2" value="1" />
+            <span>The connection is refused or unreachable, because nothing is bound to the network address</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q2" value="2" />
+            <span>It is accepted only over ssh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q2" value="3" />
+            <span>It is accepted after a restart</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-the-socket-api-on-loopback-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-the-socket-api-on-loopback-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A socket bound only to the loopback address receives nothing sent to the machine&#039;s network address. The connection is refused or times out, which is the intended behavior for a local-only service.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-the-socket-api-on-loopback-q3" data-type="mcq" data-slug="case-the-socket-api-on-loopback" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Refused connect in strace</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">strace shows a connect call to 127.0.0.1 port 9999 with no listener. Which error does it report?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-the-socket-api-on-loopback-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q3" value="0" />
+            <span>EOF</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q3" value="1" />
+            <span>ENOENT</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q3" value="2" />
+            <span>ECONNREFUSED</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q3" value="3" />
+            <span>Status 0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-the-socket-api-on-loopback-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-the-socket-api-on-loopback-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When nothing listens on the port, the kernel answers the handshake with a reset, and connect fails with ECONNREFUSED. The other values describe success, end of file, or a missing file.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-the-socket-api-on-loopback-q4" data-type="mcq" data-slug="case-the-socket-api-on-loopback" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why accept returns a new socket</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does accept return a new socket for each client instead of reusing the listening socket?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-the-socket-api-on-loopback-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q4" value="0" />
+            <span>To free the port number</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q4" value="1" />
+            <span>Because accept is a signal to the client</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q4" value="2" />
+            <span>The listening socket must close first</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-the-socket-api-on-loopback-q4" value="3" />
+            <span>So the listening socket keeps accepting while each client&#039;s connection has its own socket</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-the-socket-api-on-loopback-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-the-socket-api-on-loopback-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each client needs its own connection state, and the listening socket must stay open to accept the next client. Splitting the two lets a server handle many clients at once.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-the-socket-api-on-loopback">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A server calls socket, bind, listen, and accept, and each accepted client gets a new socket while the listening socket stays open.</div><div class="takeaways__item">A client's connect call performs the TCP handshake in the kernel, and a refused connection means nothing listens on that port.</div><div class="takeaways__item">strace -e trace=socket,connect shows the socket calls behind a bash /dev/tcp connection.</div><div class="takeaways__item">The bind address decides who can connect: 127.0.0.1 is local only, and 0.0.0.0 accepts connections from every interface.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/socket.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> socket(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/tcp.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> tcp(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ip.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ip(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ss.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ss(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> socket(7) man page</a><a class="further-reading__link" href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> curl.se/docs/manpage.html</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/man-pages.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: socket(7)</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: strace(1)</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: syscalls(2)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-the-socket-api-on-loopback">
@@ -896,6 +1132,42 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The server side of the sequence</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The client side of the sequence</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Watching the calls with strace</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Loopback as a test bed</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Bind address matters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: trace a refused connection</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-the-socket-api-on-loopback">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-the-socket-api-on-loopback">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1272,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

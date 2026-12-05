@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Searching with grep — Command Line In Depth</title>
-  <meta name="description" content="Searching with grep: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="grep prints the lines of its input that match a pattern. It is the search tool you will reach for most often, and it becomes far more useful once you know.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Searching with grep — Command Line In Depth">
-  <meta property="og:description" content="Searching with grep: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="grep prints the lines of its input that match a pattern. It is the search tool you will reach for most often, and it becomes far more useful once you know.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/searching-with-grep/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/searching-with-grep.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Searching with grep — Command Line In Depth">
-  <meta name="twitter:description" content="Searching with grep: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="grep prints the lines of its input that match a pattern. It is the search tool you will reach for most often, and it becomes far more useful once you know.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/searching-with-grep.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Searching with grep",
-  "description": "Searching with grep: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "grep prints the lines of its input that match a pattern. It is the search tool you will reach for most often, and it becomes far more useful once you know.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/searching-with-grep.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/searching-with-grep/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="searching-with-grep" data-draft>
+    <div class="main__content" id="reader" data-prerendered="searching-with-grep">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>grep prints the lines of its input that match a pattern. It is the search tool you will reach for most often, and it becomes far more useful once you know its options for counting, inverting, showing line numbers, and searching whole trees of files. Its exit status is also a reliable signal in scripts, so grep is both a viewer and a test.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,381 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-searching-with-grep" data-action="quick-jump" data-target="check-slider-searching-with-grep">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-searching-with-grep" data-action="quick-jump" data-target="topic-takeaways-searching-with-grep">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What grep does with its input</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Making a small test file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The options you will use every day</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Context around a match</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Searching many files</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Exit status: grep as a test</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Whole words, whole lines, and case</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Fixed strings and a common trap</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 6: Text Processing: grep, sed & awk.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What grep does with its input</h2><p>grep reads each named file, or standard input when no file is named, one line at a time. For every line it checks whether the pattern matches somewhere in the line. Matching lines are written to standard output, and by default nothing else is printed. The pattern is a regular expression in BRE by default, so the rules from the previous unit apply. With <code>-E</code> you get ERE, and with <code>-F</code> the pattern is a fixed string and no characters are special.</p><p>The input is a stream. grep does not need the whole file in memory, and it works equally well on a pipe from another command. That is why grep sits in the middle of so many pipelines.</p><h2 id="topic-sec-2">Making a small test file</h2><p>The examples below use a small log file that you create in your lab home directory. Creating the file first means every command has a known answer.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;NFO start\nERROR disk full\nINFO retry\nerror timeout\nWARN slow\n&#039;</span><span class="tok-op">&gt;</span> app<span class="tok-op">.</span>log</code></pre></div><p>This file has five lines, two of which contain an error in some form. The capital <code>ERROR</code> and the lowercase <code>error</code> are different strings to grep unless you ask it to ignore case.</p><h2 id="topic-sec-3">The options you will use every day</h2><p>The most useful options change what is printed. <code>-i</code> ignores case, <code>-n</code> prints line numbers, <code>-c</code> prints only the count of matching lines, and <code>-v</code> inverts the match so that non-matching lines are printed. <code>-w</code> requires the match to be a whole word, and <code>-x</code> requires it to be the whole line.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span><span class="tok-kw">in</span> error app<span class="tok-op">.</span>log
+grep <span class="tok-op">-</span>c INFO app<span class="tok-op">.</span>log
+grep <span class="tok-op">-</span>v INFO app<span class="tok-op">.</span>log</code></pre></div><p>The first command prints the two error lines with their numbers, because <code>-i</code> matches both spellings. The second prints <code>2</code>, the number of INFO lines. The third prints the three lines that do not contain INFO. Notice that <code>-c</code> and <code>-v</code> change the output without changing the matching rule, which is why they combine well: <code>grep -vc</code> counts the non-matching lines.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>-o</code> to print only the matched part of each line. It is the fastest way to pull a value, such as an IP address or a version number, out of a longer line.</p></div><h2 id="topic-sec-4">Context around a match</h2><p>When a match matters only because of the lines around it, use <code>-A</code> for lines after, <code>-B</code> for lines before, and <code>-C</code> for both. grep prints a separator line between groups that are not adjacent. Context is especially useful with log files, where the cause of an error is usually a few lines above the message.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>B1 <span class="tok-op">-</span>A1 ERROR app<span class="tok-op">.</span>log</code></pre></div><p>This prints the ERROR line with one line before and one line after it. Because the context lines are printed as they are, you can read the surrounding events without opening the whole file.</p><h2 id="topic-sec-5">Searching many files</h2><p>Give grep several file names to search them all, and each matching line is prefixed with its file name. With <code>-r</code> grep descends into directories. Use <code>-l</code> to list only the names of files that contain a match, and <code>-L</code> to list files that contain none. These options turn grep into a quick way to answer which files mention a symbol or setting.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p notes
+printf <span class="tok-str">&#039;ODO fix\n&#039;</span><span class="tok-op">&gt;</span> notes<span class="tok-op">/</span>a<span class="tok-op">.</span>txt
+printf <span class="tok-str">&#039;one\n&#039;</span><span class="tok-op">&gt;</span> notes<span class="tok-op">/</span>b<span class="tok-op">.</span>txt
+grep <span class="tok-op">-</span>rl TODO notes</code></pre></div><p>The final command prints <code>notes/a.txt</code> only. The file <code>notes/b.txt</code> does not contain the word, so it is not listed.</p><h2 id="topic-sec-6">Exit status: grep as a test</h2><p>grep reports its result through the exit status. It returns 0 when at least one line matched, 1 when no line matched, and 2 when an error occurred, such as a file that does not exist. The quiet option <code>-q</code> suppresses output and only sets the status, which makes grep a natural condition in a script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>q WARN app<span class="tok-op">.</span>log<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;found=$?&quot;</span>
+grep <span class="tok-op">-</span>q PANIC app<span class="tok-op">.</span>log<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;found=$?&quot;</span></code></pre></div><p>The first line prints <code>found=0</code> and the second prints <code>found=1</code>. The status 2 is the one to watch for in scripts, because it means the search itself failed. Treating a 1 and a 2 the same way hides real problems, such as a mistyped file name.</p><h2 id="topic-sec-7">Whole words, whole lines, and case</h2><p>Plain substring matching is often too loose. The word <code>log</code> matches inside <code>blog</code> and <code>logger</code>, and the search for <code>INFO</code> should not fire on <code>INFORMATION</code>. The option <code>-w</code> asks for whole words, meaning the match must be bordered by non-word characters or the ends of the line. The option <code>-x</code> is stricter, because the entire line must match, which is the right tool for checking that a line equals a given value.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;og\nblog\nlogger\nlog file\n&#039;</span><span class="tok-op">|</span> grep <span class="tok-op">-</span>w log</code></pre></div><p>This prints <code>log</code> and <code>log file</code>. The lines <code>blog</code> and <code>logger</code> are rejected because the match is inside a longer word. Case is controlled separately with <code>-i</code>, and it applies to letters only, so a pattern with digits or punctuation is unaffected by it.</p><p>When you combine several patterns, use <code>-e</code> once for each one. A line is printed when it matches any of them, which is an OR across patterns. This is simpler than writing an alternation when the patterns are unrelated words.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>e ERROR <span class="tok-op">-</span>e WARN app<span class="tok-op">.</span>log</code></pre></div><p>The output contains the ERROR and WARN lines, and the INFO lines are skipped. Use <code>-f</code> with a file of patterns when the list grows beyond a handful of words.</p><h2 id="topic-sec-8">Fixed strings and a common trap</h2><p>Patterns often contain characters that have special meaning, such as dots in an IP address or brackets in a log line. With <code>-F</code> grep treats the whole pattern as literal text, which is both safer and faster for plain words. Without it, the dot in <code>10.0.0.1</code> matches any character.</p><p>The trap is quoting. Always put the pattern in single quotes, because an unquoted pattern containing a star or a bracket may be expanded by the shell as a file name before grep sees it. The unit on quoting explains why that happens.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-searching-with-grep" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Search a log</h2>
+            <p class="build-lab-card__desc">Count, show context, and find files with grep.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="searching-with-grep" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Count case-insensitive matches</div>
+                <div class="build-lab-step-card__concept">The file app.log has lines containing ERROR and error. Count the lines that match error, ignoring case, and save the count: ``<code>bash
+grep -ic error app.log &gt; count.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>-i ignores case and -c prints the number of matching lines.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="searching-with-grep" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Show line numbers and context</div>
+                <div class="build-lab-step-card__concept">Save the ERROR line with its line number and the line after it: ``<code>bash
+grep -n -A1 ERROR app.log &gt; context.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>-n adds line numbers and -A1 adds one line of trailing context.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="searching-with-grep" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">List files that contain a word</div>
+                <div class="build-lab-step-card__concept">The directory notes holds two files, and only one mentions TODO. List the names of the files that contain TODO, searching the directory recursively: ``<code>bash
+grep -rl TODO notes &gt; todo.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>-r searches a directory tree and -l prints only the file names.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="searching-with-grep" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-searching-with-grep">
+      <section class="check-slider" data-slug="searching-with-grep" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Exit status with no match" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Counting non-matching lines" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Missing file exit status" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Excluding a word from matches" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-searching-with-grep-q1" data-type="mcq" data-slug="searching-with-grep" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Exit status with no match</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What exit status does grep return when it runs without error and no line matches the pattern?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-searching-with-grep-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q1" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q1" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q1" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q1" value="3" />
+            <span>127</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="searching-with-grep-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-searching-with-grep-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">grep returns 1 when no line matches and 0 when at least one does. 2 is reserved for errors such as an unreadable file, and 127 means a command was not found.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-searching-with-grep-q2" data-type="mcq" data-slug="searching-with-grep" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting non-matching lines</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">app.log contains two INFO lines and three lines that do not contain INFO. Which command prints 3?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-searching-with-grep-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q2" value="0" />
+            <span>grep -c -v INFO app.log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q2" value="1" />
+            <span>grep -c INFO app.log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q2" value="2" />
+            <span>grep -n INFO app.log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q2" value="3" />
+            <span>grep -l INFO app.log</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="searching-with-grep-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-searching-with-grep-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -v option inverts the match and -c counts the lines, so the output is the number of lines without INFO. The plain -c form counts the INFO lines, which is 2.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-searching-with-grep-q3" data-type="mcq" data-slug="searching-with-grep" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Missing file exit status</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the command grep -q PANIC missing.log; echo $? print when missing.log does not exist?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-searching-with-grep-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q3" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q3" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q3" value="3" />
+            <span>127</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="searching-with-grep-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-searching-with-grep-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A file that cannot be opened is an error, so grep exits with 2 even though -q suppresses its output. Confusing 2 with 1 is the mistake that hides real problems in scripts.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-searching-with-grep-q4" data-type="mcq" data-slug="searching-with-grep" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Excluding a word from matches</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You want the ERROR lines in app.log except those that also contain the word test. Which command does that?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-searching-with-grep-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q4" value="0" />
+            <span>grep -v ERROR app.log | grep test</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q4" value="1" />
+            <span>grep -c ERROR test</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q4" value="2" />
+            <span>grep ERROR app.log | grep -v test</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-searching-with-grep-q4" value="3" />
+            <span>grep -w ERROR -c test</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="searching-with-grep-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-searching-with-grep-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The first grep selects ERROR lines, and the second with -v removes any that contain test. The first option does the reverse, and the other two use -c or the wrong file argument.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-searching-with-grep">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">grep prints matching lines, and the options -i, -n, -c, -v, -w, and -x change what is matched or printed.</div><div class="takeaways__item">Use -A, -B, and -C to show context, and -r with -l to search a directory tree and list matching file names.</div><div class="takeaways__item">grep exits 0 when something matched, 1 when nothing matched, and 2 on an error, so always distinguish 1 from 2 in scripts.</div><div class="takeaways__item">Use -F for fixed strings, and quote patterns in single quotes so the shell does not expand them first.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://www.gnu.org/software/sed/manual/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU sed manual</a><a class="further-reading__link" href="https://www.gnu.org/software/gawk/manual/gawk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU gawk manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/regex.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> regex(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX grep utility</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-searching-with-grep">
@@ -896,6 +1260,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What grep does with its input</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Making a small test file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The options you will use every day</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Context around a match</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Searching many files</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Exit status: grep as a test</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Whole words, whole lines, and case</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Fixed strings and a common trap</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-searching-with-grep">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-searching-with-grep">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-searching-with-grep">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1412,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

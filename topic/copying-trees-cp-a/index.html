@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Copying Trees: cp -a &amp; Preserving Metadata — Command Line In Depth</title>
-  <meta name="description" content="Copying Trees: cp -a &amp; Preserving Metadata: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="Copying a file is simple, but copying a tree is not. A correct copy keeps symbolic links as links, keeps permissions and ownership where it can, and keeps.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Copying Trees: cp -a &amp; Preserving Metadata — Command Line In Depth">
-  <meta property="og:description" content="Copying Trees: cp -a &amp; Preserving Metadata: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="Copying a file is simple, but copying a tree is not. A correct copy keeps symbolic links as links, keeps permissions and ownership where it can, and keeps.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/copying-trees-cp-a/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/copying-trees-cp-a.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Copying Trees: cp -a &amp; Preserving Metadata — Command Line In Depth">
-  <meta name="twitter:description" content="Copying Trees: cp -a &amp; Preserving Metadata: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="Copying a file is simple, but copying a tree is not. A correct copy keeps symbolic links as links, keeps permissions and ownership where it can, and keeps.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/copying-trees-cp-a.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Copying Trees: cp -a & Preserving Metadata",
-  "description": "Copying Trees: cp -a & Preserving Metadata: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "Copying a file is simple, but copying a tree is not. A correct copy keeps symbolic links as links, keeps permissions and ownership where it can, and keeps.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/copying-trees-cp-a.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/copying-trees-cp-a/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="copying-trees-cp-a" data-draft>
+    <div class="main__content" id="reader" data-prerendered="copying-trees-cp-a">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Copying a file is simple, but copying a tree is not. A correct copy keeps symbolic links as links, keeps permissions and ownership where it can, and keeps the structure of directories intact. <code>cp -a</code> is the option that asks for all of that at once, and understanding what it preserves tells you when a copy is a real copy.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,366 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-copying-trees-cp-a" data-action="quick-jump" data-target="check-slider-copying-trees-cp-a">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-copying-trees-cp-a" data-action="quick-jump" data-target="topic-takeaways-copying-trees-cp-a">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What a file carries besides its bytes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>What -a means</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Building a tree with a link</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Verifying a copy</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Copying into a different place</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>When not to preserve everything</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Permissions and the umask</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Hands-on: a faithful mirror</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What a file carries besides its bytes</h2><p>A file has more than data. It has a mode, which holds the read, write, and execute bits and special flags, an owner and group, timestamps for access and modification, and sometimes extended attributes. A symbolic link is a file whose data is a path, and a hard link is a second name for the same inode. A copy that loses any of these may still look right at a glance and behave differently later.</p><p>By default, <code>cp</code> copies the contents of a file into a new file and sets the new file mode from the source mode masked by your umask. It does not copy the owner, and it does not copy the timestamps. For a single file that is often what you want. For a tree, the defaults can change the meaning of the data.</p><h2 id="topic-sec-2">What -a means</h2><p>The <code>-a</code> option is shorthand for <code>-dR --preserve=all</code>. The <code>-R</code> flag copies directories recursively. The <code>-d</code> flag copies symbolic links as links instead of following them, and it also preserves hard links among the copied files. The <code>--preserve=all</code> flag keeps mode, ownership, timestamps, and as much metadata as the system allows.</p><p>The option matters most for symbolic links. Without <code>-d</code>, copying a link can copy the file it points to, which may be somewhere else entirely or may not exist in the new tree. With <code>-a</code>, the new tree contains a link with the same target, and that is a faithful copy.</p><h2 id="topic-sec-3">Building a tree with a link</h2><p>To see the difference, build a small tree that includes a symbolic link, then copy it with <code>cp -a</code>. The tree has one file with a restrictive mode and one link to that file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p src
+<span class="tok-kw">echo</span> one <span class="tok-op">&gt;</span> src<span class="tok-op">/</span>a
+chmod <span class="tok-num">640</span> src<span class="tok-op">/</span>a
+ln <span class="tok-op">-</span>s a src<span class="tok-op">/</span>link
+cp <span class="tok-op">-</span>a src copy</code></pre></div><p>The copy is complete. The mode of <code>copy/a</code> is still 640, and <code>copy/link</code> is still a symbolic link that points to <code>a</code>. You can check both facts directly with <code>stat</code> and <code>readlink</code>. The first prints the mode in octal, and the second prints the target of the link without following it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</span> copy<span class="tok-op">/</span>a
+readlink copy<span class="tok-op">/</span>link</code></pre></div><h2 id="topic-sec-4">Verifying a copy</h2><p>A copy is not finished until you compare it. <code>diff -r</code> compares the trees by name and by content. It reports a difference when a file is missing or its bytes change, but it does not compare modes or ownership. For those, use <code>stat</code> on each side, or ask <code>ls -l</code> for a long listing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">diff <span class="tok-op">-</span>r src copy <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> tree<span class="tok-op">-</span>matches</code></pre></div><p>Use the content comparison together with the metadata check. A tree that matches in content but has lost its modes is still a broken copy for programs that depend on execute bits or restricted access.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Ownership is preserved only when the copying user is allowed to set it. As an ordinary user, <code>cp -a</code> keeps your own ownership and cannot give files to another owner. Root can preserve owners, which is one reason backups are usually taken by a privileged account.</p></div><h2 id="topic-sec-5">Copying into a different place</h2><p>If the destination already exists, <code>cp -a src dest</code> creates <code>dest/src</code> when <code>dest</code> is a directory. Be deliberate about the trailing slash. A slash after the source name copies its contents instead of the directory itself. Both forms are useful, but mixing them up is the most common cause of a copy with an extra level of nesting.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p mirror
+cp <span class="tok-op">-</span>a src<span class="tok-op">/.</span> mirror<span class="tok-op">/</span></code></pre></div><p>The <code>src/.</code> form copies the contents of <code>src</code> into <code>mirror</code> directly. The result is the same as copying the tree, without the extra directory level.</p><h2 id="topic-sec-6">When not to preserve everything</h2><p>Preserving everything is right for a backup, but it is not always right for a copy meant to become a new file. Copying a downloaded program into a shared directory with its original owner may be wrong. Copying files out of another system may carry over settings that do not belong on the target. Read what a copy preserves before you choose the flag, and keep only the attributes the job needs.</p><p>The reverse problem is just as real. A plain <code>cp</code> of a tree can produce links whose targets were not copied, and it applies the umask of the copying shell to every file. These differences are silent. The tree looks fine until a script runs and fails on a missing link or on a file that is no longer executable.</p><h2 id="topic-sec-7">Permissions and the umask</h2><p>The umask is a mask that removes bits from the mode of every new file. With the common umask of 022, a file created with a requested mode of 666 receives 644, and a directory created with 777 receives 755. A plain copy applies the same mask to the copy. Preserving the mode keeps the source mode, including bits the mask would remove, which is what <code>-a</code> does for you.</p><p>You can see the effect of your own umask with one command. The mode printed is a three digit octal value, and it shows what a new regular file receives when you do not name a mode.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">umask
+touch fresh<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&quot;%a %n&quot;</span> fresh<span class="tok-op">.</span>txt</code></pre></div><h2 id="topic-sec-8">Hands-on: a faithful mirror</h2><p>Make a tree with a link and a restrictive file, mirror it with the contents form of <code>cp -a</code>, and prove the copy is faithful with a content comparison and a link check. The test of a copy is whether the copy behaves the same as the source.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p tree<span class="tok-op">/</span>inner
+<span class="tok-kw">echo</span> data <span class="tok-op">&gt;</span> tree<span class="tok-op">/</span>inner<span class="tok-op">/</span>file
+ln <span class="tok-op">-</span>s inner<span class="tok-op">/</span>file tree<span class="tok-op">/</span>shortcut
+cp <span class="tok-op">-</span>a tree<span class="tok-op">/.</span> mirror2<span class="tok-op">/</span>
+diff <span class="tok-op">-</span>r tree mirror2 <span class="tok-op">&amp;&amp;</span> readlink mirror2<span class="tok-op">/</span>shortcut</code></pre></div><p>The final command prints <code>inner/file</code>, which is the target of the link in the copy. A content match together with a link that still points to the same relative path is the result you want from <code>cp -a</code>.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-copying-trees-cp-a" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Copy a tree and keep its links</h2>
+            <p class="build-lab-card__desc">Build a tree with a link and a restricted file, copy it with cp -a, and check the copy.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="copying-trees-cp-a" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Copy the tree with cp -a</div>
+                <div class="build-lab-step-card__concept">Create src with a file a that contains one, give it mode 640, and add a symbolic link named link that points to a. Copy the directory to copy with cp -a. ``<code>bash
+mkdir -p src
+echo one &gt; src/a
+chmod 640 src/a
+ln -s a src/link
+cp -a src copy
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use ln -s TARGET LINK. cp -a copies the mode and keeps link as a link.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="copying-trees-cp-a" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Mirror the contents into a directory</div>
+                <div class="build-lab-step-card__concept">Create an empty directory named mirror. Copy the contents of src into it with the src/. form, so no src directory appears inside mirror. Check the result with diff and readlink. ``<code>bash
+mkdir -p mirror
+cp -a src/. mirror/
+diff -r src mirror &amp;&amp; readlink mirror/link
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The trailing /. after src copies its contents. Without it you get mirror/src.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="copying-trees-cp-a" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-copying-trees-cp-a">
+      <section class="check-slider" data-slug="copying-trees-cp-a" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: What cp -a expands to" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: A link in the copy" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Copying contents into a directory" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Ownership for an ordinary user" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-copying-trees-cp-a-q1" data-type="mcq" data-slug="copying-trees-cp-a" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What cp -a expands to</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which set of options does cp -a stand for?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copying-trees-cp-a-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q1" value="0" />
+            <span>-f, -i, and -v</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q1" value="1" />
+            <span>-r, -u, and -n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q1" value="2" />
+            <span>-d, -R, and --preserve=all</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q1" value="3" />
+            <span>-L, -H, and -P</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copying-trees-cp-a-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copying-trees-cp-a-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">cp -a is shorthand for -dR --preserve=all, which copies recursively, keeps links as links, and preserves metadata. The other sets belong to different cp options that do not describe archive mode.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-copying-trees-cp-a-q2" data-type="mcq" data-slug="copying-trees-cp-a" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">A link in the copy</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A tree contains a symbolic link named shortcut that points to inner/file. After cp -a tree/. mirror/, what is mirror/shortcut?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copying-trees-cp-a-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q2" value="0" />
+            <span>A regular file with the same bytes as inner/file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q2" value="1" />
+            <span>A symbolic link whose target is still inner/file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q2" value="2" />
+            <span>Missing, because cp never copies links</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q2" value="3" />
+            <span>A hard link to tree/inner/file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copying-trees-cp-a-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copying-trees-cp-a-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -d part of -a keeps the link as a link with the same target, so the copy still points to inner/file. A regular file or a hard link would change the structure of the copy.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-copying-trees-cp-a-q3" data-type="mcq" data-slug="copying-trees-cp-a" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Copying contents into a directory</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command copies the contents of src into an existing directory dest without creating dest/src?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copying-trees-cp-a-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q3" value="0" />
+            <span>cp -a src dest</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q3" value="1" />
+            <span>cp -a src/. dest/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q3" value="2" />
+            <span>cp -a src dest/src/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q3" value="3" />
+            <span>cp -R src</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copying-trees-cp-a-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copying-trees-cp-a-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The src/. form names the contents of src, so they land directly in dest. Copying src itself into an existing directory creates dest/src, and cp -R without a destination is an error.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-copying-trees-cp-a-q4" data-type="mcq" data-slug="copying-trees-cp-a" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ownership for an ordinary user</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">An ordinary user copies a tree with cp -a and compares ownership with stat. What should be true?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copying-trees-cp-a-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q4" value="0" />
+            <span>The copy keeps the original owner, because cp always preserves owners</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q4" value="1" />
+            <span>The copy belongs to the copying user, because only root can give files to another owner</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q4" value="2" />
+            <span>The copy has no owner, because owners are not stored in files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copying-trees-cp-a-q4" value="3" />
+            <span>The copy is owned by root, because the kernel forces it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copying-trees-cp-a-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copying-trees-cp-a-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Changing a file&#039;s owner requires privilege, so an ordinary user&#039;s copies belong to that user even with -a. The other options misstate how ownership works on Linux.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-copying-trees-cp-a">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A file carries mode, owner, timestamps, and links as well as data, and a plain cp may lose some of them.</div><div class="takeaways__item">cp -a is shorthand for -dR --preserve=all, so it copies recursively, keeps symbolic links as links, and preserves hard links and metadata.</div><div class="takeaways__item">Use the trailing form src/. to copy the contents of a directory into an existing destination without an extra level of nesting.</div><div class="takeaways__item">Verify a copy with diff -r for content, and with stat or readlink for modes and links.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: cp invocation</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/stat.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> stat(1) - Linux manual page</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Open Group: Utility Conventions</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-copying-trees-cp-a">
@@ -896,6 +1245,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What a file carries besides its bytes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">What -a means</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Building a tree with a link</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Verifying a copy</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Copying into a different place</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">When not to preserve everything</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Permissions and the umask</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Hands-on: a faithful mirror</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-copying-trees-cp-a">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-copying-trees-cp-a">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-copying-trees-cp-a">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1397,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

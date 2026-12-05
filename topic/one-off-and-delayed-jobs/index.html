@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>One-Off and Delayed Jobs — Command Line In Depth</title>
-  <meta name="description" content="One-Off and Delayed Jobs: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Not every job repeats. Sometimes you want a command to run once, in an hour, after a server has finished booting, or when the load drops.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="One-Off and Delayed Jobs — Command Line In Depth">
-  <meta property="og:description" content="One-Off and Delayed Jobs: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Not every job repeats. Sometimes you want a command to run once, in an hour, after a server has finished booting, or when the load drops.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/one-off-and-delayed-jobs/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/one-off-and-delayed-jobs.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="One-Off and Delayed Jobs — Command Line In Depth">
-  <meta name="twitter:description" content="One-Off and Delayed Jobs: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Not every job repeats. Sometimes you want a command to run once, in an hour, after a server has finished booting, or when the load drops.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/one-off-and-delayed-jobs.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "One-Off and Delayed Jobs",
-  "description": "One-Off and Delayed Jobs: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Not every job repeats. Sometimes you want a command to run once, in an hour, after a server has finished booting, or when the load drops.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/one-off-and-delayed-jobs.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/one-off-and-delayed-jobs/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="one-off-and-delayed-jobs" data-draft>
+    <div class="main__content" id="reader" data-prerendered="one-off-and-delayed-jobs">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Not every job repeats. Sometimes you want a command to run once, in an hour, after a server has finished booting, or when the load drops. Cron is the wrong tool for that, and a loop with sleep is fragile. Tools such as at and batch are built for one-off work, and the shell gives you simpler building blocks for short delays. This unit covers those building blocks, the timeout command that limits a job, and the trade-offs you accept with each.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,343 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-one-off-and-delayed-jobs" data-action="quick-jump" data-target="check-slider-one-off-and-delayed-jobs">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-one-off-and-delayed-jobs" data-action="quick-jump" data-target="topic-takeaways-one-off-and-delayed-jobs">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Three kinds of delay</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The at command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Delay in the shell</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Limiting a job with timeout</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Reporting that a delayed job ran</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Choosing a tool</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: delay and limit</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Three kinds of delay</h2><p>A delayed job waits for a time, a condition, or an event before it runs. A timed job starts at a specific moment, such as 18:00 tomorrow. A conditional job starts when the system load is low, which is what batch is for. An event job starts after another command finishes. The shell can express the second and third kinds with wait and with &amp;&amp;, while cron and at express the first kind with a clock.</p><p>The choice matters because each tool has a different failure mode. A job tied to a clock is missed if the machine is off at that moment, unless the tool catches up. A job started in the background of your shell is lost when the shell exits, unless you protect it as the nohup lesson showed.</p><h2 id="topic-sec-2">The at command</h2><p>The at command reads a job from standard input and runs it at a time you give. It keeps the job in a queue that is managed by a daemon, so the job survives your logout. Typical usage is at followed by a time such as now plus five minutes, or 18:00. The batch command is related, and it runs a job when the load average drops below a threshold.</p><p>The at command is not installed on this lab machine, and the daemon that runs its queue is not running either. On a system that has it, you can ask at to list the queue with atq. The usual reason for a missing at is that minimal images leave it out, so check with command -v before you rely on it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">command <span class="tok-op">-</span>v at <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;at is not installed here&quot;</span></code></pre></div><h2 id="topic-sec-3">Delay in the shell</h2><p>A subshell with a sleep can run a command later, without any scheduler. The parentheses create the child, sleep waits, and the command runs when the sleep ends. The ampersand moves the whole group to the background, so the terminal is free for other work.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">(sleep <span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> later <span class="tok-op">&gt;</span> later<span class="tok-op">.</span>txt) <span class="tok-op">&amp;</span>
+wait
+cat later<span class="tok-op">.</span>txt</code></pre></div><p>The wait builtin blocks until the background group has finished, which makes the example deterministic. Without the wait, the cat would run before the file exists. The pattern is fine for a short delay in a script, but it ends when the shell exits, so it is not a substitute for a scheduler.</p><h2 id="topic-sec-4">Limiting a job with timeout</h2><p>The timeout command runs another command and stops it after a time limit. If the limit is reached, it sends a signal, which is SIGTERM by default, and it exits with status 124. The status is a useful signal in its own right, because a script can distinguish a job that timed out from one that failed.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">timeout <span class="tok-num">2</span> sleep <span class="tok-num">10</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The sleep is set to run for ten seconds, but timeout stops it after two. The status line prints 124, which means the command was cut short. Use timeout for any job that might hang, such as a network request, so that one stuck command does not block the rest of a schedule.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>timeout can send a different signal with the -s option, and it can send KILL after a grace period with -k. A program that catches SIGTERM may need the stronger signal to stop, which the signals lesson of the previous module described.</p></div><h2 id="topic-sec-5">Reporting that a delayed job ran</h2><p>A one-off job should leave a record that it ran and how it ended. The simplest record is a line in a log file that includes the status. Write the log line in the same command, so that the record exists even when the job fails partway. This is the same habit as the cron redirection in the previous unit, applied to a single job.</p><h2 id="topic-sec-6">Choosing a tool</h2><p>Use cron for a repeated job with a fixed schedule. Use at for one job at a set time on a system that has it. Use a backgrounded subshell with a wait for a short delay inside a script. Use timeout to put a limit on any command that might not finish. Use batch when the job should run only when the machine is idle. The right answer is usually the one with the fewest moving parts that still survives the events you care about.</p><p>A delayed job also needs a plan for failure. If the delay is long, the machine may reboot before the job runs, and an in-memory sleep is lost with it. For work that must happen after a reboot, a scheduled entry that the system reads at boot is the right tool, while a subshell is only for work that is short enough to finish in the same session. Decide which case you are in before you write the job, because the two cases need different tools.</p><p>Timeouts need the same care. A timeout that is too short kills good work, and a timeout that is too long hides a hang until the schedule has already slipped. Measure a typical run first, and set the limit at a comfortable multiple of that time. Record the limit in the script next to the timeout call, so that the next person who reads the job knows why it is set to that value.</p><h2 id="topic-sec-7">Hands-on: delay and limit</h2><p>Run a delayed write and a timed-out sleep, and save the results in files. The first file proves that the delayed job ran, and the second records the exit status of the limited job.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">(sleep <span class="tok-num">1</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> delayed <span class="tok-op">&gt;</span> delayed<span class="tok-op">.</span>txt) <span class="tok-op">&amp;</span>
+wait
+timeout <span class="tok-num">1</span> sleep <span class="tok-num">5</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span> <span class="tok-op">&gt;</span> timeout<span class="tok-op">.</span>txt
+cat delayed<span class="tok-op">.</span>txt timeout<span class="tok-op">.</span>txt</code></pre></div><p>The file delayed.txt holds one word, and timeout.txt holds the status line. The status should be 124. Those two results are the pattern to check whenever you write a one-off job.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-one-off-and-delayed-jobs" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Limit a job and run a delayed command</h2>
+            <p class="build-lab-card__desc">Use timeout to stop a sleep and record status 124, then run a delayed write and wait for it.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="one-off-and-delayed-jobs" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Stop a sleep with timeout</div>
+                <div class="build-lab-step-card__concept">Run sleep for five seconds under a one-second limit. Save the exit status in timeout.txt in the form status=N. ``<code>bash
+timeout 1 sleep 5; echo &quot;status=$?&quot; &gt; timeout.txt
+</code>`` The status should be 124, which means timeout stopped the command.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put timeout 1 in front of sleep 5. Then echo the status right after.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="one-off-and-delayed-jobs" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Run a delayed write and wait for it</div>
+                <div class="build-lab-step-card__concept">Put a group in parentheses, sleep one second, then write the word delayed into delayed.txt. Send the group to the background and wait for it. ``<code>bash
+(sleep 1; echo delayed &gt; delayed.txt) &amp;
+wait
+</code>`` After wait returns, delayed.txt holds the word delayed.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The ampersand goes after the closing parenthesis. The wait builtin must come after it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="one-off-and-delayed-jobs" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-one-off-and-delayed-jobs">
+      <section class="check-slider" data-slug="one-off-and-delayed-jobs" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Exit status of timeout" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Delayed group" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Missing at command" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Job that must survive a reboot" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-one-off-and-delayed-jobs-q1" data-type="mcq" data-slug="one-off-and-delayed-jobs" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Exit status of timeout</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which exit status does timeout use when it stops a command because the time limit was reached?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-one-off-and-delayed-jobs-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q1" value="0" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q1" value="1" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q1" value="2" />
+            <span>143</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q1" value="3" />
+            <span>124</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="one-off-and-delayed-jobs-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-one-off-and-delayed-jobs-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">timeout exits with 124 when the limit is reached. 143 is what a shell reports for a process killed by SIGTERM, which is a different signal path.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-one-off-and-delayed-jobs-q2" data-type="mcq" data-slug="one-off-and-delayed-jobs" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Delayed group</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the line (sleep 2; echo later &gt; later.txt) &amp; followed by wait do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-one-off-and-delayed-jobs-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q2" value="0" />
+            <span>Runs the group in the background and waits until it finishes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q2" value="1" />
+            <span>Runs the echo first, then sleeps</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q2" value="2" />
+            <span>Deletes later.txt after two seconds</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q2" value="3" />
+            <span>Starts a daemon that survives logout</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="one-off-and-delayed-jobs-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-one-off-and-delayed-jobs-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The parentheses form a group, the ampersand sends it to the background, and wait blocks until it finishes. The echo runs after the sleep, not before.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-one-off-and-delayed-jobs-q3" data-type="mcq" data-slug="one-off-and-delayed-jobs" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Missing at command</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">On this lab machine, command -v at prints nothing. Which conclusion is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-one-off-and-delayed-jobs-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q3" value="0" />
+            <span>at is installed but its daemon is off</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q3" value="1" />
+            <span>at has been replaced by cron automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q3" value="2" />
+            <span>at is not available here, so do not rely on it for one-off jobs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q3" value="3" />
+            <span>at can only run as root</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="one-off-and-delayed-jobs-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-one-off-and-delayed-jobs-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An empty result from command -v means the name is not found on the PATH, so at is not available. The unit uses subshells and timeout for one-off work on this machine.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-one-off-and-delayed-jobs-q4" data-type="mcq" data-slug="one-off-and-delayed-jobs" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Job that must survive a reboot</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A job must run after the next reboot, and it is started as a background subshell with a sleep. Why is that a poor choice?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-one-off-and-delayed-jobs-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q4" value="0" />
+            <span>Subshells cannot use sleep</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q4" value="1" />
+            <span>wait cannot be used with subshells</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q4" value="2" />
+            <span>Background jobs always run before the boot finishes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-one-off-and-delayed-jobs-q4" value="3" />
+            <span>The subshell is lost with the session, so work that must survive a reboot needs a scheduled entry read at boot</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="one-off-and-delayed-jobs-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-one-off-and-delayed-jobs-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A subshell lives only as long as its session and does not survive a reboot. Work that must run after a reboot belongs in a schedule the system reads at boot.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-one-off-and-delayed-jobs">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">at and batch run one-off jobs from a managed queue, but this lab machine has neither at nor its daemon.</div><div class="takeaways__item">A subshell with sleep, followed by wait, runs a short delayed command inside a script.</div><div class="takeaways__item">timeout stops a command after a limit and exits with status 124, which lets a script tell a timeout from a failure.</div><div class="takeaways__item">Choose the tool with the fewest moving parts that still survives the events you care about.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> timeout(1) - GNU Coreutils Manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/at.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> at(1) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Lists of Commands</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-one-off-and-delayed-jobs">
@@ -896,6 +1222,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Three kinds of delay</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The at command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Delay in the shell</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Limiting a job with timeout</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Reporting that a delayed job ran</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Choosing a tool</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: delay and limit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-one-off-and-delayed-jobs">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-one-off-and-delayed-jobs">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-one-off-and-delayed-jobs">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1370,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

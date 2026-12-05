@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: Why GNU grep Is Fast — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: Why GNU grep Is Fast: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="grep often searches gigabytes in the time it takes to read them from disk. It does not get that speed from a single trick. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: Why GNU grep Is Fast — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: Why GNU grep Is Fast: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="grep often searches gigabytes in the time it takes to read them from disk. It does not get that speed from a single trick. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-why-grep-is-fast/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-why-grep-is-fast.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: Why GNU grep Is Fast — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: Why GNU grep Is Fast: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="grep often searches gigabytes in the time it takes to read them from disk. It does not get that speed from a single trick. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-why-grep-is-fast.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: Why GNU grep Is Fast",
-  "description": "System Deep-Dive: Why GNU grep Is Fast: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "grep often searches gigabytes in the time it takes to read them from disk. It does not get that speed from a single trick. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-why-grep-is-fast.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-why-grep-is-fast/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-why-grep-is-fast" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-why-grep-is-fast">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>grep often searches gigabytes in the time it takes to read them from disk. It does not get that speed from a single trick. It reads large blocks, avoids work for lines that cannot match, compiles patterns into state machines, and gives up as soon as it has its answer. This case study follows one search from the file system to the printed line and shows the decisions that make each step cheap.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,255 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-why-grep-is-fast" data-action="quick-jump" data-target="check-slider-case-why-grep-is-fast">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-why-grep-is-fast" data-action="quick-jump" data-target="topic-takeaways-case-why-grep-is-fast">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The problem grep is solving</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Search the buffer, not each line</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Fixed strings: a skip table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Regular expressions: a compiled state machine</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Literal prefilters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Avoiding decoding work</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>What to take from it</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 6: Text Processing: grep, sed & awk.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem grep is solving</h2><p>Suppose you search a 2 GB log for one word. A naive program would read the file one line at a time, split each line into characters, and compare the pattern at every position. Each step costs a little, and a few billion small costs add up to minutes. GNU grep is written to avoid nearly all of that work. It is a useful case study because each speed-up is a general idea that you can apply in your own code.</p><p>The starting point is the operating system. Reading a file through a large buffer costs far less than reading it through many small calls, so grep asks the kernel for big chunks of data at a time. The cost of a system call is paid once per chunk, not once per line.</p><h2 id="topic-sec-2">Search the buffer, not each line</h2><p>Rather than handing one line at a time to the matcher, grep works on the buffer. It searches the whole chunk for the pattern, and only when it finds a candidate does it work out the line boundaries around that position. Most of a typical log contains no match, so most of the bytes are skipped in a single scan. The line structure is computed only where it is needed.</p><p>You can see the effect in the behavior of simple options. With <code>-q</code>, grep stops at the first match, so it never reads the rest of a file that already answered the question. That early exit is why <code>grep -q</code> in an <code>if</code> is cheap even on huge inputs.</p><h2 id="topic-sec-3">Fixed strings: a skip table</h2><p>When the pattern is a fixed string, grep can use an algorithm based on a skip table, in the family of Boyer-Moore searches. The matcher compares the last character of the pattern first. When it sees a mismatch, it can jump ahead by a distance taken from a table built from the pattern, rather than moving one position at a time. For long words, most positions are skipped without being examined. This is why <code>grep -F</code> on a plain word is often faster than a regex that means the same thing.</p><p>GNU grep keeps this logic in a module for keyword sets, which also handles several fixed strings at once. You can feel the difference by comparing a word search with the same search written as a regular expression on a large file.</p><h2 id="topic-sec-4">Regular expressions: a compiled state machine</h2><p>For a true regex, grep cannot skip characters in the same way. Instead it compiles the pattern into a deterministic finite automaton, sometimes called a DFA. The automaton is a table of states. Reading one byte moves the matcher to the next state with a single table lookup, so the cost per byte is constant and small. Building the table is the expensive part, and it happens once before the search starts.</p><p>Lazy construction helps further. States are built as they are first reached, so the matcher does not pay for combinations of characters that never appear in the input. For most patterns the search cost stays close to the input length, which is far more predictable than backtracking engines, although a DFA can use a lot of memory for unusual patterns.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Backreferences such as <code>\(a\)\1</code> cannot be expressed as a plain automaton. When a pattern uses them, grep falls back to a slower matcher, which is why they are noticeably slower than other regexes.</p></div><h2 id="topic-sec-5">Literal prefilters</h2><p>A clever shortcut is to look for a literal part of a pattern first. In a pattern such as <code>error.*timeout</code>, the word error is a required substring, so the search can use the fast fixed-string matcher to find lines that contain error, and only run the full automaton on those. Lines without the literal are rejected without any regex work. This is one of the main reasons that a pattern with a clear literal core is fast.</p><h2 id="topic-sec-6">Avoiding decoding work</h2><p>In a UTF-8 locale, the characters in a file have variable width, and matching must respect character boundaries. grep therefore checks whether the input is plain ASCII. For ASCII data the byte and character views are the same, and grep takes faster paths. Setting <code>LC_ALL=C</code> makes that explicit, which is a practical speed-up for large searches on data you know is ASCII. The trade-off is that character classes then follow bytes, not letters in other scripts.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">LC_ALL<span class="tok-op">=</span>C grep <span class="tok-op">-</span>c ERROR app<span class="tok-op">.</span>log</code></pre></div><p>On ASCII input this prints the same count as the default run, and it is the safe choice when speed matters. The lab input here is tiny, so you will not see a timing difference, but the habit is useful on big files.</p><h2 id="topic-sec-7">What to take from it</h2><p>The lessons generalize beyond grep. Read in large blocks. Skip work for data that cannot match. Compile a pattern once and reuse the compiled form. Stop as soon as the answer is known. When you write your own pipeline, these choices decide whether a tool takes a second or a minute, and when a command feels slow, the first question to ask is which of these steps it is doing.</p></div></article><div id="check-slider-case-why-grep-is-fast">
+      <section class="check-slider" data-slug="case-why-grep-is-fast" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Regex matching strategy" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Why -q is cheap" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Regex that needs a slower matcher" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Prefiltering a regex" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-grep-is-fast-q1" data-type="mcq" data-slug="case-why-grep-is-fast" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Regex matching strategy</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which technique lets GNU grep examine each byte of input with a constant amount of work for a typical regex?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-grep-is-fast-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q1" value="0" />
+            <span>A deterministic finite automaton</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q1" value="1" />
+            <span>A recursive backtracking parser that retries each position</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q1" value="2" />
+            <span>A hash table of every line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q1" value="3" />
+            <span>A full copy of the file in memory</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-grep-is-fast-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-grep-is-fast-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A DFA moves from state to state with one table lookup per byte, so the cost per byte is constant. Backtracking can take far more work on some inputs, and the other two options are not how grep matches.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-grep-is-fast-q2" data-type="mcq" data-slug="case-why-grep-is-fast" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why -q is cheap</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A grep -q search on a 2 GB file finds its match near the start. Why is the search cheap?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-grep-is-fast-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q2" value="0" />
+            <span>-q prints nothing, so the output is cheap</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q2" value="1" />
+            <span>-q stops at the first match, so the rest of the file is never read</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q2" value="2" />
+            <span>-q skips compiling the regex</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q2" value="3" />
+            <span>-q sorts the file before searching</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-grep-is-fast-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-grep-is-fast-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Quiet mode only needs to know whether a match exists, so grep can exit as soon as it finds one. Printing less does not make the reading cheaper, and the regex still has to be compiled.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-grep-is-fast-q3" data-type="mcq" data-slug="case-why-grep-is-fast" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Regex that needs a slower matcher</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which pattern forces grep onto its slower matcher, because it cannot be represented as a simple automaton?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-grep-is-fast-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q3" value="0" />
+            <span>grep &#039;ab*c&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q3" value="1" />
+            <span>grep -F &#039;a.b&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q3" value="2" />
+            <span>grep -E &#039;(a)\1&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q3" value="3" />
+            <span>grep &#039;^abc$&#039;</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-grep-is-fast-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-grep-is-fast-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A backreference such as \1 refers to text that was matched earlier, and that cannot be expressed as a plain automaton. The other patterns are ordinary regexes or fixed strings.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-grep-is-fast-q4" data-type="mcq" data-slug="case-why-grep-is-fast" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Prefiltering a regex</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">For the pattern [0-9]+ ERROR, which part makes the best literal prefilter, meaning a fixed string that every match must contain?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-grep-is-fast-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q4" value="0" />
+            <span>The character class [0-9]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q4" value="1" />
+            <span>The text &#039; ERROR&#039;, which every match must contain</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q4" value="2" />
+            <span>The plus sign</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-grep-is-fast-q4" value="3" />
+            <span>Nothing, because bracket expressions cannot be prefiltered</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-grep-is-fast-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-grep-is-fast-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Every matching line must contain the literal text ERROR with its preceding space, so grep can search for that fixed string first and skip lines without it. The character class and the plus sign are not fixed text.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-why-grep-is-fast">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">grep reads large buffers and searches them as a whole, so most of the input is scanned in one pass rather than line by line.</div><div class="takeaways__item">Fixed strings use a skip-table search, and regexes are compiled into a state machine that takes constant time per byte.</div><div class="takeaways__item">A literal part of a regex lets grep reject most lines with a fast fixed-string match before running the full matcher.</div><div class="takeaways__item">Backreferences force a slower matcher, and LC_ALL=C avoids multibyte work when the data is ASCII.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://www.gnu.org/software/sed/manual/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU sed manual</a><a class="further-reading__link" href="https://www.gnu.org/software/gawk/manual/gawk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU gawk manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/regex.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> regex(7) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/grep.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> grep(1) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel documentation: the Linux kernel documentation index</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-why-grep-is-fast">
@@ -896,6 +1134,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The problem grep is solving</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Search the buffer, not each line</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Fixed strings: a skip table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Regular expressions: a compiled state machine</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Literal prefilters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Avoiding decoding work</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">What to take from it</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-why-grep-is-fast">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-why-grep-is-fast">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1278,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

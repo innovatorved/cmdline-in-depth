@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Linting Scripts with ShellCheck — Command Line In Depth</title>
-  <meta name="description" content="Linting Scripts with ShellCheck: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="A linter reads your script without running it and reports code that is likely to be wrong. ShellCheck is the standard linter for shell scripts.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Linting Scripts with ShellCheck — Command Line In Depth">
-  <meta property="og:description" content="Linting Scripts with ShellCheck: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="A linter reads your script without running it and reports code that is likely to be wrong. ShellCheck is the standard linter for shell scripts.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/linting-with-shellcheck/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/linting-with-shellcheck.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Linting Scripts with ShellCheck — Command Line In Depth">
-  <meta name="twitter:description" content="Linting Scripts with ShellCheck: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="A linter reads your script without running it and reports code that is likely to be wrong. ShellCheck is the standard linter for shell scripts.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/linting-with-shellcheck.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Linting Scripts with ShellCheck",
-  "description": "Linting Scripts with ShellCheck: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "A linter reads your script without running it and reports code that is likely to be wrong. ShellCheck is the standard linter for shell scripts.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/linting-with-shellcheck.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/linting-with-shellcheck/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="linting-with-shellcheck" data-draft>
+    <div class="main__content" id="reader" data-prerendered="linting-with-shellcheck">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Linting Scripts with ShellCheck</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 15: Robust Scripts, Traps & Debugging</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A linter reads your script without running it and reports code that is likely to be wrong. ShellCheck is the standard linter for shell scripts. It knows the quoting, word splitting, and portability rules that cause most real bugs, and it names each problem with a code such as SC2086 so you can look up the explanation. Even when you cannot install it, learning what it looks for makes you a better reviewer of shell code.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,346 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-linting-with-shellcheck" data-action="quick-jump" data-target="check-slider-linting-with-shellcheck">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-linting-with-shellcheck" data-action="quick-jump" data-target="topic-takeaways-linting-with-shellcheck">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What ShellCheck checks</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>An example of a finding</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Running ShellCheck</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Checking syntax with bash -n</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Fixing a quoting warning</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>A review checklist</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: find the bug by hand</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 15: Robust Scripts, Traps & Debugging.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What ShellCheck checks</h2><p>ShellCheck parses a script and flags constructs that are valid but risky. The most frequent findings concern unquoted variables, which split at spaces and expand globs, the use of backticks instead of <code>$(...)</code>, reads of unset variables, and <code>cd</code> without a failure check. It also flags bashisms when the script declares itself as POSIX sh. Each finding has a code, and the tool documentation explains the fix.</p><p>ShellCheck is a static tool. It does not run your script, so it cannot see the values that will be present at run time. That is why its warnings are suggestions to think about, not proof of a bug, and why you still need to test.</p><h2 id="topic-sec-2">An example of a finding</h2><p>Consider a script that copies a file whose name comes from an argument. The unquoted form works for simple names and fails for names with spaces, which is exactly the kind of case a linter is designed to catch.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cp $<span class="tok-num">1</span> <span class="tok-op">/</span>backup<span class="tok-op">/</span></code></pre></div><p>ShellCheck reports SC2086, which says the variable should be quoted to prevent word splitting and globbing. The corrected line, <code>cp "$1" /backup/</code>, passes the argument as one word. This is the single most common fix in shell code reviews.</p><h2 id="topic-sec-3">Running ShellCheck</h2><p>ShellCheck is usually installed as a separate package and run as <code>shellcheck script.sh</code>. It prints each warning with its line number and code. Many editors show the same warnings inline. You can silence a single finding with a comment such as <code># shellcheck disable=SC2086</code> placed directly above the line, but do that only after you have understood why the warning applies and decided that the code is correct.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab machine for this course does not include ShellCheck. The lab uses bash -n, which is part of bash itself, to check syntax. The habits in this unit still apply on any machine where ShellCheck is available.</p></div><h2 id="topic-sec-4">Checking syntax with bash -n</h2><p>The <code>-n</code> option tells bash to read a script and check its syntax without running any commands. It catches unbalanced quotes, a missing <code>fi</code>, and a missing <code>done</code>. It is a fast first check, and it is always available.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;if [ 1 -eq 1 ]; then&quot;</span> <span class="tok-str">&quot;  echo yes&quot;</span> <span class="tok-op">&gt;</span> broken<span class="tok-op">.</span>sh
+bash <span class="tok-op">-</span>n broken<span class="tok-op">.</span>sh<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The check reports a syntax error about unexpected end of file, because the <code>if</code> was never closed, and the status is 2. A script with correct syntax returns status 0 from <code>bash -n</code>, but that does not prove it does the right thing.</p><h2 id="topic-sec-5">Fixing a quoting warning</h2><p>Use the same mindset as ShellCheck when you write code. Quote every expansion unless you want word splitting, and prefer the <code>$(...)</code> form for command substitution. The next block shows a line that is correct for a name with a space and that a linter would accept.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&quot;my notes.txt&quot;</span>
+touch <span class="tok-str">&quot;$name&quot;</span>
+ls <span class="tok-op">-</span>l <span class="tok-str">&quot;$name&quot;</span></code></pre></div><p>The file has one name with a space, which the quotes preserved. If the quotes were missing, <code>touch</code> would create two files.</p><h2 id="topic-sec-6">A review checklist</h2><p>When you review a script without a linter, check the common items in order. Is every expansion quoted? Does every <code>cd</code> and <code>rm</code> have a failure check? Are temporary files created with mktemp and removed in a trap? Does the script start with strict mode? Each question maps to a ShellCheck category, and asking them by hand catches much of what the tool would report.</p><h2 id="topic-sec-7">Hands-on: find the bug by hand</h2><p>Run the syntax check on a deliberately broken script, and read the error. The lab for this unit asks you to write one broken script, record its syntax error, and then write a corrected script that quotes its variable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;echo \&quot;unterminated&quot;</span> <span class="tok-op">&gt;</span> bad<span class="tok-op">.</span>sh
+bash <span class="tok-op">-</span>n bad<span class="tok-op">.</span>sh<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The check reports an unexpected end of file, because the double quote is never closed, and the status is 2.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-linting-with-shellcheck" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read a syntax error and fix quoting</h2>
+            <p class="build-lab-card__desc">Create a broken script, save bash -n&#039;s complaint, then write a quoted version that handles a name with a space.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="linting-with-shellcheck" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Record a syntax error</div>
+                <div class="build-lab-step-card__concept">Create broken.sh in /workspace with two lines: if [ 1 -eq 1 ]; then and echo yes. The if is never closed. Run bash -n on the file and save its error output to syntax.txt: ``<code>bash
+printf &#039;%s\n&#039; &#039;if [ 1 -eq 1 ]; then&#039; &#039;  echo yes&#039; &gt; broken.sh
+bash -n broken.sh 2&gt; syntax.txt
+</code>`` Open syntax.txt and read the message.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Redirect standard error with 2&gt; syntax.txt. The message should name the line and say syntax error.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="linting-with-shellcheck" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a quoted script</div>
+                <div class="build-lab-step-card__concept">Create fixed.sh in /workspace. It takes its first argument into a variable named name and prints it with printf, quoting the variable: ``<code>bash
+cat &gt; fixed.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+name=$1
+printf &#039;%s\n&#039; &quot;$name&quot;
+EOF
+</code>`` Run it with the argument &quot;my notes.txt&quot;. It must print one line with the whole name.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Quote the variable in the printf call. Without quotes, the name is split at the space and printf prints two lines.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="linting-with-shellcheck" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-linting-with-shellcheck">
+      <section class="check-slider" data-slug="linting-with-shellcheck" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Syntax check without running" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: The unquoted argument" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Quoting that keeps one word" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Reading a syntax error" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-linting-with-shellcheck-q1" data-type="mcq" data-slug="linting-with-shellcheck" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Syntax check without running</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command, available on the lab machine, checks a script&#039;s syntax without running any of its commands?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-linting-with-shellcheck-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q1" value="0" />
+            <span>bash -n script.sh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q1" value="1" />
+            <span>tree script.sh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q1" value="2" />
+            <span>strace script.sh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q1" value="3" />
+            <span>tmux script.sh</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="linting-with-shellcheck-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-linting-with-shellcheck-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">bash -n reads the script and reports syntax errors without executing commands. strace and tmux do not check syntax, and tree lists directories.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-linting-with-shellcheck-q2" data-type="mcq" data-slug="linting-with-shellcheck" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The unquoted argument</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs cp $1 /backup/ and is called with the argument my file.txt. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-linting-with-shellcheck-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q2" value="0" />
+            <span>It copies one file named my file.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q2" value="1" />
+            <span>It treats my and file.txt as two separate source names, which is the word splitting problem</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q2" value="2" />
+            <span>It copies the file to /backup/my</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q2" value="3" />
+            <span>It stops with a syntax error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="linting-with-shellcheck-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-linting-with-shellcheck-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Unquoted $1 is split at the space, so cp receives two sources, my and file.txt. ShellCheck reports this pattern as SC2086, and the fix is to quote the expansion.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-linting-with-shellcheck-q3" data-type="mcq" data-slug="linting-with-shellcheck" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Quoting that keeps one word</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A variable f holds the name my notes.txt. Which command passes it as one argument to cp?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-linting-with-shellcheck-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q3" value="0" />
+            <span>cp &quot;$f&quot;dest/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q3" value="1" />
+            <span>cp $f dest/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q3" value="2" />
+            <span>cp &quot;$f&quot; dest/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q3" value="3" />
+            <span>cp ${f} dest/ with the value split</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="linting-with-shellcheck-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-linting-with-shellcheck-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Double quotes around the expansion keep the whole name as one word. The other forms split at the space, and cp &quot;$f&quot;dest/ joins the name to dest/ into a different path.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-linting-with-shellcheck-q4" data-type="mcq" data-slug="linting-with-shellcheck" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading a syntax error</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file bad.sh contains one line, echo &quot;unterminated. What does bash -n bad.sh report?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-linting-with-shellcheck-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q4" value="0" />
+            <span>The text unterminated, with status 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q4" value="1" />
+            <span>Nothing, because bash -n only checks commands</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q4" value="2" />
+            <span>A warning, and status 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-linting-with-shellcheck-q4" value="3" />
+            <span>A syntax error about unexpected end of file, with a non-zero status</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="linting-with-shellcheck-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-linting-with-shellcheck-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The double quote is never closed, so the parser reaches the end of the file inside a quoted string and reports a syntax error with status 2. A syntax check fails on this even though the script never runs.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-linting-with-shellcheck">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">ShellCheck is a static linter that reports risky shell constructs by code, and its most common finding is an unquoted variable such as SC2086.</div><div class="takeaways__item">A linter cannot see run-time values, so its warnings are reasons to check the code, not proof of a bug.</div><div class="takeaways__item">bash -n checks syntax without running the script and is always available on the lab machine.</div><div class="takeaways__item">A manual review checklist covers quoting, cd and rm failure checks, temporary files, and strict mode.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://www.shellcheck.net/wiki/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.shellcheck.net/wiki</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/flock.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> flock(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/mktemp.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mktemp(1) man page</a>
+            <a class="further-reading__link" href="https://github.com/koalaman/shellcheck" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ShellCheck project documentation</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Invoking Bash (-n)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): Quoting</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-linting-with-shellcheck">
@@ -896,6 +1225,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What ShellCheck checks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">An example of a finding</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Running ShellCheck</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Checking syntax with bash -n</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Fixing a quoting warning</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">A review checklist</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: find the bug by hand</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-linting-with-shellcheck">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-linting-with-shellcheck">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-linting-with-shellcheck">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1373,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

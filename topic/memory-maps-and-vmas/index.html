@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Memory Maps: /proc/PID/maps — Command Line In Depth</title>
-  <meta name="description" content="Memory Maps: /proc/PID/maps: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="A process sees one large address space, but the kernel divides it into regions: code, data, heap, stack, and every shared library.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Memory Maps: /proc/PID/maps — Command Line In Depth">
-  <meta property="og:description" content="Memory Maps: /proc/PID/maps: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="A process sees one large address space, but the kernel divides it into regions: code, data, heap, stack, and every shared library.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/memory-maps-and-vmas/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/memory-maps-and-vmas.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Memory Maps: /proc/PID/maps — Command Line In Depth">
-  <meta name="twitter:description" content="Memory Maps: /proc/PID/maps: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="A process sees one large address space, but the kernel divides it into regions: code, data, heap, stack, and every shared library.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/memory-maps-and-vmas.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Memory Maps: /proc/PID/maps",
-  "description": "Memory Maps: /proc/PID/maps: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "A process sees one large address space, but the kernel divides it into regions: code, data, heap, stack, and every shared library.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/memory-maps-and-vmas.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/memory-maps-and-vmas/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="memory-maps-and-vmas" data-draft>
+    <div class="main__content" id="reader" data-prerendered="memory-maps-and-vmas">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Memory Maps: /proc/PID/maps</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 17: Syscalls, Namespaces & cgroups</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A process sees one large address space, but the kernel divides it into regions: code, data, heap, stack, and every shared library. Each region is a virtual memory area, or VMA. The file /proc/PID/maps lists them, so you can answer questions such as which libraries a program loaded and where its stack lives.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,363 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-memory-maps-and-vmas" data-action="quick-jump" data-target="check-slider-memory-maps-and-vmas">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-memory-maps-and-vmas" data-action="quick-jump" data-target="topic-takeaways-memory-maps-and-vmas">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Virtual addresses and regions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Reading the map</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Shared libraries are just mappings</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>The stack and the heap</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Counting and comparing</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Address space layout randomization</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>When a region grows</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Reading the permissions column</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 17: Syscalls, Namespaces & cgroups.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Virtual addresses and regions</h2><p>Programs use virtual addresses. The kernel and the processor translate those addresses into physical memory pages, and the translation is set per process. The address space is not one block. It is a list of regions, each with a start, an end, and a set of rights. A region might hold the program code, a writable data segment, the heap that <code>malloc</code> grows, the stack for function calls, or a file that was mapped with <code>mmap</code>.</p><p>The kernel calls each region a virtual memory area. It stores them in a sorted structure and checks every memory access against them. An access outside every region produces a segmentation fault, and an access that breaks the rights of its region, such as a write to read-only code, does the same.</p><h2 id="topic-sec-2">Reading the map</h2><p>The file <code>/proc/PID/maps</code> prints one line per region. A typical line has six fields: the address range, the permissions, the offset into the backing file, the device, the inode number, and the pathname. The permissions are four characters: read, write, execute, and either p for private or s for shared. Regions with no pathname are anonymous memory, and special labels such as <code>[heap]</code>, <code>[stack]</code>, and <code>[vdso]</code> name the others.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>maps <span class="tok-op">&gt;</span> maps<span class="tok-op">.</span>txt<span class="tok-op">;</span> head <span class="tok-op">-</span>n <span class="tok-num">5</span> maps<span class="tok-op">.</span>txt</code></pre></div><p>The first lines are usually the program code, which has permissions like <code>r-xp</code>. It is readable and executable, but not writable, which protects code from being changed while it runs. Later lines show data and the loader.</p><h2 id="topic-sec-3">Shared libraries are just mappings</h2><p>A dynamically linked program does not contain the code of the C library. At startup, the dynamic loader maps each shared library file into the address space, and the regions show the library paths in the last field. The library code is mapped with execute permission, and its data is private to the process, which is why a library file can be shared by many processes without copying the code into memory for each one.</p><p>On the lab machine the C library is musl, the one that Alpine Linux uses, so the loader and library names contain musl. Filter for the suffix <code>.so</code> to see them.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039;{print $6}&#039;</span> maps<span class="tok-op">.</span>txt <span class="tok-op">|</span> grep <span class="tok-op">/</span> <span class="tok-op">|</span> sort <span class="tok-op">-</span>u <span class="tok-op">|</span> grep <span class="tok-str">&#039;[.]so&#039;</span></code></pre></div><p>The awk command prints the sixth field, grep keeps lines that contain a slash, sort removes duplicates, and the final grep keeps the shared objects. The list is short because each library appears once even if it has several regions.</p><h2 id="topic-sec-4">The stack and the heap</h2><p>The stack is marked with <code>[stack]</code>. It grows downward and holds return addresses and local variables for each function call. The heap is marked <code>[heap]</code> on many programs, and it grows upward as <code>malloc</code> asks for more memory with <code>brk</code> or <code>mmap</code>. Large allocations often get their own anonymous mapping instead of extending the heap.</p><p>Reading the lines for these regions tells you whether memory is growing in the heap or in separate mappings, which matters when a program slowly uses more memory over time.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The pathnames in maps are the paths the file had when it was mapped. A file that was deleted after mapping shows "(deleted)" at the end of its line, and its memory stays in use until the process exits.</p></div><h2 id="topic-sec-5">Counting and comparing</h2><p>Counting executable regions with <code>awk</code> is a quick way to see how much code a program maps. Comparing two maps from different moments shows growth: a region whose range gets larger is a region that was extended. The format is stable enough that small awk scripts work across kernels, which is the reason the lab asks for these fields.</p><p>For a summary of memory use per process, the <code>VmRSS</code> and <code>VmSize</code> lines of the status file are easier to read than a full map.</p><h2 id="topic-sec-6">Address space layout randomization</h2><p>Each time a program starts, the kernel can place the stack, the heap, and the libraries at random addresses. This randomization makes it harder for an attacker to predict where code lives. The addresses in the map therefore differ from run to run, which is why the lab checks pathnames and permissions rather than addresses. A check that compared addresses would pass once and fail the next time.</p><p>Randomization does not change permissions or labels. A region named stack is a stack on every run, and a line with r-xp is code on every run. When you compare maps across runs, compare the pathnames and the permissions, and ignore the first field.</p><h2 id="topic-sec-7">When a region grows</h2><p>The heap grows when malloc needs more room, and the kernel grants it either by moving the program break or by creating a new mapping. A program that allocates many small pieces extends its heap region, while a single large allocation usually gets a region of its own. Taking two maps during a run shows which of these happened, and the line whose range got larger tells you where the memory went.</p><h2 id="topic-sec-8">Reading the permissions column</h2><p>The permission field is the fastest way to classify a region. A region with r-x and p is code that the loader mapped from a file, and it should never be writable. A region with rw and p is private data, such as the data segment or the heap, and it can change but is not visible to other processes. A region with s is shared, which means that writes are visible to any process that maps the same object, and shared memory is how some programs pass large data without copying it. A region with no permission bits at all, written as ---p, is reserved space that is not yet usable, which is common for guard pages that catch overflows.</p><p>Reading the field from top to bottom gives a quick picture of a program. Code comes first, then data, then the heap and the libraries, and the stack sits near the top of the user space. Most programs follow that order, so a region that breaks it is worth a second look.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-memory-maps-and-vmas" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read the memory map of a process</h2>
+            <p class="build-lab-card__desc">Save /proc/self/maps, find the shared libraries it lists, and count the executable regions.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="memory-maps-and-vmas" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the memory map</div>
+                <div class="build-lab-step-card__concept">Each line of /proc/PID/maps is one virtual memory area. The fields are the address range, the permissions, the offset, the device, the inode, and the path. Save the map of cat: ``<code>bash
+cat /proc/self/maps &gt; maps.txt
+</code>`` Open maps.txt and find a line with r-xp, which is readable and executable code, and a line for [stack].</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The permission field has four characters: read, write, execute, and private or shared. The label [stack] marks the stack.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="memory-maps-and-vmas" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the shared libraries</div>
+                <div class="build-lab-step-card__concept">The sixth field of each line is the path of the file that is mapped. Keep the unique paths that contain a slash and then keep the ones that name a shared object: ``<code>bash
+cat /proc/self/maps &gt; maps.txt
+awk &#039;{print $6}&#039; maps.txt | grep / | sort -u &gt; files.txt
+grep &#039;[.]so&#039; files.txt
+</code>`` The lines that the last grep prints are shared libraries. Write the list to files.txt and confirm it is not empty.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>awk prints the sixth field. Shared libraries end in .so, possibly followed by a version number.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="memory-maps-and-vmas" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Count the executable regions</div>
+                <div class="build-lab-step-card__concept">Count the lines in maps.txt whose permission field contains x. Save the count to exec-regions.txt: ``<code>bash
+cat /proc/self/maps &gt; maps.txt
+awk &#039;$2 ~ /x/&#039; maps.txt | wc -l &gt; exec-regions.txt
+</code>`` Open exec-regions.txt. The number should be at least 1.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The second field is the permission string. The pattern /x/ matches any line where that field contains the letter x.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="memory-maps-and-vmas" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-memory-maps-and-vmas">
+      <section class="check-slider" data-slug="memory-maps-and-vmas" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Reading the permission field" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Listing shared libraries" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: A failing address check" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Deleted mapped file" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-memory-maps-and-vmas-q1" data-type="mcq" data-slug="memory-maps-and-vmas" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading the permission field</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In /proc/PID/maps, what does the permission field r-xp mean?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-memory-maps-and-vmas-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q1" value="0" />
+            <span>Readable, writable, and executable, shared</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q1" value="1" />
+            <span>Readable and executable, private</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q1" value="2" />
+            <span>Read-only, shared</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q1" value="3" />
+            <span>Executable only</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="memory-maps-and-vmas-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-memory-maps-and-vmas-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The four characters are read, write, execute, and private or shared, so r-xp means readable and executable, private. The region has no write bit, which protects code from changes.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-memory-maps-and-vmas-q2" data-type="mcq" data-slug="memory-maps-and-vmas" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing shared libraries</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which pipeline lists the unique shared library paths in maps.txt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-memory-maps-and-vmas-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q2" value="0" />
+            <span>wc -l maps.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q2" value="1" />
+            <span>awk &#039;{print $2}&#039; maps.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q2" value="2" />
+            <span>awk &#039;{print $6}&#039; maps.txt | grep / | sort -u | grep &#039;[.]so&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q2" value="3" />
+            <span>cat /proc/self/status</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="memory-maps-and-vmas-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-memory-maps-and-vmas-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The sixth field is the pathname, so awk prints paths, grep keeps those with a slash, sort -u removes duplicates, and the last grep keeps .so files. The second field is the permission string, which does not hold paths.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-memory-maps-and-vmas-q3" data-type="mcq" data-slug="memory-maps-and-vmas" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">A failing address check</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A test compares the address range of the stack between two runs of the same program and fails. What is the right fix?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-memory-maps-and-vmas-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q3" value="0" />
+            <span>Compare the pathname and permissions instead of the address, because address space layout randomization moves addresses between runs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q3" value="1" />
+            <span>Run the program as root so the addresses stay fixed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q3" value="2" />
+            <span>Delete maps.txt before each run</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q3" value="3" />
+            <span>Compare the inode column, which is always the same</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="memory-maps-and-vmas-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-memory-maps-and-vmas-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Address space layout randomization changes the addresses on each run, so the test should check stable facts such as the label and the permissions. Running as root does not fix the addresses, and the inode column does not describe the stack.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-memory-maps-and-vmas-q4" data-type="mcq" data-slug="memory-maps-and-vmas" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Deleted mapped file</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A line in /proc/PID/maps ends with (deleted). What does that tell you?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-memory-maps-and-vmas-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q4" value="0" />
+            <span>The file was never mapped</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q4" value="1" />
+            <span>The region is the stack</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q4" value="2" />
+            <span>The kernel has removed the region from the process</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-memory-maps-and-vmas-q4" value="3" />
+            <span>The file was deleted after it was mapped, and its memory stays in use until the region is unmapped or the process exits</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="memory-maps-and-vmas-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-memory-maps-and-vmas-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel keeps the mapping alive after the file name is removed, so the memory remains in use until the region goes away. The other answers describe a region that does not exist or a different kind of region.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-memory-maps-and-vmas">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A process address space is a list of virtual memory areas, each with an address range, permissions, and a pathname or label.</div><div class="takeaways__item">/proc/PID/maps has six fields per line, with permissions such as r-xp for readable and executable code.</div><div class="takeaways__item">Shared libraries appear as mappings of their files, so a library is shared by many processes without copying its code.</div><div class="takeaways__item">The [stack] and [heap] labels mark the regions that grow during function calls and allocations.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/cgroup-v2</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/mmap.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mmap(2) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/proc.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation for /proc</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-memory-maps-and-vmas">
@@ -896,6 +1242,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Virtual addresses and regions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Reading the map</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Shared libraries are just mappings</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">The stack and the heap</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Counting and comparing</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Address space layout randomization</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">When a region grows</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Reading the permissions column</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-memory-maps-and-vmas">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-memory-maps-and-vmas">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-memory-maps-and-vmas">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1394,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Escaping &amp; Backslashes — Command Line In Depth</title>
-  <meta name="description" content="Escaping &amp; Backslashes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Quotes protect whole runs of text, but sometimes you need to protect a single character, such as a space, a dollar sign, or a quote.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Escaping &amp; Backslashes — Command Line In Depth">
-  <meta property="og:description" content="Escaping &amp; Backslashes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Quotes protect whole runs of text, but sometimes you need to protect a single character, such as a space, a dollar sign, or a quote.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/escaping-and-backslashes/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/escaping-and-backslashes.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Escaping &amp; Backslashes — Command Line In Depth">
-  <meta name="twitter:description" content="Escaping &amp; Backslashes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Quotes protect whole runs of text, but sometimes you need to protect a single character, such as a space, a dollar sign, or a quote.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/escaping-and-backslashes.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Escaping & Backslashes",
-  "description": "Escaping & Backslashes: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Quotes protect whole runs of text, but sometimes you need to protect a single character, such as a space, a dollar sign, or a quote.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/escaping-and-backslashes.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/escaping-and-backslashes/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="escaping-and-backslashes" data-draft>
+    <div class="main__content" id="reader" data-prerendered="escaping-and-backslashes">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Quotes protect whole runs of text, but sometimes you need to protect a single character, such as a space, a dollar sign, or a quote. The backslash does that job. It turns off the special meaning of the next character, and it also has a second role as a line continuation. Used carefully, it makes long commands readable, and used carelessly, it turns a sentence into a broken command.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,441 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-escaping-and-backslashes" data-action="quick-jump" data-target="check-slider-escaping-and-backslashes">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-escaping-and-backslashes" data-action="quick-jump" data-target="topic-takeaways-escaping-and-backslashes">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>A backslash removes the special meaning of one character</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Line continuation</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Escapes belong to the program that reads them</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Escaping inside a here-document</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Backslashes inside double quotes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Putting a single quote inside single quotes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Let printf do the quoting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>A practical rule</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">A backslash removes the special meaning of one character</h2>
+<p>Outside of single quotes, a backslash makes the next character literal. A backslash before a space joins two words into one, a backslash before a dollar sign stops parameter expansion, and a backslash before an asterisk stops filename expansion. A backslash before another backslash produces one literal backslash. The rule is simple, and it applies at the level of a single character, which makes it useful for protecting exactly one special symbol while leaving the rest of a word alone.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> \$HOME
+<span class="tok-kw">echo</span> a\ b
+<span class="tok-kw">echo</span> \<span class="tok-op">*</span>
+<span class="tok-kw">echo</span> \\</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">$HOME
+a b
+<span class="tok-op">*</span>
+\</code></pre></div>
+<p>The second line printed a single argument, <code>a b</code>, even though the command contains what looks like two words. The backslash joined them. This is an alternative to quoting, and it is useful when you are typing at the prompt, because a single backslash is quicker than a pair of quote marks.</p>
+<h2 id="topic-sec-2">Line continuation</h2>
+<p>When a backslash is the last character on a line, bash removes both the backslash and the newline that follows it. The two lines then act as one. This is how long commands are split across several lines in scripts and documentation. The removal is exact: no space is inserted, so you must put the space yourself if the words need one.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> alpha\
+beta</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">alphabeta</code></pre></div>
+<p>The output has no space between the two words, because none was typed. A common mistake is to put a space after the backslash. That space is a real character, and the backslash then protects it, so the next line is not a continuation at all. Check that the backslash is the very last character on the line.</p>
+<h2 id="topic-sec-3">Escapes belong to the program that reads them</h2>
+<p>A backslash sequence such as <code>\t</code> has no meaning to bash when it sits in an ordinary word. Whether it becomes a tab depends on the program. The <code>printf</code> builtin processes backslash escapes in its format string, so <code>printf 'a\tb\n'</code> prints a real tab. The <code>echo</code> builtin in bash does not process them by default, so <code>echo 'a\tb'</code> prints the four characters. When you see an escape that does not work, the first question is which program is supposed to interpret it. Bash handles escapes only in the quoting forms covered above and in the escapes of the here-document, and everything else is passed to the command as written.</p>
+<h2 id="topic-sec-4">Escaping inside a here-document</h2>
+<p>A here-document feeds several lines of text to a command. If the delimiter is unquoted, the text undergoes expansion, and the backslash keeps its special meaning for the dollar sign, the backtick, another backslash, and the newline. That lets you insert a variable and a literal dollar sign on the same line. The example writes the value of HOME and then the literal text $HOME.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&lt;&lt;</span>EOF
+home is $HOME
+literal is \$HOME
+EOF</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">home is <span class="tok-op">/</span>workspace
+literal is $HOME</code></pre></div>
+<p>If the delimiter is quoted, as in <code>&lt;&lt;'EOF'</code>, nothing in the text is expanded and every backslash is kept. Choose the quoted form for a block of text that contains many dollar signs, such as a script you are writing to a file.</p>
+<h2 id="topic-sec-5">Backslashes inside double quotes</h2>
+<p>Double quotes change the rules. Inside them, a backslash keeps its special meaning only before a dollar sign, a backtick, a double quote, another backslash, or a newline. Before any other character it is kept as written. The result is that a backslash is safe to use in a double-quoted path, as long as the next character is not one of those five.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&quot;cost: \$5&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;path: C:\temp&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;a \&quot;quoted\&quot; word&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">cost<span class="tok-op">:</span> $<span class="tok-num">5</span>
+path<span class="tok-op">:</span> C<span class="tok-op">:</span>\temp
+a <span class="tok-str">&quot;quoted&quot;</span> word</code></pre></div>
+<p>The middle line keeps its backslash because t is not a special character inside double quotes. That is exactly the behavior you want for a Windows-style path copied into a script, and it is exactly the surprise that makes people reach for single quotes instead.</p>
+<h2 id="topic-sec-6">Putting a single quote inside single quotes</h2>
+<p>Single quotes cannot contain a single quote, so the usual trick is to close the quoted string, add an escaped quote, and open a new string. The sequence <code>'\''</code> does this. It ends the first string, writes a literal quote with a backslash, and starts the next string. Adjacent pieces form one word, so the whole thing is one argument.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&#039;it&#039;</span>\<span class="tok-str">&#039;&#039;</span>s fine&#039;</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">it&#039;s fine</code></pre></div>
+<p>The pattern looks cryptic, but it is common in scripts that generate quoted strings. The ANSI-C form <code>$'it\'s'</code> is shorter where it is available. Choose whichever is easier for the next reader.</p>
+<h2 id="topic-sec-7">Let printf do the quoting</h2>
+<p>When you need to generate text that another shell will read back, do not write the escapes by hand. The <code>%q</code> format of <code>printf</code> prints a version of its argument with backslashes in front of the characters that need them. It is the safest way to write a value into a file that a script will later source or execute. A simple case is a value with a space, which prints with the space escaped, so the shell reads it back as one word.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;%q\n&#039;</span> <span class="tok-str">&#039;a b&#039;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">a\ b</code></pre></div>
+<h2 id="topic-sec-8">A practical rule</h2>
+<p>Use single quotes for fixed text, double quotes for values, and the backslash for a single special character in an otherwise plain word. If you find yourself writing many backslashes in a row, the command probably wants a different quoting style or a variable. The best escaping is the kind a reader does not have to decode. The lab asks you to use each of the three tools once: a backslash for a dollar sign, the quote-closing trick for an apostrophe, and a line continuation to join two lines.</p>
+</div>
+</article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-escaping-and-backslashes" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Escape the right characters</h2>
+            <p class="build-lab-card__desc">Protect a dollar sign, write an apostrophe inside a single-quoted string, and join two lines with a line continuation.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="escaping-and-backslashes" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Escape a dollar sign with a backslash</div>
+                <div class="build-lab-step-card__concept">A backslash before the dollar sign stops parameter expansion. Run this in /workspace. ``<code>bash
+echo \$HOME &gt; esc1.txt
+</code>`` The file should contain the characters $HOME.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put a backslash directly in front of the dollar sign. Redirect the output to esc1.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="escaping-and-backslashes" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Put an apostrophe inside single quotes</div>
+                <div class="build-lab-step-card__concept">The pieces join into one word, so printf receives it&#039;s as one argument. ``<code>bash
+printf &#039;%s\n&#039; &#039;it&#039;\&#039;&#039;s&#039; &gt; esc2.txt
+</code>`` The file should contain it&#039;s on one line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use the sequence that closes the string, adds an escaped quote, and reopens it. Use printf with %s and a newline, and redirect to esc2.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="escaping-and-backslashes" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Join two lines with a continuation</div>
+                <div class="build-lab-step-card__concept">The backslash at the end of the first line removes the newline, so the two words join. Be careful that nothing follows the backslash on its line. ``<code>bash
+echo alpha\
+beta &gt; joined.txt
+</code>`` The file should contain alphabeta.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>End the first line with a backslash and no trailing space. Redirect the echo to joined.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="escaping-and-backslashes" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-escaping-and-backslashes">
+      <section class="check-slider" data-slug="escaping-and-backslashes" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Backslash before a space" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Line continuation spacing" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Backslashes in double quotes" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Quote-closing trick" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-escaping-and-backslashes-q1" data-type="mcq" data-slug="escaping-and-backslashes" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Backslash before a space</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does echo a\ b print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-escaping-and-backslashes-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q1" value="0" />
+            <span>a and b on separate lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q1" value="1" />
+            <span>a\ b with the backslash visible</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q1" value="2" />
+            <span>a b as one argument, with one space</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q1" value="3" />
+            <span>a, then b, as two arguments</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="escaping-and-backslashes-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-escaping-and-backslashes-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The backslash makes the space literal, so a and b are joined into one word, and echo prints a b. Option D describes what happens without the backslash.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-escaping-and-backslashes-q2" data-type="mcq" data-slug="escaping-and-backslashes" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Line continuation spacing</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does this print? echo alpha\ then a newline and beta</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-escaping-and-backslashes-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q2" value="0" />
+            <span>alpha beta</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q2" value="1" />
+            <span>alphabeta</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q2" value="2" />
+            <span>alpha\nbeta</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q2" value="3" />
+            <span>alpha then an error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="escaping-and-backslashes-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-escaping-and-backslashes-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The backslash and the newline are removed together, and no space is inserted, so the two words join as alphabeta. Option A assumes a space is added, which bash does not do.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-escaping-and-backslashes-q3" data-type="mcq" data-slug="escaping-and-backslashes" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Backslashes in double quotes</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does echo &quot;path: C:\temp&quot; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-escaping-and-backslashes-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q3" value="0" />
+            <span>path: C:</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q3" value="1" />
+            <span>path: C:\temp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q3" value="2" />
+            <span>path: C:temp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q3" value="3" />
+            <span>path: C:\\temp</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="escaping-and-backslashes-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-escaping-and-backslashes-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Inside double quotes a backslash keeps its character unless the next character is a dollar sign, backtick, double quote, backslash, or newline. Here it is followed by t, so the backslash stays.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-escaping-and-backslashes-q4" data-type="mcq" data-slug="escaping-and-backslashes" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Quote-closing trick</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does echo &#039;it&#039;\&#039;&#039;s fine&#039; print it&#039;s fine as a single argument?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-escaping-and-backslashes-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q4" value="0" />
+            <span>The backslash turns the single quotes into double quotes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q4" value="1" />
+            <span>The adjacent pieces are one word, and the escaped quote supplies the apostrophe between two single-quoted strings</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q4" value="2" />
+            <span>echo ignores quotes that are not paired</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-escaping-and-backslashes-q4" value="3" />
+            <span>The shell removes the apostrophe before the command runs</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="escaping-and-backslashes-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-escaping-and-backslashes-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The sequence closes the first string, adds a literal quote with a backslash, and opens a new string. Adjacent pieces join into one word, so echo receives it&#039;s fine as one argument. Option D is wrong because the apostrophe is part of the word from the start.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-escaping-and-backslashes">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Outside single quotes, a backslash makes the next character literal, so \$ and \* protect one special character.</div><div class="takeaways__item">A backslash at the end of a line removes the line break and joins the lines with no added space.</div><div class="takeaways__item">Inside double quotes a backslash is special only before $, backtick, double quote, backslash, or newline.</div><div class="takeaways__item">The sequence '\'' puts a literal single quote inside a single-quoted string, and printf %q writes safely quoted text.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Escape Character</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language: Escape Character</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-escaping-and-backslashes">
@@ -896,6 +1320,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">A backslash removes the special meaning of one character</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Line continuation</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Escapes belong to the program that reads them</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Escaping inside a here-document</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Backslashes inside double quotes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Putting a single quote inside single quotes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Let printf do the quoting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">A practical rule</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-escaping-and-backslashes">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-escaping-and-backslashes">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-escaping-and-backslashes">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1472,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

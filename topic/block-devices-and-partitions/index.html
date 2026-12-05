@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Block Devices &amp; Partitions — Command Line In Depth</title>
-  <meta name="description" content="Block Devices &amp; Partitions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Every file you have ever saved sits on a storage device that the kernel presents as a block device: a disk that is read and written in fixed-size blocks.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Block Devices &amp; Partitions — Command Line In Depth">
-  <meta property="og:description" content="Block Devices &amp; Partitions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Every file you have ever saved sits on a storage device that the kernel presents as a block device: a disk that is read and written in fixed-size blocks.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/block-devices-and-partitions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/block-devices-and-partitions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Block Devices &amp; Partitions — Command Line In Depth">
-  <meta name="twitter:description" content="Block Devices &amp; Partitions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Every file you have ever saved sits on a storage device that the kernel presents as a block device: a disk that is read and written in fixed-size blocks.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/block-devices-and-partitions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Block Devices & Partitions",
-  "description": "Block Devices & Partitions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Every file you have ever saved sits on a storage device that the kernel presents as a block device: a disk that is read and written in fixed-size blocks.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/block-devices-and-partitions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/block-devices-and-partitions/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="block-devices-and-partitions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="block-devices-and-partitions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Block Devices & Partitions</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 12: Disks, Mounts & Archives</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every file you have ever saved sits on a storage device that the kernel presents as a block device: a disk that is read and written in fixed-size blocks rather than byte by byte. Before you can understand a mount or the size of a directory, you need to know what the kernel sees when a disk is attached, how a disk is divided into partitions, and where the system records that layout.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,366 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-block-devices-and-partitions" data-action="quick-jump" data-target="check-slider-block-devices-and-partitions">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-block-devices-and-partitions" data-action="quick-jump" data-target="topic-takeaways-block-devices-and-partitions">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Storage as a list of blocks</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Where the kernel shows disks</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Partitions and partition tables</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Reading the layout with lsblk</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Why the layout matters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Names are assigned, not promised</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: inventory the disk</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Storage as a list of blocks</h2><p>A block device is a device that the kernel reads and writes in units called blocks, usually 512 bytes or 4 KiB each. A solid-state drive, a USB stick, a virtual disk, and a loop device made from a file all look the same from user space once the kernel has registered them. Each one appears as a device node that you can name, read, and in some cases write. Reading a block device directly is possible, but almost nothing does it by hand, because the kernel and the filesystem layer normally sit between your program and the disk.</p><p>The important idea is that a block device has no names, no directories, and no file contents of its own. It is a flat sequence of numbered blocks. A filesystem such as ext4 or XFS is a structure written onto those blocks that gives them meaning: which blocks hold which file, where each directory entry lives, and which blocks are free. The disk does not know your files exist. The filesystem does.</p><h2 id="topic-sec-2">Where the kernel shows disks</h2><p>Two places expose block devices. The first is <code>/dev</code>, where each device has a node with a name such as <code>sda</code> or <code>wda</code>. The second is <code>/sys</code>, a virtual filesystem in which the kernel describes its devices as small text files. Each whole disk has a directory under <code>/sys/block</code>, and that directory holds attributes you can read with <code>cat</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>sys<span class="tok-op">/</span>block
+cat <span class="tok-op">/</span>sys<span class="tok-op">/</span>block<span class="tok-op">/</span>wda<span class="tok-op">/</span>size
+cat <span class="tok-op">/</span>sys<span class="tok-op">/</span>block<span class="tok-op">/</span>wda<span class="tok-op">/</span>ro</code></pre></div><p>The <code>size</code> attribute counts 512-byte sectors, so multiply it by 512 to get bytes. The <code>ro</code> attribute is 1 when the kernel marks the device read-only and 0 when it is writable. These numbers are the kernel talking about the device, not the filesystem on it, which is why they are a reliable way to check the hardware layer first.</p><h2 id="topic-sec-3">Partitions and partition tables</h2><p>Most disks are divided into partitions. A partition is a contiguous range of blocks that the system treats as its own device, for example <code>/dev/sda1</code> for the first partition on <code>/dev/sda</code>. The division is recorded in a partition table written at the very start of the disk. The two common formats are the MBR, which is old and limited to small disks, and the GPT, which uses unique identifiers and supports very large disks. The partition table is only a map. It says where each partition starts and how long it is, and it says nothing about what is inside.</p><p>A disk does not have to be partitioned at all. A filesystem can occupy an entire disk, and a virtual disk image often contains a single filesystem with no table. This is one reason the lab disk is so simple: the whole device holds one image, and there is no partition table to read.</p><h2 id="topic-sec-4">Reading the layout with lsblk</h2><p><code>lsblk</code> lists block devices and their partitions as a tree. It reads the same information from <code>/sys</code> and prints it in columns. The <code>-d</code> flag hides partitions and shows only whole disks, and <code>-o</code> chooses the columns you want.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">lsblk
+lsblk <span class="tok-op">-</span>d <span class="tok-op">-</span>o NAME<span class="tok-op">,</span>SIZE<span class="tok-op">,</span>RO<span class="tok-op">,</span>TYPE</code></pre></div><p>In the lab, the output of the second command has one row for the disk <code>wda</code>, a size of about 24 MiB, the read-only flag set, and the type <code>disk</code>. The first column of the full <code>lsblk</code> output also lists the mount points of each device. Those mount points are where the disk is attached to the directory tree, which is the subject of the next lesson.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">NAME MAJ<span class="tok-op">:</span>MIN RM  SIZE RO TYPE MOUNTPOINTS
+wda  <span class="tok-num">254</span><span class="tok-op">:</span><span class="tok-num">0</span>    <span class="tok-num">0</span> <span class="tok-num">24.</span>1M  <span class="tok-num">1</span> disk <span class="tok-op">/</span>run<span class="tok-op">/</span>kw<span class="tok-op">-</span>lower<span class="tok-op">/</span>kw<span class="tok-op">/</span>distro</code></pre></div><p>The columns are worth memorizing. <code>MAJ:MIN</code> is the major and minor number that the kernel uses internally to identify the device. <code>RM</code> is 1 for removable media. <code>RO</code> is the read-only flag. <code>TYPE</code> says whether the row is a disk, a partition, or a loop device. When something is wrong with a disk, these columns usually tell you the first thing to check.</p><h2 id="topic-sec-5">Why the layout matters</h2><p>Knowing the layout tells you what a tool is actually touching. If you run a command against <code>/dev/sda</code> instead of <code>/dev/sda1</code>, you are working on the whole disk, including the partition table. If a partition is marked read-only in <code>/sys</code>, no amount of permission changes on the files inside it will make them writable. The kernel checks the device before the filesystem is consulted.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Writing to a whole-disk device such as <code>/dev/sda</code> with a tool like <code>dd</code> overwrites the partition table and every filesystem on the disk. Read from block devices freely, but treat any write as a deliberate, root-only operation.</p></div><h2 id="topic-sec-6">Names are assigned, not promised</h2><p>Device names also follow a pattern. The prefix <code>sd</code> is used for SCSI and SATA disks, <code>nvme</code> for NVMe drives, and <code>vd</code> for virtio disks in virtual machines. The letters are assigned in the order the kernel discovers the devices, which can change between boots. Scripts that must refer to a specific disk should use a stable identifier such as a filesystem UUID or a label rather than the device name.</p><p>Hot plugging adds another wrinkle. A USB disk attached after boot appears in <code>/sys/block</code> at that moment and disappears when it is removed. A listing is therefore a snapshot of the kernel state at one instant, and a second listing taken later can differ from the first. When you see a surprising device, list again before you act on it.</p><h2 id="topic-sec-7">Hands-on: inventory the disk</h2><p>Start by listing the names the kernel knows, then compare the size that <code>lsblk</code> reports with the raw attribute in <code>/sys</code>. The raw attribute is a count of sectors, so the byte value is that number times 512. You can calculate it with shell arithmetic.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>sys<span class="tok-op">/</span>block
+<span class="tok-kw">echo</span> $(( $(cat <span class="tok-op">/</span>sys<span class="tok-op">/</span>block<span class="tok-op">/</span>wda<span class="tok-op">/</span>size) <span class="tok-op">*</span> <span class="tok-num">512</span> ))</code></pre></div><p>The second command prints the size of the disk in bytes. It is a good habit to derive a number two ways before you trust it, because the tool you normally use may format the value for people and hide the raw figure.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-block-devices-and-partitions" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Inventory a block device</h2>
+            <p class="build-lab-card__desc">Read the kernel view of the lab disk and save facts about it in /workspace.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="block-devices-and-partitions" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the whole-disk list</div>
+                <div class="build-lab-step-card__concept">The kernel lists every whole disk as a directory under /sys/block. Save the names in a file called disks.txt in /workspace, one name per line. Plain ls prints one name per line when its output goes to a file. ``<code>bash
+ls /sys/block &gt; disks.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use a redirect with ls. Do not type the names by hand.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="block-devices-and-partitions" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Convert the sector count to bytes</div>
+                <div class="build-lab-step-card__concept">The file /sys/block/wda/size holds a count of 512-byte sectors. Multiply it by 512 with shell arithmetic and save the result in wda-bytes.txt. ``<code>bash
+echo $(( $(cat /sys/block/wda/size) * 512 )) &gt; wda-bytes.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The attribute is in sectors, not bytes. Multiply by 512, and use $(( )) for the arithmetic.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="block-devices-and-partitions" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the read-only flag</div>
+                <div class="build-lab-step-card__concept">lsblk can print the NAME and RO columns for every whole disk. Filter for the row named wda with awk, print only its RO value, and save the result in wda-ro.txt. ``<code>bash
+lsblk -d -n -o NAME,RO | awk &#039;$1 == &quot;wda&quot; { print $2 }&#039; &gt; wda-ro.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Print field 2 when field 1 is wda. Use -d so that only whole disks appear.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="block-devices-and-partitions" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-block-devices-and-partitions">
+      <section class="check-slider" data-slug="block-devices-and-partitions" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Unit of the size attribute" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Converting the sector count" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Listing whole disks" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Overwriting a partition table" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-block-devices-and-partitions-q1" data-type="mcq" data-slug="block-devices-and-partitions" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unit of the size attribute</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What unit does the size attribute in /sys/block/NAME/size count?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-block-devices-and-partitions-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q1" value="0" />
+            <span>Bytes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q1" value="1" />
+            <span>Megabytes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q1" value="2" />
+            <span>512-byte sectors</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q1" value="3" />
+            <span>4 KiB blocks</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="block-devices-and-partitions-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-block-devices-and-partitions-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel reports the size of a block device in 512-byte sectors in this attribute, so you multiply by 512 to get bytes. The 4 KiB value is a common filesystem block size, which is a different concept from this attribute.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-block-devices-and-partitions-q2" data-type="mcq" data-slug="block-devices-and-partitions" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Converting the sector count</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The file /sys/block/wda/size contains 49344. What is the size of the disk in bytes?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-block-devices-and-partitions-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q2" value="0" />
+            <span>49344</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q2" value="1" />
+            <span>96768</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q2" value="2" />
+            <span>25264128</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q2" value="3" />
+            <span>49344000</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="block-devices-and-partitions-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-block-devices-and-partitions-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each unit in the attribute is a 512-byte sector, so 49344 multiplied by 512 gives 25264128 bytes. The raw value 49344 is a count of sectors, not bytes, and multiplying by 1000 is a decimal mistake.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-block-devices-and-partitions-q3" data-type="mcq" data-slug="block-devices-and-partitions" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing whole disks</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists only whole disks, with their name, size, read-only flag, and type?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-block-devices-and-partitions-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q3" value="0" />
+            <span>df -P /dev/wda</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q3" value="1" />
+            <span>findmnt -T /dev/wda</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q3" value="2" />
+            <span>du -s /sys/block</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q3" value="3" />
+            <span>lsblk -d -o NAME,SIZE,RO,TYPE</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="block-devices-and-partitions-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-block-devices-and-partitions-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -d flag of lsblk hides partitions, and -o selects the columns. The df, findmnt, and du commands report filesystem or directory data, not the device columns the question asks for.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-block-devices-and-partitions-q4" data-type="mcq" data-slug="block-devices-and-partitions" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Overwriting a partition table</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">An MBR partition table at the start of a disk is overwritten with zeros. Which statement is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-block-devices-and-partitions-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q4" value="0" />
+            <span>The files inside the partitions are deleted immediately</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q4" value="1" />
+            <span>The kernel can no longer find where the partitions start, although the filesystem data may still be on the disk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q4" value="2" />
+            <span>The size attribute in /sys/block changes to zero</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-block-devices-and-partitions-q4" value="3" />
+            <span>Nothing changes, because the partition table is only a copy</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="block-devices-and-partitions-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-block-devices-and-partitions-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The partition table is only the map of where partitions begin and end, so losing it hides the partitions without erasing the filesystem blocks. The size attribute comes from the hardware, and the table is not a copy of anything.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-block-devices-and-partitions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A block device is a flat sequence of numbered blocks; names and files come from the filesystem written on top of it.</div><div class="takeaways__item">The kernel exposes each disk under /dev and describes it under /sys/block, where size counts 512-byte sectors and ro is 1 for read-only.</div><div class="takeaways__item">A partition table is a map of where each partition starts and ends, stored at the start of the disk, and it is separate from any filesystem.</div><div class="takeaways__item">lsblk reads the same kernel data and prints the tree, the sizes, the read-only flag, and the mount points of each device.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/lsblk.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> lsblk(8) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/block/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation: block layer</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Arithmetic</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-block-devices-and-partitions">
@@ -896,6 +1245,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Storage as a list of blocks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Where the kernel shows disks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Partitions and partition tables</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Reading the layout with lsblk</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Why the layout matters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Names are assigned, not promised</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: inventory the disk</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-block-devices-and-partitions">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-block-devices-and-partitions">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-block-devices-and-partitions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1393,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

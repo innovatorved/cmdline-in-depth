@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Indexed Arrays — Command Line In Depth</title>
-  <meta name="description" content="Indexed Arrays: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="An indexed array is a list of values addressed by number, starting at zero. Shell arrays let one variable hold several words without joining them into one.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Indexed Arrays — Command Line In Depth">
-  <meta property="og:description" content="Indexed Arrays: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="An indexed array is a list of values addressed by number, starting at zero. Shell arrays let one variable hold several words without joining them into one.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/indexed-arrays/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/indexed-arrays.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Indexed Arrays — Command Line In Depth">
-  <meta name="twitter:description" content="Indexed Arrays: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="An indexed array is a list of values addressed by number, starting at zero. Shell arrays let one variable hold several words without joining them into one.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/indexed-arrays.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Indexed Arrays",
-  "description": "Indexed Arrays: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "An indexed array is a list of values addressed by number, starting at zero. Shell arrays let one variable hold several words without joining them into one.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/indexed-arrays.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/indexed-arrays/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="indexed-arrays" data-draft>
+    <div class="main__content" id="reader" data-prerendered="indexed-arrays">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Indexed Arrays</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 14: Functions, Arrays & Parameter Expansion</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>An indexed array is a list of values addressed by number, starting at zero. Shell arrays let one variable hold several words without joining them into one string, which means a value with spaces stays a single element. The syntax is awkward at first, because you always need the braces and the quotes, but once you learn the three or four forms that matter, arrays remove a large class of quoting bugs.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,359 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-indexed-arrays" data-action="quick-jump" data-target="check-slider-indexed-arrays">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-indexed-arrays" data-action="quick-jump" data-target="topic-takeaways-indexed-arrays">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Creating an array</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Expanding all elements</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Length, indices, and appending</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Iterating over an array safely</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Arrays from command output</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: build and inspect an array</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 14: Functions, Arrays & Parameter Expansion.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Creating an array</h2><p>You create an indexed array with parentheses on the right side of an assignment. Each word inside the parentheses becomes one element. Quoting still applies, so a value with a space must be quoted to remain one element. The elements are numbered from zero, and the array can be sparse, which means some indices can be missing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;${fruits[1]}&quot;</span></code></pre></div><p>The second line prints <code>red delicious</code>, which is a single element. Reading an element always needs the braces, because <code>$fruits[1]</code> means the scalar <code>$fruits</code> followed by the text <code>[1]</code>. The expansion <code>${fruits[1]}</code> is the form to use.</p><h2 id="topic-sec-2">Expanding all elements</h2><p>The two expansions <code>"${fruits[@]}"</code> and <code>"${fruits[*]}"</code> look similar but behave differently. The quoted <code>@</code> form expands to one word per element, keeping each element intact even if it contains spaces. The quoted <code>*</code> form joins all elements into a single word, separated by the first character of <code>IFS</code>. In almost every script you want the <code>@</code> form.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+printf <span class="tok-str">&quot;[%s]\n&quot;</span> <span class="tok-str">&quot;${fruits[@]}&quot;</span>
+printf <span class="tok-str">&quot;[%s]\n&quot;</span> <span class="tok-str">&quot;${fruits[*]}&quot;</span></code></pre></div><p>The first <code>printf</code> prints three bracketed lines, one for each element, including <code>[red delicious]</code>. The second prints one line, <code>[apple red delicious cherry]</code>, because the star form joined everything into a single argument. Forgetting the quotes or using the star form is the most common array bug.</p><h2 id="topic-sec-3">Length, indices, and appending</h2><p><code>${#fruits[@]}</code> gives the number of elements, and <code>${#fruits[1]}</code> gives the length of one element. The expansion <code>${!fruits[@]}</code> lists the indices that are set, which matters for sparse arrays. You can add an element to the end with <code>+=</code>, and you can set any index directly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+fruits<span class="tok-op">+=</span>(mango)
+fruits[<span class="tok-num">10</span>]<span class="tok-op">=</span>kiwi
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;count=${#fruits[@]}&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;indices=${!fruits[@]}&quot;</span></code></pre></div><p>The output is <code>count=5</code> and <code>indices=0 1 2 3 10</code>. The array holds five elements, but index 10 is the highest, and indices 4 to 9 are not set. A loop written as <code>for ((i=0; i&lt;${#fruits[@]}; i++))</code> would miss kiwi and would try to read unset elements. Loop over the indices or over the values instead.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Indexed arrays in bash start at zero, and negative indices count from the end. <code>${fruits[-1]}</code> is the last element, which was added in bash 4.3. Older shells do not support it, so use it only where you control the bash version.</p></div><h2 id="topic-sec-4">Iterating over an array safely</h2><p>The standard way to loop over an array is <code>for item in "${fruits[@]}"</code>. The quotes keep each element together, and the loop sees exactly the elements that were stored. To loop with indices, use <code>for i in "${!fruits[@]}"</code> and read <code>${fruits[$i]}</code> inside the body. This form still works after you remove an element with <code>unset</code>, which leaves a hole in the index sequence.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">fruits<span class="tok-op">=</span>(apple <span class="tok-str">&quot;red delicious&quot;</span> cherry)
+unset <span class="tok-str">&quot;fruits[1]&quot;</span>
+<span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-str">&quot;${!fruits[@]}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;$i: ${fruits[$i]}&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div><p>The loop prints <code>0: apple</code> and <code>2: cherry</code>. The index 1 is missing, and the loop skips it without a special case. Notice that the subscript in <code>unset</code> is quoted, so the brackets are not treated as a glob.</p><h2 id="topic-sec-5">Arrays from command output</h2><p>Arrays are a good way to collect the lines produced by a command. Bash 4 and later provide <code>mapfile</code>, also called <code>readarray</code>, which reads standard input into an array with one element per line. The <code>-t</code> option removes the trailing newline from each element.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mapfile <span class="tok-op">-</span>t lines <span class="tok-op">&lt;</span> <span class="tok-op">&lt;</span>(printf <span class="tok-str">&quot;%s\n&quot;</span> alpha beta gamma)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;${#lines[@]} lines, second is ${lines[1]}&quot;</span></code></pre></div><p>The output is <code>3 lines, second is beta</code>. The process substitution <code>&lt;(...)</code> feeds the output of the command to <code>mapfile</code> as if it were a file, and it runs in the current shell, so the array is still set afterward.</p><h2 id="topic-sec-6">Hands-on: build and inspect an array</h2><p>Run the block below and compare the output with your expectation before you run it. Then change the quotes in the last line and see how the output shifts. The lab for this unit asks you to write a script that does the same thing and leaves its output in a file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tools<span class="tok-op">=</span>(ls <span class="tok-str">&quot;grep -r&quot;</span> awk)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;count=${#tools[@]}&quot;</span>
+printf <span class="tok-str">&quot;&lt;[%s]&gt;\n&quot;</span> <span class="tok-str">&quot;${tools[@]}&quot;</span></code></pre></div><p>The output shows three elements, and the element <code>grep -r</code> stays one element, because the quoted expansion keeps it together.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-indexed-arrays" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build and index an array</h2>
+            <p class="build-lab-card__desc">Write an array script with quoted expansion, then a sparse array script with a gap in its indices.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="indexed-arrays" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Quote the array expansion</div>
+                <div class="build-lab-step-card__concept">Create arr.sh in /workspace. It declares an array with three elements, one of which contains a space. It prints the count and then each element in its own bracketed line: ``<code>bash
+cat &gt; arr.sh &lt;&lt;&#039;EOF&#039;
+fruits=(apple &quot;red delicious&quot; cherry)
+echo &quot;count=${#fruits[@]}&quot;
+printf &quot;[%s]\n&quot; &quot;${fruits[@]}&quot;
+EOF
+</code>`` Run bash arr.sh and check that red delicious stays on one line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use the quoted at-sign form inside the printf call so each element stays one argument.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="indexed-arrays" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Make the array sparse</div>
+                <div class="build-lab-step-card__concept">Create sparse.sh in /workspace. It builds the same three fruits, then sets index 10 to kiwi, and prints the element count followed by the list of set indices: ``<code>bash
+cat &gt; sparse.sh &lt;&lt;&#039;EOF&#039;
+fruits=(apple &quot;red delicious&quot; cherry)
+fruits[10]=kiwi
+echo &quot;${#fruits[@]}&quot;
+echo &quot;${!fruits[@]}&quot;
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The index list comes from the expansion with an exclamation mark before the name. It prints the set indices, not the values.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="indexed-arrays" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-indexed-arrays">
+      <section class="check-slider" data-slug="indexed-arrays" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Counting elements" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Star form joins elements" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Indices after unset" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Safe loop over elements" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-indexed-arrays-q1" data-type="mcq" data-slug="indexed-arrays" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting elements</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After fruits=(a &#039;b c&#039; d), what does ${#fruits[@]} expand to?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-indexed-arrays-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q1" value="0" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q1" value="1" />
+            <span>4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q1" value="2" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q1" value="3" />
+            <span>2</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="indexed-arrays-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-indexed-arrays-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quoted b c is one element, so the array has three elements. Counting characters or words instead of elements gives the wrong result, and ${#fruits} would count the characters of the first element.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-indexed-arrays-q2" data-type="mcq" data-slug="indexed-arrays" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Star form joins elements</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After a=(&quot;x y&quot; z), what does printf &quot;[%s]\n&quot; &quot;${a[*]}&quot; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-indexed-arrays-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q2" value="0" />
+            <span>[x y]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q2" value="1" />
+            <span>[x y z]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q2" value="2" />
+            <span>[x y]\n[z]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q2" value="3" />
+            <span>[x]\n[y]\n[z]</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="indexed-arrays-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-indexed-arrays-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quoted star form joins all elements into one word separated by a space, so printf receives one argument, x y z. The at sign form would have printed two lines, [x y] and [z].</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-indexed-arrays-q3" data-type="mcq" data-slug="indexed-arrays" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Indices after unset</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After arr=(a b c) and unset &#039;arr[1]&#039;, what does echo &quot;${!arr[@]}&quot; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-indexed-arrays-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q3" value="0" />
+            <span>0 1 2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q3" value="1" />
+            <span>1 2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q3" value="2" />
+            <span>0 2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q3" value="3" />
+            <span>a c</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="indexed-arrays-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-indexed-arrays-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">unset removes element 1 and leaves a hole, so the remaining indices are 0 and 2. The expansion lists indices, not values, so a c is wrong, and the option 0 1 2 assumes the element is still there.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-indexed-arrays-q4" data-type="mcq" data-slug="indexed-arrays" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Safe loop over elements</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which loop visits each element once, even when an element contains a space?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-indexed-arrays-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q4" value="0" />
+            <span>for x in ${arr[@]}; do ...; done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q4" value="1" />
+            <span>for x in ${arr[*]}; do ...; done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q4" value="2" />
+            <span>for x in $arr; do ...; done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-indexed-arrays-q4" value="3" />
+            <span>for x in &quot;${arr[@]}&quot;; do ...; done</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="indexed-arrays-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-indexed-arrays-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The quoted at sign form expands to one word per element, so the loop body sees each element intact. The unquoted forms are split at spaces, so an element such as red delicious turns into two loop iterations.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-indexed-arrays">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">An indexed array is created with name=(...), each word or quoted string is one element, and elements are read with the braces form such as ${name[1]}.</div><div class="takeaways__item">Use "${name[@]}" to expand every element as its own word, because the star form joins all elements into one word.</div><div class="takeaways__item">${#name[@]} counts the elements and ${!name[@]} lists the set indices, which matters for sparse arrays and after unset.</div><div class="takeaways__item">mapfile -t reads lines of standard input into an array, which is a safe way to collect command output.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Arrays</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Parameter Expansion</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): Double-Quotes</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-indexed-arrays">
@@ -896,6 +1238,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Creating an array</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Expanding all elements</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Length, indices, and appending</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Iterating over an array safely</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Arrays from command output</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: build and inspect an array</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-indexed-arrays">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-indexed-arrays">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-indexed-arrays">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1382,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

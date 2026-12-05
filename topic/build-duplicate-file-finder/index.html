@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: A Duplicate File Finder — Command Line In Depth</title>
-  <meta name="description" content="Build: A Duplicate File Finder: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Finding duplicates is a classic task that combines find, checksums, associative arrays, and careful handling of file names. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: A Duplicate File Finder — Command Line In Depth">
-  <meta property="og:description" content="Build: A Duplicate File Finder: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Finding duplicates is a classic task that combines find, checksums, associative arrays, and careful handling of file names. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-duplicate-file-finder/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-duplicate-file-finder.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: A Duplicate File Finder — Command Line In Depth">
-  <meta name="twitter:description" content="Build: A Duplicate File Finder: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Finding duplicates is a classic task that combines find, checksums, associative arrays, and careful handling of file names. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-duplicate-file-finder.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: A Duplicate File Finder",
-  "description": "Build: A Duplicate File Finder: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Finding duplicates is a classic task that combines find, checksums, associative arrays, and careful handling of file names. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-duplicate-file-finder.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-duplicate-file-finder/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-duplicate-file-finder" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-duplicate-file-finder">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Finding duplicates is a classic task that combines find, checksums, associative arrays, and careful handling of file names. In this build you write <code>dupes.sh</code>, a script that prints every file whose content matches an earlier file in a directory. The reference solution uses a checksum to compare contents and a NUL-separated pipeline to handle any file name.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,354 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-duplicate-file-finder" data-action="quick-jump" data-target="check-slider-build-duplicate-file-finder">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-duplicate-file-finder" data-action="quick-jump" data-target="topic-takeaways-build-duplicate-file-finder">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The specification</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Why a checksum and not a name</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Collect the files safely</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Track the first file of each checksum</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Checking your work</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Design choices in the reference</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Reference solution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Common mistakes to watch for</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Extensions to try</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 4: File Manipulation, Globbing & find.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>Write a script named <code>/workspace/dupes.sh</code>. It takes one argument, a directory. It walks every regular file under that directory in sorted path order. For each file, it computes a checksum of the contents. The first file with a given checksum is the original and is not printed. Every later file with the same checksum is printed, one path per line, using the path as find reports it under the argument. If the number of arguments is wrong, it prints a usage line to standard error and exits with status 2.</p><p>For the sample directory that the lab creates, the expected output is two lines: the duplicate of a.txt in the top level, and the duplicate in a subdirectory. The checker compares the output exactly, so the paths and their order must match.</p><h2 id="topic-sec-2">Why a checksum and not a name</h2><p>Two files with the same name in different directories are not duplicates, and two files with different names can hold identical bytes. The only reliable way to decide that two files are the same is to compare their contents. Comparing every pair directly is slow for a large directory. A checksum reduces each file to a short fixed value, so you only compare values, and then you can confirm a match with cmp when the stakes are high. For this build, a checksum is accurate enough, because a collision between two different files is extremely unlikely with a strong digest.</p><h2 id="topic-sec-3">Collect the files safely</h2><p>Use find with -type f and -print0, and sort the NUL-separated list with sort -z, which GNU sort supports. Reading the list with read -d and an empty delimiter keeps names with spaces and newlines intact. The loop must never split a path on whitespace, which is the reason the NUL delimiter is essential.</p><h2 id="topic-sec-4">Track the first file of each checksum</h2><p>An associative array keyed by the checksum is the natural structure. Bash supports associative arrays with declare -A. When a checksum is new, store the path as the original. When it already exists, print the current path. The array must be declared before the loop, and it must be declared once, because re-declaring it would clear the map.</p><h2 id="topic-sec-5">Checking your work</h2><p>Create the sample tree in the first lab step. Run the script on the directory. If it prints the original as well as the duplicate, check the order of the first checksum test. If it prints nothing, check that find finds files and that the checksum field is correct. The checksum tool prints the digest and the name, so take only the first field.</p><h2 id="topic-sec-6">Design choices in the reference</h2><p>The reference reads the whole list before it prints anything, because sort -z is a separate stage in the pipeline. For a directory with millions of files, that means the sort holds the full list in memory or on disk, and the first duplicate appears late. A streaming design would print matches as they are found, but then it could not report the first file of a group in sorted order. The trade-off is visible in the code, and a good build report explains which side of it you chose.</p><p>The reference computes a checksum for every file, including files whose sizes are unique. A common optimization groups files by size first and checksums only the groups with two or more members. You can add that step as an extension, and the output must stay the same, which makes it a good test of understanding.</p><h2 id="topic-sec-7">Reference solution</h2><p>The reference solution is short. It validates its argument, walks the sorted list of files, and uses an associative array to recognize repeated checksums. Read it after your own attempt, and compare the choices for the NUL handling and for the checksum field.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">14 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+<span class="tok-comment"># dupes.sh DIR: print each file whose content matches an earlier file</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>eu
+[ $<span class="tok-comment"># -eq 1 ] || { echo &quot;usage: dupes.sh DIR&quot; &gt;&amp;2; exit 2; }</span>
+declare <span class="tok-op">-</span>A first<span class="tok-op">=</span>()
+<span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r <span class="tok-op">-</span>d <span class="tok-str">&#039;&#039;</span> f<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  sum<span class="tok-op">=</span>$(md5sum <span class="tok-str">&quot;$f&quot;</span>)
+  sum<span class="tok-op">=</span>${sum<span class="tok-op">%%</span> <span class="tok-op">*</span>}
+  <span class="tok-kw">if</span> [ <span class="tok-op">-</span>n <span class="tok-str">&quot;${first[$sum]:-}&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+    printf <span class="tok-str">&#039;%s\n&#039;</span> <span class="tok-str">&quot;$f&quot;</span>
+  <span class="tok-kw">else</span>
+    first[$sum]<span class="tok-op">=</span>$f
+  <span class="tok-kw">fi</span>
+<span class="tok-kw">done</span> <span class="tok-op">&lt;</span> <span class="tok-op">&lt;</span>(find <span class="tok-str">&quot;$1&quot;</span> <span class="tok-op">-</span>type f <span class="tok-op">-</span>print0 <span class="tok-op">|</span> sort <span class="tok-op">-</span>z)</code></pre></div><p>The loop reads each path with the NUL delimiter and computes its digest. The parameter expansion removes everything after the first space, which leaves the digest. The process substitution feeds the sorted list to the loop without a subshell, so the array keeps its contents.</p><h2 id="topic-sec-8">Common mistakes to watch for</h2><p>The first mistake is reading the checksum output without stripping the name, which makes every file look unique. The second is putting the pipeline on the left of the loop, which runs the loop in a subshell and loses the array. The third is printing the original as well as the duplicates. The fourth is using a name-based test instead of a content test. Run the script on a tree where two files share a name but differ in content, and confirm that it prints nothing for that pair.</p><h2 id="topic-sec-9">Extensions to try</h2><p>Add an option that prints the group of identical files together, or add a check with cmp to confirm each match before printing. Each extension teaches a different skill. Keep the script readable, and use the checker output as the guide for every change.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-duplicate-file-finder" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build dupes.sh step by step</h2>
+            <p class="build-lab-card__desc">Create a tree with two duplicates, then write a script that prints the later copies.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-duplicate-file-finder" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Create the sample tree</div>
+                <div class="build-lab-step-card__concept">Create files/a.txt with the text same, then make two copies of it: files/b.txt and files/sub/d.txt. Also create files/c.txt with different text: ``<code>bash
+cd /workspace
+mkdir -p files/sub
+printf &#039;same\n&#039; &gt; files/a.txt
+cp files/a.txt files/b.txt
+cp files/a.txt files/sub/d.txt
+printf &#039;other\n&#039; &gt; files/c.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>cp makes an identical copy, so b.txt and d.txt match a.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-duplicate-file-finder" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write dupes.sh</div>
+                <div class="build-lab-step-card__concept">Write /workspace/dupes.sh. It takes one directory, walks its regular files in sorted order with a NUL-separated list, computes a checksum for each, and prints every file whose checksum already appeared. Use an associative array declared with declare -A. Run it with: bash dupes.sh files. The output must be exactly the two lines files/b.txt and files/sub/d.txt.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use [[ -v first[$sum] ]] to test whether a key exists. Feed the loop with process substitution so the array keeps its values.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-duplicate-file-finder" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-duplicate-file-finder">
+      <section class="check-slider" data-slug="build-duplicate-file-finder" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Storing first paths" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Why NUL separators" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Keeping the digest" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Loop in a subshell" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-duplicate-file-finder-q1" data-type="mcq" data-slug="build-duplicate-file-finder" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Storing first paths</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which bash feature does the reference use to remember the first path for each checksum?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-duplicate-file-finder-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q1" value="0" />
+            <span>An associative array declared with declare -A</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q1" value="1" />
+            <span>An indexed array with numeric keys</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q1" value="2" />
+            <span>The positional parameters</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q1" value="3" />
+            <span>A here-string</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-duplicate-file-finder-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-duplicate-file-finder-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An associative array can be keyed by a checksum string. Indexed arrays use numbers as keys, and positional parameters and here-strings do not hold a map.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-duplicate-file-finder-q2" data-type="mcq" data-slug="build-duplicate-file-finder" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why NUL separators</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the reference use find -print0 with sort -z and read -d &#039;&#039;?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-duplicate-file-finder-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q2" value="0" />
+            <span>NUL separation keeps every file name intact, including names with newlines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q2" value="1" />
+            <span>It makes find run faster</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q2" value="2" />
+            <span>It hides files that start with a dot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q2" value="3" />
+            <span>It sorts the names as numbers</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-duplicate-file-finder-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-duplicate-file-finder-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A NUL byte cannot appear in a file name, so it is a safe separator. Newlines and spaces are legal in names, which makes them unsafe separators for this pipeline.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-duplicate-file-finder-q3" data-type="mcq" data-slug="build-duplicate-file-finder" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Keeping the digest</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The md5sum output of a file is a digest, two spaces, and the file name. Which parameter expansion keeps only the digest?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-duplicate-file-finder-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q3" value="0" />
+            <span>${sum%% *}</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q3" value="1" />
+            <span>${sum##*/}</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q3" value="2" />
+            <span>${sum:0:3}</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q3" value="3" />
+            <span>${sum/ /}</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-duplicate-file-finder-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-duplicate-file-finder-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The pattern with two percent signs removes the longest suffix that starts with a space, which leaves the digest. The other expansions remove a path prefix, take three characters, or replace the first space with nothing.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-duplicate-file-finder-q4" data-type="mcq" data-slug="build-duplicate-file-finder" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Loop in a subshell</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script places the find pipeline on the left of while read, and then uses the associative array after the loop. Why might it fail?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-duplicate-file-finder-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q4" value="0" />
+            <span>In many shells the loop runs in a subshell, so the array&#039;s contents are gone after the loop</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q4" value="1" />
+            <span>The loop cannot read NUL-separated input</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q4" value="2" />
+            <span>The checksum changes when it is read from a pipe</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-duplicate-file-finder-q4" value="3" />
+            <span>Nothing fails</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-duplicate-file-finder-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-duplicate-file-finder-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A pipeline stage may run in a subshell, and changes made there are discarded when it exits. The reference avoids this by feeding the loop with process substitution, which keeps the loop in the current shell.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-duplicate-file-finder">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Compare file contents with a checksum rather than names, and confirm important matches with cmp.</div><div class="takeaways__item">Use find -print0, sort -z, and read -d with a NUL delimiter so that every file name survives the pipeline.</div><div class="takeaways__item">Keep the associative array outside any subshell, which is why the reference uses process substitution.</div><div class="takeaways__item">Strip the file name from the checksum output before using it as a key.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU findutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> rename(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Arrays</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: md5sum invocation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-duplicate-file-finder">
@@ -896,6 +1233,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The specification</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Why a checksum and not a name</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Collect the files safely</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Track the first file of each checksum</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Checking your work</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Design choices in the reference</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Reference solution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Common mistakes to watch for</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Extensions to try</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-duplicate-file-finder">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-duplicate-file-finder">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-duplicate-file-finder">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1389,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Command Substitution — Command Line In Depth</title>
-  <meta name="description" content="Command Substitution: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="$command runs a command and replaces itself with the text the command printed. It is how a script turns the output of one program into a value for another.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Command Substitution — Command Line In Depth">
-  <meta property="og:description" content="Command Substitution: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="$command runs a command and replaces itself with the text the command printed. It is how a script turns the output of one program into a value for another.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/command-substitution/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/command-substitution.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Command Substitution — Command Line In Depth">
-  <meta name="twitter:description" content="Command Substitution: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="$command runs a command and replaces itself with the text the command printed. It is how a script turns the output of one program into a value for another.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/command-substitution.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Command Substitution",
-  "description": "Command Substitution: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "$command runs a command and replaces itself with the text the command printed. It is how a script turns the output of one program into a value for another.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/command-substitution.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/command-substitution/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="command-substitution" data-draft>
+    <div class="main__content" id="reader" data-prerendered="command-substitution">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>$(command)</code> runs a command and replaces itself with the text the command printed. It is how a script turns the output of one program into a value for another. The idea is simple, but the details decide whether the result is correct: trailing newlines disappear, quoting decides how the text is split, and the substitution runs in a subshell that cannot change your variables.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,434 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-command-substitution" data-action="quick-jump" data-target="check-slider-command-substitution">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-command-substitution" data-action="quick-jump" data-target="topic-takeaways-command-substitution">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Capturing output into a value</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Multi-line output</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Trailing newlines are removed</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Quoting controls splitting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Substitutions run in a subshell</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>A bash shortcut for reading files</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Substitutions in tests and loops</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Choosing between capture and redirection</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">Capturing output into a value</h2>
+<p>The form <code>$(command)</code> runs <code>command</code> in a subshell, collects everything it writes to standard output, and places that text where the substitution appeared. Standard error is not captured. It still goes to your terminal, so warnings remain visible while the value is being built. The older backtick form, written with a pair of backtick characters around the command, does the same job. Prefer the <code>$(...)</code> form. It nests cleanly, and it does not need escaping when the inner command has its own quotes.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">here<span class="tok-op">=</span>$(pwd)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;You are in $here&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;Parent is $(basename &quot;</span>$(dirname <span class="tok-str">&quot;$here&quot;</span>)<span class="tok-str">&quot;)&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">You are in <span class="tok-op">/</span>workspace
+Parent is <span class="tok-op">/</span></code></pre></div>
+<p>The second line nests one substitution inside another. Bash evaluates the innermost command first, then the outer one, which is the natural reading order. Notice that the inner double quotes protect the path from splitting while the outer substitution runs.</p>
+<h2 id="topic-sec-2">Multi-line output</h2>
+<p>Newlines in the middle of a result are kept. Only the trailing ones are removed. That makes multi-line output usable, but only if the substitution is quoted. An unquoted substitution is split at spaces, tabs, and newlines alike, so the line structure disappears. The example below stores two lines and then prints the value twice. The first <code>echo</code> loses the line break because splitting turned the newline into a space. The second keeps it because the quotes preserved the value as one word.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;a\nb\n&#039;</span>)
+<span class="tok-kw">echo</span> $x
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$x&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">a b
+a
+b</code></pre></div>
+<p>When you need to process each line, a substitution is the wrong tool. Redirect the command into a loop with <code>while read</code>, or read the lines into an array. The substitution is best for a single value, and it is most reliable when every use of it is quoted.</p>
+<h2 id="topic-sec-3">Trailing newlines are removed</h2>
+<p>Bash removes every trailing newline from the captured text. Internal newlines are kept, but the ones at the end disappear, so a value that ends in a line break is not preserved exactly. This is convenient for values such as a single word, and it is a trap for files whose exact final newline matters. The command below prints the value inside brackets, which makes the removal visible.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span>$(printf <span class="tok-str">&#039;Ada\n\n&#039;</span>)
+printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$name&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">[Ada]</code></pre></div>
+<p>If you need the exact bytes of a command's output, redirect that output to a file instead of capturing it in a variable. The file keeps every byte, and you can read it back with a tool that does not strip anything.</p>
+<h2 id="topic-sec-4">Quoting controls splitting</h2>
+<p>An unquoted substitution behaves like an unquoted parameter. Its result is split into words at the characters in <code>IFS</code>, and each word is then subject to filename expansion. A quoted substitution stays one word. The rule is the same one you saw in the expansion order lesson, applied to output from a command rather than a variable.</p>
+<p>For a file name stored in a variable, always quote the substitution when you use it as an argument. Otherwise a name with spaces will become several arguments, and a name that contains a star may match other files. Quoting is inexpensive and prevents an entire category of bugs.</p>
+<h2 id="topic-sec-5">Substitutions run in a subshell</h2>
+<p>Each substitution runs in a child copy of the shell. Anything the command changes in that copy is lost when it finishes. This matters when you try to set a variable inside the substitution. The next example shows that the outer variable is unchanged.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">v<span class="tok-op">=</span><span class="tok-num">1</span>
+out<span class="tok-op">=</span>$(v<span class="tok-op">=</span><span class="tok-num">2</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;inner sees $v&quot;</span>)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$out&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;outer sees $v&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">inner sees <span class="tok-num">2</span>
+outer sees <span class="tok-num">1</span></code></pre></div>
+<p>Working with the status of a substitution is also different from working with a plain command. In an assignment such as <code>x=$(false)</code>, the exit status of the assignment is the exit status of the substitution, so <code>echo $?</code> prints 1. A common mistake is <code>export x=$(false)</code>. The <code>export</code> builtin succeeds, so the failure is hidden. Declare the variable first, then assign it on a separate line when the status matters.</p>
+<h2 id="topic-sec-6">A bash shortcut for reading files</h2>
+<p>Bash has a special form, <code>$(&lt; file)</code>, that reads a file into a substitution without running <code>cat</code>. It is faster, and it is useful in scripts that read one file repeatedly. The form is a bash feature, so a script that must run under a strict POSIX shell should use <code>$(cat file)</code> instead. Like the other substitutions, it still removes trailing newlines.</p>
+<h2 id="topic-sec-7">Substitutions in tests and loops</h2>
+<p>Command substitutions are most useful inside tests and loops, where they replace a temporary file. The test <code>[ "$(wc -l &lt; notes.txt)" -gt 2 ]</code> is true when the file has more than two lines, and it never creates a file on disk. Always quote the substitution inside a test, because an empty result would otherwise remove an argument and produce a confusing syntax error. Inside a loop, a substitution can feed a list of values to the loop header. Remember that the loop header is subject to word splitting, so names with spaces need a different approach, which the filename lesson covers.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">count<span class="tok-op">=</span>$(wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> notes<span class="tok-op">.</span>txt)
+<span class="tok-kw">if</span> [ <span class="tok-str">&quot;$count&quot;</span> <span class="tok-op">-</span>gt <span class="tok-num">2</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;more than two lines&quot;</span>
+<span class="tok-kw">fi</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">more than two lines</code></pre></div>
+<h2 id="topic-sec-8">Choosing between capture and redirection</h2>
+<p>Capture a value when the result is short and you will use it several times in a script, such as a count, a path, or a version string. Redirect to a file when the output is large, binary, or needs to be exact. A pipeline is often clearer than either: <code>wc -l &lt; notes.txt</code> produces only the number, and that number is easy to store. The rest of this module returns to substitutions when it discusses arithmetic and word splitting, which both depend on the value the substitution produces.</p>
+</div>
+</article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-command-substitution" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Capture and use command output</h2>
+            <p class="build-lab-card__desc">Strip trailing newlines, count lines into a value, and read a file with the bash shortcut form.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="command-substitution" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">See trailing newlines disappear</div>
+                <div class="build-lab-step-card__concept">Bash keeps the text of the output but removes the trailing newlines when it captures the value. Run this in /workspace. ``<code>bash
+name=$(printf &#039;Ada\n\n&#039;); printf &#039;[%s]\n&#039; &quot;$name&quot; &gt; trimmed.txt
+</code>`` Run cat trimmed.txt. The brackets should surround Ada with no blank lines between them.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Capture printf output with two newlines into a variable, then print the variable inside brackets. Redirect the result to trimmed.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="command-substitution" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Capture a count from a command</div>
+                <div class="build-lab-step-card__concept">The file notes.txt has three lines. When wc reads from standard input, it prints only the number, which makes it safe to capture. ``<code>bash
+lines=$(wc -l &lt; notes.txt)
+echo &quot;$lines&quot; &gt; count.txt
+</code>`` The file count.txt should contain 3.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use wc -l with input redirected from notes.txt, so the output has no file name. Store it in lines and write it to count.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="command-substitution" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Read a file with the $(&amp;lt; file) shortcut</div>
+                <div class="build-lab-step-card__concept">The shortcut $(&amp;lt; message.txt) reads the file into the substitution. The file contains the phrase hello with two spaces between the words, so the quotes are needed to keep them. ``<code>bash
+msg=$(&lt; message.txt)
+printf &#039;%s\n&#039; &quot;$msg&quot; &gt; copy.txt
+</code>`` The file copy.txt should contain hello, two spaces, and world.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Keep the two spaces by quoting the variable in the printf. Write the result to copy.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="command-substitution" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-command-substitution">
+      <section class="check-slider" data-slug="command-substitution" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Where standard error goes" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Output with trailing newlines" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Status of an assignment" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the outer variable is unchanged" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-command-substitution-q1" data-type="mcq" data-slug="command-substitution" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where standard error goes</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In x=$(ls /nope), what does bash do with the error message that ls prints to standard error?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-command-substitution-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q1" value="0" />
+            <span>It is stored in x along with the normal output</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q1" value="1" />
+            <span>It is written to the terminal and is not captured</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q1" value="2" />
+            <span>It is sent to the next command in the pipeline</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q1" value="3" />
+            <span>It is discarded silently</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="command-substitution-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-command-substitution-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A command substitution captures only standard output. The error message from ls still goes to the terminal, while x stays empty because ls printed nothing on standard output.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-command-substitution-q2" data-type="mcq" data-slug="command-substitution" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Output with trailing newlines</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After name=$(printf &#039;Ada\n\n&#039;) runs, what does printf &#039;[%s]\n&#039; &quot;$name&quot; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-command-substitution-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q2" value="0" />
+            <span>[Ada] followed by a blank line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q2" value="1" />
+            <span>[Ada\n\n]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q2" value="2" />
+            <span>[Ada]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q2" value="3" />
+            <span>Nothing, because the substitution fails</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="command-substitution-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-command-substitution-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash strips all trailing newlines from the captured output, leaving Ada. The tempting answer A assumes the blank lines survive, but they are removed before the variable is set.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-command-substitution-q3" data-type="mcq" data-slug="command-substitution" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status of an assignment</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does this sequence print? x=$(false); echo $?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-command-substitution-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q3" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q3" value="2" />
+            <span>127</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q3" value="3" />
+            <span>1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="command-substitution-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-command-substitution-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">In a plain assignment, the status is the status of the substitution, and false exits with 1. Writing export x=$(false) would print 0 instead, because export succeeds and hides the failure.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-command-substitution-q4" data-type="mcq" data-slug="command-substitution" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the outer variable is unchanged</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the outer echo print outer sees 1 after out=$(v=2; echo &quot;inner sees $v&quot;) runs?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-command-substitution-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q4" value="0" />
+            <span>The substitution runs in a subshell, so the assignment to v happened in a child copy of the shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q4" value="1" />
+            <span>Assignments to variables are never allowed inside substitutions</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q4" value="2" />
+            <span>The echo builtin reads an older copy of v</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-command-substitution-q4" value="3" />
+            <span>Bash resets v after every command</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="command-substitution-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-command-substitution-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The substitution runs in a subshell, and the change to v is made in that child copy. When the subshell exits, the change is gone, so the outer shell still sees 1. Option B is false because the assignment does happen, just not in the outer shell.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-command-substitution">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The substitution $(command) replaces itself with the standard output of the command, but standard error still goes to the terminal.</div><div class="takeaways__item">Trailing newlines are removed from the captured text, so the value is not always byte-for-byte identical to the output.</div><div class="takeaways__item">An unquoted substitution is word split and globbed like an unquoted parameter, so quote it when you need one argument.</div><div class="takeaways__item">Substitutions run in a subshell, so variables set inside them do not change the outer shell.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Command Substitution</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language: Command Substitution</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-command-substitution">
@@ -896,6 +1313,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Capturing output into a value</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Multi-line output</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Trailing newlines are removed</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Quoting controls splitting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Substitutions run in a subshell</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">A bash shortcut for reading files</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Substitutions in tests and loops</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Choosing between capture and redirection</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-command-substitution">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-command-substitution">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-command-substitution">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1465,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

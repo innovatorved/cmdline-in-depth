@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Archiving with tar — Command Line In Depth</title>
-  <meta name="description" content="Archiving with tar: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="An archive is a single file that holds a tree of other files together with their names, directories, sizes, and modes. The tool that has made this format.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Archiving with tar — Command Line In Depth">
-  <meta property="og:description" content="Archiving with tar: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="An archive is a single file that holds a tree of other files together with their names, directories, sizes, and modes. The tool that has made this format.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/archiving-with-tar/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/archiving-with-tar.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Archiving with tar — Command Line In Depth">
-  <meta name="twitter:description" content="Archiving with tar: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="An archive is a single file that holds a tree of other files together with their names, directories, sizes, and modes. The tool that has made this format.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/archiving-with-tar.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Archiving with tar",
-  "description": "Archiving with tar: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "An archive is a single file that holds a tree of other files together with their names, directories, sizes, and modes. The tool that has made this format.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/archiving-with-tar.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/archiving-with-tar/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="archiving-with-tar" data-draft>
+    <div class="main__content" id="reader" data-prerendered="archiving-with-tar">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>An archive is a single file that holds a tree of other files together with their names, directories, sizes, and modes. The tool that has made this format standard on Unix is <code>tar</code>, short for tape archive. Learning its three basic modes, create, list, and extract, gives you a reliable way to move, back up, and inspect whole directory trees.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,390 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-archiving-with-tar" data-action="quick-jump" data-target="check-slider-archiving-with-tar">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-archiving-with-tar" data-action="quick-jump" data-target="topic-takeaways-archiving-with-tar">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What an archive is</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The three modes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Listing before you extract</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Extracting into a directory</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Selecting members</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Common mistakes with paths</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Reading one member without extracting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Hands-on: create, list, and restore</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What an archive is</h2><p>A tar archive is a sequence of entries. Each entry starts with a header that records the name, the file type, the permissions, the owner, the size, and the modification time. The data for regular files follows the header, padded to a fixed block size. Directories and symbolic links have headers but no data. Because the whole tree is one stream, you can copy it, compress it, send it over a network, or store it on tape without losing the structure.</p><p>The format is simple on purpose. It does not compress anything, it does not index the contents, and it does not check integrity. Those jobs belong to other tools that work on the stream, and later lessons in this module use <code>gzip</code>, <code>xz</code>, and <code>sha256sum</code> for them.</p><h2 id="topic-sec-2">The three modes</h2><p>Every tar command needs one mode option. <code>-c</code> creates an archive from the paths you name. <code>-t</code> lists the entries in an archive without extracting them. <code>-x</code> extracts entries into the current directory or the directory you choose with <code>-C</code>. The <code>-f</code> option names the archive file, and <code>-v</code> prints each name as it is processed. A common mistake is leaving out <code>-f</code>, in which case tar reads from or writes to a default device.</p><p>Create a small tree and archive it. The learner in the lab creates files with plain redirection, so every step can be repeated exactly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p project
+<span class="tok-kw">echo</span> alpha <span class="tok-op">&gt;</span> project<span class="tok-op">/</span>a<span class="tok-op">.</span>txt
+<span class="tok-kw">echo</span> beta <span class="tok-op">&gt;</span> project<span class="tok-op">/</span>b<span class="tok-op">.</span>txt
+tar <span class="tok-op">-</span>cf project<span class="tok-op">.</span>tar project</code></pre></div><p>The archive contains the directory <code>project/</code> and both files. Notice that the paths in the archive are the paths you gave to tar. If you pass a relative path, the archive stores a relative path, and extraction recreates the same relative tree.</p><h2 id="topic-sec-3">Listing before you extract</h2><p>Listing an archive first is the safest habit. It shows what the archive will write, and it reveals absolute paths or unexpected top-level names before any file is created. Add <code>-v</code> to see the modes, owners, sizes, and dates as well.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>tf project<span class="tok-op">.</span>tar
+tar <span class="tok-op">-</span>tvf project<span class="tok-op">.</span>tar</code></pre></div><p>The first form prints names only. The second prints a long listing like <code>ls -l</code>. Both read the archive without touching the disk tree, so they are the correct way to check an unknown archive from the internet.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>An archive can contain absolute paths or <code>../</code> entries. Modern GNU tar strips leading slashes and refuses to write outside the target directory by default, but a list command is still the way to be sure before you extract.</p></div><h2 id="topic-sec-4">Extracting into a directory</h2><p>Extraction writes files relative to the current directory unless you choose another with <code>-C</code>. Using <code>-C</code> keeps a restore separate from the original tree, which is what you want when you are testing a backup.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p restore
+tar <span class="tok-op">-</span>xf project<span class="tok-op">.</span>tar <span class="tok-op">-</span>C restore
+diff <span class="tok-op">-</span>r project restore<span class="tok-op">/</span>project <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> same</code></pre></div><p>The <code>diff -r</code> command compares the two trees recursively. When it prints nothing and the message <code>same</code> appears, the restored tree matches the original byte for byte, names and directory structure included. A restore that you have not compared is a guess.</p><h2 id="topic-sec-5">Selecting members</h2><p>You can add only some entries to an archive. The <code>-C</code> option also works on create, and it changes directory before reading the next name. The archive then stores names relative to that directory, which keeps paths short and predictable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>cf only<span class="tok-op">-</span>a<span class="tok-op">.</span>tar <span class="tok-op">-</span>C project a<span class="tok-op">.</span>txt
+tar <span class="tok-op">-</span>tf only<span class="tok-op">-</span>a<span class="tok-op">.</span>tar</code></pre></div><p>The listing shows only <code>a.txt</code>. The name in the archive has no <code>project/</code> prefix, because the directory change happened before the entry was read. This is the form you will use in backup scripts that gather files from several places.</p><h2 id="topic-sec-6">Common mistakes with paths</h2><p>Most restore problems come from paths, not from tar itself. An archive that stores <code>project/a.txt</code> extracts under whatever directory you name with <code>-C</code>, so a restore into the wrong directory creates a second copy without any error. Listing the archive first shows the stored names, so you can decide where they belong before anything is written.</p><p>Absolute paths are the second source of surprises. When you archive a path that starts with a slash, GNU tar removes the leading slash by default, so the stored names are relative and extraction writes under the directory you choose. Keeping the slash would write over the live system when you restore, which is why the default is safe and why you should not override it casually.</p><p>The third mistake is archiving a directory that is still changing. Tar reads files one at a time, so a file that changes during the run can be captured in a mixed state. For a consistent copy, stop the writer or copy from a snapshot, and archive the snapshot.</p><h2 id="topic-sec-7">Reading one member without extracting</h2><p>Two forms are useful for peeking at an archive. The first lists entries with a pattern, which narrows the output to the names you care about. The second extracts one file to standard output, so you can read a single member without creating anything on disk.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>tf project<span class="tok-op">.</span>tar <span class="tok-str">&#039;*/a.txt&#039;</span>
+tar <span class="tok-op">-</span>xOf project<span class="tok-op">.</span>tar project<span class="tok-op">/</span>a<span class="tok-op">.</span>txt</code></pre></div><p>The <code>-O</code> option sends the extracted data to standard output, so the second command prints <code>alpha</code> and creates no file. Both forms leave the working directory untouched, so they are safe to use on an archive you have not yet decided to trust. Extraction comes only after the listing looks right.</p><h2 id="topic-sec-8">Hands-on: create, list, and restore</h2><p>Combine the three modes. Create an archive of the <code>project</code> directory, list it, and restore it into a new directory. The final comparison is the test that the archive is complete.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tar <span class="tok-op">-</span>cf backup<span class="tok-op">.</span>tar project
+tar <span class="tok-op">-</span>tf backup<span class="tok-op">.</span>tar
+mkdir check
+tar <span class="tok-op">-</span>xf backup<span class="tok-op">.</span>tar <span class="tok-op">-</span>C check
+diff <span class="tok-op">-</span>r project check<span class="tok-op">/</span>project <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> restored</code></pre></div><p>If the comparison prints the word <code>restored</code>, the archive contains everything the original tree had. Keep this three step rhythm, create then list then restore and compare, for any backup you rely on.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-archiving-with-tar" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Create, subset, and restore an archive</h2>
+            <p class="build-lab-card__desc">Build a small tree, archive it, extract it into a new directory, and archive one member.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="archiving-with-tar" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Create the project archive</div>
+                <div class="build-lab-step-card__concept">Make a directory named project with two files, a.txt containing alpha and b.txt containing beta. Then archive the whole directory into project.tar with tar -cf. ``<code>bash
+mkdir -p project
+echo alpha &gt; project/a.txt
+echo beta &gt; project/b.txt
+tar -cf project.tar project
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The -f option names the archive, and the archive must contain project/ and both files.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="archiving-with-tar" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Restore into a new directory</div>
+                <div class="build-lab-step-card__concept">Extract project.tar into a new directory named restore with -C. Then compare the restored tree with the original using diff -r. No output from diff means the trees match. ``<code>bash
+mkdir -p restore
+tar -xf project.tar -C restore
+diff -r project restore/project &amp;&amp; echo same
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>-C chooses the extraction directory. diff -r compares names and contents.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="archiving-with-tar" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Archive one member</div>
+                <div class="build-lab-step-card__concept">Create only-a.tar that contains a.txt alone. Use -C project so the stored name has no directory prefix, then list the archive to confirm. ``<code>bash
+tar -cf only-a.tar -C project a.txt
+tar -tf only-a.tar
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Put -C project before the file name a.txt. The listing should print only a.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="archiving-with-tar" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-archiving-with-tar">
+      <section class="check-slider" data-slug="archiving-with-tar" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The archive name option" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Listing without extracting" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Names when -C changes directory" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Verifying a restore" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-archiving-with-tar-q1" data-type="mcq" data-slug="archiving-with-tar" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The archive name option</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which tar option names the archive file that tar reads or writes?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-archiving-with-tar-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q1" value="0" />
+            <span>-c</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q1" value="1" />
+            <span>-f</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q1" value="2" />
+            <span>-v</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q1" value="3" />
+            <span>-C</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="archiving-with-tar-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-archiving-with-tar-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-f takes the archive name as its argument. -c selects create mode, -v prints names as tar works, and -C changes the directory used for the entries.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-archiving-with-tar-q2" data-type="mcq" data-slug="archiving-with-tar" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing without extracting</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists the entries of backup.tar without extracting any file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-archiving-with-tar-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q2" value="0" />
+            <span>tar -xf backup.tar</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q2" value="1" />
+            <span>tar -cf backup.tar</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q2" value="2" />
+            <span>tar -tf backup.tar</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q2" value="3" />
+            <span>tar -C backup.tar -x</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="archiving-with-tar-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-archiving-with-tar-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-t is the list mode and -f names the archive, so tar -tf backup.tar only reads the headers. -x extracts, and -c would create or overwrite an archive.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-archiving-with-tar-q3" data-type="mcq" data-slug="archiving-with-tar" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Names when -C changes directory</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run tar -cf only-a.tar -C project a.txt and then tar -tf only-a.tar. What do you see?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-archiving-with-tar-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q3" value="0" />
+            <span>project/a.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q3" value="1" />
+            <span>project/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q3" value="2" />
+            <span>nothing, because -C is ignored when creating</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q3" value="3" />
+            <span>a.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="archiving-with-tar-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-archiving-with-tar-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-C changes into project before tar reads a.txt, so the stored name has no project/ prefix. The stored path is relative to that directory, which is why the listing shows a.txt alone.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-archiving-with-tar-q4" data-type="mcq" data-slug="archiving-with-tar" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Verifying a restore</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which check best confirms that a restored tree matches the original?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-archiving-with-tar-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q4" value="0" />
+            <span>Running tar -tf on the archive</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q4" value="1" />
+            <span>Seeing the restore command exit with status 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q4" value="2" />
+            <span>diff -r original restored/original</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-archiving-with-tar-q4" value="3" />
+            <span>Running ls -l on the restored directory</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="archiving-with-tar-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-archiving-with-tar-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">diff -r compares names and contents of the two trees, so it detects missing or changed files. A zero exit status from tar only says tar finished, and a listing or ls shows names without comparing contents.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-archiving-with-tar">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A tar archive is one stream of headers and data that stores a tree's names, types, modes, and contents, and it does not compress or checksum anything by itself.</div><div class="takeaways__item">Use -c to create, -t to list, and -x to extract, and always name the archive with -f.</div><div class="takeaways__item">List an archive with tar -tf before extracting it, and use -C to choose the directory that receives the files.</div><div class="takeaways__item">Verify a restore with diff -r against the original tree, because a successful extract does not prove the contents match.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar Manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Open Group: Utility Conventions</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-archiving-with-tar">
@@ -896,6 +1269,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What an archive is</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The three modes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Listing before you extract</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Extracting into a directory</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Selecting members</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Common mistakes with paths</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Reading one member without extracting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Hands-on: create, list, and restore</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-archiving-with-tar">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-archiving-with-tar">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-archiving-with-tar">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1421,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

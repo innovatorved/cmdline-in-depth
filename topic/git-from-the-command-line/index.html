@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>git from the Command Line — Command Line In Depth</title>
-  <meta name="description" content="git from the Command Line: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="git stores history as snapshots. Each commit points to the full state of the project at that moment, with a parent link to the commit before it.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="git from the Command Line — Command Line In Depth">
-  <meta property="og:description" content="git from the Command Line: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="git stores history as snapshots. Each commit points to the full state of the project at that moment, with a parent link to the commit before it.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/git-from-the-command-line/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/git-from-the-command-line.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="git from the Command Line — Command Line In Depth">
-  <meta name="twitter:description" content="git from the Command Line: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="git stores history as snapshots. Each commit points to the full state of the project at that moment, with a parent link to the commit before it.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/git-from-the-command-line.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "git from the Command Line",
-  "description": "git from the Command Line: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "git stores history as snapshots. Each commit points to the full state of the project at that moment, with a parent link to the commit before it.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/git-from-the-command-line.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/git-from-the-command-line/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="git-from-the-command-line" data-draft>
+    <div class="main__content" id="reader" data-prerendered="git-from-the-command-line">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>git stores history as snapshots. Each commit points to the full state of the project at that moment, with a parent link to the commit before it. A branch is only a name that points at one commit, and the staging area lets you choose what goes into the next snapshot. Most git commands are views or edits of those three ideas.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,391 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-git-from-the-command-line" data-action="quick-jump" data-target="check-slider-git-from-the-command-line">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-git-from-the-command-line" data-action="quick-jump" data-target="topic-takeaways-git-from-the-command-line">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (11)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Objects, commits, and branches</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The three areas</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Identity and the first commit</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Reading history</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Committing changes to tracked files</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Recovering and checking</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Ignoring files you do not commit</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Remotes and cloning</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Why the commit identity is set in the repository</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-10" data-action="quick-jump" data-target="topic-sec-10">
+                <span class="topic-quick-jump__sec-num">010</span>
+                <span>Stash and temporary work</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-11" data-action="quick-jump" data-target="topic-sec-11">
+                <span class="topic-quick-jump__sec-num">011</span>
+                <span>Merges and conflicts</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 18: Performance, Debugging & Power Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Objects, commits, and branches</h2><p>A git repository is a directory with a hidden .git folder inside it. That folder holds the objects: blobs for file contents, trees for directories, and commits, each of which names one tree and its parents. Every object is identified by a hash of its contents. Two commits with the same content and parents get the same identifier, which is why history cannot be changed silently.</p><p>A branch is a file that holds one commit identifier, and it moves forward when you commit on it. HEAD is the pointer that says which branch you have checked out. When you commit, git creates a new commit whose parent is the commit HEAD points to, and then moves the branch to the new commit.</p><h2 id="topic-sec-2">The three areas</h2><p>Your files live in three places. The working tree holds the files you edit. The index, also called the staging area, holds the content that will go into the next commit. The repository holds the committed history. git add copies changes from the working tree into the index, and git commit turns the index into a commit. git status compares the three and shows what differs.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">git init <span class="tok-op">-</span>q repo
+<span class="tok-kw">echo</span> hello <span class="tok-op">&gt;</span> repo<span class="tok-op">/</span>hello<span class="tok-op">.</span>txt
+git <span class="tok-op">-</span>C repo add hello<span class="tok-op">.</span>txt
+git <span class="tok-op">-</span>C repo status <span class="tok-op">--</span>short</code></pre></div><p>The -C option runs git as if you had changed into the directory first, which keeps scripts free of cd. The status output after an add shows a staged file marked with a letter in the first column. The short format prints one line per file, and the first column is the index state while the second is the working tree state.</p><h2 id="topic-sec-3">Identity and the first commit</h2><p>A commit records an author, so git needs a name and an email. Set them with git config, either globally or in one repository. A repository-level setting is the safer choice for a lab, because it does not change the account-wide configuration. Then commit with a message.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">git <span class="tok-op">-</span>C repo config user<span class="tok-op">.</span>name <span class="tok-str">&quot;Lab User&quot;</span>
+git <span class="tok-op">-</span>C repo config user<span class="tok-op">.</span>email <span class="tok-str">&quot;lab@example.com&quot;</span>
+git <span class="tok-op">-</span>C repo commit <span class="tok-op">-</span>q <span class="tok-op">-</span>m <span class="tok-str">&quot;first commit&quot;</span></code></pre></div><p>The message is the subject line of the commit. Keep it short and describe the change, because the one-line log uses it as the only description. A commit without a message is not allowed, and an empty commit is refused unless you ask for it.</p><h2 id="topic-sec-4">Reading history</h2><p>git log lists commits from the newest to the oldest, starting at HEAD. The --oneline option prints one line per commit with a short identifier and the subject. git log --all includes every branch. git branch --list shows the branch names, with an asterisk on the one HEAD points to, and git switch -c creates a branch and moves to it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">git <span class="tok-op">-</span>C repo log <span class="tok-op">--</span>oneline
+git <span class="tok-op">-</span>C repo branch <span class="tok-op">--</span>list</code></pre></div><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When a command is unclear, check its options with git help followed by the command name, or with the --help flag. The lab has no man pages, and git help prints the same reference in a shorter form.</p></div><h2 id="topic-sec-5">Committing changes to tracked files</h2><p>The -a option of commit stages every change to a file that git already tracks, and then commits. It does not add new files, which still need git add. For small edits to a project, commit -a is a quick way to make a commit, but it deserves care, because it also includes any change you forgot about.</p><h2 id="topic-sec-6">Recovering and checking</h2><p>git diff shows the changes in the working tree that are not yet staged, and git diff --cached shows the staged changes. git reflog lists where HEAD has pointed, which is the way back from a mistake such as a reset. Those commands are safe to run, because they only read. Commands that move branches or rewrite history are the ones to read about first.</p><p>For the reference, read the git book and the command documentation on the git-scm site. Both are free and both use the same terms as this lesson.</p><h2 id="topic-sec-7">Ignoring files you do not commit</h2><p>A file named .gitignore in the repository lists patterns for files that git should not track, such as build output, editor backups, and local secrets. Patterns that are already tracked stay tracked until you remove them from the index. Keep the ignore file in the repository so that every clone shares the same rules.</p><h2 id="topic-sec-8">Remotes and cloning</h2><p>A remote is another copy of the repository, usually on a server. git clone copies a repository and sets up its remote, and git push and git pull move commits between the copies. The lab has no network, so every exercise uses local repositories. The commands are the same when the remote is a server, which is why the local practice carries over directly.</p><h2 id="topic-sec-9">Why the commit identity is set in the repository</h2><p>A repository-level configuration stays with that repository, so a lab or a test does not change the identity used for other projects. The global configuration lives in a file in your home directory, and the local one lives inside .git. When both are set, the local value wins for that repository, which is what you want for an experiment.</p><h2 id="topic-sec-10">Stash and temporary work</h2><p>git stash saves the changes in the working tree and the index and returns the files to the last commit. A later git stash pop brings them back. It is a short-term holding area, so use it when you need a clean tree for a moment, and use a branch for anything that will last longer than an afternoon.</p><h2 id="topic-sec-11">Merges and conflicts</h2><p>Joining two branches with git merge creates a commit that has both branches as parents when the histories have diverged. When both branches changed the same lines, git marks the conflict in the file, and you choose the text to keep before you commit the resolution. The status command lists the files that still need attention, and the conflict markers are plain text you can read in any editor.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-git-from-the-command-line" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Create a repository and commit to it</h2>
+            <p class="build-lab-card__desc">Initialize a repo in /workspace, make two commits on a branch, and read the history back.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="git-from-the-command-line" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Initialize a repo and make a commit</div>
+                <div class="build-lab-step-card__concept">git init creates a repository in a new directory. Commits need an author, so set user.name and user.email in the repo. Then add a file and commit it: ``<code>bash
+git init -q repo
+git -C repo config user.name &quot;Lab User&quot;
+git -C repo config user.email &quot;lab@example.com&quot;
+echo hello &gt; repo/hello.txt
+git -C repo add hello.txt
+git -C repo commit -q -m &quot;first commit&quot;
+</code>`` Run git -C repo log --oneline. It should show one commit named first commit.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>git -C DIR runs git as if started in DIR. Paths given to add are relative to that directory.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="git-from-the-command-line" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Change a file and commit again</div>
+                <div class="build-lab-step-card__concept">Append a line to hello.txt, then commit with -a so tracked changes are staged in the same step: ``<code>bash
+echo second &gt;&gt; repo/hello.txt
+git -C repo commit -q -a -m &quot;second commit&quot;
+</code>`` Run git -C repo log --oneline. Two commits should appear, the newest first.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>git commit -a stages changes to files git already tracks. New files still need git add.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="git-from-the-command-line" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Create a branch and list branches</div>
+                <div class="build-lab-step-card__concept">switch -c creates a branch and moves to it. branch --list shows every branch, with an asterisk on the current one. Save the list: ``<code>bash
+git -C repo switch -q -c feature
+git -C repo branch --list &gt; branches.txt
+</code>`` Open branches.txt. The line for the current branch starts with an asterisk and the name feature.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The asterisk marks the checked-out branch. branches.txt is written to /workspace, not into repo.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="git-from-the-command-line" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-git-from-the-command-line">
+      <section class="check-slider" data-slug="git-from-the-command-line" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The three areas" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: What git add changes" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Unstaged changes" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Commits on a new branch" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-git-from-the-command-line-q1" data-type="mcq" data-slug="git-from-the-command-line" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The three areas</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which three places does git status compare?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-git-from-the-command-line-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q1" value="0" />
+            <span>Remote and local branches only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q1" value="1" />
+            <span>Commit author and committer</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q1" value="2" />
+            <span>Working tree, index, and repository</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q1" value="3" />
+            <span>Stash, reflog, and tags</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="git-from-the-command-line-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-git-from-the-command-line-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">git status compares the working tree, the index or staging area, and the committed repository. The other options name things that are not the three areas of the lesson.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-git-from-the-command-line-q2" data-type="mcq" data-slug="git-from-the-command-line" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What git add changes</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does git -C repo add hello.txt do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-git-from-the-command-line-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q2" value="0" />
+            <span>Creates a commit containing hello.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q2" value="1" />
+            <span>Copies hello.txt from the working tree into the index for the next commit</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q2" value="2" />
+            <span>Pushes hello.txt to a remote</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q2" value="3" />
+            <span>Creates a branch named hello.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="git-from-the-command-line-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-git-from-the-command-line-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">git add copies the changes from the working tree into the index, the staging area. The commit happens later with git commit, and -C only tells git which repository to act on.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-git-from-the-command-line-q3" data-type="mcq" data-slug="git-from-the-command-line" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unstaged changes</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command shows changes in the working tree that are not yet staged?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-git-from-the-command-line-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q3" value="0" />
+            <span>git diff</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q3" value="1" />
+            <span>git diff --cached</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q3" value="2" />
+            <span>git reflog</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q3" value="3" />
+            <span>git log --all</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="git-from-the-command-line-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-git-from-the-command-line-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A plain git diff compares the working tree with the index. The --cached option compares the index with the last commit, which shows staged changes instead.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-git-from-the-command-line-q4" data-type="mcq" data-slug="git-from-the-command-line" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Commits on a new branch</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run git switch -c feature and then commit. Which statement is true?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-git-from-the-command-line-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q4" value="0" />
+            <span>The main branch moves to the new commit</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q4" value="1" />
+            <span>The new commit has no parent, so history starts over</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q4" value="2" />
+            <span>Both branches are deleted and the commit is a copy</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-git-from-the-command-line-q4" value="3" />
+            <span>The new commit&#039;s parent is the commit HEAD pointed to before, and feature moves to it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="git-from-the-command-line-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-git-from-the-command-line-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A commit records the commit HEAD points to as its parent, then moves the current branch forward. Only feature moves, because it is the branch you checked out.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-git-from-the-command-line">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A commit is a snapshot with a parent link, and a branch is a name that points at one commit that moves forward on each commit.</div><div class="takeaways__item">The working tree, the index, and the repository are the three places that git status compares.</div><div class="takeaways__item">git -C DIR runs a command in another repository, and repository-level user.name and user.email make commits possible without changing global settings.</div><div class="takeaways__item">git log --oneline, git branch --list, and git diff only read the repository, which makes them safe checks.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man.openbsd.org/tmux.1" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> man.openbsd.org/tmux.1</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a><a class="further-reading__link" href="https://git-scm.com/docs" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> git-scm.com/docs</a><a class="further-reading__link" href="https://jqlang.org/manual/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> jqlang.org/manual</a>
+            <a class="further-reading__link" href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Pro Git book</a><a class="further-reading__link" href="https://git-scm.com/docs" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> git documentation</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Builtins</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-git-from-the-command-line">
@@ -896,6 +1270,66 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Objects, commits, and branches</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The three areas</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Identity and the first commit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Reading history</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Committing changes to tracked files</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Recovering and checking</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Ignoring files you do not commit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Remotes and cloning</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Why the commit identity is set in the repository</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-10">Stash and temporary work</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-11">Merges and conflicts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-git-from-the-command-line">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-git-from-the-command-line">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-git-from-the-command-line">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1434,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

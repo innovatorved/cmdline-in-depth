@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Single, Double &amp; $&#39;...&#39; Quotes — Command Line In Depth</title>
-  <meta name="description" content="Single, Double &amp; $&#39;...&#39; Quotes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Quotes decide which characters keep their special meaning. Single quotes turn everything off, double quotes turn off only some of the special characters, and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Single, Double &amp; $&#39;...&#39; Quotes — Command Line In Depth">
-  <meta property="og:description" content="Single, Double &amp; $&#39;...&#39; Quotes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Quotes decide which characters keep their special meaning. Single quotes turn everything off, double quotes turn off only some of the special characters, and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/single-double-and-ansi-c-quotes/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/single-double-and-ansi-c-quotes.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Single, Double &amp; $&#39;...&#39; Quotes — Command Line In Depth">
-  <meta name="twitter:description" content="Single, Double &amp; $&#39;...&#39; Quotes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Quotes decide which characters keep their special meaning. Single quotes turn everything off, double quotes turn off only some of the special characters, and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/single-double-and-ansi-c-quotes.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Single, Double & $'...' Quotes",
-  "description": "Single, Double & $'...' Quotes: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Quotes decide which characters keep their special meaning. Single quotes turn everything off, double quotes turn off only some of the special characters, and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/single-double-and-ansi-c-quotes.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/single-double-and-ansi-c-quotes/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="single-double-and-ansi-c-quotes" data-draft>
+    <div class="main__content" id="reader" data-prerendered="single-double-and-ansi-c-quotes">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Quotes decide which characters keep their special meaning. Single quotes turn everything off, double quotes turn off only some of the special characters, and the ANSI-C form <code>$'...'</code> adds backslash escapes such as tab and newline. Choosing the right one for each argument is most of the work of writing a correct command line.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,423 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-single-double-and-ansi-c-quotes" data-action="quick-jump" data-target="check-slider-single-double-and-ansi-c-quotes">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-single-double-and-ansi-c-quotes" data-action="quick-jump" data-target="topic-takeaways-single-double-and-ansi-c-quotes">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Single quotes are literal</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Double quotes keep most expansions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The ANSI-C form</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Adjacent pieces form one word</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The locale form and when to use it</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Mixing quotes in a real command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Quoting inside awk and other programs</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Choosing a quote style</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">Single quotes are literal</h2>
+<p>Everything between a pair of single quotes is taken literally. Dollar signs, backslashes, backticks, asterisks, and spaces all lose their special meaning. A single quote cannot appear inside single quotes, even when escaped with a backslash, because the backslash itself is literal there. That single limit is the reason the ANSI-C form and the quoting trick in the escaping lesson exist. Use single quotes for any text that must reach a program unchanged, such as a regular expression, an awk program, or a string that contains dollar signs.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&#039;$HOME is literal&#039;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&#039;*.txt stays as typed&#039;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">$HOME is literal
+<span class="tok-op">*.</span>txt stays as typed</code></pre></div>
+<h2 id="topic-sec-2">Double quotes keep most expansions</h2>
+<p>Double quotes stop word splitting and filename expansion, but they still allow parameter expansion, command substitution, and arithmetic expansion. Inside double quotes, a backslash only has special meaning before a dollar sign, a backtick, a double quote, another backslash, or a newline. Any other backslash is kept. A single quote inside double quotes is an ordinary character. Double quotes are therefore the default for any argument that holds a value, which is why the advice to quote variables appears in almost every shell guide.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span><span class="tok-str">&#039;Ada Lovelace&#039;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;Hello, $name&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;A single &#039; is fine here&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;a\tb stays as a backslash and t&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">Hello<span class="tok-op">,</span> Ada Lovelace
+A single &#039; is fine here
+a\tb stays as a backslash and t</code></pre></div>
+<p>Interactive bash has one more hazard inside double quotes. History expansion can rewrite text that contains an exclamation mark before the command runs, so a password-like string with an exclamation mark may need single quotes when you type it at the prompt. Scripts do not perform history expansion, so the problem appears mainly at the keyboard.</p>
+<h2 id="topic-sec-3">The ANSI-C form</h2>
+<p>The form <code>$'...'</code> is a bash extension, sometimes called ANSI-C quoting. Inside it, backslash escapes are processed in the same way as in C. The common ones are <code>\t</code> for tab, <code>\n</code> for newline, <code>\\</code> for a backslash, and <code>\'</code> for a single quote. Hexadecimal escapes such as <code>\x41</code> and Unicode escapes such as <code>\u00e9</code> are also accepted. This form is the easiest way to put a tab or newline into an argument, and it is also the answer to the question of how to include a single quote in a string that you want to write with single quotes.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $<span class="tok-str">&#039;col1\tcol2&#039;</span>
+<span class="tok-kw">echo</span> $<span class="tok-str">&#039;it\&#039;s one line\nand a second&#039;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">col1	col2
+it&#039;s one line
+and a second</code></pre></div>
+<p>The first line contains a real tab character between the two columns. The second line shows that the escaped quote and the newline are both handled by the ANSI-C rules.</p>
+<h2 id="topic-sec-4">Adjacent pieces form one word</h2>
+<p>Quoting styles can be mixed in one word without spaces. The pieces are joined, and quote removal takes away each set of quote characters. The result is one argument built from literal text, expanded text, and escaped characters. This is convenient for building a single argument from several parts, and it is also the reason some quoting bugs are hard to see. Read the word from left to right, and mark each quote pair as you go.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">v<span class="tok-op">=</span>mid
+<span class="tok-kw">echo</span> <span class="tok-str">&#039;start-&#039;</span><span class="tok-str">&quot;$v&quot;</span>$<span class="tok-str">&#039;\tend&#039;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">start<span class="tok-op">-</span>mid	end</code></pre></div>
+<h2 id="topic-sec-5">The locale form and when to use it</h2>
+<p>The form <code>$"..."</code> asks bash to translate the string through the message catalog for the current locale. Scripts that ship translations use it, and without a catalog it behaves exactly like double quotes. You will rarely write it yourself, but it is useful to recognize it when you read other people's scripts.</p>
+<h2 id="topic-sec-6">Mixing quotes in a real command</h2>
+<p>Most real commands mix styles, and reading them is a skill of its own. Take a line that searches a log for a value held in a variable, where the log name contains a space. The search pattern needs double quotes so the variable is filled in. The file name needs quotes so the space stays inside one argument. Fixed options such as <code>-n</code> need no quotes at all. Reading the line piece by piece, each quoted region protects exactly what it encloses, and the unquoted pieces are plain words that bash will split at spaces.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">code<span class="tok-op">=</span><span class="tok-num">404</span>
+grep <span class="tok-op">-</span>n <span class="tok-str">&quot;status $code&quot;</span> <span class="tok-str">&#039;access log.txt&#039;</span></code></pre></div>
+<p>Writing the line this way keeps the file name and the pattern separate, so a change to one does not affect the other. It is the same discipline that the splitting and globbing lessons described, applied to every argument in the command.</p>
+<h2 id="topic-sec-7">Quoting inside awk and other programs</h2>
+<p>Single quotes are the normal choice for programs that have their own dollar signs, such as an awk script. In <code>awk '{ print $1 }'</code>, the single quotes stop bash from expanding <code>$1</code>, so awk receives the field reference it expects. If the same program were written in double quotes, bash would try to expand <code>$1</code> as a positional parameter, which is almost never what you intend. When the program needs a value from a shell variable, close the single quotes around the program and insert the variable with double quotes, a pattern you will see in many real scripts.</p>
+<h2 id="topic-sec-8">Choosing a quote style</h2>
+<p>A simple rule covers most cases. Use single quotes for fixed text that contains special characters, double quotes for any value you need expanded, and the ANSI-C form only when you need an escape such as a tab or newline. When you are unsure, quote with double quotes and read the result with <code>printf '[%s]\n'</code>, which shows exactly where the argument begins and ends. The lab in this lesson asks you to produce three values that each use one of these forms.</p>
+</div>
+</article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-single-double-and-ansi-c-quotes" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Choose the right quote form</h2>
+            <p class="build-lab-card__desc">Write one literal, one escape-based, and one escaped-quote string to files in /workspace.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="single-double-and-ansi-c-quotes" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Keep a dollar sign literal</div>
+                <div class="build-lab-step-card__concept">Single quotes stop every expansion, including the one for the dollar sign. Run this in /workspace. ``<code>bash
+echo &#039;$HOME is literal&#039; &gt; single.txt
+</code>`` The file should contain the text with the dollar sign and the word HOME.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put the whole text in single quotes and redirect to single.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="single-double-and-ansi-c-quotes" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a real tab with ANSI-C quotes</div>
+                <div class="build-lab-step-card__concept">The escape \t inside $&#039;...&#039; becomes a real tab character. Regular double quotes would keep the two letters backslash and t. ``<code>bash
+echo $&#039;col1\tcol2&#039; &gt; tab.txt
+</code>`` The file should contain col1, a tab, and col2.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use the $&#039;...&#039; form with \t between the two words, and redirect to tab.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="single-double-and-ansi-c-quotes" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Include double quotes and an apostrophe</div>
+                <div class="build-lab-step-card__concept">Inside double quotes, an apostrophe is an ordinary character, and a backslash in front of a double quote keeps it literal. This prints the text it&#039;s &quot;quoted&quot;. ``<code>bash
+echo &quot;it&#039;s \&quot;quoted\&quot;&quot; &gt; mixed.txt
+</code>`` The file should contain it&#039;s followed by &quot;quoted&quot; in double quotes.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Use double quotes, and escape each inner double quote with a backslash. Redirect to mixed.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="single-double-and-ansi-c-quotes" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-single-double-and-ansi-c-quotes">
+      <section class="check-slider" data-slug="single-double-and-ansi-c-quotes" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Literal dollar sign" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Backslash inside double quotes" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Building one word" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Single quote inside a string" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-single-double-and-ansi-c-quotes-q1" data-type="mcq" data-slug="single-double-and-ansi-c-quotes" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Literal dollar sign</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints the literal text $HOME without expanding it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-single-double-and-ansi-c-quotes-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q1" value="0" />
+            <span>echo &quot;$HOME&quot;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q1" value="1" />
+            <span>echo $HOME</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q1" value="2" />
+            <span>echo &#039;$HOME&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q1" value="3" />
+            <span>echo HOME</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="single-double-and-ansi-c-quotes-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-single-double-and-ansi-c-quotes-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Single quotes make every character literal, so the dollar sign is not expanded. Options A and B both expand the variable, and option D prints HOME without the dollar sign, so it is not the literal text either.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-single-double-and-ansi-c-quotes-q2" data-type="mcq" data-slug="single-double-and-ansi-c-quotes" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Backslash inside double quotes</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does echo &quot;a\tb&quot; print in bash?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-single-double-and-ansi-c-quotes-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q2" value="0" />
+            <span>a, a tab, and b</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q2" value="1" />
+            <span>a\tb</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q2" value="2" />
+            <span>a and b on separate lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q2" value="3" />
+            <span>atb</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="single-double-and-ansi-c-quotes-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-single-double-and-ansi-c-quotes-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Inside double quotes a backslash is special only before $, backtick, double quote, backslash, or newline. Before the letter t it is kept, so the output is a\tb. Option A would be correct for the ANSI-C form $&#039;a\tb&#039;.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-single-double-and-ansi-c-quotes-q3" data-type="mcq" data-slug="single-double-and-ansi-c-quotes" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Building one word</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With v=mid, what does printf &#039;[%s]\n&#039; start-&quot;$v&quot;$&#039;\tend&#039; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-single-double-and-ansi-c-quotes-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q3" value="0" />
+            <span>[start-mid] and then [end] on two lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q3" value="1" />
+            <span>[start-mid\tend] with a backslash and the letter t</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q3" value="2" />
+            <span>[start-mid&lt;TAB&gt;end] on one line, with a real tab</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q3" value="3" />
+            <span>[start-midend] on one line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="single-double-and-ansi-c-quotes-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-single-double-and-ansi-c-quotes-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The three pieces join into one word: start-, the value of v, and then a real tab followed by end. The quoted pieces are not split, so the output is one line. Option B keeps the backslash that the ANSI-C form removes, which is exactly what the $&#039;...&#039; form is for.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-single-double-and-ansi-c-quotes-q4" data-type="mcq" data-slug="single-double-and-ansi-c-quotes" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Single quote inside a string</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints two lines, it&#039;s one line and then and a second, with the apostrophe inside the text?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-single-double-and-ansi-c-quotes-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q4" value="0" />
+            <span>echo &#039;it\&#039;s one line\nand a second&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q4" value="1" />
+            <span>echo $&#039;it\&#039;s one line\nand a second&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q4" value="2" />
+            <span>echo &quot;it&#039;s one line\nand a second&quot;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-single-double-and-ansi-c-quotes-q4" value="3" />
+            <span>echo &#039;it&#039;s one line&#039; &#039;and a second&#039;</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="single-double-and-ansi-c-quotes-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-single-double-and-ansi-c-quotes-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The ANSI-C form processes \&#039; as a single quote and \n as a newline, so option B prints the two lines. Option A fails because a backslash inside single quotes is literal, which ends the string early. Option C keeps the backslash-n characters on one line, and option D has an unbalanced quote.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-single-double-and-ansi-c-quotes">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Single quotes keep every character literal, but they cannot contain a single quote.</div><div class="takeaways__item">Double quotes allow parameter, command, and arithmetic expansion, and they stop word splitting and globbing.</div><div class="takeaways__item">The $'...' form interprets backslash escapes such as \t, \n, and \'.</div><div class="takeaways__item">Adjacent quoted pieces without spaces form one word, which bash joins before running the command.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Quoting</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language: Quoting</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-single-double-and-ansi-c-quotes">
@@ -896,6 +1302,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Single quotes are literal</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Double quotes keep most expansions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The ANSI-C form</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Adjacent pieces form one word</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The locale form and when to use it</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Mixing quotes in a real command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Quoting inside awk and other programs</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Choosing a quote style</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-single-double-and-ansi-c-quotes">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-single-double-and-ansi-c-quotes">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-single-double-and-ansi-c-quotes">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1454,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

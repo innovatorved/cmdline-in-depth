@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters — Command Line In Depth</title>
-  <meta name="description" content="Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Standard error has its own number, 2, so you can send it somewhere other than standard output. The tricky part is that 2&amp;gt;&amp;amp;1 is not a setting but a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters — Command Line In Depth">
-  <meta property="og:description" content="Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Standard error has its own number, 2, so you can send it somewhere other than standard output. The tricky part is that 2&amp;gt;&amp;amp;1 is not a setting but a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/redirecting-stderr/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/redirecting-stderr.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters — Command Line In Depth">
-  <meta name="twitter:description" content="Redirecting stderr: 2&gt;, 2&gt;&amp;1 &amp; Why Order Matters: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Standard error has its own number, 2, so you can send it somewhere other than standard output. The tricky part is that 2&amp;gt;&amp;amp;1 is not a setting but a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/redirecting-stderr.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Redirecting stderr: 2>, 2>&1 & Why Order Matters",
-  "description": "Redirecting stderr: 2>, 2>&1 & Why Order Matters: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Standard error has its own number, 2, so you can send it somewhere other than standard output. The tricky part is that 2&gt;&amp;1 is not a setting but a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/redirecting-stderr.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/redirecting-stderr/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="redirecting-stderr" data-draft>
+    <div class="main__content" id="reader" data-prerendered="redirecting-stderr">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Redirecting stderr: 2>, 2>&1 & Why Order Matters</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 7: Streams, Redirection & Pipes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Standard error has its own number, 2, so you can send it somewhere other than standard output. The tricky part is that <code>2&gt;&amp;1</code> is not a setting but a copy: it makes slot 2 point wherever slot 1 points at that moment. Read the redirections from left to right, and the order you write them in becomes clear.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,371 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-redirecting-stderr" data-action="quick-jump" data-target="check-slider-redirecting-stderr">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-redirecting-stderr" data-action="quick-jump" data-target="topic-takeaways-redirecting-stderr">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Targeting one stream</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Merging with 2&gt;&amp;1</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Why the order matters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>The bash shorthand</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Redirecting a group to collect its errors</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Discarding errors and output</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Standard error in a pipeline</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 7: Streams, Redirection & Pipes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Targeting one stream</h2><p>A number placed in front of a redirection operator names the file descriptor it changes. <code>2&gt;</code> redirects standard error, and <code>1&gt;</code> means the same as a plain <code>&gt;</code>. Using the number is useful when a command prints results and diagnostics, because you can send each to a different place.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>workspace <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-num">2</span><span class="tok-op">&gt;</span> errors<span class="tok-op">.</span>txt</code></pre></div><p>The listing of <code>/workspace</code> appears on the terminal, and the complaint about <code>/no/such</code> is written into <code>errors.txt</code>. This is the cleanest way to keep a long run readable: the normal output stays visible while the errors are collected for later.</p><h2 id="topic-sec-2">Merging with 2&gt;&amp;1</h2><p>Sometimes you want both streams in the same place, such as a log file or a pipe to a filter. The construct <code>2&gt;&amp;1</code> duplicates file descriptor 2 onto file descriptor 1. After it runs, slot 2 is a second handle on whatever slot 1 pointed to at that moment. It does not remember the name of the file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>workspace <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-op">&gt;</span> all<span class="tok-op">.</span>txt <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span>
+cat all<span class="tok-op">.</span>txt</code></pre></div><p>Both the listing and the error appear in <code>all.txt</code>. The redirections were processed left to right: first slot 1 was pointed at the file, and then slot 2 was pointed at wherever slot 1 now points.</p><h2 id="topic-sec-3">Why the order matters</h2><p>Reverse the two redirections and the result changes. In <code>2&gt;&amp;1 &gt; file</code>, slot 2 is copied onto slot 1 while slot 1 still points at the terminal. Then slot 1 is moved to the file. Standard error stays on the terminal, and only standard output goes to the file. The copy captured the old destination, not the new one.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>workspace <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">&gt;</span> wrong<span class="tok-op">.</span>txt
+wc <span class="tok-op">-</span>l wrong<span class="tok-op">.</span>txt</code></pre></div><p>The error message appears on the terminal, and <code>wrong.txt</code> contains only the listing. The count from <code>wc</code> reflects just those lines. Reading redirections as a sequence of assignments made from left to right is the habit that prevents this mistake.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When in doubt, write the file redirection first and the <code>2&gt;&amp;1</code> second. The reading is then: send standard output to the file, then send standard error wherever standard output now goes.</p></div><h2 id="topic-sec-4">The bash shorthand</h2><p>Bash offers <code>&amp;&gt;</code> as a shorthand for sending both streams to one file, and <code>&amp;&gt;&gt;</code> for appending both. These are bash extensions and are not in the POSIX shell, but they read clearly and avoid the ordering trap. In scripts that must run under other shells, keep the explicit form.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>workspace <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-op">&amp;&gt;</span> both<span class="tok-op">.</span>txt
+cat both<span class="tok-op">.</span>txt</code></pre></div><p>The output file contains the listing and the error, the same as the explicit <code>&gt; file 2&gt;&amp;1</code> form.</p><h2 id="topic-sec-5">Redirecting a group to collect its errors</h2><p>A redirection placed after a compound command, such as a braces group or a loop, applies to every command inside it. This is the easiest way to collect the errors from a whole batch of operations into one file without touching each command.</p><p>In the example, the two directory listings are both inside the group, so any complaints from either of them go into the same file, while the successful listing remains on the terminal.</p><pre><code class=&quot;language-bash&quot;>{ ls /workspace; ls /no/such1; ls /no/such2; } 2&gt; batch-errors.txt
+wc -l &lt; batch-errors.txt</code></pre><p>The count is <code>2</code>, one line for each missing path. The listing of <code>/workspace</code> printed normally. This pattern pairs well with the logging habit from the previous section: gather the complaints, then decide what to do with them.</p><h2 id="topic-sec-6">Discarding errors and output</h2><p>The special file <code>/dev/null</code> accepts any amount of data and throws it away. Sending a stream there is a common way to silence it. A script that tests whether a command works, but does not want to show its messages, redirects both streams to the null device and reads only the exit status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-num">2</span><span class="tok-op">&gt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The error is hidden and the status is 2. Silencing errors this way hides real problems as well, so reserve it for checks where the status is the only thing that matters.</p><h2 id="topic-sec-7">Standard error in a pipeline</h2><p>A pipe connects only standard output of the left command to standard input of the right. Standard error of the left command is not part of the pipe, so it still reaches the terminal. To pass it along with the data, merge it first with <code>2&gt;&amp;1</code>, placed before the pipe.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>workspace <span class="tok-op">/</span>no<span class="tok-op">/</span>such <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">|</span> grep <span class="tok-op">-</span>c <span class="tok-str">&quot;cannot&quot;</span></code></pre></div><p>The count is <code>1</code>, because the error message travelled through the pipe with the listing and <code>grep</code> found it. The next lesson covers pipes in detail.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-redirecting-stderr" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Order and merge streams</h2>
+            <p class="build-lab-card__desc">Merge streams, see why order matters, and collect errors from a group.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="redirecting-stderr" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Merge both streams into one file</div>
+                <div class="build-lab-step-card__concept">Send the listing and the error into all.txt, using the file redirection first: ``<code>bash
+ls /workspace /no/such &gt; all.txt 2&gt;&amp;1
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put &gt; all.txt before 2&gt;&amp;1 so that descriptor 2 copies the file destination.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="redirecting-stderr" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">See why the order matters</div>
+                <div class="build-lab-step-card__concept">Reverse the order. Now the pipe receives the error, while standard output goes to wrong.txt. Send what the pipe receives into seen.txt: ``<code>bash
+ls /no/such 2&gt;&amp;1 &gt; wrong.txt | cat &gt; seen.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>2&gt;&amp;1 runs first, so descriptor 2 copies the pipe, and only then does &gt; move descriptor 1 to the file.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="redirecting-stderr" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Collect errors from a group</div>
+                <div class="build-lab-step-card__concept">Put two failing listings in a braces group and redirect its standard error to errs.txt: ``<code>bash
+{ ls /no/such1; ls /no/such2; } 2&gt; errs.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>A redirection after the braces applies to every command inside them.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="redirecting-stderr" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-redirecting-stderr">
+      <section class="check-slider" data-slug="redirecting-stderr" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Meaning of 2&gt;&amp;1" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Order of redirections" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Bash shorthand" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Counting errors through a pipe" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-redirecting-stderr-q1" data-type="mcq" data-slug="redirecting-stderr" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Meaning of 2&gt;&amp;1</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the redirection 2&gt;&amp;1 do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-redirecting-stderr-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q1" value="0" />
+            <span>Sends standard output to descriptor 2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q1" value="1" />
+            <span>Makes descriptor 2 a copy of wherever descriptor 1 points at that moment</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q1" value="2" />
+            <span>Swaps standard output and standard error permanently</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q1" value="3" />
+            <span>Closes descriptor 1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="redirecting-stderr-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-redirecting-stderr-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">2&gt;&amp;1 duplicates descriptor 1 onto descriptor 2, so both point at the same destination as they do at that point in the command. It does not change descriptor 1 itself.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-redirecting-stderr-q2" data-type="mcq" data-slug="redirecting-stderr" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Order of redirections</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run ls /workspace /no/such 2&gt;&amp;1 &gt; wrong.txt. Where does the error message go?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-redirecting-stderr-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q2" value="0" />
+            <span>Into wrong.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q2" value="1" />
+            <span>To the terminal</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q2" value="2" />
+            <span>It is discarded</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q2" value="3" />
+            <span>Into the listing text</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="redirecting-stderr-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-redirecting-stderr-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">2&gt;&amp;1 runs first, while descriptor 1 still points at the terminal, so descriptor 2 is copied onto the terminal. Then descriptor 1 is moved to the file, leaving the error on screen.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-redirecting-stderr-q3" data-type="mcq" data-slug="redirecting-stderr" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Bash shorthand</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which form is the POSIX-portable equivalent of the bash shorthand cmd &amp;&gt; both.txt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-redirecting-stderr-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q3" value="0" />
+            <span>cmd 2&gt; both.txt 1&gt;&amp;2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q3" value="1" />
+            <span>cmd &gt; both.txt 2&gt;&amp;1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q3" value="2" />
+            <span>cmd &lt; both.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q3" value="3" />
+            <span>cmd 1&gt;&amp;2 both.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="redirecting-stderr-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-redirecting-stderr-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Redirecting standard output to the file first and then copying descriptor 2 onto it gives the same result as &amp;&gt;. The other forms send the wrong stream or treat the file name as an argument.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-redirecting-stderr-q4" data-type="mcq" data-slug="redirecting-stderr" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting errors through a pipe</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command counts the lines containing cannot from ls /no/such, including its error message?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-redirecting-stderr-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q4" value="0" />
+            <span>ls /no/such | grep -c cannot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q4" value="1" />
+            <span>ls /no/such 2&gt;&amp;1 | grep -c cannot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q4" value="2" />
+            <span>ls /no/such &gt; /dev/null | grep -c cannot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-redirecting-stderr-q4" value="3" />
+            <span>ls /no/such | 2&gt;&amp;1 grep -c cannot</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="redirecting-stderr-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-redirecting-stderr-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A pipe carries only standard output, so the error must be merged into it with 2&gt;&amp;1 before the pipe. The first and third forms count nothing because the message never enters the pipe.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-redirecting-stderr">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A number before a redirection operator names the descriptor, so 2> sends standard error to a file while standard output keeps its destination.</div><div class="takeaways__item">2>&1 copies descriptor 2 onto wherever descriptor 1 points at that point, so the order of redirections changes the result.</div><div class="takeaways__item">Read redirections from left to right, with the file redirection first and 2>&1 after it when you want both streams in one file.</div><div class="takeaways__item">The left side of a pipe carries only standard output, so merge standard error with 2>&1 before the pipe to filter it too.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Redirections</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup2.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup2(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man4/null.4.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> null(4) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-redirecting-stderr">
@@ -896,6 +1250,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Targeting one stream</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Merging with 2&gt;&amp;1</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Why the order matters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">The bash shorthand</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Redirecting a group to collect its errors</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Discarding errors and output</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Standard error in a pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-redirecting-stderr">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-redirecting-stderr">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-redirecting-stderr">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1398,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

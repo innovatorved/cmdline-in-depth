@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Raw TCP with nc — Command Line In Depth</title>
-  <meta name="description" content="Raw TCP with nc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="Netcat is the tool that connects standard input and output to a network socket. The client side sends whatever it reads, and the server side writes whatever.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Raw TCP with nc — Command Line In Depth">
-  <meta property="og:description" content="Raw TCP with nc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="Netcat is the tool that connects standard input and output to a network socket. The client side sends whatever it reads, and the server side writes whatever.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/raw-tcp-with-netcat/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/raw-tcp-with-netcat.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raw TCP with nc — Command Line In Depth">
-  <meta name="twitter:description" content="Raw TCP with nc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="Netcat is the tool that connects standard input and output to a network socket. The client side sends whatever it reads, and the server side writes whatever.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/raw-tcp-with-netcat.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Raw TCP with nc",
-  "description": "Raw TCP with nc: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "Netcat is the tool that connects standard input and output to a network socket. The client side sends whatever it reads, and the server side writes whatever.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/raw-tcp-with-netcat.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/raw-tcp-with-netcat/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="raw-tcp-with-netcat" data-draft>
+    <div class="main__content" id="reader" data-prerendered="raw-tcp-with-netcat">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Raw TCP with nc</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 16: Networking Tools</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Netcat is the tool that connects standard input and output to a network socket. The client side sends whatever it reads, and the server side writes whatever it receives. Because it moves bytes without knowing any protocol, it is the simplest way to test a service, to send a line to a port, or to receive one. The lab image includes the BusyBox version of nc, which covers the basic listen and connect modes.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,342 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-raw-tcp-with-netcat" data-action="quick-jump" data-target="check-slider-raw-tcp-with-netcat">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-raw-tcp-with-netcat" data-action="quick-jump" data-target="topic-takeaways-raw-tcp-with-netcat">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What netcat does</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Listening on a port</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Sending a line</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Testing a port without sending data</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Netcat and the other tools</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: a one-line exchange</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 16: Networking Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What netcat does</h2><p>A TCP connection is a two-way byte stream. Netcat makes one end of that stream and attaches it to a file descriptor. In connect mode it opens a connection to a host and port, sends the bytes it reads from standard input, and writes the bytes it receives to standard output. In listen mode it waits for one connection and does the same on the other side.</p><p>Because it has no protocol of its own, netcat is a good check for whether a port accepts connections and what it sends first. Many services announce themselves with a greeting line, which you can see with netcat before you know the protocol.</p><h2 id="topic-sec-2">Listening on a port</h2><p>The BusyBox version accepts the -l flag to listen and -p to choose the port. Listening blocks until a client connects. To keep the example safe, the listener in this unit runs under the timeout command, which stops it after a set number of seconds even if no client arrives.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">timeout <span class="tok-num">5</span> busybox nc <span class="tok-op">-</span>l <span class="tok-op">-</span>p <span class="tok-num">9124</span> <span class="tok-op">&gt;</span> received<span class="tok-op">.</span>txt <span class="tok-op">&amp;</span></code></pre></div><p>The listener runs in the background and writes whatever it receives into received.txt. The timeout stops it after five seconds, so a forgotten listener cannot hold the port open for long.</p><h2 id="topic-sec-3">Sending a line</h2><p>A client connects by giving the host and port. The text to send comes from standard input, typically from printf or from a file. When standard input reaches end of file, netcat closes the connection, which lets the server finish.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&quot;hello\n&quot;</span> <span class="tok-op">|</span> busybox nc <span class="tok-num">127.0</span><span class="tok-op">.</span><span class="tok-num">0.1</span> <span class="tok-num">9124</span></code></pre></div><p>Run the listener first and then the client, in that order, so that the port is open when the client connects. The listener then writes hello into the file. If the listener started after the client, the client would fail with connection refused.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Netcat has no authentication and sends everything in clear text. Never run an open listener on a machine that other people can reach, and never send passwords or keys through it.</p></div><h2 id="topic-sec-4">Testing a port without sending data</h2><p>To test whether a port is open, you can try a connection and immediately close it. Bash does this without any extra program, using the /dev/tcp path from the sockets unit. The redirection either succeeds or fails, and the status tells you which.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;exec 3&lt;&gt;/dev/tcp/127.0.0.1/9999&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The status is 1 when nothing listens on port 9999. The message about connection refused goes to standard error, which the redirection hides here so the status line is easy to read.</p><h2 id="topic-sec-5">Netcat and the other tools</h2><p>The full netcat programs have more options, such as keeping the listener open for many clients and sending files in both directions. Their options differ between versions. Check the help of the version installed on your machine rather than copying flags from another system. The BusyBox nc on the lab machine supports the listen and connect forms shown here.</p><h2 id="topic-sec-6">Hands-on: a one-line exchange</h2><p>The lab asks you to start a listener, send the word hello through it, and save what the listener received. The solution runs the same steps, so you can compare. The important habit is starting the listener before the client.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">timeout <span class="tok-num">5</span> busybox nc <span class="tok-op">-</span>l <span class="tok-op">-</span>p <span class="tok-num">9124</span> <span class="tok-op">&gt;</span> received<span class="tok-op">.</span>txt <span class="tok-op">&amp;</span>
+sleep <span class="tok-num">1</span>
+printf <span class="tok-str">&quot;hello\n&quot;</span> <span class="tok-op">|</span> busybox nc <span class="tok-num">127.0</span><span class="tok-op">.</span><span class="tok-num">0.1</span> <span class="tok-num">9124</span>
+sleep <span class="tok-num">1</span>
+cat received<span class="tok-op">.</span>txt</code></pre></div><p>The final line prints hello, which is the byte stream that crossed the loopback connection.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-raw-tcp-with-netcat" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Send bytes through a local listener</h2>
+            <p class="build-lab-card__desc">Start a short listener, send a line through it, and then send a file&#039;s contents.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="raw-tcp-with-netcat" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Send hello through a listener</div>
+                <div class="build-lab-step-card__concept">Start a BusyBox netcat listener on port 9124 under timeout, writing what it receives to received.txt. Then send the word hello to that port from a second command. Use this sequence: ``<code>bash
+timeout 5 busybox nc -l -p 9124 &gt; received.txt &amp;
+sleep 1
+printf &#039;hello\n&#039; | busybox nc 127.0.0.1 9124
+sleep 1
+</code>`` Then read received.txt.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Start the listener before the client. The sleep gives the listener time to open the port.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="raw-tcp-with-netcat" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Send a file through netcat</div>
+                <div class="build-lab-step-card__concept">The file note.txt is in /workspace. Start a listener on port 9125 under timeout that writes to recv2.txt, then send the contents of note.txt to that port by giving the file as standard input to netcat: ``<code>bash
+timeout 5 busybox nc -l -p 9125 &gt; recv2.txt &amp;
+sleep 1
+busybox nc 127.0.0.1 9125 &lt; note.txt
+sleep 1
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The redirection with &lt; feeds the file to netcat as standard input, and netcat sends it as the bytes of the connection.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="raw-tcp-with-netcat" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-raw-tcp-with-netcat">
+      <section class="check-slider" data-slug="raw-tcp-with-netcat" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Listen flag" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Client before listener" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Why use timeout" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Sending secrets over nc" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-raw-tcp-with-netcat-q1" data-type="mcq" data-slug="raw-tcp-with-netcat" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listen flag</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which BusyBox nc option makes it listen for a connection?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-raw-tcp-with-netcat-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q1" value="0" />
+            <span>-l</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q1" value="1" />
+            <span>-z</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q1" value="2" />
+            <span>-v</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q1" value="3" />
+            <span>-p</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="raw-tcp-with-netcat-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-raw-tcp-with-netcat-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-l puts nc in listen mode, and -p names the port to listen on. -z and -v are other options and do not start a listener.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-raw-tcp-with-netcat-q2" data-type="mcq" data-slug="raw-tcp-with-netcat" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Client before listener</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A client runs printf hello | busybox nc 127.0.0.1 9124 before any listener is started on that port. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-raw-tcp-with-netcat-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q2" value="0" />
+            <span>The data is queued until a listener starts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q2" value="1" />
+            <span>The connection is refused and the client fails</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q2" value="2" />
+            <span>The data is written to a file automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q2" value="3" />
+            <span>A listener is started by the client</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="raw-tcp-with-netcat-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-raw-tcp-with-netcat-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Nothing accepts the connection, so the kernel refuses it and nc reports the failure. The listener must already be running when the client connects.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-raw-tcp-with-netcat-q3" data-type="mcq" data-slug="raw-tcp-with-netcat" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why use timeout</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why is a listener in the lab started under timeout 5?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-raw-tcp-with-netcat-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q3" value="0" />
+            <span>To print the received data to the screen</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q3" value="1" />
+            <span>To make the transfer faster</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q3" value="2" />
+            <span>So it stops after five seconds even if no client connects</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q3" value="3" />
+            <span>To encrypt the connection</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="raw-tcp-with-netcat-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-raw-tcp-with-netcat-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">timeout ends the listener after the set time, so a forgotten listener does not keep the port open. It does not speed or encrypt the transfer.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-raw-tcp-with-netcat-q4" data-type="mcq" data-slug="raw-tcp-with-netcat" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Sending secrets over nc</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why should a password never be sent through a plain nc connection?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-raw-tcp-with-netcat-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q4" value="0" />
+            <span>Passwords are too long for nc</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q4" value="1" />
+            <span>nc truncates input to eight bytes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q4" value="2" />
+            <span>nc refuses to send passwords</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-raw-tcp-with-netcat-q4" value="3" />
+            <span>The traffic is clear text with no authentication, so anyone on the path can read it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="raw-tcp-with-netcat-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-raw-tcp-with-netcat-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Netcat sends bytes without encryption or authentication, so anyone who can see the traffic can read a password. That is why it is for local tests and why secrets belong in an encrypted protocol such as ssh.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-raw-tcp-with-netcat">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Netcat connects standard input and output to a TCP socket, with no protocol of its own, which makes it a simple test tool.</div><div class="takeaways__item">The BusyBox nc supports listen mode with -l and -p, and a client connects by giving host and port.</div><div class="takeaways__item">Start the listener before the client, and wrap a listener in timeout so it does not stay open.</div><div class="takeaways__item">Netcat sends data in clear text and has no authentication, so use it only for local tests.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ip.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ip(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ss.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ss(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> socket(7) man page</a><a class="further-reading__link" href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> curl.se/docs/manpage.html</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/man-pages.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: socket(7)</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux man-pages: timeout (GNU coreutils manual)</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Redirections</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-raw-tcp-with-netcat">
@@ -896,6 +1221,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What netcat does</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Listening on a port</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Sending a line</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Testing a port without sending data</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Netcat and the other tools</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: a one-line exchange</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-raw-tcp-with-netcat">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-raw-tcp-with-netcat">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-raw-tcp-with-netcat">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1365,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

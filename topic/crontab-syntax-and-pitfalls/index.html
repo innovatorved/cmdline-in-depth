@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>crontab Syntax &amp; Pitfalls — Command Line In Depth</title>
-  <meta name="description" content="crontab Syntax &amp; Pitfalls: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Most cron problems come from a small set of rules that are easy to forget: a percent sign ends the command, the environment is nearly empty, day of month and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="crontab Syntax &amp; Pitfalls — Command Line In Depth">
-  <meta property="og:description" content="crontab Syntax &amp; Pitfalls: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Most cron problems come from a small set of rules that are easy to forget: a percent sign ends the command, the environment is nearly empty, day of month and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/crontab-syntax-and-pitfalls/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/crontab-syntax-and-pitfalls.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="crontab Syntax &amp; Pitfalls — Command Line In Depth">
-  <meta name="twitter:description" content="crontab Syntax &amp; Pitfalls: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Most cron problems come from a small set of rules that are easy to forget: a percent sign ends the command, the environment is nearly empty, day of month and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/crontab-syntax-and-pitfalls.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "crontab Syntax & Pitfalls",
-  "description": "crontab Syntax & Pitfalls: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Most cron problems come from a small set of rules that are easy to forget: a percent sign ends the command, the environment is nearly empty, day of month and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/crontab-syntax-and-pitfalls.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/crontab-syntax-and-pitfalls/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="crontab-syntax-and-pitfalls" data-draft>
+    <div class="main__content" id="reader" data-prerendered="crontab-syntax-and-pitfalls">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Most cron problems come from a small set of rules that are easy to forget: a percent sign ends the command, the environment is nearly empty, day of month and day of week combine with OR, and a missing newline at the end of the file can drop the last line. Each rule is simple once you know it. This unit lists the traps and shows how to write lines that avoid them.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,342 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-crontab-syntax-and-pitfalls" data-action="quick-jump" data-target="check-slider-crontab-syntax-and-pitfalls">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-crontab-syntax-and-pitfalls" data-action="quick-jump" data-target="topic-takeaways-crontab-syntax-and-pitfalls">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The percent sign</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Day of month and day of week</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The environment is minimal</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Missing newline and extra spaces</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Ranges, lists, and steps together</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Testing a line before you install it</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: write lines that avoid the traps</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The percent sign</h2><p>In a crontab, an unescaped percent sign in the command is special. Cron turns the first percent sign into a newline that is fed to the command as standard input, and any later percent signs become more newlines. The effect is that a date format such as <code>%Y-%m-%d</code> is cut apart and the command receives the wrong text. The fix is to escape every percent sign in the command with a backslash.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-num">0</span> <span class="tok-num">0</span> <span class="tok-op">*</span> <span class="tok-op">*</span> <span class="tok-op">*</span> date <span class="tok-op">+</span>\<span class="tok-op">%</span>Y<span class="tok-op">-</span>\<span class="tok-op">%</span>m<span class="tok-op">-</span>\<span class="tok-op">%</span>d <span class="tok-op">&gt;&gt;</span> <span class="tok-op">/</span>workspace<span class="tok-op">/</span>dates<span class="tok-op">.</span>log</code></pre></div><p>The backslashes tell cron to pass literal percent signs to date. Without them, the line would appear to run without error and would produce a broken log file. Test any command that contains a percent sign in a terminal first, and then escape it for the table.</p><h2 id="topic-sec-2">Day of month and day of week</h2><p>When both the day-of-month field and the day-of-week field are restricted, cron runs the job when either one matches. This is the surprising part. A line that says the thirteenth of the month, on a Friday, runs on every thirteenth and on every Friday. If you want a Friday that is the thirteenth, you must write the check in the command itself, for example by testing the date inside a script.</p><p>When one of the two fields is an asterisk, only the other one counts, which is the behavior most people expect. The OR rule only matters when both are restricted.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-num">0</span> <span class="tok-num">6</span> <span class="tok-num">1</span> <span class="tok-op">*</span> <span class="tok-num">1</span> <span class="tok-op">/</span>workspace<span class="tok-op">/</span>report<span class="tok-op">.</span>sh</code></pre></div><p>This line runs at 06:00 on the first of each month and also at 06:00 on every Monday, because the two restricted fields combine with OR. Many people read the line as the first Monday of the month, which is not what it says.</p><h2 id="topic-sec-3">The environment is minimal</h2><p>Cron gives each job a short list of environment variables. The PATH is usually only the system directories, the HOME variable is set to the owner home, and the rest of your shell environment is absent. A command that works in your terminal can therefore fail in cron with a message such as command not found. The fix is to use absolute paths for every program, and to set PATH in the table if the job needs more.</p><p>Many crontabs begin with a PATH line that lists the directories the jobs need. The line is read as an assignment, not as a schedule, so it has no time fields.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">PATH<span class="tok-op">=/</span>usr<span class="tok-op">/</span><span class="tok-kw">local</span><span class="tok-op">/</span>bin<span class="tok-op">:/</span>usr<span class="tok-op">/</span>bin<span class="tok-op">:/</span>bin</code></pre></div><h2 id="topic-sec-4">Missing newline and extra spaces</h2><p>Cron reads a table line by line, and some implementations ignore the last line of a file that has no trailing newline. A crontab that looks correct can silently drop its final job. Always end the file with a newline, which is what the echo command does by default and what most editors add. Extra spaces between the fields are fine, but a tab or a space inside a field is not.</p><h2 id="topic-sec-5">Ranges, lists, and steps together</h2><p>You can combine the three forms, but a combination that looks clever is often wrong. A range with a step, such as <code>1-30/5</code>, means the values 1, 6, 11, 16, 21, 26 within the range. A list can hold ranges, such as <code>1-5,10</code>. The safest approach is to write one simple form per field and read the result aloud before you save the file.</p><p>Weekdays are a common place for a mistake. The field <code>1-5</code> means Monday through Friday, because Monday is 1 and Friday is 5. The field <code>5-1</code> is not a valid range, and most implementations reject it or run it wrongly.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>A typo in a time field may not cause an error. The line may be accepted and then never run, or run at a time you did not intend. Check every new line by reading it back in plain English.</p></div><h2 id="topic-sec-6">Testing a line before you install it</h2><p>The simplest test is to run the command by hand, with the same environment you expect cron to provide. The env command with a minimal set of variables gives you a close approximation. The second test is to check the schedule with a tool that prints the next run times, which many systems provide for crontab files.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">env <span class="tok-op">-</span>i PATH<span class="tok-op">=/</span>usr<span class="tok-op">/</span>bin<span class="tok-op">:/</span>bin HOME<span class="tok-op">=</span><span class="tok-str">&quot;$HOME&quot;</span> date <span class="tok-op">+%</span>H<span class="tok-op">:%</span>M</code></pre></div><p>The command runs date with an almost empty environment. If it works here, it is much more likely to work from cron. Use the same pattern to test the command part of a crontab line.</p><p>Consider how a schedule behaves across a daylight saving change. Cron evaluates the table in the local time of the machine, so a job set for 02:30 may run twice or not at all on the night the clocks change. A job that must run exactly once per day should record the date it last ran and skip a second run on the same date.</p><p>Finally, keep crontab lines readable. A line with a long pipeline and several redirections is hard to read in the table, so move complex work into a script and put only the schedule and the script path in the table. The table then shows the timing at a glance, and the script can be reviewed, tested, and versioned separately.</p><h2 id="topic-sec-7">Hands-on: write lines that avoid the traps</h2><p>Write two crontab lines to files. The first is a dated log line that escapes its percent signs. The second runs a weekday job at 09:00 and uses a range for the weekdays.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&quot;0 0 * * * date +\%Y-\%m-\%d &gt;&gt; /workspace/dates.log&quot;</span> <span class="tok-op">&gt;</span> dated<span class="tok-op">.</span>cron
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;0 9 * * 1-5 /workspace/report.sh&quot;</span> <span class="tok-op">&gt;</span> weekday<span class="tok-op">.</span>cron
+cat dated<span class="tok-op">.</span>cron weekday<span class="tok-op">.</span>cron</code></pre></div><p>The first file must contain escaped percent signs, and the second must contain the range 1-5 in the weekday field. Read both files back to be sure the backslashes and the spaces are where you expect them.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-crontab-syntax-and-pitfalls" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Escape percent signs and write a weekday range</h2>
+            <p class="build-lab-card__desc">Write a dated log line with escaped percent signs, then write a weekday line.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="crontab-syntax-and-pitfalls" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Escape the percent signs</div>
+                <div class="build-lab-step-card__concept">Write a crontab line that logs the date with the format %Y-%m-%d. Every percent sign must be escaped with a backslash, so cron passes it through. ``<code>bash
+echo &quot;0 0 * * * date +\%Y-\%m-\%d &gt;&gt; dates.log&quot; &gt; dated.cron
+</code>`` Read the file back. The backslashes must be in front of each percent sign.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put a backslash before every percent sign in the date format.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="crontab-syntax-and-pitfalls" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a weekday range</div>
+                <div class="build-lab-step-card__concept">Write a line that runs /workspace/report.sh at 09:00 on weekdays, into weekday.cron, using the range 1-5 in the weekday field. ``<code>bash
+echo &quot;0 9 * * 1-5 /workspace/report.sh&quot; &gt; weekday.cron
+</code>`` The file should hold one line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Put the range 1-5 in the fifth field, after two asterisks.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="crontab-syntax-and-pitfalls" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-crontab-syntax-and-pitfalls">
+      <section class="check-slider" data-slug="crontab-syntax-and-pitfalls" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Unescaped percent sign" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Both day fields restricted" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Minimal environment" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Final newline" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-crontab-syntax-and-pitfalls-q1" data-type="mcq" data-slug="crontab-syntax-and-pitfalls" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Unescaped percent sign</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does an unescaped percent sign inside a crontab command do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-crontab-syntax-and-pitfalls-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q1" value="0" />
+            <span>It is ignored</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q1" value="1" />
+            <span>It runs the command twice</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q1" value="2" />
+            <span>It is turned into a newline that is fed to the command</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q1" value="3" />
+            <span>It makes cron skip the whole line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="crontab-syntax-and-pitfalls-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-crontab-syntax-and-pitfalls-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Cron converts the first unescaped percent sign into a newline, and it passes the text after it as standard input. Escaping each percent sign with a backslash keeps the text intact.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-crontab-syntax-and-pitfalls-q2" data-type="mcq" data-slug="crontab-syntax-and-pitfalls" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Both day fields restricted</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A line has 0 6 13 * 5 with both the day of month and the day of week restricted. When does it run?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-crontab-syntax-and-pitfalls-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q2" value="0" />
+            <span>Only on Fridays that are the 13th</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q2" value="1" />
+            <span>On the 13th of each month and on every Friday</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q2" value="2" />
+            <span>On the 5th day of each month</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q2" value="3" />
+            <span>Never, because the fields conflict</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="crontab-syntax-and-pitfalls-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-crontab-syntax-and-pitfalls-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When both day fields are restricted, cron runs the job when either one matches. That is the OR rule, and it surprises people who expect an AND.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-crontab-syntax-and-pitfalls-q3" data-type="mcq" data-slug="crontab-syntax-and-pitfalls" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Minimal environment</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A job runs tar in your terminal but fails from cron with command not found. What is the most reliable fix?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-crontab-syntax-and-pitfalls-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q3" value="0" />
+            <span>Rely on your shell alias for tar</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q3" value="1" />
+            <span>Export PATH in your terminal only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q3" value="2" />
+            <span>Run the job in the same terminal session</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q3" value="3" />
+            <span>Use the full path such as /bin/tar in the command</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="crontab-syntax-and-pitfalls-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-crontab-syntax-and-pitfalls-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Cron gives jobs a minimal PATH and no shell aliases, so an absolute path always works. The other fixes depend on your interactive session, which cron does not use.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-crontab-syntax-and-pitfalls-q4" data-type="mcq" data-slug="crontab-syntax-and-pitfalls" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Final newline</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why should a crontab file end with a newline?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-crontab-syntax-and-pitfalls-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q4" value="0" />
+            <span>Some cron implementations ignore a final line that has no trailing newline</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q4" value="1" />
+            <span>Cron needs at least one hundred lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q4" value="2" />
+            <span>A newline makes cron run jobs faster</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-crontab-syntax-and-pitfalls-q4" value="3" />
+            <span>Without a newline the file is treated as a shell script</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="crontab-syntax-and-pitfalls-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-crontab-syntax-and-pitfalls-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Some implementations drop a last line that lacks a newline, so the job silently never runs. The other options describe behavior cron does not have.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-crontab-syntax-and-pitfalls">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">An unescaped percent sign in a crontab command becomes a newline, so escape each one with a backslash.</div><div class="takeaways__item">When both day of month and day of week are restricted, cron runs the job when either one matches.</div><div class="takeaways__item">Cron runs with a minimal environment, so use absolute paths and test a line with env -i before installing it.</div><div class="takeaways__item">Always end a crontab file with a newline, and read every new time field back in plain English.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> env(1) - GNU Coreutils Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-crontab-syntax-and-pitfalls">
@@ -896,6 +1221,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The percent sign</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Day of month and day of week</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The environment is minimal</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Missing newline and extra spaces</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Ranges, lists, and steps together</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Testing a line before you install it</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: write lines that avoid the traps</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-crontab-syntax-and-pitfalls">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-crontab-syntax-and-pitfalls">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-crontab-syntax-and-pitfalls">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1369,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

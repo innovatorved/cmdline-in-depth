@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Defining Functions &amp; Return Values — Command Line In Depth</title>
-  <meta name="description" content="Defining Functions &amp; Return Values: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A shell function is a named block of commands that you call the same way you call a program. It takes arguments through the same positional parameters a.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Defining Functions &amp; Return Values — Command Line In Depth">
-  <meta property="og:description" content="Defining Functions &amp; Return Values: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A shell function is a named block of commands that you call the same way you call a program. It takes arguments through the same positional parameters a.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/defining-functions-and-return-values/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/defining-functions-and-return-values.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Defining Functions &amp; Return Values — Command Line In Depth">
-  <meta name="twitter:description" content="Defining Functions &amp; Return Values: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A shell function is a named block of commands that you call the same way you call a program. It takes arguments through the same positional parameters a.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/defining-functions-and-return-values.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Defining Functions & Return Values",
-  "description": "Defining Functions & Return Values: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A shell function is a named block of commands that you call the same way you call a program. It takes arguments through the same positional parameters a.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/defining-functions-and-return-values.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/defining-functions-and-return-values/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="defining-functions-and-return-values" data-draft>
+    <div class="main__content" id="reader" data-prerendered="defining-functions-and-return-values">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A shell function is a named block of commands that you call the same way you call a program. It takes arguments through the same positional parameters a script uses, but it runs inside the current shell rather than in a child process. Its exit status is set with <code>return</code>, and it hands text back by printing it. Those two facts explain most of the surprises you meet when you start to split a script into pieces.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,357 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-defining-functions-and-return-values" data-action="quick-jump" data-target="check-slider-defining-functions-and-return-values">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-defining-functions-and-return-values" data-action="quick-jump" data-target="topic-takeaways-defining-functions-and-return-values">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Two ways to write a function</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Arguments belong to the function</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>return sets a status, not a value</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Functions print text, they do not return it</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Functions run in the current shell</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Inspecting and removing functions</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 14: Functions, Arrays & Parameter Expansion.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two ways to write a function</h2><p>The portable form of a function definition is a name followed by empty parentheses and a compound command, usually a group in braces. Bash also accepts the keyword form, <code>function name</code>. Both define the same thing, but the parenthesis form works in every POSIX shell, so it is the one to prefer in scripts you plan to share. The braces need a space after the opening brace, and the last command needs a semicolon or a newline before the closing brace.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">greet</span>() {
+  <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $1&quot;</span>
+}
+greet World</code></pre></div><p>Running that block prints <code>hello World</code>. The definition itself prints nothing. It only records the function under the name <code>greet</code>, and the call on the last line runs it. The body is ordinary shell code, so every feature in the earlier modules, including pipelines, redirections, and expansions, works inside it.</p><h2 id="topic-sec-2">Arguments belong to the function</h2><p>Inside a function, the positional parameters <code>$1</code> through <code>$9</code>, <code>${10}</code> and higher, <code>$#</code>, and <code>"$@"</code> describe the arguments of the function call. They do not describe the arguments of the script that contains it. The script name in <code>$0</code> is unchanged, but the numbered parameters are replaced for the duration of the call and restored when the function returns.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">show</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;count=$# first=$1&quot;</span><span class="tok-op">;</span> }
+show alpha beta
+show</code></pre></div><p>The first call prints <code>count=2 first=alpha</code>. The second call prints <code>count=0 first=</code>, because <code>$1</code> is unset and expands to nothing. Quote <code>"$@"</code> when you pass arguments along, because it keeps every argument as its own word, including arguments that contain spaces. The unquoted form splits them again.</p><h2 id="topic-sec-3">return sets a status, not a value</h2><p><code>return N</code> ends the function and sets its exit status to N. Only the values 0 to 255 are meaningful, because the status is one byte. Without an argument, <code>return</code> uses the status of the last command that ran. A function that makes a decision is written as a test that returns zero for yes and non-zero for no, and the caller uses the function directly in an <code>if</code> or with <code>&amp;&amp;</code> and <code>||</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">is_even</span>() { (( $<span class="tok-num">1</span> <span class="tok-op">%</span> <span class="tok-num">2</span> <span class="tok-op">==</span> <span class="tok-num">0</span> ))<span class="tok-op">;</span> }
+is_even <span class="tok-num">4</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;4 is even&quot;</span>
+is_even <span class="tok-num">3</span> <span class="tok-op">||</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;3 is not even&quot;</span></code></pre></div><p>Both lines print a message. The first <code>is_even</code> call returns zero, so the <code>echo</code> runs. The second returns one, so the <code>||</code> branch runs. The arithmetic command <code>(( ))</code> already sets the status from its result, so the function needs no extra <code>return</code>.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p><code>exit</code> inside a function ends the whole shell, or the whole script, not just the function. Use <code>return</code> when you only want to leave the function. In an interactive terminal, a stray <code>exit</code> in a function closes the terminal session.</p></div><h2 id="topic-sec-4">Functions print text, they do not return it</h2><p>A function cannot return a string. It can only set a number through <code>return</code>. To give text back, it prints the text to standard output, and the caller captures that output with command substitution. Command substitution removes trailing newlines, so the value you get back has no final newline.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">shout</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;${1^^}&quot;</span><span class="tok-op">;</span> }
+loud<span class="tok-op">=</span>$(shout hello)
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$loud&quot;</span></code></pre></div><p>The function prints <code>HELLO</code>, the substitution captures it into <code>loud</code>, and the last line prints it again. Because the function writes to standard output, anything else it prints, such as a progress message, also ends up in the captured value. Send diagnostic messages to standard error with <code>&gt;&amp;2</code> so that they do not mix with the result.</p><h2 id="topic-sec-5">Functions run in the current shell</h2><p>Unlike an external program, a function runs in the shell that defines it. It does not get its own process, so it can read and change ordinary shell variables, and it can change the working directory with <code>cd</code>. The effect stays after the function returns. This is useful and dangerous in equal measure, which is why later units cover <code>local</code> variables.</p><p>A function also lives only in the shell that defined it. A child bash process does not see it unless you export it, so a function in your terminal is not available to a script that you run from the same terminal. Put the definition in a file and source it with <code>.</code> when you need it in more than one place.</p><h2 id="topic-sec-6">Inspecting and removing functions</h2><p>Three tools help you inspect a function. <code>type greet</code> reports that the name is a function. <code>declare -f greet</code> prints its full definition, which is useful when you forget what a function does. <code>unset -f greet</code> removes it. The lab for this unit asks you to write a small file of functions and test them in a fresh shell, so that you practice defining and calling them without relying on your interactive session.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">greet</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $1&quot;</span><span class="tok-op">;</span> }
+type greet
+declare <span class="tok-op">-</span>f greet
+unset <span class="tok-op">-</span>f greet
+type greet</code></pre></div><p>The first <code>type</code> call reports a function, and <code>declare -f</code> prints the definition. After <code>unset -f</code>, the last <code>type</code> call fails with a message that the name is not found. Keep this sequence in mind: definition, call, inspection, removal. You will use all four when you debug scripts that grow past a few dozen lines.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-defining-functions-and-return-values" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Write and test a function file</h2>
+            <p class="build-lab-card__desc">Put functions in a file, source it in a fresh shell, and check their output and return status.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="defining-functions-and-return-values" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Define greet</div>
+                <div class="build-lab-step-card__concept">Functions are most useful when they live in a file that other scripts can source. Create funcs.sh in your home directory, which is /workspace, and define a function named greet that prints hello followed by its first argument. You can paste this block: ``<code>bash
+cat &gt; funcs.sh &lt;&lt;&#039;EOF&#039;
+greet() {
+  echo &quot;hello $1&quot;
+}
+EOF
+</code>`` Then test it in a fresh shell with bash -c &#039;. ./funcs.sh; greet World&#039;.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The function must print the text. Sourcing the file must not print anything, and the name must be exactly greet.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="defining-functions-and-return-values" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Add an is_even function</div>
+                <div class="build-lab-step-card__concept">Append a second function, is_even, to the same file. It must return status 0 when its argument is even and status 1 when it is odd. Use &gt;&gt; so greet stays in the file: ``<code>bash
+cat &gt;&gt; funcs.sh &lt;&lt;&#039;EOF&#039;
+is_even() {
+  if (( $1 % 2 == 0 )); then return 0; fi
+  return 1
+}
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use return with a number, or make the arithmetic test (( $1 % 2 == 0 )) the last command of the function.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="defining-functions-and-return-values" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-defining-functions-and-return-values">
+      <section class="check-slider" data-slug="defining-functions-and-return-values" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Ending only the function" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Counting arguments" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Capturing printed text" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: exit inside a function" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-defining-functions-and-return-values-q1" data-type="mcq" data-slug="defining-functions-and-return-values" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ending only the function</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which keyword ends a function and sets its exit status without ending the whole script?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-defining-functions-and-return-values-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q1" value="0" />
+            <span>return</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q1" value="1" />
+            <span>break</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q1" value="2" />
+            <span>exit</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q1" value="3" />
+            <span>done</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="defining-functions-and-return-values-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-defining-functions-and-return-values-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">return leaves the function and sets its status. exit ends the entire shell or script, so it is the wrong choice when you only want to leave the function.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-defining-functions-and-return-values-q2" data-type="mcq" data-slug="defining-functions-and-return-values" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting arguments</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After show() { echo &quot;$# $1&quot;; } is defined, what does show a b print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-defining-functions-and-return-values-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q2" value="0" />
+            <span>2 a b</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q2" value="1" />
+            <span>2 a</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q2" value="2" />
+            <span>a 2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q2" value="3" />
+            <span>1 a</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="defining-functions-and-return-values-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-defining-functions-and-return-values-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Inside the function, $# is the number of arguments in this call, which is 2, and $1 is the first argument, a. The tempting answer 2 a b prints a second argument that the echo never asks for.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-defining-functions-and-return-values-q3" data-type="mcq" data-slug="defining-functions-and-return-values" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Capturing printed text</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After shout() { echo &quot;${1^^}&quot;; } is defined, what does x=$(shout hi); echo &quot;[$x]&quot; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-defining-functions-and-return-values-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q3" value="0" />
+            <span>HI and then [HI]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q3" value="1" />
+            <span>[hi]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q3" value="2" />
+            <span>[HI]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q3" value="3" />
+            <span>[]</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="defining-functions-and-return-values-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-defining-functions-and-return-values-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The function prints HI, command substitution captures it without the trailing newline, and the echo wraps the captured value in brackets. A function cannot return the text through return, so the empty result is a wrong guess.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-defining-functions-and-return-values-q4" data-type="mcq" data-slug="defining-functions-and-return-values" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">exit inside a function</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In a script that contains f() { exit 4; } followed by the lines f and then echo after, what happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-defining-functions-and-return-values-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q4" value="0" />
+            <span>It prints after and exits with status 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q4" value="1" />
+            <span>It reports an error because exit cannot appear in a function</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q4" value="2" />
+            <span>It prints after and then exits with status 4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-defining-functions-and-return-values-q4" value="3" />
+            <span>It prints nothing after and the script exits with status 4</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="defining-functions-and-return-values-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-defining-functions-and-return-values-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">exit ends the whole script, so the echo never runs and the script&#039;s exit status is 4. A script that expects return behavior from a function would be surprised by this, which is why return is the correct way to leave a function alone.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-defining-functions-and-return-values">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A function is defined with name() { ... } and called like a command, and its positional parameters describe the call, not the script.</div><div class="takeaways__item">return sets a status from 0 to 255 that callers test with if, &&, or ||, while text results are printed and captured with command substitution.</div><div class="takeaways__item">exit inside a function ends the whole shell or script, so use return to leave only the function.</div><div class="takeaways__item">Functions run in the current shell and are visible only there, so use type, declare -f, and unset -f to inspect and remove them.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Functions</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): Function Definition Command</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-defining-functions-and-return-values">
@@ -896,6 +1236,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Two ways to write a function</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Arguments belong to the function</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">return sets a status, not a value</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Functions print text, they do not return it</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Functions run in the current shell</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Inspecting and removing functions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-defining-functions-and-return-values">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-defining-functions-and-return-values">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-defining-functions-and-return-values">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1380,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

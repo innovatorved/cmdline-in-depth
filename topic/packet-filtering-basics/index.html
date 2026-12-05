@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Packet Filtering Basics — Command Line In Depth</title>
-  <meta name="description" content="Packet Filtering Basics: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="A packet filter decides, for each packet, whether to accept it, drop it, or reject it, based on fields such as the source address, the destination port, and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Packet Filtering Basics — Command Line In Depth">
-  <meta property="og:description" content="Packet Filtering Basics: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="A packet filter decides, for each packet, whether to accept it, drop it, or reject it, based on fields such as the source address, the destination port, and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/packet-filtering-basics/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/packet-filtering-basics.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Packet Filtering Basics — Command Line In Depth">
-  <meta name="twitter:description" content="Packet Filtering Basics: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="A packet filter decides, for each packet, whether to accept it, drop it, or reject it, based on fields such as the source address, the destination port, and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/packet-filtering-basics.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Packet Filtering Basics",
-  "description": "Packet Filtering Basics: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "A packet filter decides, for each packet, whether to accept it, drop it, or reject it, based on fields such as the source address, the destination port, and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/packet-filtering-basics.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/packet-filtering-basics/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="packet-filtering-basics" data-draft>
+    <div class="main__content" id="reader" data-prerendered="packet-filtering-basics">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Packet Filtering Basics</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 16: Networking Tools</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A packet filter decides, for each packet, whether to accept it, drop it, or reject it, based on fields such as the source address, the destination port, and the direction. Firewalls on Linux are built on that idea. The rules are read in order, the first matching rule decides, and a default policy applies when nothing matches. This unit explains the model. The lab image has no firewall tool, so you will practice the logic by writing a small filter script.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,329 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-packet-filtering-basics" data-action="quick-jump" data-target="check-slider-packet-filtering-basics">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-packet-filtering-basics" data-action="quick-jump" data-target="topic-takeaways-packet-filtering-basics">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Rules, chains, and policy</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>An allowlist in plain terms</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading order matters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Stateful filtering</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The tools on Linux</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: model the allowlist</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 16: Networking Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Rules, chains, and policy</h2><p>A firewall holds rules in chains. A chain is a list that packets are checked against at one point in their journey, such as traffic coming into the machine or traffic leaving it. Each rule names a condition, such as a destination port, and an action, such as accept or drop. Rules are checked from top to bottom, and the first match decides the packet.</p><p>Every chain also has a default policy, which applies when no rule matches. A policy of drop with explicit accept rules for the services you want is an allowlist, which is the safer default. A policy of accept with explicit drop rules is a blocklist, which is easier to start with and easier to get wrong.</p><h2 id="topic-sec-2">An allowlist in plain terms</h2><p>An allowlist states which traffic is permitted and denies everything else. For a server that serves web and secure shell traffic, the list is short: port 443 for HTTPS and port 22 for ssh. Everything else is dropped by default, so a service that you forgot about is not reachable.</p><table><thead><tr><th>Rule</th><th>Meaning</th></tr></thead><tbody><tr><td>accept tcp port 22</td><td>Allow ssh connections in</td></tr><tr><td>accept tcp port 443</td><td>Allow HTTPS connections in</td></tr><tr><td>policy drop</td><td>Drop every other packet that reaches the end of the chain</td></tr></tbody></table><h2 id="topic-sec-3">Reading order matters</h2><p>A rule that drops traffic from one address placed above a rule that accepts everything from a network will drop that address first. The position of each rule is part of its meaning. When a filter misbehaves, read the rules in order and find the first one that matches the packet in question, because that is the one that acted.</p><h2 id="topic-sec-4">Stateful filtering</h2><p>Modern firewalls track connections. A rule can accept replies to connections that the machine started, which means outgoing requests get their answers without an explicit rule for each reply. Stateful tracking is the reason a typical home firewall lets you browse while blocking unsolicited incoming traffic.</p><h2 id="topic-sec-5">The tools on Linux</h2><p>On Linux, rules are installed with nftables or the older iptables command, both of which need root privileges to change anything. Reading rules also needs privileges on most systems. The lab image has neither tool, so this unit uses a shell script to model an allowlist and to show the first-match behavior.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Firewall rules change what the kernel accepts. A mistake can lock you out of a remote machine, so test rules on a console or in a virtual machine first.</p></div><h2 id="topic-sec-6">Hands-on: model the allowlist</h2><p>The lab asks you to write a script that returns ACCEPT for ports 22 and 443 and DROP for everything else, then to run it over several ports and save the results. The case statement is the same first-match logic that a firewall chain uses.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">for</span> p <span class="tok-kw">in</span> <span class="tok-num">22</span> <span class="tok-num">80</span> <span class="tok-num">443</span><span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">case</span> $p <span class="tok-kw">in</span> <span class="tok-num">22</span><span class="tok-op">|</span><span class="tok-num">443</span>) <span class="tok-kw">echo</span> <span class="tok-str">&quot;$p ACCEPT&quot;</span><span class="tok-op">;;</span> <span class="tok-op">*</span>) <span class="tok-kw">echo</span> <span class="tok-str">&quot;$p DROP&quot;</span><span class="tok-op">;;</span> <span class="tok-kw">esac</span><span class="tok-op">;</span> <span class="tok-kw">done</span></code></pre></div><p>The output lists 22 ACCEPT, 80 DROP, and 443 ACCEPT, in the order of the loop.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-packet-filtering-basics" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Model an allowlist in a script</h2>
+            <p class="build-lab-card__desc">Write a script that accepts two ports and drops the rest, then record the decision for four ports.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="packet-filtering-basics" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Write the allowlist script</div>
+                <div class="build-lab-step-card__concept">Create allow.sh in /workspace. It takes one port as its argument and prints ACCEPT for ports 22 and 443, and DROP for every other port. Use a case statement with the first matching pattern deciding the answer: ``<code>bash
+cat &gt; allow.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+case &quot;$1&quot; in
+  22|443) echo ACCEPT ;;
+  *) echo DROP ;;
+esac
+EOF
+</code>`` Run bash allow.sh 22 and bash allow.sh 80 to test it.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The alternatives in a case pattern are separated with a vertical bar. The default pattern is a star.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="packet-filtering-basics" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Record decisions for four ports</div>
+                <div class="build-lab-step-card__concept">Run allow.sh for ports 22, 80, 443, and 8080, and write one line per port to table.txt in /workspace. Each line holds the port, a space, and the decision: ``<code>bash
+for p in 22 80 443 8080; do echo &quot;$p $(bash allow.sh $p)&quot;; done &gt; table.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Run the loop from /workspace, so that allow.sh is found in the current directory.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="packet-filtering-basics" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-packet-filtering-basics">
+      <section class="check-slider" data-slug="packet-filtering-basics" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: No rule matches" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Allowlist with drop policy" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Order of rules" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Allowlist versus blocklist" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-packet-filtering-basics-q1" data-type="mcq" data-slug="packet-filtering-basics" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">No rule matches</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A packet reaches the end of a chain without matching any rule. What decides its fate?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-packet-filtering-basics-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q1" value="0" />
+            <span>The chain&#039;s default policy</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q1" value="1" />
+            <span>An error message to the sender</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q1" value="2" />
+            <span>The last rule in the chain</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q1" value="3" />
+            <span>The first rule in the chain</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="packet-filtering-basics-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-packet-filtering-basics-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When no rule matches, the chain&#039;s default policy applies, which is accept or drop. Rules are not applied after the end of the list, so the first and last rules do not decide it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-packet-filtering-basics-q2" data-type="mcq" data-slug="packet-filtering-basics" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Allowlist with drop policy</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A chain has a drop policy and one rule that accepts port 443. A packet arrives for port 80. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-packet-filtering-basics-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q2" value="0" />
+            <span>It is accepted</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q2" value="1" />
+            <span>It is dropped by the default policy</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q2" value="2" />
+            <span>It produces an error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q2" value="3" />
+            <span>It is accepted because of stateful tracking</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="packet-filtering-basics-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-packet-filtering-basics-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Port 80 matches no rule, so the drop policy applies. Stateful tracking only accepts replies to connections the machine started, and this packet is a new inbound connection.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-packet-filtering-basics-q3" data-type="mcq" data-slug="packet-filtering-basics" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Order of rules</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A chain has an accept rule for an address followed by a drop rule for the same address. Which one decides a packet from that address?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-packet-filtering-basics-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q3" value="0" />
+            <span>Neither, because the rules conflict</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q3" value="1" />
+            <span>The drop rule, because it comes later</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q3" value="2" />
+            <span>The accept rule, because it is the first match</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q3" value="3" />
+            <span>Both apply and the packet is delivered twice</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="packet-filtering-basics-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-packet-filtering-basics-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Rules are checked from top to bottom and the first match decides the packet. The later rule is never reached for that address, which is why rule order is part of a filter&#039;s meaning.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-packet-filtering-basics-q4" data-type="mcq" data-slug="packet-filtering-basics" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Allowlist versus blocklist</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why is an allowlist with a drop policy safer than a blocklist for a server?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-packet-filtering-basics-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q4" value="0" />
+            <span>It uses less memory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q4" value="1" />
+            <span>It allows every port by default</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q4" value="2" />
+            <span>It is faster to evaluate</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-packet-filtering-basics-q4" value="3" />
+            <span>A service that is installed later stays closed until someone adds a rule for it</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="packet-filtering-basics-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-packet-filtering-basics-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">With a drop policy, anything new is blocked until it is explicitly allowed. A blocklist does the opposite and exposes every new service until someone remembers to block it.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-packet-filtering-basics">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A packet filter checks rules in order, the first match decides the packet, and the chain policy applies when nothing matches.</div><div class="takeaways__item">An allowlist with a drop policy and explicit accept rules is safer than a blocklist, because services you forget about stay closed.</div><div class="takeaways__item">Stateful tracking lets replies to outgoing connections through without a separate rule for each reply.</div><div class="takeaways__item">Changing firewall rules needs root on Linux, and a wrong rule can lock out a remote machine, so test rules first.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ip.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ip(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ss.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ss(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> socket(7) man page</a><a class="further-reading__link" href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> curl.se/docs/manpage.html</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Bash Reference Manual</a><a class="further-reading__link" href="https://docs.kernel.org/networking/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel documentation: netfilter</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX case construct</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-packet-filtering-basics">
@@ -896,6 +1208,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Rules, chains, and policy</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">An allowlist in plain terms</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading order matters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Stateful filtering</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The tools on Linux</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: model the allowlist</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-packet-filtering-basics">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-packet-filtering-basics">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-packet-filtering-basics">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1352,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

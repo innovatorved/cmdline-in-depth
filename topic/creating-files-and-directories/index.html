@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Creating Files &amp; Directories: touch &amp; mkdir -p — Command Line In Depth</title>
-  <meta name="description" content="Creating Files &amp; Directories: touch &amp; mkdir -p: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Creating a file on Linux is cheap: it is one directory entry and one inode, with no data yet. touch makes an empty file or updates the times of an existing.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Creating Files &amp; Directories: touch &amp; mkdir -p — Command Line In Depth">
-  <meta property="og:description" content="Creating Files &amp; Directories: touch &amp; mkdir -p: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Creating a file on Linux is cheap: it is one directory entry and one inode, with no data yet. touch makes an empty file or updates the times of an existing.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/creating-files-and-directories/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/creating-files-and-directories.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Creating Files &amp; Directories: touch &amp; mkdir -p — Command Line In Depth">
-  <meta name="twitter:description" content="Creating Files &amp; Directories: touch &amp; mkdir -p: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Creating a file on Linux is cheap: it is one directory entry and one inode, with no data yet. touch makes an empty file or updates the times of an existing.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/creating-files-and-directories.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Creating Files & Directories: touch & mkdir -p",
-  "description": "Creating Files & Directories: touch & mkdir -p: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Creating a file on Linux is cheap: it is one directory entry and one inode, with no data yet. touch makes an empty file or updates the times of an existing.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/creating-files-and-directories.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/creating-files-and-directories/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="creating-files-and-directories" data-draft>
+    <div class="main__content" id="reader" data-prerendered="creating-files-and-directories">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Creating Files & Directories: touch & mkdir -p</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 4: File Manipulation, Globbing & find</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Creating a file on Linux is cheap: it is one directory entry and one inode, with no data yet. <code>touch</code> makes an empty file or updates the times of an existing one, and <code>mkdir</code> makes a directory, with <code>-p</code> creating every missing level of a path in one step. These commands look trivial, but they show how the kernel treats files as names plus metadata, and they set up the habits that keep scripts safe to rerun.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,376 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-creating-files-and-directories" data-action="quick-jump" data-target="check-slider-creating-files-and-directories">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-creating-files-and-directories" data-action="quick-jump" data-target="topic-takeaways-creating-files-and-directories">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>A new file is a new name and a new inode</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>touch: create or update</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>mkdir and the -p option</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Atomic creation with noclobber</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Names, spaces and special characters</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Timestamps and what touch sets</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Directories as containers of names</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Directory names and the working path</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 4: File Manipulation, Globbing & find.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A new file is a new name and a new inode</h2><p>When you create a file, the kernel allocates an inode, records the file type, the owner, the permissions, and the three timestamps, and adds a name to a directory that points at the inode. No data blocks are allocated until something is written. That is why a fresh file has size zero, and why an empty file costs almost nothing on disk. The inode number is assigned by the filesystem, and the name is only a directory entry that can later be renamed or removed.</p><p>The permissions of a new file come from the process that creates it, minus the umask, which a later unit in this module covers. The owner is the effective user of the process. Nothing about the new file depends on the directory that holds it, except that the directory must be writable and searchable by the creator.</p><h2 id="topic-sec-2">touch: create or update</h2><p>The command <code>touch</code> has two jobs. If the named file does not exist, it creates an empty regular file. If the file exists, it updates the access and modification times to the current time without changing the contents. This second behavior is the reason touch is used to mark a file as newer, for example to tell a build tool that a target is up to date. It also explains why running touch on an existing file is harmless.</p><p>The option <code>-c</code> means do not create the file if it is missing, which is useful when you want to update times only when a file is already present. The option <code>-d</code> sets a time you choose, and the option <code>-r</code> copies the times of another file. Each of these updates the change time, because the inode has been modified.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+touch notes<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%s %n&#039;</span> notes<span class="tok-op">.</span>txt
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;first line&quot;</span> <span class="tok-op">&gt;</span> notes<span class="tok-op">.</span>txt
+touch notes<span class="tok-op">.</span>txt
+stat <span class="tok-op">-</span>c <span class="tok-str">&#039;%s %n&#039;</span> notes<span class="tok-op">.</span>txt</code></pre></div><p>The first size is zero. After the write and the touch, the size is still the length of the text, because touch leaves the contents alone. The times change, but the data does not.</p><h2 id="topic-sec-3">mkdir and the -p option</h2><p>The command <code>mkdir</code> creates a directory. By default it fails if any part of the path before the last name is missing, and it fails if the final name already exists. The option <code>-p</code> changes both rules. It creates every missing parent along the path, and it succeeds without error when the directory already exists. Running <code>mkdir -p</code> twice is therefore safe, which is what makes it a good first line in a script.</p><p>The option <code>-m</code> sets the permission bits of the new directories. It applies to the final directory only when you use -p, and it is a shortcut for a chmod that follows the mkdir. The option <code>-v</code> prints each directory as it is created, which is a good way to confirm what a command did.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+mkdir <span class="tok-op">-</span>p projects<span class="tok-op">/</span><span class="tok-num">2026</span><span class="tok-op">/</span>notes
+mkdir projects<span class="tok-op">/</span><span class="tok-num">2026</span><span class="tok-op">/</span>notes
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;exit status: $?&quot;</span></code></pre></div><p>The first command succeeds whether or not the path already exists. The second fails, because without -p mkdir refuses to create a directory that is already there, and the status prints as one.</p><h2 id="topic-sec-4">Atomic creation with noclobber</h2><p>A common bug in scripts is to write a file that another process is also writing. The shell offers a safety option, <code>set -o noclobber</code>, which stops the redirection operator from overwriting an existing file. With it on, the command <code>echo a &gt; lock</code> fails if lock exists. The override is <code>&gt;|</code>. This does not make creation atomic across all programs, but it turns an accidental overwrite into a visible error.</p><p>For a lock file, the lesson is the same as for any check-then-create sequence: testing for a file and then creating it leaves a window in which another process can act. The safe pattern uses one operation that fails if the name already exists, such as a noclobber redirect or a directory created with mkdir, which is atomic for the name it creates.</p><h2 id="topic-sec-5">Names, spaces and special characters</h2><p>Any byte except the slash and the NUL byte can appear in a file name. Spaces, newlines, and leading dashes are all legal, and they cause trouble. A name beginning with a dash looks like an option to a command, so the usual defense is the end-of-options marker, two dashes. Writing <code>touch -- -notes</code> creates a file named dash notes. Quote names with spaces, and prefer short names without special characters when you choose them yourself.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>mkdir -p</code> at the top of a script that writes into a directory, and check the result with <code>test -d</code> before you write. Doing so makes the script safe to run again after a partial failure.</p></div><h2 id="topic-sec-6">Timestamps and what touch sets</h2><p>A new file gets all three timestamps set to the moment of creation. The access time records reads, the modification time records changes to the data, and the change time records changes to the inode, which includes the creation itself. Because touch sets the modification and access times and then changes the inode, the change time also moves forward. This is why a file created with an old date from touch -d still shows a recent change time, a fact that the stat unit explains in detail.</p><p>Build systems use these times to decide whether a target is out of date. A target older than its source needs rebuilding, and touch on the target marks it as current. Use this carefully, because touching a file tells the build that it is up to date whether or not the contents match the sources.</p><h2 id="topic-sec-7">Directories as containers of names</h2><p>A directory is itself a file whose contents are a table of names. Creating a directory therefore creates an inode and two entries, the dot entry for itself and the dot-dot entry for its parent. The parent gains one link for each subdirectory, which is why its link count rises with the number of children. This detail is visible in long listings, where the second column of a directory counts its subdirectories plus two.</p><h2 id="topic-sec-8">Directory names and the working path</h2><p>A directory name is a directory entry like any other, so the same rules apply to it. A name can be long, but the kernel limits each component to 255 bytes and a full path to a larger fixed size, so very deep trees fail with a name-too-long error. Keep names short and meaningful, and avoid spaces in names that scripts will handle, because every script that touches the directory must then quote the path.</p><p>Before you create a tree in a script, decide where it lives. A relative path depends on the current directory, and a script started from cron or a service may start somewhere unexpected. Build the path from a known base, and check that the base exists with <code>test -d</code> before any mkdir runs. This turns a stray directory in the wrong place into an error you see immediately.</p><h2 id="topic-sec-9">Practice in the lab</h2><p>The lab creates nested directories, touches a file that already has content, and checks an exit status. Each result is saved in <code>/workspace</code>, so the checker can see the directories and files you made.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-creating-files-and-directories" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Create paths, files and check exit status</h2>
+            <p class="build-lab-card__desc">Create nested directories, prove that touch keeps contents, and record the status of a failing mkdir.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="creating-files-and-directories" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Create nested directories</div>
+                <div class="build-lab-step-card__concept">Create the directory lab/deep/er/path, with all of its parents, in one command: ``<code>bash
+cd /workspace
+mkdir -p lab/deep/er/path
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>mkdir -p creates every missing level.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="creating-files-and-directories" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Touch an existing file</div>
+                <div class="build-lab-step-card__concept">Run touch on keep.txt, then save its contents to after-touch.txt: ``<code>bash
+touch keep.txt
+cat keep.txt &gt; after-touch.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>touch updates times only. The contents must still read keep.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="creating-files-and-directories" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Record a failing mkdir</div>
+                <div class="build-lab-step-card__concept">Run mkdir without -p on a directory that already exists. Save its exit status: ``<code>bash
+mkdir lab/deep/er/path 2&gt;/dev/null
+echo $? &gt; mkdir-status.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The status variable $? holds the exit status of the last command.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="creating-files-and-directories" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-creating-files-and-directories">
+      <section class="check-slider" data-slug="creating-files-and-directories" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: mkdir -p on an existing directory" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: touch keeps the contents" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: A name that starts with a dash" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Check then create" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-creating-files-and-directories-q1" data-type="mcq" data-slug="creating-files-and-directories" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">mkdir -p on an existing directory</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does mkdir -p do when the directory already exists?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-creating-files-and-directories-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q1" value="0" />
+            <span>Fails with an error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q1" value="1" />
+            <span>Succeeds without an error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q1" value="2" />
+            <span>Deletes the directory and recreates it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q1" value="3" />
+            <span>Creates a second directory with a number in its name</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="creating-files-and-directories-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-creating-files-and-directories-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -p option makes mkdir succeed when the directory is already there, and it still creates any missing parents. Without -p, mkdir reports that the directory exists and returns a failure.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-creating-files-and-directories-q2" data-type="mcq" data-slug="creating-files-and-directories" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">touch keeps the contents</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A file contains the text x and a newline, so its size is 2. You then run touch on it. What is the size afterward?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-creating-files-and-directories-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q2" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q2" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q2" value="2" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q2" value="3" />
+            <span>It depends on the umask</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="creating-files-and-directories-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-creating-files-and-directories-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">touch on an existing file updates only the times, and it leaves the data alone. The size stays at two bytes. The umask applies to new files and does not change the size of an existing one.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-creating-files-and-directories-q3" data-type="mcq" data-slug="creating-files-and-directories" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">A name that starts with a dash</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command creates a file named -notes in the current directory?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-creating-files-and-directories-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q3" value="0" />
+            <span>touch -notes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q3" value="1" />
+            <span>touch -- -notes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q3" value="2" />
+            <span>touch -c -notes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q3" value="3" />
+            <span>mkdir -notes</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="creating-files-and-directories-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-creating-files-and-directories-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The double dash ends option parsing, so -notes is read as a file name. touch -notes would read -n as an option, and mkdir creates a directory rather than a file.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-creating-files-and-directories-q4" data-type="mcq" data-slug="creating-files-and-directories" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Check then create</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Two copies of a script run at the same time and each runs: if [ ! -d out ]; then mkdir out; fi. What is the problem, and what is the better fix?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-creating-files-and-directories-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q4" value="0" />
+            <span>Both can pass the test before either creates the directory; mkdir -p, which succeeds when the directory exists, avoids the gap</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q4" value="1" />
+            <span>There is no problem, because the test is atomic</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q4" value="2" />
+            <span>mkdir cannot run in parallel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-creating-files-and-directories-q4" value="3" />
+            <span>The script will delete out</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="creating-files-and-directories-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-creating-files-and-directories-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The test and the creation are two separate steps, and another process can act between them. mkdir -p performs the check and the creation in one call, so both processes succeed without an error.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-creating-files-and-directories">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A new file is a directory entry plus an inode, and it has no data blocks until something is written.</div><div class="takeaways__item">touch creates a missing file and updates the times of an existing file without changing its contents.</div><div class="takeaways__item">mkdir -p creates missing parents and succeeds if the directory already exists, which makes it safe to rerun.</div><div class="takeaways__item">Use -- before names that start with a dash, and use noclobber to stop accidental overwrites.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU findutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> rename(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: touch invocation</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: mkdir invocation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-creating-files-and-directories">
@@ -896,6 +1255,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">A new file is a new name and a new inode</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">touch: create or update</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">mkdir and the -p option</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Atomic creation with noclobber</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Names, spaces and special characters</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Timestamps and what touch sets</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Directories as containers of names</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Directory names and the working path</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-creating-files-and-directories">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-creating-files-and-directories">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-creating-files-and-directories">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1411,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

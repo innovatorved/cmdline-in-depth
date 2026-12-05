@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: A Mini Container with unshare and chroot — Command Line In Depth</title>
-  <meta name="description" content="Build: A Mini Container with unshare and chroot: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="A useful mini container is a directory tree that you can enter, a set of new namespaces, and one command to run inside them. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: A Mini Container with unshare and chroot — Command Line In Depth">
-  <meta property="og:description" content="Build: A Mini Container with unshare and chroot: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="A useful mini container is a directory tree that you can enter, a set of new namespaces, and one command to run inside them. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-mini-container/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-mini-container.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: A Mini Container with unshare and chroot — Command Line In Depth">
-  <meta name="twitter:description" content="Build: A Mini Container with unshare and chroot: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="A useful mini container is a directory tree that you can enter, a set of new namespaces, and one command to run inside them. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-mini-container.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: A Mini Container with unshare and chroot",
-  "description": "Build: A Mini Container with unshare and chroot: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "A useful mini container is a directory tree that you can enter, a set of new namespaces, and one command to run inside them. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-mini-container.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-mini-container/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-mini-container" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-mini-container">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Build: A Mini Container with unshare and chroot</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 17: Syscalls, Namespaces & cgroups</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A useful mini container is a directory tree that you can enter, a set of new namespaces, and one command to run inside them. Building one by hand shows that every container feature is a plain kernel setting, and it shows what is missing when a container fails to start.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,373 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-mini-container" data-action="quick-jump" data-target="check-slider-build-mini-container">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-mini-container" data-action="quick-jump" data-target="topic-takeaways-build-mini-container">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The plan</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Build the root filesystem</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Ask for namespaces</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Enter the root</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The script</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Check before you run</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>What you built</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Testing the result</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Common failures</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 17: Syscalls, Namespaces & cgroups.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The plan</h2><p>The mini container has three parts. The first is a root filesystem, a directory that contains everything the program needs, such as a shell and its libraries. The second is a set of namespaces that hide the host's process list, host name, and mounts from the program. The third is a launch command that enters the root with chroot and starts the shell. The lab builds the first part and writes the second and third as a script, and it checks the syntax without requiring the namespaces to be created.</p><h2 id="topic-sec-2">Build the root filesystem</h2><p>A root filesystem needs directories with standard names: bin for programs, etc for configuration, and proc as the mount point for the process filesystem. Create them under a directory called rootfs, and write a host name file so that the box identifies itself.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p rootfs<span class="tok-op">/</span>bin rootfs<span class="tok-op">/</span>proc rootfs<span class="tok-op">/</span>etc
+<span class="tok-kw">echo</span> mini <span class="tok-op">&gt;</span> rootfs<span class="tok-op">/</span>etc<span class="tok-op">/</span>hostname</code></pre></div><p>A real root filesystem also needs programs. A common choice is a static build of BusyBox, which packs a shell and the usual utilities into one binary that has no shared library dependencies. A static binary is the simplest choice for chroot, because the new root does not need copies of the libraries. The lab does not copy a binary, but the same layout works with one placed in rootfs/bin.</p><h2 id="topic-sec-3">Ask for namespaces</h2><p>The launcher calls unshare with the flags that create the isolation. <code>--uts</code> gives the box its own host name, <code>--mount</code> keeps mounts private to it, and <code>--pid --fork</code> gives it its own process numbering. The <code>--fork</code> flag matters, because the first process in a new PID namespace must be the one that becomes PID 1 inside it.</p><p>A hostname change inside the box should not affect the host. That is the simplest test of the UTS namespace, and it is cheap to run on a machine where you have the privilege.</p><h2 id="topic-sec-4">Enter the root</h2><p>After unshare, the launcher calls chroot to set the new root, and then runs the shell. The path /workspace/rootfs is the directory the shell sees as /. Inside, the shell can list bin and etc, and it cannot reach the host files above the root through an absolute path. Remember that chroot is not a full sandbox, so the namespaces and the directory layout do the isolation work together.</p><h2 id="topic-sec-5">The script</h2><p>A short script is easier to repeat than a long command. The script sets the strict options, calls unshare with the flags, and passes the chroot and shell at the end. Each line is one step, so a failure points at one step.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>eu
+unshare <span class="tok-op">--</span>uts <span class="tok-op">--</span>mount <span class="tok-op">--</span>pid <span class="tok-op">--</span>fork chroot <span class="tok-op">/</span>workspace<span class="tok-op">/</span>rootfs <span class="tok-op">/</span>bin<span class="tok-op">/</span>sh</code></pre></div><p>In the lab, running this script is optional. An unprivileged user usually cannot create these namespaces, and the error is a useful result. The step that matters is the syntax check, which bash -n performs without running any command.</p><h2 id="topic-sec-6">Check before you run</h2><p>bash -n reads a script, parses it, and reports syntax errors. It does not expand variables or run commands, so it is safe to use on a script that would fail or change the system. A clean result means the script is at least well formed, which catches missing quotes and unbalanced if statements early.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A syntax check does not prove the script works. It does not check that the binaries exist, that the paths are right, or that you have privilege. Those are runtime checks, and the step that follows the build is to run the script on a machine where the privilege exists.</p></div><h2 id="topic-sec-7">What you built</h2><p>The directory is the filesystem, the flags are the isolation, and the command is the process. Real container runtimes add cgroup limits, a pivot_root instead of chroot, dropped capabilities, and a seccomp filter. Each addition is one more kernel setting, and you now know where to look for each one.</p><h2 id="topic-sec-8">Testing the result</h2><p>Once the script runs on a machine that allows namespaces, test each feature separately. Inside the box, run hostname and compare it with the host. Run ps and check that the process list is short. List the proc directory and check that it is mounted. Each test looks at one kernel setting, so a failure points at one flag.</p><h2 id="topic-sec-9">Common failures</h2><p>An error that says operation not permitted means the namespace or the chroot needs privilege or a kernel setting. An error that says no such file or directory names a missing path, often a shell or a library inside the root. A shell that starts but prints nothing usually lacks the terminal device, because /dev was not populated. Naming the failure before you change the script saves time, and the list above covers most first attempts.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-mini-container" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Lay out a mini container</h2>
+            <p class="build-lab-card__desc">Create a root filesystem skeleton, write a launcher script with unshare and chroot, and check its syntax.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-mini-container" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Create the root filesystem skeleton</div>
+                <div class="build-lab-step-card__concept">A container root needs a few directories. Create them under rootfs and give the box a hostname file: ``<code>bash
+mkdir -p rootfs/bin rootfs/proc rootfs/etc
+echo mini &gt; rootfs/etc/hostname
+</code>`` Run ls -R rootfs to confirm the directories exist.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>mkdir -p creates the directories and their parents without complaint if they already exist.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-mini-container" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Write the launcher script</div>
+                <div class="build-lab-step-card__concept">Write run-box.sh. It asks for new namespaces with unshare and then runs a shell inside rootfs with chroot. Running it is optional here, because an unprivileged user usually gets a permission error: ``<code>bash
+cat &gt; run-box.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+set -eu
+unshare --uts --mount --fork chroot /workspace/rootfs /bin/sh
+EOF
+</code>`` The file must mention both unshare and chroot. Keep the script readable, one command per line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The file must contain the words unshare and chroot. The heredoc delimiter is quoted so nothing inside expands.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-mini-container" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Check the script without running it</div>
+                <div class="build-lab-step-card__concept">bash -n reads a script and reports syntax errors without running any command. Run it and save a note when it passes: ``<code>bash
+bash -n run-box.sh &amp;&amp; echo &quot;syntax ok&quot; &gt; syntax.txt
+</code>`` Open syntax.txt. It should say syntax ok.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The &amp;&amp; runs echo only when bash -n succeeds, so the file is written only for a clean script.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-mini-container" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-mini-container">
+      <section class="check-slider" data-slug="build-mini-container" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Host name flag" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Why fork with PID" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Checking without running" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Reading an operation not permitted error" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-mini-container-q1" data-type="mcq" data-slug="build-mini-container" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Host name flag</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which unshare flag gives the box its own host name?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-mini-container-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q1" value="0" />
+            <span>--net</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q1" value="1" />
+            <span>--uts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q1" value="2" />
+            <span>--user</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q1" value="3" />
+            <span>--ipc</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-mini-container-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-mini-container-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The --uts flag creates a UTS namespace, which holds the host name. The net, user, and ipc flags create other namespace types.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-mini-container-q2" data-type="mcq" data-slug="build-mini-container" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why fork with PID</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the launcher use --fork together with --pid?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-mini-container-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q2" value="0" />
+            <span>Because bash -n needs a child process</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q2" value="1" />
+            <span>Because --fork mounts /proc automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q2" value="2" />
+            <span>So the command runs in a child that becomes PID 1 in the new namespace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q2" value="3" />
+            <span>Because the flag only adds a comment to the script</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-mini-container-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-mini-container-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Only processes created after the namespace exists enter it, and the first of them becomes PID 1. The --fork flag makes unshare create that child. The mount of /proc is a separate option.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-mini-container-q3" data-type="mcq" data-slug="build-mini-container" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Checking without running</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command checks the launcher script for syntax errors without running any of its commands?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-mini-container-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q3" value="0" />
+            <span>bash run-box.sh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q3" value="1" />
+            <span>sh run-box.sh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q3" value="2" />
+            <span>bash -n run-box.sh</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q3" value="3" />
+            <span>./run-box.sh --dry</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-mini-container-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-mini-container-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -n option makes bash read and parse the script without executing it. Running the script in any form would execute its commands, and the --dry option is not defined by this script.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-mini-container-q4" data-type="mcq" data-slug="build-mini-container" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading an operation not permitted error</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The launcher fails with Operation not permitted on the first line. What does that most likely tell you?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-mini-container-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q4" value="0" />
+            <span>The script has a syntax error</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q4" value="1" />
+            <span>The rootfs directory is missing</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q4" value="2" />
+            <span>The hostname file is wrong</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-mini-container-q4" value="3" />
+            <span>The unshare step needs privilege the user does not have</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-mini-container-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-mini-container-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The error is the kernel refusing a privileged operation, which points at the namespace step. A syntax error would stop the script before it runs, and a missing directory or wrong file gives a different message.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-mini-container">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A mini container is a root directory, a set of namespaces, and a launcher that calls chroot inside them.</div><div class="takeaways__item">unshare --pid needs --fork, so that the command becomes PID 1 in the new namespace.</div><div class="takeaways__item">bash -n checks a script's syntax without running it, which is a safe first check for a launcher.</div><div class="takeaways__item">Real containers add cgroup limits, pivot_root, dropped capabilities, and seccomp on top of this basic layout.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/cgroup-v2</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chroot.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chroot(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/unshare.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> unshare(1) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Builtins</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-mini-container">
@@ -896,6 +1252,58 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The plan</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Build the root filesystem</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Ask for namespaces</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Enter the root</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The script</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Check before you run</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">What you built</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Testing the result</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Common failures</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-mini-container">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-mini-container">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-mini-container">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1408,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

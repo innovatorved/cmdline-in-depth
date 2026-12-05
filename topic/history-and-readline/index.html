@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>History &amp; Readline Shortcuts — Command Line In Depth</title>
-  <meta name="description" content="History &amp; Readline Shortcuts: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Every interactive bash session has two helpers: a history list of the commands you typed, and readline, the library that edits the line in front of you.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="History &amp; Readline Shortcuts — Command Line In Depth">
-  <meta property="og:description" content="History &amp; Readline Shortcuts: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Every interactive bash session has two helpers: a history list of the commands you typed, and readline, the library that edits the line in front of you.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/history-and-readline/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/history-and-readline.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="History &amp; Readline Shortcuts — Command Line In Depth">
-  <meta name="twitter:description" content="History &amp; Readline Shortcuts: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Every interactive bash session has two helpers: a history list of the commands you typed, and readline, the library that edits the line in front of you.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/history-and-readline.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "History & Readline Shortcuts",
-  "description": "History & Readline Shortcuts: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Every interactive bash session has two helpers: a history list of the commands you typed, and readline, the library that edits the line in front of you.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/history-and-readline.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/history-and-readline/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="history-and-readline" data-draft>
+    <div class="main__content" id="reader" data-prerendered="history-and-readline">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every interactive bash session has two helpers: a history list of the commands you typed, and readline, the library that edits the line in front of you. History lets you recall and reuse commands, and readline turns the keys you press into editing actions. Both are controlled by names and bindings that you can list, save, and change.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,376 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-history-and-readline" data-action="quick-jump" data-target="check-slider-history-and-readline">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-history-and-readline" data-action="quick-jump" data-target="topic-takeaways-history-and-readline">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (10)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>History is a list of past lines</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>History expansion</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Searching history</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Readline names and bindings</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>inputrc: saving your choices</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Practice on the lab machine</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Expansion that avoids retyping</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Keeping history useful</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Searching by prefix</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-10" data-action="quick-jump" data-target="topic-sec-10">
+                <span class="topic-quick-jump__sec-num">010</span>
+                <span>Vi and emacs modes</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 18: Performance, Debugging & Power Tools.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">History is a list of past lines</h2><p>Bash keeps a list of the lines you enter in an interactive session. The list lives in memory while the shell runs, and it is saved to a file, usually .bash_history in your home directory, when the session ends. The variables HISTSIZE and HISTFILESIZE set how many lines are kept in memory and in the file. The history builtin prints the list with numbers, which you can reuse with an exclamation mark followed by the number.</p><p>History is an interactive feature. A script run with bash does not record its commands, because the history is turned on only for interactive shells. That is why the lab does not show history in a checked exercise: the checks run scripts, and the history of a script is empty.</p><h2 id="topic-sec-2">History expansion</h2><p>History expansion is a set of shortcuts that rewrite a line before it runs. The double exclamation mark repeats the last command, and the exclamation mark followed by a string repeats the most recent command that starts with that string. The word designator !$ means the last argument of the previous command, which is useful after a mkdir or a cp. Expansion happens before quoting is removed, so single-quoted text is left alone.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p reports<span class="tok-op">/</span><span class="tok-num">2026</span> <span class="tok-op">&amp;&amp;</span> cd <span class="tok-op">!</span>$</code></pre></div><p>The !$ in that line expands to the last argument of the previous command, which is reports/2026. The expansion is printed before the line runs, so you can see what happened.</p><h2 id="topic-sec-3">Searching history</h2><p>Ctrl-r starts a reverse incremental search. You type part of a command, and readline finds the most recent line that contains it. Press Ctrl-r again to go further back, and press Enter to run the match or an arrow key to edit it. The search is faster than scrolling, and it works across sessions once the history file is saved.</p><p>The history builtin also accepts options. history -a appends the lines of the current session to the file now, which is useful when you run several terminals and want each one to see the others.</p><h2 id="topic-sec-4">Readline names and bindings</h2><p>Readline is a library, and every editing action has a name, such as beginning-of-line, end-of-line, and history-search-backward. A key is bound to a name, and the bindings are shown by bind -p, which prints them in a form that can be saved. bind -l lists the names of all readline functions, and bind -P shows which keys trigger each one.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bind <span class="tok-op">-</span>l <span class="tok-op">|</span> grep history</code></pre></div><p>The control key notation in readline is Ctrl followed by a hyphen. Ctrl-a is beginning-of-line and Ctrl-e is end-of-line, which are the two most useful motions on a command line. Ctrl-u deletes from the cursor to the start of the line, and Ctrl-k deletes to the end.</p><h2 id="topic-sec-5">inputrc: saving your choices</h2><p>Readline reads its settings from a file named inputrc, usually in your home directory. A line in the file either sets a variable, such as editing-mode, or binds a key sequence to a function or a macro. The bind -f command reads a file on demand, which is handy for testing a binding without restarting the shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bind <span class="tok-op">-</span>f my<span class="tok-op">-</span>inputrc</code></pre></div><p>A macro binding has a quoted key sequence on the left and a quoted string on the right, and the string is typed as if you had entered it. Escape sequences such as backslash C followed by a hyphen mean Ctrl, and backslash n means Enter.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Set editing-mode to vi in inputrc if you prefer vim-style editing of the command line. The change applies to readline and not to the shell language, so your scripts are unaffected.</p></div><h2 id="topic-sec-6">Practice on the lab machine</h2><p>The lab shell is not interactive during a checked step, so the exercises read the binding tables and load a small inputrc file with bind -f. Use the help builtin to read the bind command, and the online bash manual for the full list of readline names and variables.</p><h2 id="topic-sec-7">Expansion that avoids retyping</h2><p>Some expansions take the words of an earlier command. The sequence !:0 is the command name, and !:2 is the second word. The caret sign followed by a pattern replaces the first match in the previous command, which helps fix a typo in a long path without retyping the whole line. These expansions are printed before the line runs, so an unexpected substitution shows up on the screen rather than in a file.</p><h2 id="topic-sec-8">Keeping history useful</h2><p>Commands that start with a space are not saved when the variable HISTCONTROL includes ignorespace, which is a common way to keep a password or a token out of the history file. Duplicate lines can be removed with ignoredups or ignoreboth. These settings belong in your startup file, so they apply to every interactive shell you open.</p><h2 id="topic-sec-9">Searching by prefix</h2><p>Readline has a prefix search that works on the text before the cursor. Binding a key to history-search-backward makes the up arrow find only the lines that start with what you have typed, which is faster than scrolling through every recent command. The function names are the same as in bind -l, so a binding can be tested with bind -f before it is made permanent in the startup file.</p><h2 id="topic-sec-10">Vi and emacs modes</h2><p>Readline has two editing modes. Emacs mode is the default, with the control key motions described above. Vi mode gives you normal and insert modes on the command line, similar to vim. Switching modes changes how the keys behave, but it does not change how the shell parses a line, so a switch never changes what a command does.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-history-and-readline" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Inspect readline bindings</h2>
+            <p class="build-lab-card__desc">List readline function names and bindings, and write an inputrc file that adds a new key binding.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="history-and-readline" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">List the readline function names</div>
+                <div class="build-lab-step-card__concept">bind -l prints the names of every readline function, such as beginning-of-line and history-search-backward. Save the list: ``<code>bash
+bind -l &gt; functions.txt
+</code>`` Open functions.txt and search for history-search-backward.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Readline functions are what keys are bound to. The names are the same in every shell that uses readline.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="history-and-readline" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the default key bindings</div>
+                <div class="build-lab-step-card__concept">bind -p prints the bindings in a form you can save into an inputrc file. Save them and look for the line that binds a key to beginning-of-line: ``<code>bash
+bind -p &gt; bindings.txt
+</code>`` Open bindings.txt. It should contain a line that names beginning-of-line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>bind -p prints each binding as a function name, and bind -P shows the keys for each function. Either works for this step.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="history-and-readline" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Write and load a custom binding</div>
+                <div class="build-lab-step-card__concept">An inputrc file holds readline settings. Write one line that binds Ctrl-x then p to run pwd and press Enter. Then load it with bind -f: ``<code>bash
+cat &gt; my-inputrc &lt;&lt;&#039;EOF&#039;
+&quot;\C-xp&quot;: &quot;pwd\n&quot;
+EOF
+bind -f my-inputrc
+</code>`` bind -f exits 0 when the file loads. You do not have to press the key in this lab.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The quoted left side is the key sequence, and the right side is what it inserts. \C-x means Ctrl-x and \n means Enter.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="history-and-readline" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-history-and-readline">
+      <section class="check-slider" data-slug="history-and-readline" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Reverse search key" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Repeating the last command" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Listing readline names" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Empty script history" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-history-and-readline-q1" data-type="mcq" data-slug="history-and-readline" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reverse search key</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does Ctrl-r do at the bash prompt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-history-and-readline-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q1" value="0" />
+            <span>Deletes the word before the cursor</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q1" value="1" />
+            <span>Reloads the inputrc file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q1" value="2" />
+            <span>Starts a reverse incremental search through history</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q1" value="3" />
+            <span>Redoes the last edit</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="history-and-readline-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-history-and-readline-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Ctrl-r starts a reverse incremental search, which finds the most recent history line containing the text you type. The other keys belong to different readline actions.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-history-and-readline-q2" data-type="mcq" data-slug="history-and-readline" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Repeating the last command</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After you run ls -l /etc, what does typing !! and pressing Enter do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-history-and-readline-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q2" value="0" />
+            <span>Runs ls -l /etc again</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q2" value="1" />
+            <span>Prints the history list</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q2" value="2" />
+            <span>Runs the line from two commands back</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q2" value="3" />
+            <span>Repeats only the last argument</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="history-and-readline-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-history-and-readline-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The double exclamation mark expands to the previous history line, here ls -l /etc. The history list comes from the history builtin, and !$ is the expansion that uses only the last argument.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-history-and-readline-q3" data-type="mcq" data-slug="history-and-readline" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing readline names</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists readline function names that contain the word history?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-history-and-readline-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q3" value="0" />
+            <span>bind -p | grep history</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q3" value="1" />
+            <span>history -a | grep history</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q3" value="2" />
+            <span>bind -l | grep history</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q3" value="3" />
+            <span>inputrc history</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="history-and-readline-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-history-and-readline-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">bind -l lists readline function names, and grep filters them. bind -p prints key bindings instead of names, and history -a writes the session history to the file.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-history-and-readline-q4" data-type="mcq" data-slug="history-and-readline" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Empty script history</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script run by bash produces no history entries. Why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-history-and-readline-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q4" value="0" />
+            <span>History is an interactive feature, so a script run with bash does not record its commands</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q4" value="1" />
+            <span>Scripts cannot use history expansion, so the list is always empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q4" value="2" />
+            <span>Bash deletes the history file when a script starts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-history-and-readline-q4" value="3" />
+            <span>history -a only works in vi mode</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="history-and-readline-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-history-and-readline-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">History is turned on only for interactive shells, so a non-interactive script records nothing. The other options invent causes that the lesson does not describe.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-history-and-readline">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">History keeps a list of interactive commands, and the double exclamation mark and !$ expand to earlier commands or their arguments.</div><div class="takeaways__item">Ctrl-r starts a reverse search through history, and history -a writes the current session to the history file.</div><div class="takeaways__item">bind -l lists readline function names, bind -p prints bindings in an inputrc format, and bind -f loads a file.</div><div class="takeaways__item">Readline settings live in an inputrc file, and bind -f applies a file without restarting the shell.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man.openbsd.org/tmux.1" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> man.openbsd.org/tmux.1</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a><a class="further-reading__link" href="https://git-scm.com/docs" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> git-scm.com/docs</a><a class="further-reading__link" href="https://jqlang.org/manual/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> jqlang.org/manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: History Interaction</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Builtins</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-history-and-readline">
@@ -896,6 +1255,62 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">History is a list of past lines</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">History expansion</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Searching history</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Readline names and bindings</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">inputrc: saving your choices</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Practice on the lab machine</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Expansion that avoids retyping</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Keeping history useful</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Searching by prefix</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-10">Vi and emacs modes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-history-and-readline">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-history-and-readline">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-history-and-readline">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1415,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

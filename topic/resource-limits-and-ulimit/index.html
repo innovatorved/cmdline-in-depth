@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Resource Limits &amp; ulimit — Command Line In Depth</title>
-  <meta name="description" content="Resource Limits &amp; ulimit: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Every process has limits on what it may consume: open files, memory, CPU time, and the number of processes its user may create. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Resource Limits &amp; ulimit — Command Line In Depth">
-  <meta property="og:description" content="Resource Limits &amp; ulimit: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Every process has limits on what it may consume: open files, memory, CPU time, and the number of processes its user may create. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/resource-limits-and-ulimit/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/resource-limits-and-ulimit.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Resource Limits &amp; ulimit — Command Line In Depth">
-  <meta name="twitter:description" content="Resource Limits &amp; ulimit: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Every process has limits on what it may consume: open files, memory, CPU time, and the number of processes its user may create. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/resource-limits-and-ulimit.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Resource Limits & ulimit",
-  "description": "Resource Limits & ulimit: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Every process has limits on what it may consume: open files, memory, CPU time, and the number of processes its user may create. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/resource-limits-and-ulimit.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/resource-limits-and-ulimit/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="resource-limits-and-ulimit" data-draft>
+    <div class="main__content" id="reader" data-prerendered="resource-limits-and-ulimit">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every process has limits on what it may consume: open files, memory, CPU time, and the number of processes its user may create. The shell builtin <code>ulimit</code> reads and sets those limits for the shell and everything it starts. Each limit has a soft value, which the process may raise up to the hard value, and a hard value, which only a privileged user can raise. Knowing both values explains many errors that look like random failures.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,363 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-resource-limits-and-ulimit" data-action="quick-jump" data-target="check-slider-resource-limits-and-ulimit">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-resource-limits-and-ulimit" data-action="quick-jump" data-target="topic-takeaways-resource-limits-and-ulimit">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Soft and hard limits</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Reading limits with ulimit</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Setting a soft limit in a subshell</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>When a limit causes a failure</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Limits and services</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: test a soft limit</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Soft and hard limits</h2><p>The kernel tracks resource limits with the <code>getrlimit</code> and <code>setrlimit</code> system calls. A limit has two numbers. The soft limit is the value the kernel enforces right now. The hard limit is the ceiling that the soft limit may be raised to. An unprivileged process may lower its hard limit and may raise its soft limit up to the hard limit, but it cannot raise the hard limit. Only a process with administrative rights can do that.</p><p>Limits are inherited. When a shell starts a child, the child receives the current limits of the shell. So if you lower a limit in your shell, every program you start from that shell is affected, and the change ends when the shell exits.</p><h2 id="topic-sec-2">Reading limits with ulimit</h2><p>The <code>ulimit</code> builtin prints the current limit for one resource. Without a flag it prints the file size limit, which is the soft value. The <code>-S</code> flag selects the soft value, and <code>-H</code> selects the hard value. The most common resource flags are <code>-n</code> for open files, <code>-u</code> for processes, <code>-s</code> for stack size, <code>-v</code> for virtual memory, and <code>-t</code> for CPU seconds.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ulimit <span class="tok-op">-</span>Sn
+ulimit <span class="tok-op">-</span>Hn</code></pre></div><p>The first command prints the soft limit on open file descriptors, and the second prints the hard limit. In many containers the two numbers are different, and the soft limit is the one that starts failing first. A value of <code>unlimited</code> means the kernel does not enforce a limit for that resource.</p><p>To see every limit at once, use <code>ulimit -a</code>. The output lists each resource with its unit and its current soft value. Look for the line that says <code>open files</code>, and compare it with the value you read on its own.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ulimit <span class="tok-op">-</span>a</code></pre></div><h2 id="topic-sec-3">Setting a soft limit in a subshell</h2><p>You can lower the soft limit of the shell with <code>ulimit -Sn 256</code>. Doing so changes the shell for the rest of its life, which is usually not what you want. A safer habit is to run the change inside a subshell, so the parent shell keeps its own limits. The parentheses create a child shell, change its limit, and print the result, and then the child exits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">(ulimit <span class="tok-op">-</span>Sn <span class="tok-num">256</span><span class="tok-op">;</span> ulimit <span class="tok-op">-</span>Sn)
+ulimit <span class="tok-op">-</span>Sn</code></pre></div><p>The first line prints 256, because the subshell lowered its soft limit. The second prints the original soft value of your shell, which is unchanged. This pattern is the usual way to test a program under a tighter limit without disturbing the rest of your session.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Lowering the hard limit cannot be undone in the same process. If you run <code>ulimit -Hn 256</code> in a shell, that shell cannot raise its hard open-file limit again, so use a subshell for experiments with hard limits.</p></div><h2 id="topic-sec-4">When a limit causes a failure</h2><p>A process that reaches a limit receives an error from the system call, not a signal. A program that opens too many files gets EMFILE, which most programs print as a message such as too many open files. A program that creates too many processes gets EAGAIN from fork. The shell prints the message from the program and the program exits with its usual error status.</p><p>The file size limit behaves differently. If a process writes past the soft file size limit, the kernel sends SIGXFSZ, which by default ends the process. That is the one resource limit that delivers a signal, and it is useful for catching a runaway log file.</p><p>Limits also interact with each other. A process can run out of open files even when the disk has space, because the open-file limit is separate from the file system. A process can run out of processes even when memory is free, because the process limit is separate from the memory limit. When an error appears, ask which limit it came from. The error text usually names the resource, and the limits file for the process confirms the value.</p><h2 id="topic-sec-5">Limits and services</h2><p>Services are started by an init system, and their limits come from its configuration, not from your shell. A service that needs many open files sets the limit in its unit or init script. The shell <code>ulimit</code> is for interactive work and for scripts, where you want a clear and temporary change. When a service fails with a limit error, check the limits of the process itself, which the next lab shows you how to read.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-str">&quot;open files&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>limits</code></pre></div><p>The file <code>/proc/PID/limits</code> shows the limits of any process, including the soft and hard values for each resource. This file is the source of truth, and it is the best place to look when you need the limit of a process that someone else started.</p><p>When you raise a soft limit, remember that it can never go above the hard limit. A common mistake is to write ulimit -Sn 100000 in a script and expect it to work on a machine where the hard limit is 1024. The shell reports an error, and the script continues with the old value unless it checks the exit status. A robust script reads the hard limit first, computes the largest value it may use, and then sets the soft limit to that value. Checking the status of the ulimit call is part of the same habit.</p><h2 id="topic-sec-6">Hands-on: test a soft limit</h2><p>Run the commands in the lab. The first writes a subshell limit to a file, the second writes the hard limit of your shell, and the third writes the full table so you can open it later.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">(ulimit <span class="tok-op">-</span>Sn <span class="tok-num">256</span><span class="tok-op">;</span> ulimit <span class="tok-op">-</span>Sn) <span class="tok-op">&gt;</span> nofile<span class="tok-op">.</span>txt
+ulimit <span class="tok-op">-</span>Hn <span class="tok-op">&gt;</span> hard<span class="tok-op">.</span>txt
+ulimit <span class="tok-op">-</span>a <span class="tok-op">&gt;</span> limits<span class="tok-op">.</span>txt</code></pre></div><p>The file <code>nofile.txt</code> should contain 256, and the lower soft value leaves your shell unchanged. The hard value in <code>hard.txt</code> is whatever the lab gives your user, and it may be a number or the word unlimited. The full table lists the limit names with their values.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-resource-limits-and-ulimit" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read and test ulimit values</h2>
+            <p class="build-lab-card__desc">Test a soft limit in a subshell, read the hard limit, and save the full table.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="resource-limits-and-ulimit" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Lower the soft limit in a subshell</div>
+                <div class="build-lab-step-card__concept">A subshell can lower the soft open-file limit without changing your shell. Set it to 100 inside parentheses, print it, and save the value in nofile.txt. ``<code>bash
+(ulimit -Sn 100; ulimit -Sn) &gt; nofile.txt
+</code>`` The file should contain only the number 100.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put both ulimit commands in parentheses separated by a semicolon, and redirect the output of the group.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="resource-limits-and-ulimit" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Record the hard limit</div>
+                <div class="build-lab-step-card__concept">Print the hard limit on open files with the -H flag and save it in hard.txt. The value is a number or the word unlimited. ``<code>bash
+ulimit -Hn &gt; hard.txt
+</code>`` Compare hard.txt with nofile.txt. The soft limit you lowered in the subshell is not the hard limit.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use the -Hn form of ulimit, which prints the hard value for open files.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="resource-limits-and-ulimit" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the full limit table</div>
+                <div class="build-lab-step-card__concept">Print every resource limit with ulimit -a and save the table in limits.txt. The line for open files says open files. ``<code>bash
+ulimit -a &gt; limits.txt
+</code>`` Search the file with grep &quot;open files&quot; limits.txt to find the row.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Use ulimit with -a and redirect the output.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="resource-limits-and-ulimit" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-resource-limits-and-ulimit">
+      <section class="check-slider" data-slug="resource-limits-and-ulimit" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Hard limit flag" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Testing a limit safely" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Raising the hard limit" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Limits of another process" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-resource-limits-and-ulimit-q1" data-type="mcq" data-slug="resource-limits-and-ulimit" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Hard limit flag</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which ulimit command prints the hard limit on open files?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-resource-limits-and-ulimit-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q1" value="0" />
+            <span>ulimit -Sn</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q1" value="1" />
+            <span>ulimit -Hn</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q1" value="2" />
+            <span>ulimit -n only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q1" value="3" />
+            <span>ulimit -a</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="resource-limits-and-ulimit-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-resource-limits-and-ulimit-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -H flag selects the hard value, and -n selects open files. The -S flag prints the soft value, and -a prints every limit rather than one.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-resource-limits-and-ulimit-q2" data-type="mcq" data-slug="resource-limits-and-ulimit" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Testing a limit safely</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints 256 and leaves the soft limit of the interactive shell unchanged?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-resource-limits-and-ulimit-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q2" value="0" />
+            <span>ulimit -Sn 256; ulimit -Sn</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q2" value="1" />
+            <span>(ulimit -Sn 256; ulimit -Sn)</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q2" value="2" />
+            <span>ulimit -Hn 256</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q2" value="3" />
+            <span>ulimit -n 256 &amp;&amp; exit</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="resource-limits-and-ulimit-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-resource-limits-and-ulimit-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The parentheses run the change in a subshell, so only the child sees the new soft limit. The first option changes the shell itself, and the hard-limit option lowers a ceiling that cannot be raised again.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-resource-limits-and-ulimit-q3" data-type="mcq" data-slug="resource-limits-and-ulimit" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Raising the hard limit</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">An unprivileged user runs ulimit -Hn 99999 to raise the hard open-file limit above its current value. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-resource-limits-and-ulimit-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q3" value="0" />
+            <span>The kernel raises it silently</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q3" value="1" />
+            <span>The soft limit is raised instead</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q3" value="2" />
+            <span>The command fails, because raising the hard limit needs privilege</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q3" value="3" />
+            <span>The shell restarts with the new limit</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="resource-limits-and-ulimit-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-resource-limits-and-ulimit-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Only privileged processes may raise a hard limit, so the command fails for an ordinary user. The soft limit can be raised only up to the existing hard limit.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-resource-limits-and-ulimit-q4" data-type="mcq" data-slug="resource-limits-and-ulimit" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Limits of another process</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A service is failing with open-file errors, and you did not start it. Which file shows its limits?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-resource-limits-and-ulimit-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q4" value="0" />
+            <span>/proc/PID/limits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q4" value="1" />
+            <span>/etc/limits.conf for your shell only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q4" value="2" />
+            <span>/proc/PID/cmdline</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-resource-limits-and-ulimit-q4" value="3" />
+            <span>/var/log/ulimit.log</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="resource-limits-and-ulimit-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-resource-limits-and-ulimit-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">/proc/PID/limits lists the soft and hard limits of that exact process, including the open-file row. The cmdline file shows arguments, and the other paths are not per-process limit records.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-resource-limits-and-ulimit">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Each resource limit has a soft value that the kernel enforces and a hard value that only a privileged user can raise.</div><div class="takeaways__item">ulimit -Sn and ulimit -Hn print the soft and hard limits on open files, and ulimit -a prints every limit.</div><div class="takeaways__item">A subshell such as (ulimit -Sn 256) changes a limit only for that child, so the parent shell keeps its values.</div><div class="takeaways__item">/proc/PID/limits shows the limits of any process, which is the reliable way to check a service that someone else started.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/getrlimit.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> getrlimit(2) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bash Builtin Commands</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-resource-limits-and-ulimit">
@@ -896,6 +1242,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Soft and hard limits</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Reading limits with ulimit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Setting a soft limit in a subshell</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">When a limit causes a failure</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Limits and services</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: test a soft limit</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-resource-limits-and-ulimit">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-resource-limits-and-ulimit">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-resource-limits-and-ulimit">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1386,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

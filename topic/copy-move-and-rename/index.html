@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Copying, Moving &amp; Renaming: cp &amp; mv — Command Line In Depth</title>
-  <meta name="description" content="Copying, Moving &amp; Renaming: cp &amp; mv: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="cp creates a new inode and copies the data into it, while mv usually changes only a directory entry. Inside one filesystem, moving or renaming is a single.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Copying, Moving &amp; Renaming: cp &amp; mv — Command Line In Depth">
-  <meta property="og:description" content="Copying, Moving &amp; Renaming: cp &amp; mv: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="cp creates a new inode and copies the data into it, while mv usually changes only a directory entry. Inside one filesystem, moving or renaming is a single.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/copy-move-and-rename/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/copy-move-and-rename.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Copying, Moving &amp; Renaming: cp &amp; mv — Command Line In Depth">
-  <meta name="twitter:description" content="Copying, Moving &amp; Renaming: cp &amp; mv: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="cp creates a new inode and copies the data into it, while mv usually changes only a directory entry. Inside one filesystem, moving or renaming is a single.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/copy-move-and-rename.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Copying, Moving & Renaming: cp & mv",
-  "description": "Copying, Moving & Renaming: cp & mv: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "cp creates a new inode and copies the data into it, while mv usually changes only a directory entry. Inside one filesystem, moving or renaming is a single.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/copy-move-and-rename.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/copy-move-and-rename/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="copy-move-and-rename" data-draft>
+    <div class="main__content" id="reader" data-prerendered="copy-move-and-rename">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>cp</code> creates a new inode and copies the data into it, while <code>mv</code> usually changes only a directory entry. Inside one filesystem, moving or renaming is a single atomic operation, and that is why it is fast regardless of file size. Across filesystems, mv has to copy and then delete, which changes its cost and its failure modes. Knowing which case you are in explains most surprises with these two commands.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,371 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-copy-move-and-rename" data-action="quick-jump" data-target="check-slider-copy-move-and-rename">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-copy-move-and-rename" data-action="quick-jump" data-target="topic-takeaways-copy-move-and-rename">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>cp makes a new file</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>mv renames when it can</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Renaming, moving into a directory, and overwriting</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>cp and mv with directories and links</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Preventing surprises</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Copying with links and updates</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Moving between filesystems in practice</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 4: File Manipulation, Globbing & find.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">cp makes a new file</h2><p>The command <code>cp</code> reads the source file and writes its bytes into a newly created file. The result is a separate inode with its own data blocks. Changing the copy never changes the original, and deleting the original does not affect the copy. The time taken depends on the size of the data, because every byte must be read and written. The new file receives the permissions of the source minus the umask, and the owner of the process, and it gets new timestamps unless you ask cp to preserve them.</p><p>Preserving attributes matters for backups. The option <code>-p</code> keeps the mode, the owner where permitted, and the timestamps. The option <code>-a</code> is the archive mode, which is recursive and also preserves symbolic links, so the copy is a faithful image of the tree. Use <code>-a</code> when you want a copy that behaves like the original.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+mkdir <span class="tok-op">-</span>p src
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;data&quot;</span> <span class="tok-op">&gt;</span> src<span class="tok-op">/</span>file<span class="tok-op">.</span>txt
+cp src<span class="tok-op">/</span>file<span class="tok-op">.</span>txt copy<span class="tok-op">.</span>txt
+cp <span class="tok-op">-</span>r src backup
+ls backup</code></pre></div><p>The first copy creates a new regular file. The recursive copy creates the directory backup and the file inside it. The listing shows file.txt.</p><h2 id="topic-sec-2">mv renames when it can</h2><p>The command <code>mv</code> behaves differently depending on where the destination is. Inside a single filesystem, it calls the rename system call. That call changes one directory entry from the old name to the new one, and it does not touch the data. A rename of a file that is one gigabyte long takes the same time as a rename of an empty file. The operation is also atomic: another process sees either the old name or the new name, never a half-written state.</p><p>Across filesystems the inode cannot be moved to another device by renaming, so mv copies the data, preserves what it can, and then removes the source. If the copy fails partway, the source is still intact, but the destination may be incomplete. That is why a cross-filesystem move of a large directory can be slow and can leave debris after an interruption.</p><h2 id="topic-sec-3">Renaming, moving into a directory, and overwriting</h2><p>The same command handles three cases. If the destination is an existing directory, mv moves the source inside it. If the destination does not exist, mv renames the source to that name. If the destination is an existing file, mv replaces it, and the old contents are lost without warning unless you ask for interaction. The option <code>-i</code> prompts before overwriting, and <code>-n</code> refuses to overwrite at all. The option <code>-t</code> names the target directory first, which is useful when you move several files into one place.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+mv copy<span class="tok-op">.</span>txt renamed<span class="tok-op">.</span>txt
+mkdir <span class="tok-op">-</span>p archive
+mv renamed<span class="tok-op">.</span>txt archive<span class="tok-op">/</span>
+ls archive</code></pre></div><p>The first command is a rename inside one directory. The second moves the file into a directory, which is still a rename because the directory is on the same filesystem.</p><h2 id="topic-sec-4">cp and mv with directories and links</h2><p>Copying a directory requires the recursive option, because cp refuses to copy a directory without it. Moving a directory is always cheap inside one filesystem, because only the entry changes. A symbolic link is moved as a link, not followed. These rules are easy to remember if you keep the model in mind: cp creates new data, and mv renames existing entries.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Watch the trailing slash and the target name. The command <code>cp -r src dest</code> creates dest as a copy of src if dest does not exist, but it copies src into dest if dest already exists. Check whether the destination exists before you run a recursive copy in a script.</p></div><h2 id="topic-sec-5">Preventing surprises</h2><p>Use <code>cp -i</code> and <code>mv -i</code> in interactive sessions if you want a prompt, or use <code>-n</code> in scripts to refuse overwrites. Use <code>-v</code> to see each action. For batch work, a dry run is safer than a guess: list the sources with ls or find first, confirm the destination, and only then run the copy or move.</p><h2 id="topic-sec-6">Copying with links and updates</h2><p>The option <code>-u</code> copies a file only when the source is newer than the destination, or when the destination is missing. It is a simple way to refresh a mirror without rewriting files that have not changed. Combined with <code>-a</code>, it gives a cheap incremental copy for a directory tree, although a dedicated tool such as rsync handles deletions and partial transfers better. The option <code>-l</code> creates hard links instead of copies, and <code>-s</code> creates symbolic links. These options turn cp into a way to build views of data without duplicating it.</p><p>A hard-link copy is only safe when nobody edits the files in place, because every name shares one inode. A symbolic-link copy depends on the source staying where it is. Choose the form that matches how the copy will be used, and say so in a comment when you write the script.</p><h2 id="topic-sec-7">Moving between filesystems in practice</h2><p>You can see whether a move will be a rename by comparing the device numbers of the source and destination directories. The command <code>stat -c %d</code> prints the device number. Equal numbers mean one filesystem, and a rename is possible. Different numbers mean mv will copy. This check takes a second and tells you what the cost will be before you start a large move.</p><p>When a copy across filesystems is interrupted, the destination may hold part of the data. A safe script copies to a temporary name on the destination filesystem, verifies the size or a checksum, and then renames the file into place. The final rename is the only step that makes the new name visible, which is the same atomic pattern the last unit of this module explains.</p><h2 id="topic-sec-8">Practice in the lab</h2><p>The lab copies a file, copies a directory, renames a file, and moves it into another directory. Each step leaves evidence in /workspace, and the checks look at the names and the contents rather than at the inode numbers.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-copy-move-and-rename" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Copy, rename and move</h2>
+            <p class="build-lab-card__desc">Copy a file and a directory, rename a file, then move it into a directory.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="copy-move-and-rename" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Copy a file and a directory</div>
+                <div class="build-lab-step-card__concept">Copy the file to copy.txt, and copy the directory src to backup: ``<code>bash
+cp src/file.txt copy.txt
+cp -r src backup
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>A directory copy needs the recursive option.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="copy-move-and-rename" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Rename a file</div>
+                <div class="build-lab-step-card__concept">Rename copy.txt to renamed.txt: ``<code>bash
+mv copy.txt renamed.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>mv with two names inside one directory is a rename.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="copy-move-and-rename" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Move a file into a directory</div>
+                <div class="build-lab-step-card__concept">Create the directory dest and move renamed.txt into it: ``<code>bash
+mkdir -p dest
+mv renamed.txt dest/
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>When the destination is an existing directory, mv puts the file inside it.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="copy-move-and-rename" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-copy-move-and-rename">
+      <section class="check-slider" data-slug="copy-move-and-rename" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: System call for mv" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Copying into an existing directory" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Moving onto an existing file" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Slow move to a USB drive" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-copy-move-and-rename-q1" data-type="mcq" data-slug="copy-move-and-rename" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">System call for mv</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Inside one filesystem, which system call does mv use to move or rename a file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copy-move-and-rename-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q1" value="0" />
+            <span>rename</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q1" value="1" />
+            <span>unlink</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q1" value="2" />
+            <span>fork</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q1" value="3" />
+            <span>read</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copy-move-and-rename-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copy-move-and-rename-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">rename changes directory entries and is atomic inside one filesystem. unlink removes a name, fork creates a process, and read copies data.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-copy-move-and-rename-q2" data-type="mcq" data-slug="copy-move-and-rename" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Copying into an existing directory</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The directory dest already exists. What does cp -r src dest create?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copy-move-and-rename-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q2" value="0" />
+            <span>dest/src, a copy of src inside dest</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q2" value="1" />
+            <span>src replaced by dest</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q2" value="2" />
+            <span>dest only, with the contents of src</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q2" value="3" />
+            <span>An error, every time</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copy-move-and-rename-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copy-move-and-rename-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">When the destination is an existing directory, cp places the copy inside it, so the result is dest/src. The copy becomes dest itself only when dest does not exist.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-copy-move-and-rename-q3" data-type="mcq" data-slug="copy-move-and-rename" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Moving onto an existing file</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">mv a b runs, and b already exists as a regular file. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copy-move-and-rename-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q3" value="0" />
+            <span>b is replaced by a, and its old contents are lost</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q3" value="1" />
+            <span>a and b are merged line by line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q3" value="2" />
+            <span>b becomes a directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q3" value="3" />
+            <span>The command stops and asks you to run it with -f</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copy-move-and-rename-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copy-move-and-rename-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">mv replaces an existing file by default, and the old contents are gone unless you have a copy. The -i option asks first, and -n refuses to overwrite.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-copy-move-and-rename-q4" data-type="mcq" data-slug="copy-move-and-rename" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Slow move to a USB drive</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Moving a 10 GB file within /home takes milliseconds, but moving it to a USB drive takes minutes. Why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-copy-move-and-rename-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q4" value="0" />
+            <span>Across filesystems mv must copy the data and then delete the source, while within one filesystem it only renames the entry</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q4" value="1" />
+            <span>mv uses a slower network protocol</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q4" value="2" />
+            <span>Files on USB drives are always compressed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-copy-move-and-rename-q4" value="3" />
+            <span>mv skips large files when the destination is a different device</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="copy-move-and-rename-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-copy-move-and-rename-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The inode and its data blocks belong to one filesystem, so moving to another device requires a full copy. A rename inside one filesystem changes only directory entries, which is why it is fast.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-copy-move-and-rename">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">cp creates a new inode and copies the data, so the cost grows with the file size.</div><div class="takeaways__item">Inside one filesystem, mv is a rename of a directory entry, which is fast and atomic.</div><div class="takeaways__item">Across filesystems, mv copies and then deletes, and an interruption can leave the destination incomplete.</div><div class="takeaways__item">A recursive copy into an existing directory places the copy inside it, so check the destination first.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU findutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> rename(2) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> rename(2): change the name or location of a file</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: cp invocation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-copy-move-and-rename">
@@ -896,6 +1250,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">cp makes a new file</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">mv renames when it can</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Renaming, moving into a directory, and overwriting</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">cp and mv with directories and links</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Preventing surprises</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Copying with links and updates</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Moving between filesystems in practice</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-copy-move-and-rename">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-copy-move-and-rename">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-copy-move-and-rename">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1402,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

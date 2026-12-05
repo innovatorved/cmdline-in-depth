@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Listing Processes: ps, top &amp; /proc — Command Line In Depth</title>
-  <meta name="description" content="Listing Processes: ps, top &amp; /proc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="Three tools answer the question what is running on this machine. ps takes a snapshot and lets you choose the columns. top refreshes the list over time and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Listing Processes: ps, top &amp; /proc — Command Line In Depth">
-  <meta property="og:description" content="Listing Processes: ps, top &amp; /proc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="Three tools answer the question what is running on this machine. ps takes a snapshot and lets you choose the columns. top refreshes the list over time and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/listing-processes-ps-top-proc/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/listing-processes-ps-top-proc.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Listing Processes: ps, top &amp; /proc — Command Line In Depth">
-  <meta name="twitter:description" content="Listing Processes: ps, top &amp; /proc: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="Three tools answer the question what is running on this machine. ps takes a snapshot and lets you choose the columns. top refreshes the list over time and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/listing-processes-ps-top-proc.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Listing Processes: ps, top & /proc",
-  "description": "Listing Processes: ps, top & /proc: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "Three tools answer the question what is running on this machine. ps takes a snapshot and lets you choose the columns. top refreshes the list over time and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/listing-processes-ps-top-proc.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/listing-processes-ps-top-proc/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="listing-processes-ps-top-proc" data-draft>
+    <div class="main__content" id="reader" data-prerendered="listing-processes-ps-top-proc">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Three tools answer the question what is running on this machine. <code>ps</code> takes a snapshot and lets you choose the columns. <code>top</code> refreshes the list over time and sorts it by load. The <code>/proc</code> directory is the raw source that both of them read. Knowing all three lets you pick the right view for a quick check, an ongoing investigation, or a script.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,365 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-listing-processes-ps-top-proc" data-action="quick-jump" data-target="check-slider-listing-processes-ps-top-proc">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-listing-processes-ps-top-proc" data-action="quick-jump" data-target="topic-takeaways-listing-processes-ps-top-proc">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>ps is a snapshot</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Filtering the list</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Showing the tree</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>top for changing load</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>/proc is the source</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: pick the right view</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">ps is a snapshot</h2><p>The <code>ps</code> program reads the process table once and prints what it found. Its options come in two families. The BSD style has no dash, as in <code>ps aux</code>. The POSIX style uses a dash, as in <code>ps -ef</code>. Both styles work in the lab because the installed <code>ps</code> is from procps-ng, which accepts both. The two families print slightly different default columns, so read the header before you trust a column.</p><p>A common starting point is to list every process with a few columns. The <code>head</code> command keeps the output short so that the first lines are easy to read.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ps <span class="tok-op">-</span>eo pid<span class="tok-op">,</span>ppid<span class="tok-op">,</span>stat<span class="tok-op">,</span>comm <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">6</span></code></pre></div><p>The <code>-e</code> option selects every process, and <code>-o</code> picks the columns. The first line of output is the header, followed by the processes in PID order. PID 1 comes first, and later lines show the children it created.</p><h2 id="topic-sec-2">Filtering the list</h2><p>Scanning a long list by eye is slow. The <code>-C</code> option selects processes by command name, and <code>-p</code> selects by PID. The <code>pgrep</code> program from the same package prints only the PIDs that match a name, which is useful in scripts. The <code>args</code> column shows the full command line, which separates two processes that share a name, such as two instances of a shell script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ps <span class="tok-op">-</span>C sleep <span class="tok-op">-</span>o pid<span class="tok-op">,</span>args
+pgrep <span class="tok-op">-</span>x bash</code></pre></div><p>If no <code>sleep</code> process is running, the first command prints only its header. The <code>pgrep -x</code> form matches the whole command name exactly, so it does not match a longer name that merely starts with the same letters.</p><p>The difference between these tools is mostly about time. Each one gives you a view of one moment, and the only way to see a trend is to repeat the view. A process whose CPU time keeps growing between two snapshots is busy, while one whose CPU time stays flat is idle even though it is running. When you need that comparison, save two snapshots to files and compare them with diff, or let top refresh for a few seconds. A process that appears in one snapshot and not in the next is not necessarily a problem, because short-lived commands come and go all the time.</p><h2 id="topic-sec-3">Showing the tree</h2><p>The <code>pstree</code> program, from the psmisc package, draws the parent and child relationships as indented text. With <code>-p</code> it adds the PID to each name. Run it on your own shell to see how far up the tree it goes.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">pstree <span class="tok-op">-</span>p $$</code></pre></div><p>The output starts at the top process of the branch that contains your shell and descends to the shell itself. If you run this from a child of your shell, such as a command substitution, the child is shown indented under the shell. This view is the fastest way to answer the question which program started this one.</p><h2 id="topic-sec-4">top for changing load</h2><p>The <code>top</code> program refreshes the list every few seconds, and by default it sorts by CPU use. Interactive use needs a full terminal. In the lab you can ask for one batch snapshot with <code>-b</code> and <code>-n 1</code>, and then pipe it to <code>head</code>. The first lines show the load averages, the task counts by state, and the memory summary, followed by the top processes.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">top <span class="tok-op">-</span>b <span class="tok-op">-</span>n <span class="tok-num">1</span> <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">12</span></code></pre></div><p>The task line counts processes by state, using the same letters as the STAT column. The summary is useful when you want to know whether the machine is busy, and the process lines below it tell you which process is busy.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>In an interactive top, press <code>k</code> to kill a process by PID, and <code>q</code> to quit. Be careful with <code>k</code>, because it sends SIGTERM to the process you name, which is a real signal to a real program.</p></div><h2 id="topic-sec-5">/proc is the source</h2><p>Every tool above reads the <code>/proc</code> file system. It is not a real disk. The kernel generates each file when you read it. Each process has a directory named after its PID, and the files inside describe it. The <code>cmdline</code> file holds the arguments separated by NUL bytes, and the <code>cwd</code> link points at the current directory. The <code>/proc/self</code> name always refers to the process that reads it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tr <span class="tok-str">&quot;\0&quot;</span> <span class="tok-str">&quot; &quot;</span> <span class="tok-op">&lt;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>cmdline<span class="tok-op">;</span> <span class="tok-kw">echo</span></code></pre></div><p>The command prints the arguments of the <code>tr</code> process itself, which shows that <code>/proc/self</code> follows the reader. The NUL separators become spaces so the output is readable. Reading <code>/proc</code> directly is useful when no tool is installed, which is the case on some minimal systems, and it is also how you check a value that a tool does not show.</p><h2 id="topic-sec-6">Hands-on: pick the right view</h2><p>Work through this short sequence. First, count how many processes exist. Then list the processes whose state begins with S, and finally draw the tree from your shell. Each command answers one question, and together they show how the three tools complement each other.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ps <span class="tok-op">-</span>e <span class="tok-op">--</span>no<span class="tok-op">-</span>headers <span class="tok-op">|</span> wc <span class="tok-op">-</span>l
+ps <span class="tok-op">-</span>eo stat<span class="tok-op">,</span>comm <span class="tok-op">--</span>no<span class="tok-op">-</span>headers <span class="tok-op">|</span> grep <span class="tok-op">-</span>c <span class="tok-str">&quot;^S&quot;</span>
+pstree <span class="tok-op">-</span>p $$</code></pre></div><p>The counts change from run to run, so the exact numbers are not the point. Notice that the tree output and the process count come from the same table, and that a state filter uses the letters you learned in the previous unit. Use <code>ps</code> for a snapshot, <code>top</code> to watch change, and <code>/proc</code> when you need one raw value.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-listing-processes-ps-top-proc" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Snapshot and filter the process list</h2>
+            <p class="build-lab-card__desc">Take a ps snapshot, filter by command name, and draw the tree from your shell.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="listing-processes-ps-top-proc" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Take a snapshot with the columns you want</div>
+                <div class="build-lab-step-card__concept">Use ps with -e to select every process and -o to choose the PID and command columns. Save the output in ps.txt. ``<code>bash
+ps -eo pid,comm &gt; ps.txt
+</code>`` The first line of ps.txt is the header, and the rest are one line per process.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use -e to select all processes and -o pid,comm for the columns.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="listing-processes-ps-top-proc" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Select only the bash PIDs</div>
+                <div class="build-lab-step-card__concept">pgrep prints the PIDs of processes whose name matches. The -x option requires an exact match, so it does not pick up longer names. ``<code>bash
+pgrep -x bash &gt; bash-pids.txt
+</code>`` The file should contain only numbers, one per line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use pgrep -x bash and redirect the output to bash-pids.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="listing-processes-ps-top-proc" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Draw the tree from your shell</div>
+                <div class="build-lab-step-card__concept">pstree with -p draws the parent and child processes with their PIDs. Give it the PID of your shell, which is in the special variable $$. ``<code>bash
+pstree -p $$ &gt; tree.txt
+</code>`` The first line of tree.txt starts with the name of your shell followed by its PID in parentheses.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Use pstree -p and pass $$ as the process to draw from.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="listing-processes-ps-top-proc" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-listing-processes-ps-top-proc">
+      <section class="check-slider" data-slug="listing-processes-ps-top-proc" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Selecting every process" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: PIDs only" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Batch snapshot in a pipe" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: What /proc really is" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-listing-processes-ps-top-proc-q1" data-type="mcq" data-slug="listing-processes-ps-top-proc" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Selecting every process</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which ps option selects every process on the system?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-processes-ps-top-proc-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q1" value="0" />
+            <span>-C</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q1" value="1" />
+            <span>-p</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q1" value="2" />
+            <span>-o</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q1" value="3" />
+            <span>-e</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-processes-ps-top-proc-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-processes-ps-top-proc-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -e option selects all processes. The -C option selects by command name, -p selects by PID, and -o chooses the output columns, so it does not select processes at all.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-listing-processes-ps-top-proc-q2" data-type="mcq" data-slug="listing-processes-ps-top-proc" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">PIDs only</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints only the PIDs of processes whose command name is exactly bash?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-processes-ps-top-proc-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q2" value="0" />
+            <span>ps -C bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q2" value="1" />
+            <span>pstree -p bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q2" value="2" />
+            <span>pgrep -x bash</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q2" value="3" />
+            <span>top -b -n 1 bash</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-processes-ps-top-proc-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-processes-ps-top-proc-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">pgrep prints matching PIDs and -x requires the whole name to match. ps -C prints a header and full rows, pstree draws a tree, and top does not take a process name in that way.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-listing-processes-ps-top-proc-q3" data-type="mcq" data-slug="listing-processes-ps-top-proc" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Batch snapshot in a pipe</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does top -b -n 1 do that a plain interactive top does not do when its output is piped to head?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-processes-ps-top-proc-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q3" value="0" />
+            <span>It runs forever and refreshes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q3" value="1" />
+            <span>It prints one batch snapshot to standard output and exits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q3" value="2" />
+            <span>It sorts by PID instead of CPU</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q3" value="3" />
+            <span>It needs a full terminal to draw</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-processes-ps-top-proc-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-processes-ps-top-proc-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -b option prints plain text and -n 1 stops after one refresh, so the output can be piped and the command exits. The interactive form keeps refreshing and expects a terminal.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-listing-processes-ps-top-proc-q4" data-type="mcq" data-slug="listing-processes-ps-top-proc" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What /proc really is</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does reading /proc/PID/status show current process state, and what does that imply about the files?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-listing-processes-ps-top-proc-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q4" value="0" />
+            <span>The kernel generates the file contents when you read them, so nothing is stored on disk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q4" value="1" />
+            <span>The file is a copy of the program code saved at startup</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q4" value="2" />
+            <span>The file is updated by ps each time ps runs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-listing-processes-ps-top-proc-q4" value="3" />
+            <span>The file persists after reboot and records every past state</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="listing-processes-ps-top-proc-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-listing-processes-ps-top-proc-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">/proc is a virtual file system, and the kernel builds each file when it is read. That is why the values are current, and why nothing from /proc survives a reboot.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-listing-processes-ps-top-proc">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">ps takes a snapshot of the process table, and options such as -e, -p, -C, and -o choose processes and columns.</div><div class="takeaways__item">pgrep prints matching PIDs for scripts, and pstree -p draws the parent and child relationships with PIDs.</div><div class="takeaways__item">top -b -n 1 gives a single batch snapshot that can be piped to other commands, and it sorts by CPU use by default.</div><div class="takeaways__item">Every tool reads /proc, where each process has a directory named after its PID that holds files such as status and cmdline.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-listing-processes-ps-top-proc">
@@ -896,6 +1244,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">ps is a snapshot</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Filtering the list</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Showing the tree</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">top for changing load</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">/proc is the source</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: pick the right view</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-listing-processes-ps-top-proc">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-listing-processes-ps-top-proc">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-listing-processes-ps-top-proc">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1388,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: An INI Config File Parser — Command Line In Depth</title>
-  <meta name="description" content="Build: An INI Config File Parser: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="This build combines the units of this module into a tool you can reuse. You will write a small parser for the INI format, the key and value file used by many.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: An INI Config File Parser — Command Line In Depth">
-  <meta property="og:description" content="Build: An INI Config File Parser: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="This build combines the units of this module into a tool you can reuse. You will write a small parser for the INI format, the key and value file used by many.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-ini-config-parser/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-ini-config-parser.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: An INI Config File Parser — Command Line In Depth">
-  <meta name="twitter:description" content="Build: An INI Config File Parser: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="This build combines the units of this module into a tool you can reuse. You will write a small parser for the INI format, the key and value file used by many.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-ini-config-parser.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: An INI Config File Parser",
-  "description": "Build: An INI Config File Parser: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "This build combines the units of this module into a tool you can reuse. You will write a small parser for the INI format, the key and value file used by many.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-ini-config-parser.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-ini-config-parser/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-ini-config-parser" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-ini-config-parser">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Build: An INI Config File Parser</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 14: Functions, Arrays & Parameter Expansion</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>This build combines the units of this module into a tool you can reuse. You will write a small parser for the INI format, the key and value file used by many programs for settings. The parser reads sections, trims whitespace, skips comments, and prints each setting as one flat line, which is an input format that other scripts can filter with grep.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,353 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-ini-config-parser" data-action="quick-jump" data-target="check-slider-build-ini-config-parser">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-ini-config-parser" data-action="quick-jump" data-target="topic-takeaways-build-ini-config-parser">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The specification</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Design decisions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>The reference solution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Why the output is flat</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Testing the parser</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Extensions to try</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 14: Functions, Arrays & Parameter Expansion.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The specification</h2><p>Your parser reads one file, given as its first argument, and prints one line for each key. The output format is <code>section.key=value</code>. The rules are short. Lines that are blank, or whose first non-space character is a hash or a semicolon, are comments and are skipped. A line of the form <code>[name]</code> starts a section. A line with an equals sign is a key and value pair, and spaces around the key and the value are removed. Everything after the first equals sign belongs to the value, so values may contain spaces and more equals signs. Keys that appear before any section have no prefix.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">13 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-text">Input<span class="tok-op">:</span>
+# sample
+[server]
+host <span class="tok-op">=</span> <span class="tok-num">127.0</span><span class="tok-op">.</span><span class="tok-num">0.1</span>
+port<span class="tok-op">=</span><span class="tok-num">8080</span>
+<span class="tok-op">;</span> comment
+[db]
+name <span class="tok-op">=</span> app data
+
+Output<span class="tok-op">:</span>
+server<span class="tok-op">.</span>host<span class="tok-op">=</span><span class="tok-num">127.0</span><span class="tok-op">.</span><span class="tok-num">0.1</span>
+server<span class="tok-op">.</span>port<span class="tok-op">=</span><span class="tok-num">8080</span>
+db<span class="tok-op">.</span>name<span class="tok-op">=</span>app data</code></pre></div><h2 id="topic-sec-2">Design decisions</h2><p>Read the file with a <code>while IFS= read -r line</code> loop. The <code>IFS=</code> keeps leading whitespace, and <code>-r</code> keeps backslashes as they are. The loop must also handle a last line that has no trailing newline, which <code>read</code> reports as a failure even though it stored the text. Testing the line with <code>|| [[ -n $line ]]</code> handles that case.</p><p>Trimming uses parameter expansion from the trimming unit, not <code>sed</code>, so the script starts no extra processes for each line. Removing leading whitespace means deleting everything up to the first non-space character, and removing trailing whitespace means deleting everything from the last non-space character to the end.</p><h2 id="topic-sec-3">The reference solution</h2><p>The solution below follows the specification. Read it line by line, and check how each piece of the spec maps to code. It is one possible design, and it is kept short on purpose.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">20 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+<span class="tok-comment"># Usage: ini.sh FILE</span>
+<span class="tok-comment"># Prints one section.key=value line for every key in FILE.</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>euo pipefail
+file<span class="tok-op">=</span>${<span class="tok-num">1</span><span class="tok-op">:?</span>usage<span class="tok-op">:</span> ini<span class="tok-op">.</span>sh FILE}
+section<span class="tok-op">=</span>
+<span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r line <span class="tok-op">||</span> [[ <span class="tok-op">-</span>n $line ]]<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  line<span class="tok-op">=</span>${line<span class="tok-comment">#&quot;${line%%[![:space:]]*}&quot;}</span>
+  line<span class="tok-op">=</span>${line<span class="tok-op">%</span><span class="tok-str">&quot;${line##*[![:space:]]}&quot;</span>}
+  <span class="tok-kw">case</span> $line <span class="tok-kw">in</span>
+    <span class="tok-str">&#039;&#039;</span><span class="tok-op">|</span><span class="tok-str">&#039;#&#039;</span><span class="tok-op">*|</span><span class="tok-str">&#039;;&#039;</span><span class="tok-op">*</span>) continue <span class="tok-op">;;</span>
+    \[<span class="tok-op">*</span>\]) section<span class="tok-op">=</span>${line<span class="tok-op">:</span><span class="tok-num">1</span><span class="tok-op">:-</span><span class="tok-num">1</span>}<span class="tok-op">;</span> continue <span class="tok-op">;;</span>
+  <span class="tok-kw">esac</span>
+  [[ $line <span class="tok-op">==</span> <span class="tok-op">*=*</span> ]] <span class="tok-op">||</span> continue
+  key<span class="tok-op">=</span>${line<span class="tok-op">%%=*</span>}
+  value<span class="tok-op">=</span>${line<span class="tok-comment">#*=}</span>
+  key<span class="tok-op">=</span>${key<span class="tok-op">%</span><span class="tok-str">&quot;${key##*[![:space:]]}&quot;</span>}
+  value<span class="tok-op">=</span>${value<span class="tok-comment">#&quot;${value%%[![:space:]]*}&quot;}</span>
+  printf <span class="tok-str">&quot;%s.%s=%s\n&quot;</span> <span class="tok-str">&quot;$section&quot;</span> <span class="tok-str">&quot;$key&quot;</span> <span class="tok-str">&quot;$value&quot;</span>
+<span class="tok-kw">done</span> <span class="tok-op">&lt;</span> <span class="tok-str">&quot;$file&quot;</span></code></pre></div><p>The first part trims the line in place using two expansions, one for the leading whitespace and one for the trailing. The <code>case</code> statement skips comments and blank lines, and it recognizes a section header by its brackets. The section name is the text between the first and last character, which the substring form <code>${line:1:-1}</code> extracts. A line without an equals sign is skipped rather than printed as a broken key.</p><h2 id="topic-sec-4">Why the output is flat</h2><p>A flat format is easy to use with the tools from earlier modules. A caller can find one value with <code>grep "^db.name="</code>, or can cut a section with <code>grep "^server\."</code>. Choosing a line format rather than a nested structure keeps the parser small and makes its output easy to test with a diff.</p><h2 id="topic-sec-5">Testing the parser</h2><p>Test the parser against an input that has every feature in the spec, and against a file with edge cases such as a value containing an equals sign, a key with spaces around it, and a final line without a newline. The lab for this build asks you to write the parser and check it against two files. Use the output of the reference solution to compare your own output, and look for the first line that differs.</p><h2 id="topic-sec-6">Extensions to try</h2><p>Once the basic parser works, add a second argument that prints only one section, or make the parser exit with a message when a line has no section and no equals sign. Each extension is a few lines and reinforces one unit of this module, so treat the build as a place to combine what you have learned.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-ini-config-parser" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build an INI parser</h2>
+            <p class="build-lab-card__desc">Write the parser, then test it on a file with comments, spaces, equals signs and no final newline.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-ini-config-parser" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Parse a simple INI file</div>
+                <div class="build-lab-step-card__concept">The file app.ini is already in /workspace. Write ini.sh, a script that takes a file name and prints one section.key=value line for each setting. Use the reference solution in the build unit as your guide and write the script with a heredoc. Then run bash ini.sh app.ini and compare the output to the spec. The three lines should be server.host=127.0.0.1, server.port=8080 and db.name=app data.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Read the file with while IFS= read -r line || [[ -n $line ]]. Skip blank lines and lines that start with a hash or semicolon after trimming, and print the section and key as one line.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-ini-config-parser" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Handle messy input</div>
+                <div class="build-lab-step-card__concept">Run your ini.sh on messy.ini, which is in /workspace. It has an indented comment, spaces around keys and values, a value that contains an equals sign, a line without an equals sign, and a final line with no newline after it. The output must be web.name=site, web.path=/a=b and empty.last=final, in that order. Lines without an equals sign must be skipped, not printed.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Trim each line first, so an indented comment is recognized. Split only on the first equals sign with ${line%%=*} and ${line#*=}, and keep the last line by testing read with || [[ -n $line ]].</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-ini-config-parser" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-ini-config-parser">
+      <section class="check-slider" data-slug="build-ini-config-parser" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Reading lines without changing them" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Splitting on the first equals sign" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Comment lines" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: The last line without a newline" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-ini-config-parser-q1" data-type="mcq" data-slug="build-ini-config-parser" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading lines without changing them</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which read form keeps leading whitespace and backslashes exactly as they are in the file?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-ini-config-parser-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q1" value="0" />
+            <span>IFS= read -r line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q1" value="1" />
+            <span>read -a line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q1" value="2" />
+            <span>read -n line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q1" value="3" />
+            <span>read line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-ini-config-parser-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-ini-config-parser-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Setting IFS to empty stops read from trimming leading whitespace, and -r stops it from treating backslashes as escapes. Plain read does both of those things, which is why the parser needs the longer form.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-ini-config-parser-q2" data-type="mcq" data-slug="build-ini-config-parser" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Splitting on the first equals sign</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In section [web], the line port = 80 = x is parsed with key=${line%%=*} and value=${line#*=} after trimming. What line is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-ini-config-parser-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q2" value="0" />
+            <span>web.port=80</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q2" value="1" />
+            <span>web.port=80 = x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q2" value="2" />
+            <span>web.port = 80 = x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q2" value="3" />
+            <span>web.port=  80 = x</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-ini-config-parser-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-ini-config-parser-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The key is everything before the first equals sign, which trims to port. The value is everything after the first equals sign, which trims to 80 = x, so the printed line keeps the second equals sign and the spaces inside the value.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-ini-config-parser-q3" data-type="mcq" data-slug="build-ini-config-parser" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Comment lines</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The spec says a line whose first non-space character is a semicolon is a comment. What does the parser do with the line   ; note?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-ini-config-parser-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q3" value="0" />
+            <span>Prints it under the current section</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q3" value="1" />
+            <span>Prints ; note as a key</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q3" value="2" />
+            <span>Skips it, because the trimmed line starts with a semicolon</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q3" value="3" />
+            <span>Stops with an error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-ini-config-parser-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-ini-config-parser-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The line is trimmed first, so its first character is the semicolon and the case statement skips it. Printing it as a key is the tempting mistake, because the line does not look like a comment at first glance.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-ini-config-parser-q4" data-type="mcq" data-slug="build-ini-config-parser" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The last line without a newline</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the reference loop end with while IFS= read -r line || [[ -n $line ]]?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-ini-config-parser-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q4" value="0" />
+            <span>To avoid empty lines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q4" value="1" />
+            <span>To make IFS apply to the whole script</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q4" value="2" />
+            <span>To skip comments early</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-ini-config-parser-q4" value="3" />
+            <span>So that the final line without a trailing newline is still processed, because read returns failure at end of file after storing that text</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-ini-config-parser-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-ini-config-parser-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">read returns a non-zero status when it hits end of file, even if it stored a final partial line. The second test keeps that line when it is not empty. Dropping it would silently lose the last setting in files that lack a trailing newline.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-ini-config-parser">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The INI parser reads lines with IFS= and -r, handles a final line without a newline, and prints a flat section.key=value format.</div><div class="takeaways__item">Trimming and section extraction use parameter expansion, which keeps the script free of extra processes for each line.</div><div class="takeaways__item">Test the parser on edge cases such as values containing equals signs and comments with leading whitespace.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Parameter Expansion</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: The Set Builtin</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-ini-config-parser">
@@ -896,6 +1232,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The specification</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Design decisions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">The reference solution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Why the output is flat</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Testing the parser</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Extensions to try</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-ini-config-parser">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-ini-config-parser">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-ini-config-parser">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1376,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: Why mv Within a Filesystem Is Atomic — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: Why mv Within a Filesystem Is Atomic: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Replacing a file safely is harder than it looks. A program that writes over a file in place can leave a half-written version if it crashes.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: Why mv Within a Filesystem Is Atomic — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: Why mv Within a Filesystem Is Atomic: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Replacing a file safely is harder than it looks. A program that writes over a file in place can leave a half-written version if it crashes.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-why-mv-is-atomic/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-why-mv-is-atomic.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: Why mv Within a Filesystem Is Atomic — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: Why mv Within a Filesystem Is Atomic: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Replacing a file safely is harder than it looks. A program that writes over a file in place can leave a half-written version if it crashes.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-why-mv-is-atomic.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: Why mv Within a Filesystem Is Atomic",
-  "description": "System Deep-Dive: Why mv Within a Filesystem Is Atomic: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Replacing a file safely is harder than it looks. A program that writes over a file in place can leave a half-written version if it crashes.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-why-mv-is-atomic.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-why-mv-is-atomic/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-why-mv-is-atomic" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-why-mv-is-atomic">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Replacing a file safely is harder than it looks. A program that writes over a file in place can leave a half-written version if it crashes. The standard way out is to write the new content under a temporary name and then rename it over the old name. The rename system call makes that final step atomic inside one filesystem, and mv uses it. This case explains what atomic means here and where its guarantee stops.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,265 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-why-mv-is-atomic" data-action="quick-jump" data-target="check-slider-case-why-mv-is-atomic">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-why-mv-is-atomic" data-action="quick-jump" data-target="topic-takeaways-case-why-mv-is-atomic">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What mv does when the names are on one filesystem</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The atomic replace pattern</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Why the cross-filesystem case is different</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Durability is a separate question</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Practical lessons</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>What a crash does to a rename</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Comparing with editing in place</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 4: File Manipulation, Globbing & find.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What mv does when the names are on one filesystem</h2><p>When you run mv on two names inside one filesystem, the command calls the rename system call with the old and new paths. The kernel looks up both directories, removes the entry for the old name, and sets the entry for the new name to refer to the same inode. If the new name already existed, the old inode loses that name, and its link count drops. The data is not copied and not touched. The operation is a change to two directory tables.</p><p>The important property is atomicity. From the point of view of any other process, the directory change happens in one step. A process that opens the new name sees the complete old file or the complete new file, and never a mixture. The rename does not create a moment when the name is missing, which would be the case if the old file were deleted first and then written.</p><h2 id="topic-sec-2">The atomic replace pattern</h2><p>A program that updates a configuration file safely writes the new version to a temporary file in the same directory, flushes it to disk, and then renames it over the old name. Readers always find a complete file. The temporary file must be in the same filesystem, because a rename cannot cross filesystems. That is why editors and package managers often create their temporary files next to the target, not in /tmp.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;version 1&quot;</span> <span class="tok-op">&gt;</span> config<span class="tok-op">.</span>txt
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;version 2&quot;</span> <span class="tok-op">&gt;</span> config<span class="tok-op">.</span>txt<span class="tok-op">.</span>new
+mv config<span class="tok-op">.</span>txt<span class="tok-op">.</span>new config<span class="tok-op">.</span>txt
+cat config<span class="tok-op">.</span>txt</code></pre></div><p>The final cat shows version 2. Any reader that opened config.txt before the move keeps reading the old inode, which still exists until its descriptor is closed.</p><h2 id="topic-sec-3">Why the cross-filesystem case is different</h2><p>An inode belongs to one filesystem, and a directory entry cannot point at an inode on another. So when the source and destination are on different filesystems, mv must copy the data to a new inode on the destination, and then remove the source. The copy is not atomic. Another process may see a partial file, and an interruption leaves a copy that may be incomplete. The source is removed only after the copy finishes, so the data is not lost, but the destination can be in a bad state.</p><p>Attributes also change. A cross-filesystem move copies the mode, the owner where permitted, and the timestamps, but the inode number changes, and any hard links to the original are not carried across. These consequences are why the cheap rename is a valuable property, and why tools that rely on it should keep their temporary files on the same filesystem as the target.</p><h2 id="topic-sec-4">Durability is a separate question</h2><p>Atomicity means the change is all or nothing as seen by other processes. Durability means the change survives a crash. A rename can be atomic and still be lost after a power failure if the directory change has not reached the disk. Careful programs call fsync on the new file before the rename and on the directory after it. Without those calls, the file system may reorder writes in ways that leave the old name pointing at nothing or the new file empty.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Modern filesystems with journaling make many of these cases safer, but they do not remove the need for fsync when durability matters. A rename without a sync is fast and usually correct, and it is not a guarantee against a crash.</p></div><h2 id="topic-sec-5">Practical lessons</h2><p>When you write a file that others read, write it under a temporary name in the same directory and rename it into place. When you move files between disks, expect the move to take time and to be interruptible. When you need to know that a rename happened on disk, sync the directory. These habits cost little and prevent a whole class of half-written configuration problems.</p><p>You can see the rename system call with strace during a mv inside one directory. The trace shows a single rename with the two paths, and no read or write of the file data.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+touch atomic<span class="tok-op">-</span>demo<span class="tok-op">.</span>txt
+strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>rename <span class="tok-op">-</span>o trace<span class="tok-op">.</span>txt mv atomic<span class="tok-op">-</span>demo<span class="tok-op">.</span>txt atomic<span class="tok-op">-</span>moved<span class="tok-op">.</span>txt
+cat trace<span class="tok-op">.</span>txt</code></pre></div><h2 id="topic-sec-6">What a crash does to a rename</h2><p>A crash can happen at any point in the sequence of an atomic replace. If it happens before the rename, the old file is still in place and the temporary file is left behind as debris. A cleanup step at startup can remove such leftovers, using a name pattern that identifies the temporary files. If the crash happens after the rename, the new file is in place and the old inode is freed when the system shuts down or the last descriptor closes.</p><p>The pattern therefore gives two clean outcomes and one cleanup case. A program that uses it does not need a journal of its own for the replace step, because the directory change is the commit point. The commit is only as durable as the directory sync, which is why the fsync call on the containing directory appears in careful programs after the rename.</p><h2 id="topic-sec-7">Comparing with editing in place</h2><p>An editor that writes into the existing inode keeps the name and the hard links, but a crash during the write can leave the file half updated. An editor that writes a new file and renames it keeps every reader on a consistent version, but it breaks hard links to the old inode and changes the inode number. Both designs are common. Know which one your tools use before you depend on links or on inode numbers.</p></div></article><div id="check-slider-case-why-mv-is-atomic">
+      <section class="check-slider" data-slug="case-why-mv-is-atomic" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The rename system call" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Temporary file location" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Durability" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Reader during a replace" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-mv-is-atomic-q1" data-type="mcq" data-slug="case-why-mv-is-atomic" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The rename system call</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which system call does mv use when the source and destination are on one filesystem?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-mv-is-atomic-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q1" value="0" />
+            <span>rename</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q1" value="1" />
+            <span>fsync</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q1" value="2" />
+            <span>lseek</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q1" value="3" />
+            <span>getdents64</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-mv-is-atomic-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-mv-is-atomic-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">rename changes directory entries as one operation. fsync flushes data, lseek moves a file position, and getdents64 reads directory entries.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-mv-is-atomic-q2" data-type="mcq" data-slug="case-why-mv-is-atomic" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Temporary file location</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the atomic replace pattern, why is the temporary file created in the same directory as the target?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-mv-is-atomic-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q2" value="0" />
+            <span>A rename across filesystems is not atomic, so the temporary file must share the target&#039;s filesystem</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q2" value="1" />
+            <span>Directories must contain temporary files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q2" value="2" />
+            <span>Reading is faster from the same directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q2" value="3" />
+            <span>The name must be shorter</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-mv-is-atomic-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-mv-is-atomic-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The atomic rename works only inside one filesystem. Putting the temporary file on the same filesystem keeps the final step a single directory change.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-mv-is-atomic-q3" data-type="mcq" data-slug="case-why-mv-is-atomic" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Durability</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which step makes a replace survive a crash, beyond the atomic rename itself?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-mv-is-atomic-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q3" value="0" />
+            <span>fsync on the new file and on the containing directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q3" value="1" />
+            <span>chmod 777 on the target</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q3" value="2" />
+            <span>creating a symbolic link to the target</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q3" value="3" />
+            <span>running cp -r on the directory</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-mv-is-atomic-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-mv-is-atomic-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Atomicity hides the change from other processes, but durability requires the data and the directory entry to reach storage, which fsync requests.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-why-mv-is-atomic-q4" data-type="mcq" data-slug="case-why-mv-is-atomic" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reader during a replace</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A reader opened config.txt before mv replaced it with a new file. What does the reader see?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-why-mv-is-atomic-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q4" value="0" />
+            <span>The old contents, because its descriptor refers to the old inode</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q4" value="1" />
+            <span>A mixture of old and new contents</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q4" value="2" />
+            <span>An error on every read</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-why-mv-is-atomic-q4" value="3" />
+            <span>The new contents only after a reboot</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-why-mv-is-atomic-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-why-mv-is-atomic-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An open descriptor keeps the old inode alive, so the reader sees a complete old file. New opens after the rename see the new file, and no reader ever sees a partial state.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-why-mv-is-atomic">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Within one filesystem, mv calls rename, which changes directory entries atomically without copying the data.</div><div class="takeaways__item">The atomic replace pattern writes a temporary file next to the target and renames it over the old name.</div><div class="takeaways__item">Across filesystems, mv copies and deletes, which is not atomic and can leave an incomplete destination after an interruption.</div><div class="takeaways__item">Atomicity is not durability; fsync is needed to guarantee the change survives a crash.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> rename(2) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU findutils manual</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/rename.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> rename(2): change the name or location of a file</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fsync.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fsync(2): synchronize a file's in-core state with storage</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-why-mv-is-atomic">
@@ -896,6 +1144,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What mv does when the names are on one filesystem</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The atomic replace pattern</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Why the cross-filesystem case is different</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Durability is a separate question</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Practical lessons</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">What a crash does to a rename</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Comparing with editing in place</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-why-mv-is-atomic">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-why-mv-is-atomic">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1288,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

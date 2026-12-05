@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Open Files &amp; the FD Table — Command Line In Depth</title>
-  <meta name="description" content="Open Files &amp; the FD Table: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="Every process keeps a small numbered table of the files it has open. Numbers 0, 1, and 2 are standard input, output, and error, and everything else is opened.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Open Files &amp; the FD Table — Command Line In Depth">
-  <meta property="og:description" content="Open Files &amp; the FD Table: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="Every process keeps a small numbered table of the files it has open. Numbers 0, 1, and 2 are standard input, output, and error, and everything else is opened.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/open-files-and-the-fd-table/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/open-files-and-the-fd-table.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Open Files &amp; the FD Table — Command Line In Depth">
-  <meta name="twitter:description" content="Open Files &amp; the FD Table: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="Every process keeps a small numbered table of the files it has open. Numbers 0, 1, and 2 are standard input, output, and error, and everything else is opened.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/open-files-and-the-fd-table.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Open Files & the FD Table",
-  "description": "Open Files & the FD Table: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "Every process keeps a small numbered table of the files it has open. Numbers 0, 1, and 2 are standard input, output, and error, and everything else is opened.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/open-files-and-the-fd-table.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/open-files-and-the-fd-table/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="open-files-and-the-fd-table" data-draft>
+    <div class="main__content" id="reader" data-prerendered="open-files-and-the-fd-table">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every process keeps a small numbered table of the files it has open. Numbers 0, 1, and 2 are standard input, output, and error, and everything else is opened on demand. Redirection, pipes, and most of the surprises in shell scripting are changes to this table, so learning the table makes those behaviors predictable.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,362 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-open-files-and-the-fd-table" data-action="quick-jump" data-target="check-slider-open-files-and-the-fd-table">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-open-files-and-the-fd-table" data-action="quick-jump" data-target="topic-takeaways-open-files-and-the-fd-table">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The descriptor table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Looking at the table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Redirection changes the table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>exec and persistent descriptors</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Sharing after fork</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Limits and practice</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Pipes are descriptors too</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Descriptor leaks</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 17: Syscalls, Namespaces & cgroups.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The descriptor table</h2><p>Each process has a file descriptor table, an array indexed by small integers. When a program opens a file, the kernel stores a reference to the open file in the lowest free slot and returns that slot number. The number is called a file descriptor. Programs use the number in later calls such as <code>read</code>, <code>write</code>, and <code>close</code>, and never see the internal file structure.</p><p>By convention, descriptor 0 is standard input, 1 is standard output, and 2 is standard error. A shell sets these up before it starts a command. In an interactive terminal, all three point at the same pseudo-terminal, which is why error messages and normal output both appear on the screen.</p><h2 id="topic-sec-2">Looking at the table</h2><p>The directory <code>/proc/PID/fd</code> contains one link for each open descriptor. The name of the link is the number, and the target is the file it refers to. For a terminal the target is a device such as <code>/dev/pts/0</code>. For a file it is a path, and for a pipe the target is a name such as <code>pipe:[12345]</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>fd</code></pre></div><p>Each line shows a descriptor and where it points. In the lab, descriptors 0, 1, and 2 point at the pseudo-terminal, unless the command was started with a redirection. The number of the listing command itself is also open briefly, because the directory is open while <code>ls</code> reads it.</p><h2 id="topic-sec-3">Redirection changes the table</h2><p>A redirection is a request to change a slot before the command runs. The sequence <code>cmd &gt; out.txt</code> opens <code>out.txt</code>, places it in slot 1, and then starts <code>cmd</code>. The program only sees slot 1 and writes to it without knowing that the target changed. Redirections are processed left to right, and each one copies or opens a descriptor for the next step.</p><p>The order matters. Consider <code>ls /nope &gt; out.txt 2&gt;&amp;1</code>. First slot 1 is set to <code>out.txt</code>. Then slot 2 is made a copy of slot 1, so both standard output and error go to the file. Reversing the two redirections sends error to the terminal and only standard output to the file, because slot 2 was copied before slot 1 changed.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">/</span>nope <span class="tok-op">&gt;</span> stdout<span class="tok-op">.</span>txt <span class="tok-num">2</span><span class="tok-op">&gt;</span> stderr<span class="tok-op">.</span>txt<span class="tok-op">;</span> wc <span class="tok-op">-</span>c stdout<span class="tok-op">.</span>txt stderr<span class="tok-op">.</span>txt</code></pre></div><p>This separates the two streams completely. The standard output file stays empty because <code>ls</code> printed nothing useful, and the error file holds the message. Scripts that separate output and errors depend on this behavior.</p><h2 id="topic-sec-4">exec and persistent descriptors</h2><p>The <code>exec</code> builtin, used without a command, changes descriptors of the current shell. The line <code>exec 3&gt; notes.txt</code> opens the file on descriptor 3 for the rest of the script or session. Any command run after it inherits the descriptor, unless it was marked close-on-exec. Writing <code>echo hi &gt;&amp;3</code> then sends text to the file. The line <code>exec 3&gt;&amp;-</code> closes it.</p><p>This technique lets a script open a log file once and write to it from many commands, without repeating the path in every redirection.</p><h2 id="topic-sec-5">Sharing after fork</h2><p>When bash forks a child, the child gets a copy of the descriptor table. The entries refer to the same open file descriptions, so the two processes share the same file offset. This is why a pipeline such as <code>(echo a; echo b) | cat</code> works: both commands write to one pipe, and the reader sees the bytes in order. It is also why a child that reads from a file moves the offset for its parent.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Descriptors you open with exec stay open for every command in that shell. Close them with <code>exec 3&gt;&amp;-</code> when you are done, or a later command may write to the wrong file.</p></div><h2 id="topic-sec-6">Limits and practice</h2><p>The table has a per-process limit, which you can read with <code>ulimit -n</code>. A program that opens files without closing them eventually fails with a too-many-files error. In the lab, that limit is high enough for these exercises, but the habit of closing what you open is the same everywhere.</p><h2 id="topic-sec-7">Pipes are descriptors too</h2><p>A pipe is a pair of descriptors created by the pipe system call, one for reading and one for writing. The shell creates the pipe, forks each stage of the pipeline, and rewires slot 0 of the reader and slot 1 of the writer to the pipe ends before each program runs. The programs in the pipeline do not know a pipe exists. A listing of the descriptors inside a pipeline shows a target such as pipe followed by a number for the slots the shell connected.</p><p>This also explains why a pipeline stays open until every stage ends. Each stage holds its own descriptors, and closing the write end is what tells the reader that no more input is coming. When a stage exits, its descriptors close, and the next stage sees end of file. A program that keeps a copy of a write end open never sees end of file, and that is a common reason a pipeline hangs.</p><h2 id="topic-sec-8">Descriptor leaks</h2><p>A program that opens files in a loop and forgets to close them is leaking descriptors. The symptom is an error about too many open files, and the diagnosis is the same listing as before. Count the lines in the fd directory and look for a target that repeats, because repeated links to the same file are the signature of a leak. The shell limit is the number that ulimit reports for open files, and you can read the current value with ulimit with the n option.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-open-files-and-the-fd-table" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Inspect open file descriptors</h2>
+            <p class="build-lab-card__desc">List the descriptor table, open an extra descriptor, and see how redirection order changes where errors go.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="open-files-and-the-fd-table" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">List the descriptors of a process</div>
+                <div class="build-lab-step-card__concept">Each entry in /proc/PID/fd is a descriptor, and the name of the link is its number. Save the list of your own descriptors: ``<code>bash
+ls -l /proc/self/fd &gt; fds.txt
+</code>`` Open fds.txt. Descriptors 0, 1, and 2 are standard input, output, and error, and each one points at a file or device.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The number before the arrow is the descriptor. Look for the lines that end with 1 -&gt; and 2 -&gt; followed by a path.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="open-files-and-the-fd-table" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Open descriptor 3 by hand</div>
+                <div class="build-lab-step-card__concept">Open a file on descriptor 3 with exec, list the descriptors while it is open, then close it: ``<code>bash
+exec 3&gt; three.txt
+ls -l /proc/self/fd &gt; fds-with-3.txt
+exec 3&gt;&amp;-
+</code>`` Open fds-with-3.txt and find the line for descriptor 3. It should point at three.txt.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>exec with only a redirection changes the descriptors of the current shell. exec 3&gt;&amp;- closes descriptor 3.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="open-files-and-the-fd-table" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Send stdout and stderr to separate files</div>
+                <div class="build-lab-step-card__concept">Run ls on a missing path, sending standard output to stdout.txt and standard error to stderr.txt: ``<code>bash
+ls /nope &gt; stdout.txt 2&gt; stderr.txt
+</code>`` The error message goes to stderr.txt and stdout.txt stays empty. Check both files.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Each redirection is applied to a descriptor number: &gt; is 1 and 2&gt; is 2. Both files are created even when ls fails.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="open-files-and-the-fd-table" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-open-files-and-the-fd-table">
+      <section class="check-slider" data-slug="open-files-and-the-fd-table" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Standard error" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Sending both streams to one file" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Writing to descriptor 3" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Order of the redirections" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-open-files-and-the-fd-table-q1" data-type="mcq" data-slug="open-files-and-the-fd-table" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Standard error</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which file descriptor number is standard error by convention?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-open-files-and-the-fd-table-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q1" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q1" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q1" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q1" value="3" />
+            <span>3</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="open-files-and-the-fd-table-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-open-files-and-the-fd-table-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Descriptor 0 is standard input, 1 is standard output, and 2 is standard error. Descriptor 3 and above are opened on demand, for example by exec.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-open-files-and-the-fd-table-q2" data-type="mcq" data-slug="open-files-and-the-fd-table" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Sending both streams to one file</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command sends both standard output and standard error of ls /nope to out.txt?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-open-files-and-the-fd-table-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q2" value="0" />
+            <span>ls /nope 2&gt;&amp;1 &gt; out.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q2" value="1" />
+            <span>ls /nope &gt; out.txt 2&gt;&amp;1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q2" value="2" />
+            <span>ls /nope 2&gt; out.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q2" value="3" />
+            <span>ls /nope &gt; out.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="open-files-and-the-fd-table-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-open-files-and-the-fd-table-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Redirections apply left to right, so &gt; out.txt must come before 2&gt;&amp;1 to make descriptor 2 a copy of the file. The first option copies the terminal into 2 before the file is set, and the last two leave the error on the terminal or drop it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-open-files-and-the-fd-table-q3" data-type="mcq" data-slug="open-files-and-the-fd-table" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Writing to descriptor 3</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After you run exec 3&gt; notes.txt, what does echo hi &gt;&amp;3 do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-open-files-and-the-fd-table-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q3" value="0" />
+            <span>Prints hi on the terminal</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q3" value="1" />
+            <span>Writes hi into notes.txt through descriptor 3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q3" value="2" />
+            <span>Creates a file named 3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q3" value="3" />
+            <span>Fails because descriptor 3 is reserved</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="open-files-and-the-fd-table-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-open-files-and-the-fd-table-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The exec redirection opens notes.txt on descriptor 3 for the rest of the shell, and &gt;&amp;3 writes to that descriptor. Descriptor 3 is not reserved, and the command does not create a file called 3.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-open-files-and-the-fd-table-q4" data-type="mcq" data-slug="open-files-and-the-fd-table" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Order of the redirections</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In the command ls /nope 2&gt;&amp;1 &gt; out.txt, where does the error message go?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-open-files-and-the-fd-table-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q4" value="0" />
+            <span>Into out.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q4" value="1" />
+            <span>Nowhere, because 2 is discarded</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q4" value="2" />
+            <span>To the terminal, because 2 was copied before 1 was redirected</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-open-files-and-the-fd-table-q4" value="3" />
+            <span>To the terminal and out.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="open-files-and-the-fd-table-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-open-files-and-the-fd-table-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Redirections are processed from left to right, so descriptor 2 is copied from the terminal before descriptor 1 moves to out.txt. The error therefore stays on the terminal, and only standard output reaches the file.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-open-files-and-the-fd-table">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Descriptors 0, 1, and 2 are standard input, output, and error, and redirections change which file each number refers to before the command runs.</div><div class="takeaways__item">ls /proc/self/fd lists the open descriptors of a process, with each link pointing at its file or device.</div><div class="takeaways__item">Redirections are applied left to right, so the order of 2>&1 and > changes where error messages go.</div><div class="takeaways__item">exec with a redirection changes descriptors for the current shell, and exec 3>&- closes them.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/cgroup-v2</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Redirections</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/open.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> open(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-open-files-and-the-fd-table">
@@ -896,6 +1241,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The descriptor table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Looking at the table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Redirection changes the table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">exec and persistent descriptors</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Sharing after fork</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Limits and practice</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Pipes are descriptors too</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Descriptor leaks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-open-files-and-the-fd-table">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-open-files-and-the-fd-table">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-open-files-and-the-fd-table">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1393,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

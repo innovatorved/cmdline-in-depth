@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Arithmetic Expansion — Command Line In Depth</title>
-  <meta name="description" content="Arithmetic Expansion: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="The double-parenthesis form $expression evaluates integer arithmetic inside bash itself, with no helper program. It is fast, it reads variables by name, and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Arithmetic Expansion — Command Line In Depth">
-  <meta property="og:description" content="Arithmetic Expansion: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="The double-parenthesis form $expression evaluates integer arithmetic inside bash itself, with no helper program. It is fast, it reads variables by name, and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/arithmetic-expansion/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/arithmetic-expansion.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Arithmetic Expansion — Command Line In Depth">
-  <meta name="twitter:description" content="Arithmetic Expansion: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="The double-parenthesis form $expression evaluates integer arithmetic inside bash itself, with no helper program. It is fast, it reads variables by name, and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/arithmetic-expansion.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Arithmetic Expansion",
-  "description": "Arithmetic Expansion: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "The double-parenthesis form $expression evaluates integer arithmetic inside bash itself, with no helper program. It is fast, it reads variables by name, and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/arithmetic-expansion.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/arithmetic-expansion/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="arithmetic-expansion" data-draft>
+    <div class="main__content" id="reader" data-prerendered="arithmetic-expansion">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Arithmetic Expansion</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 8: Expansion, Quoting & Word Splitting</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>The double-parenthesis form <code>$((expression))</code> evaluates integer arithmetic inside bash itself, with no helper program. It is fast, it reads variables by name, and it gives you the C operators you already know. The price is that bash works only with whole numbers, and a few rules about division, bases, and leading zeros will surprise you if you have not seen them before.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,431 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-arithmetic-expansion" data-action="quick-jump" data-target="check-slider-arithmetic-expansion">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-arithmetic-expansion" data-action="quick-jump" data-target="topic-takeaways-arithmetic-expansion">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Evaluating an expression</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Operators you already know</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Division and remainder truncate toward zero</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Bases and leading zeros</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>The arithmetic command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Arithmetic in a loop</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Compared with expr and let</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>What bash arithmetic cannot do</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">Evaluating an expression</h2>
+<p>When bash meets <code>$((</code>, it reads everything up to the matching <code>))</code> as an arithmetic expression. The expression is evaluated, and the decimal result replaces the whole construct. Inside the expression you can write variable names without a dollar sign, which is the main readability advantage over the older <code>expr</code> program. A variable that is unset or empty counts as zero, so an expression can refer to a name before it has been given a value.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $(( (<span class="tok-num">7</span> <span class="tok-op">+</span> <span class="tok-num">5</span>) <span class="tok-op">*</span> <span class="tok-num">3</span> ))
+n<span class="tok-op">=</span><span class="tok-num">4</span>
+<span class="tok-kw">echo</span> $(( n <span class="tok-op">*</span> n <span class="tok-op">+</span> <span class="tok-num">1</span> ))</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-num">36</span>
+<span class="tok-num">17</span></code></pre></div>
+<p>The arithmetic step is one of the expansions covered in the order lesson. It runs after parameter expansion, so the value of a variable is available by the time the arithmetic is evaluated. Because the result is text again, you can pass it to a command or store it in another variable like any other value.</p>
+<h2 id="topic-sec-2">Operators you already know</h2>
+<p>The operators follow C conventions. You have addition, subtraction, multiplication, division, and remainder. The exponent operator <code>**</code> raises a number to a power. Comparisons such as <code>&lt;</code>, <code>&gt;=</code>, <code>==</code>, and <code>!=</code> produce 1 when they are true and 0 when they are false, so you can use them as numbers. Logical operators, bitwise operators, the conditional operator <code>?:</code>, and the assignment operators such as <code>+=</code> are all available. The increment and decrement operators work too, although in a bare statement they are easier to read with the arithmetic command, which is covered below.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $(( <span class="tok-num">2</span> <span class="tok-op">**</span> <span class="tok-num">10</span> ))
+<span class="tok-kw">echo</span> $(( <span class="tok-num">5</span> <span class="tok-op">&gt;</span> <span class="tok-num">3</span> ))
+<span class="tok-kw">echo</span> $(( <span class="tok-num">5</span> <span class="tok-op">&lt;</span> <span class="tok-num">3</span> ))
+<span class="tok-kw">echo</span> $(( <span class="tok-num">6</span> <span class="tok-op">&amp;</span> <span class="tok-num">3</span> ))</code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-num">1024</span>
+<span class="tok-num">1</span>
+<span class="tok-num">0</span>
+<span class="tok-num">2</span></code></pre></div>
+<p>Remember that the comparison results are numbers, not words. The expression <code>$(( 5 &gt; 3 ))</code> prints 1, and a script can add it to a total without any test command.</p>
+<h2 id="topic-sec-3">Division and remainder truncate toward zero</h2>
+<p>Integer division discards the fraction. The result is rounded toward zero, not down toward negative infinity. So <code>$(( 17 / 5 ))</code> is 3, and <code>$(( -7 / 2 ))</code> is -3, not -4. The remainder follows the sign of the dividend, so <code>$(( -7 % 3 ))</code> is -1. Those rules match C, and they are the reason a floor-style calculation must be written by hand when negative numbers can appear. Dividing by zero is an error, and bash reports it and stops the expansion. Test the divisor first in a script that might receive zero.</p>
+<h2 id="topic-sec-4">Bases and leading zeros</h2>
+<p>Bash accepts numbers in several bases. The form <code>base#digits</code> reads digits in that base, so <code>16#ff</code> is 255 and <code>2#1010</code> is 10. A number that starts with a zero is read as octal, which is a trap for values such as dates and zero-padded counters. The expression <code>$(( 010 ))</code> is 8, not 10. Bash also accepts the prefix <code>0x</code> for hexadecimal, so <code>$(( 0x1f ))</code> is 31. When you format numbers that have leading zeros, write them in a form that is not read as octal, or use the base prefix explicitly.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $(( <span class="tok-num">16</span><span class="tok-comment">#ff )) $(( 010 )) $(( 0x1f ))</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-num">255</span> <span class="tok-num">8</span> <span class="tok-num">31</span></code></pre></div>
+<h2 id="topic-sec-5">The arithmetic command</h2>
+<p>When an arithmetic expression is the whole command, use double parentheses without the leading dollar sign. The command exits with status 0 when the result is nonzero, and with status 1 when the result is zero. That makes it a natural condition in an <code>if</code> statement or with <code>&amp;&amp;</code>. The arithmetic command can also assign variables and change them with increment operators, which avoids the dollar sign on the left side of an assignment.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span><span class="tok-num">0</span>
+(( i<span class="tok-op">++</span> ))
+(( i <span class="tok-op">&lt;</span> <span class="tok-num">3</span> )) <span class="tok-op">&amp;&amp;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;still small: $i&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text">still small<span class="tok-op">:</span> <span class="tok-num">1</span></code></pre></div>
+<h2 id="topic-sec-6">Arithmetic in a loop</h2>
+<p>The most common use of arithmetic expansion is a counter or a running total inside a loop. Because the expansion is performed by the shell, the loop does not start any process for each addition. The example below adds three numbers from a list and prints the total, and it shows that the variables inside the expression are read by name without any dollar sign on the left side of the assignment.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">total<span class="tok-op">=</span><span class="tok-num">0</span>
+<span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-num">1</span> <span class="tok-num">2</span> <span class="tok-num">3</span><span class="tok-op">;</span> <span class="tok-kw">do</span>
+  total<span class="tok-op">=</span>$(( total <span class="tok-op">+</span> n ))
+<span class="tok-kw">done</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$total&quot;</span></code></pre></div>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">TEXT</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-text"><span class="tok-num">6</span></code></pre></div>
+<p>The line <code>total=$(( total + n ))</code> has the dollar sign only on the outside of the expansion. Inside the parentheses, both names refer to the current values. If you forget the outer assignment and write only the expression, nothing is stored and the total never changes, which is a quiet bug that the lab for this lesson can help you avoid.</p>
+<h2 id="topic-sec-7">Compared with expr and let</h2>
+<p>Older scripts often use the <code>expr</code> program for arithmetic. It is an external command, so each call starts a process, and it needs spaces around every operator and a backslash before the multiplication sign so that the shell does not expand the star as a glob. The equivalent of <code>expr 3 \* 4</code> is simply <code>$(( 3 * 4 ))</code>. The <code>let</code> builtin is a second option that evaluates an expression without the dollar sign, and it sets its exit status from the last value, which is 1 when that value is zero. Both forms are valid bash, but the arithmetic expansion is the one that reads most clearly in new code.</p>
+<h2 id="topic-sec-8">What bash arithmetic cannot do</h2>
+<p>Bash arithmetic works on integers only, and the largest value is the width of a machine integer. It has no floating-point numbers, so <code>$(( 7 / 2.0 ))</code> is a syntax error. For fractions, reach for a tool such as <code>awk</code>, which is installed in the lab and handles decimal arithmetic. The expansion also does not read files or run commands, so it cannot count lines in a file. Combine it with command substitution when you need a value from outside the shell, such as <code>total=$(( $(wc -l &lt; list.txt) * 2 ))</code>.</p>
+<p>The biggest practical advantage is speed. An arithmetic expansion runs inside the shell without starting a process, so a loop that adds a few hundred numbers is quick. Use it whenever the values are integers, and reach for another tool when the values are not.</p>
+</div>
+</article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-arithmetic-expansion" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Calculate with integers</h2>
+            <p class="build-lab-card__desc">Write the results of arithmetic expressions, including division, remainder, and number bases, to files.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="arithmetic-expansion" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Evaluate a grouped expression</div>
+                <div class="build-lab-step-card__concept">Parentheses inside the arithmetic expansion control the order, just as they do in C. This expression multiplies a sum by three. Run it in /workspace. ``<code>bash
+echo $(( (7 + 5) * 3 )) &gt; sum.txt
+</code>`` The file should contain 36.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use the $(( )) form with parentheses to set the grouping. Redirect the output to sum.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="arithmetic-expansion" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Division truncates and remainder pairs</div>
+                <div class="build-lab-step-card__concept">The quotient of 17 divided by 5 is 3, and the remainder is 2. Write both values on one line. ``<code>bash
+echo $(( 17 / 5 )) $(( 17 % 5 )) &gt; divmod.txt
+</code>`` The file should contain 3 2.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Put both expressions in one echo, separated by a space. Redirect to divmod.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="arithmetic-expansion" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Read hexadecimal and leading zeros</div>
+                <div class="build-lab-step-card__concept">Write the value of the hexadecimal literal and the octal literal in one echo. The leading zero in 010 is the reason the result is 8 and not 10. ``<code>bash
+echo $(( 16#ff )) $(( 010 )) &gt; bases.txt
+</code>`` The file should contain 255 8.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Use base#digits for 16#ff, and remember that 010 is octal. Redirect to bases.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="arithmetic-expansion" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-arithmetic-expansion">
+      <section class="check-slider" data-slug="arithmetic-expansion" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Division result" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Leading zero" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Comparison as a number" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Arithmetic command and status" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-arithmetic-expansion-q1" data-type="mcq" data-slug="arithmetic-expansion" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Division result</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does echo $(( -7 / 2 )) print in bash?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arithmetic-expansion-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q1" value="0" />
+            <span>-4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q1" value="1" />
+            <span>-3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q1" value="2" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q1" value="3" />
+            <span>-3.5</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arithmetic-expansion-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arithmetic-expansion-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash performs integer division and truncates toward zero, so the result is -3. Option A would be the answer under floor division, which bash does not use, and D is not possible because bash has no fractions.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-arithmetic-expansion-q2" data-type="mcq" data-slug="arithmetic-expansion" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Leading zero</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does echo $(( 010 + 1 )) print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arithmetic-expansion-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q2" value="0" />
+            <span>11</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q2" value="1" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q2" value="2" />
+            <span>9</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q2" value="3" />
+            <span>10</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arithmetic-expansion-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arithmetic-expansion-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A number with a leading zero is read as octal, so 010 is 8 and 8 + 1 is 9. Option D assumes the zero is ignored, which is the trap this question tests.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-arithmetic-expansion-q3" data-type="mcq" data-slug="arithmetic-expansion" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Comparison as a number</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which expression prints 1 in bash?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arithmetic-expansion-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q3" value="0" />
+            <span>$(( 3 &amp;lt; 2 ))</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q3" value="1" />
+            <span>$(( 2 ** 3 ))</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q3" value="2" />
+            <span>$(( 3 &amp;gt; 2 ))</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q3" value="3" />
+            <span>$(( 3 % 3 ))</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arithmetic-expansion-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arithmetic-expansion-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A true comparison in arithmetic expansion yields 1, so 3 is greater than 2 gives 1. Option B prints 8, and option D prints 0 because 3 divided by 3 has a remainder of 0.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-arithmetic-expansion-q4" data-type="mcq" data-slug="arithmetic-expansion" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Arithmetic command and status</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With i=0, what does this sequence print? (( i++ )); echo $?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-arithmetic-expansion-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q4" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q4" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q4" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-arithmetic-expansion-q4" value="3" />
+            <span>0 then 1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="arithmetic-expansion-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-arithmetic-expansion-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The post-increment expression returns the old value of i, which is 0. An arithmetic command with a zero result exits with status 1, so echo prints 1. Option A confuses the zero result with the exit status, which is the reverse of the rule.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-arithmetic-expansion">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The construct $(( expression )) evaluates integer arithmetic inside bash, and variables inside it need no dollar sign.</div><div class="takeaways__item">Division truncates toward zero, so -7 / 2 is -3, and the remainder takes the sign of the dividend.</div><div class="takeaways__item">A leading zero means octal, so $(( 010 )) is 8, while base#digits and 0x prefixes select other bases.</div><div class="takeaways__item">The arithmetic command (( ... )) exits 0 for a nonzero result and 1 for zero, which makes it usable as a condition.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash manual: Arithmetic Expansion</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Shell Command Language: Arithmetic Expansion</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-arithmetic-expansion">
@@ -896,6 +1310,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Evaluating an expression</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Operators you already know</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Division and remainder truncate toward zero</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Bases and leading zeros</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">The arithmetic command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Arithmetic in a loop</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Compared with expr and let</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">What bash arithmetic cannot do</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-arithmetic-expansion">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-arithmetic-expansion">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-arithmetic-expansion">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1462,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: What a Container Really Is — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: What a Container Really Is: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="A container is not a special kind of object in the kernel. It is an ordinary process with a few extra settings: its own namespaces, a cgroup, a root.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: What a Container Really Is — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: What a Container Really Is: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="A container is not a special kind of object in the kernel. It is an ordinary process with a few extra settings: its own namespaces, a cgroup, a root.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-what-a-container-really-is/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-what-a-container-really-is.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: What a Container Really Is — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: What a Container Really Is: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="A container is not a special kind of object in the kernel. It is an ordinary process with a few extra settings: its own namespaces, a cgroup, a root.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-what-a-container-really-is.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: What a Container Really Is",
-  "description": "System Deep-Dive: What a Container Really Is: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "A container is not a special kind of object in the kernel. It is an ordinary process with a few extra settings: its own namespaces, a cgroup, a root.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-what-a-container-really-is.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-what-a-container-really-is/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-what-a-container-really-is" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-what-a-container-really-is">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A container is not a special kind of object in the kernel. It is an ordinary process with a few extra settings: its own namespaces, a cgroup, a root filesystem, and a filter on system calls. Once you can name those settings, you can inspect any container with the same tools you already used in this module.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,268 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-what-a-container-really-is" data-action="quick-jump" data-target="check-slider-case-what-a-container-really-is">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-what-a-container-really-is" data-action="quick-jump" data-target="topic-takeaways-case-what-a-container-really-is">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (9)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The scenario</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Step 1: find the process</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Step 2: compare the namespaces</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Step 3: read the cgroup</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Step 4: read the root filesystem</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Step 5: the system call filter</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Putting the answer together</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Step 6: write down what you found</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-9" data-action="quick-jump" data-target="topic-sec-9">
+                <span class="topic-quick-jump__sec-num">09</span>
+                <span>Limits of this method</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 17: Syscalls, Namespaces & cgroups.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The scenario</h2><p>A developer reports that a service running in a container can see processes it should not see, and that a memory limit seems to be ignored. The container runtime is not available on the workstation, but the service is running as a process on a Linux host. The question is what the container actually consists of, and what the kernel has been told to do. The goal is to answer it from the kernel's own records, not from the runtime's configuration file.</p><h2 id="topic-sec-2">Step 1: find the process</h2><p>A container has an init process that the host sees as an ordinary PID. The first question is which PID that is, and the answer comes from the process table. Tools such as ps list the processes with their parent PIDs, so a container's init shows a parent that belongs to the runtime, not to a login shell.</p><p>Once you have a candidate PID, the status file confirms it. Its parent PID, user IDs, and name tell you whether the process is a container init or an ordinary program. A user ID that is not zero on the host, while the process believes it is root, is a sign of a user namespace.</p><h2 id="topic-sec-3">Step 2: compare the namespaces</h2><p>The namespace links in /proc/PID/ns are the core of the answer. Compare them with the links of your own shell. Every type that matches is shared with the host. Every type that differs is private to the container. A container that shows a different pid link and a different mnt link, but the same net link, has its own process view and mount table and shares the host network stack. That pattern is common, and it explains why the container's processes are hidden from the host shell but its network is not.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>ns</code></pre></div><p>Run this in the host shell and in a shell inside the container, then compare the two listings. The comparison is a list of yes and no answers, which you can write down before reading anything else.</p><h2 id="topic-sec-4">Step 3: read the cgroup</h2><p>The membership file shows the group that the container belongs to. Under cgroups v2 there is one line. The path after the last colon shows the container's group, and the control files in that directory show its limits. The limits are the answer to the memory complaint. If memory.max holds a value, the kernel enforces it, and if it reads max, there is no limit at all. A missing limit explains the complaint without any mystery in the application.</p><p>The same reasoning applies to cgroup namespaces. When the cgroup namespace is private, the container sees its own group as the root, so the path it reads looks shorter than the path on the host. Two readers can see different paths for the same group, and both are correct.</p><h2 id="topic-sec-5">Step 4: read the root filesystem</h2><p>The container's view of the filesystem comes from its mount namespace and its root, which chroot or pivot_root set. The mountinfo file lists what the container can see. A container whose mountinfo lists the host /proc as a bind mount can see host processes through /proc, which breaks the process isolation from step 2. A correct container shows a fresh proc mount and a root that is a directory from its image.</p><p>The lab cannot create these mounts, so the exercise is about reading the evidence and recognizing a broken setup. The method is the same on a real host.</p><h2 id="topic-sec-6">Step 5: the system call filter</h2><p>Namespaces and cgroups do not stop a process from calling a dangerous system call. A seccomp filter does that, and it is attached to the process and inherited by children. The status file has a Seccomp line that shows the mode: 0 for none, 1 for strict, and 2 for a filter. A container that reports mode 2 is filtering calls, and the rules are in the runtime's profile. You can see which calls are blocked by watching for EPERM in an strace run of a failing command.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep Seccomp <span class="tok-op">/</span>proc<span class="tok-op">/</span>self<span class="tok-op">/</span>status</code></pre></div><h2 id="topic-sec-7">Putting the answer together</h2><p>The complaint about visible processes is explained by a shared PID namespace or a /proc mount from the host. The complaint about memory is explained by a missing limit in memory.max. Both answers came from /proc, not from the runtime's configuration, which is the point of the exercise: the kernel records what is in effect, and the files show it. A container is ordinary processes with a documented set of settings, and any of them can be checked from a shell.</p><h2 id="topic-sec-8">Step 6: write down what you found</h2><p>A useful investigation ends with a short record. List the PID, the namespace comparison, the cgroup path and its limit, the mount evidence, and the Seccomp mode. Each entry should name the file it came from, so that another person can repeat the reading. The record also becomes the test plan for a fix: after a change, read the same files again and check that each answer changed in the expected way.</p><h2 id="topic-sec-9">Limits of this method</h2><p>Reading /proc shows the kernel state for the processes you can see. It cannot show the intent of the runtime, such as a configuration that was meant to set a limit but failed to write it. When the files and the intent disagree, the files win, because they describe what is actually in effect. The disagreement is then a bug to trace, and the trace starts from the files.</p></div></article><div id="check-slider-case-what-a-container-really-is">
+      <section class="check-slider" data-slug="case-what-a-container-really-is" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Seccomp line" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Few processes inside" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Where the enforced limit lives" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Mixed namespace links" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-what-a-container-really-is-q1" data-type="mcq" data-slug="case-what-a-container-really-is" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Seccomp line</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which line in /proc/PID/status shows whether seccomp filtering is in effect for a process?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-what-a-container-really-is-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q1" value="0" />
+            <span>Seccomp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q1" value="1" />
+            <span>VmRSS</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q1" value="2" />
+            <span>PPid</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q1" value="3" />
+            <span>Threads</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-what-a-container-really-is-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-what-a-container-really-is-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The Seccomp field holds the filter mode. VmRSS reports resident memory, PPid holds the parent process ID, and Threads counts threads.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-what-a-container-really-is-q2" data-type="mcq" data-slug="case-what-a-container-really-is" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Few processes inside</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A container&#039;s init is visible in ps on the host, but ps inside the container lists only a few processes. Which setting explains this?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-what-a-container-really-is-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q2" value="0" />
+            <span>The container has a different network namespace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q2" value="1" />
+            <span>The container has a memory limit</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q2" value="2" />
+            <span>The container uses a seccomp filter</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q2" value="3" />
+            <span>The container has its own PID namespace</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-what-a-container-really-is-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-what-a-container-really-is-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A private PID namespace gives the container its own numbering and hides processes outside it. The network namespace affects interfaces, the memory limit affects usage, and seccomp affects system calls, so none of them changes the process list.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-what-a-container-really-is-q3" data-type="mcq" data-slug="case-what-a-container-really-is" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where the enforced limit lives</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Where do you read the memory limit that the kernel enforces for a container?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-what-a-container-really-is-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q3" value="0" />
+            <span>The cmdline of the container init</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q3" value="1" />
+            <span>The fd list of the shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q3" value="2" />
+            <span>memory.max in the container&#039;s cgroup directory</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q3" value="3" />
+            <span>The maps file of the host</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-what-a-container-really-is-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-what-a-container-really-is-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The limit is a control file in the cgroup that the container belongs to. The command line, the descriptor list, and the memory map do not hold a limit.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-what-a-container-really-is-q4" data-type="mcq" data-slug="case-what-a-container-really-is" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Mixed namespace links</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The net link of a container matches the host shell, but its pid and mnt links differ. What does that show?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-what-a-container-really-is-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q4" value="0" />
+            <span>The container shares the host network stack, but has its own process and mount views</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q4" value="1" />
+            <span>The container has no network at all</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q4" value="2" />
+            <span>The container runs as root on the host</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-what-a-container-really-is-q4" value="3" />
+            <span>The host has been compromised</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-what-a-container-really-is-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-what-a-container-really-is-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Matching net links mean the same network namespace, and differing pid and mnt links mean separate process and mount views. The other answers draw conclusions the namespace links cannot support.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-what-a-container-really-is">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A container is an ordinary process with its own namespaces, a cgroup, a root filesystem, and often a seccomp filter.</div><div class="takeaways__item">Comparing /proc/PID/ns links with your own shell shows which namespaces the container shares with the host.</div><div class="takeaways__item">memory.max in the container's cgroup directory is the enforced limit, and max means no limit is set.</div><div class="takeaways__item">The Seccomp line in /proc/PID/status shows whether the process is filtered, which explains blocked system calls.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/pivot_root.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pivot_root(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) man page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: admin-guide/cgroup-v2</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> namespaces(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/cgroups.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> cgroups(7) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Control Group v2 - Linux kernel documentation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-what-a-container-really-is">
@@ -896,6 +1147,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The scenario</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Step 1: find the process</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Step 2: compare the namespaces</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Step 3: read the cgroup</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Step 4: read the root filesystem</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Step 5: the system call filter</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Putting the answer together</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Step 6: write down what you found</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-9">Limits of this method</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-what-a-container-really-is">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-what-a-container-really-is">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1299,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

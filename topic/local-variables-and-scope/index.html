@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>local Variables &amp; Scope — Command Line In Depth</title>
-  <meta name="description" content="local Variables &amp; Scope: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="Every shell variable is global by default, so a function that assigns to a name changes that name for the whole script. The local keyword creates a variable.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="local Variables &amp; Scope — Command Line In Depth">
-  <meta property="og:description" content="local Variables &amp; Scope: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="Every shell variable is global by default, so a function that assigns to a name changes that name for the whole script. The local keyword creates a variable.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/local-variables-and-scope/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/local-variables-and-scope.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="local Variables &amp; Scope — Command Line In Depth">
-  <meta name="twitter:description" content="local Variables &amp; Scope: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="Every shell variable is global by default, so a function that assigns to a name changes that name for the whole script. The local keyword creates a variable.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/local-variables-and-scope.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "local Variables & Scope",
-  "description": "local Variables & Scope: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "Every shell variable is global by default, so a function that assigns to a name changes that name for the whole script. The local keyword creates a variable.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/local-variables-and-scope.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/local-variables-and-scope/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="local-variables-and-scope" data-draft>
+    <div class="main__content" id="reader" data-prerendered="local-variables-and-scope">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">local Variables & Scope</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 14: Functions, Arrays & Parameter Expansion</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every shell variable is global by default, so a function that assigns to a name changes that name for the whole script. The <code>local</code> keyword creates a variable that exists only for the duration of one function call. It is the shell equivalent of a local variable in other languages, with one important difference: bash uses dynamic scope, so a function called from inside another function can see the caller locals.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,359 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-local-variables-and-scope" data-action="quick-jump" data-target="check-slider-local-variables-and-scope">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-local-variables-and-scope" data-action="quick-jump" data-target="topic-takeaways-local-variables-and-scope">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The problem with global variables</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Declaring a local variable</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Dynamic scope and what it means</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>local is only valid inside a function</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Locals, arrays, and declare</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: prove the scope</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 14: Functions, Arrays & Parameter Expansion.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem with global variables</h2><p>Suppose a script uses the variable <code>i</code> as a loop counter in the main body. Then it calls a helper function that also uses <code>i</code> as its own counter. The helper quietly overwrites the main counter, and the main loop ends early or runs forever. Nothing in the syntax warns you, because shell variables do not need a declaration. The name is simply shared by everything that runs in the same shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span>outer
+<span class="tok-fn">helper</span>() { i<span class="tok-op">=</span>inner<span class="tok-op">;</span> }
+helper
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$i&quot;</span></code></pre></div><p>The script prints <code>inner</code>. The function changed the one variable that the main code was also using. Functions are the main reason to scope variables carefully, because they are the place where you reuse names.</p><h2 id="topic-sec-2">Declaring a local variable</h2><p>The <code>local</code> builtin creates a variable that is visible only inside the function where it is declared, and inside any function called from there. When the function returns, the variable is removed and any global of the same name is visible again. You can give a local a value at the same time, and you can declare several at once with <code>local a b c</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">i<span class="tok-op">=</span>outer
+<span class="tok-fn">helper</span>() { <span class="tok-kw">local</span> i<span class="tok-op">=</span>inner<span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;in helper: $i&quot;</span><span class="tok-op">;</span> }
+helper
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;after: $i&quot;</span></code></pre></div><p>The script prints <code>in helper: inner</code> and then <code>after: outer</code>. The local variable shadowed the global one during the call and left it untouched afterward. This is the form you should use for almost every variable inside a function, including loop counters and temporary strings.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Declare locals at the top of the function, before you assign anything else. A local without a value, as in <code>local count</code>, is created empty, so it does not inherit a global value of the same name.</p></div><h2 id="topic-sec-3">Dynamic scope and what it means</h2><p>Bash scopes locals dynamically, which means the visibility follows the call stack, not the text of the program. If <code>outer</code> declares a local <code>x</code> and then calls <code>inner</code>, then <code>inner</code> sees that <code>x</code> even though <code>inner</code> was defined somewhere else in the file. A lexically scoped language would not do that. Shell programmers rely on it deliberately, and sometimes it causes bugs when a helper reads a name it did not expect.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">inner</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;inner sees x=$x&quot;</span><span class="tok-op">;</span> }
+<span class="tok-fn">outer</span>() { <span class="tok-kw">local</span> x<span class="tok-op">=</span><span class="tok-num">42</span><span class="tok-op">;</span> inner<span class="tok-op">;</span> }
+outer
+inner</code></pre></div><p>The first call to <code>inner</code> prints <code>inner sees x=42</code>, because <code>outer</code> has a local <code>x</code> on the call stack. The final call prints <code>inner sees x=</code>, because no caller has declared <code>x</code> at that point. The helper did not change. Only the call stack around it did.</p><h2 id="topic-sec-4">local is only valid inside a function</h2><p>The <code>local</code> keyword is an error at the top level of a script or at the prompt. Bash reports that it can only be used in a function, and the command fails. This is a useful check: if you see that message, the declaration you meant to be inside a function has been placed outside it by mistake, often because a closing brace is missing.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">local</span> y<span class="tok-op">=</span><span class="tok-num">1</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The first line prints an error message that names the <code>local</code> builtin, and the second line prints <code>status=1</code>. Running the same statement inside a function would succeed, which is why the error is informative rather than a mystery.</p><h2 id="topic-sec-5">Locals, arrays, and declare</h2><p><code>local</code> is a synonym for a declare with a function-local scope, so it accepts the same attributes. <code>local -a</code> creates a local indexed array, and <code>local -A</code> creates a local associative array. The units on arrays use these forms. Use <code>declare -p name</code> to print the attributes and value of a variable, which is a good way to check what a function really created.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-fn">f</span>() { <span class="tok-kw">local</span> <span class="tok-op">-</span>a items<span class="tok-op">=</span>(one two)<span class="tok-op">;</span> declare <span class="tok-op">-</span>p items<span class="tok-op">;</span> }
+f</code></pre></div><p>The output has the form <code>declare -a items=([0]="one" [1]="two")</code>. The exact spacing is set by bash, so do not depend on it in scripts. The attribute letters and the values are what matter.</p><h2 id="topic-sec-6">Hands-on: prove the scope</h2><p>Type the two functions below at the prompt, then call them. The point is to see that the global value comes back. The lab for this unit asks you to write the same test as a file, so that the result does not depend on the state of your interactive shell.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">x<span class="tok-op">=</span>global
+<span class="tok-fn">show</span>() { <span class="tok-kw">echo</span> <span class="tok-str">&quot;show: x=$x&quot;</span><span class="tok-op">;</span> }
+<span class="tok-fn">set_local</span>() { <span class="tok-kw">local</span> x<span class="tok-op">=</span><span class="tok-kw">local</span><span class="tok-op">;</span> show<span class="tok-op">;</span> }
+set_local
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;after: x=$x&quot;</span></code></pre></div><p>The output shows <code>show: x=local</code> and then <code>after: x=global</code>. The function <code>show</code> never declares <code>x</code>, so it reads whichever <code>x</code> is visible, and the caller decides what that is.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-local-variables-and-scope" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Prove the scope of local</h2>
+            <p class="build-lab-card__desc">Write a script that shows a local variable shadowing a global one, then capture a real error from local at top level.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="local-variables-and-scope" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Write the scope script</div>
+                <div class="build-lab-step-card__concept">Create scope.sh in /workspace. It sets a global x, defines show to print x, and defines set_local to declare a local x and call show. The last line prints the global value again: ``<code>bash
+cat &gt; scope.sh &lt;&lt;&#039;EOF&#039;
+x=global
+show() { echo &quot;show: x=$x&quot;; }
+set_local() { local x=local; show; }
+set_local
+echo &quot;after: x=$x&quot;
+EOF
+</code>`` Run bash scope.sh and confirm the two lines match what you expect.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The line inside set_local must use the word local, so the function&#039;s own x hides the global one while show runs.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="local-variables-and-scope" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Capture the error from local</div>
+                <div class="build-lab-step-card__concept">Run local at the top level of a bash -c command and save its error message to err.txt in /workspace. The message comes from bash, so keep the stderr redirection: ``<code>bash
+bash -c &#039;local y=1&#039; 2&gt; err.txt
+</code>`` Open err.txt and find the words can only be used in a function.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Redirect standard error with 2&gt; err.txt. Standard output is empty here, so you only need the error stream.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="local-variables-and-scope" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-local-variables-and-scope">
+      <section class="check-slider" data-slug="local-variables-and-scope" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Default scope of an assignment" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Shadowing with local" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Dynamic scope in a nested call" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: local at top level" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-local-variables-and-scope-q1" data-type="mcq" data-slug="local-variables-and-scope" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Default scope of an assignment</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Inside a function, an assignment such as count=5 without local creates a variable with what scope?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-local-variables-and-scope-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q1" value="0" />
+            <span>Global, visible to the caller after the function returns</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q1" value="1" />
+            <span>Read-only inside the function</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q1" value="2" />
+            <span>Local to the function, removed when it returns</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q1" value="3" />
+            <span>Exported to child programs only</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="local-variables-and-scope-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-local-variables-and-scope-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Shell variables are global unless declared with local, so the value remains after the function returns. The tempting local answer describes the behavior of local, which this assignment does not use.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-local-variables-and-scope-q2" data-type="mcq" data-slug="local-variables-and-scope" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Shadowing with local</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">x=global; f() { local x=inner; echo $x; }; then f; echo $x. What is printed, in order?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-local-variables-and-scope-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q2" value="0" />
+            <span>global then inner</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q2" value="1" />
+            <span>inner then global</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q2" value="2" />
+            <span>inner then inner</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q2" value="3" />
+            <span>An error, because x is declared twice</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="local-variables-and-scope-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-local-variables-and-scope-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The local x shadows the global during the call, so the first line is inner. After the function returns, the global x is visible again and prints global. Declaring a local with the same name as a global is allowed and is not an error.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-local-variables-and-scope-q3" data-type="mcq" data-slug="local-variables-and-scope" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Dynamic scope in a nested call</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">inner() { echo &quot;$y&quot;; }; outer() { local y=42; inner; }; then outer; inner. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-local-variables-and-scope-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q3" value="0" />
+            <span>An error inside inner</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q3" value="1" />
+            <span>42 and then 42</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q3" value="2" />
+            <span>42 and then an empty line</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q3" value="3" />
+            <span>An empty line and then 42</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="local-variables-and-scope-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-local-variables-and-scope-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Bash uses dynamic scope, so inner sees the local y while outer is on the call stack, which prints 42. The second call to inner runs with no caller that declared y, so it prints an empty line.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-local-variables-and-scope-q4" data-type="mcq" data-slug="local-variables-and-scope" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">local at top level</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the statement local z=1 typed at the top level of a script report an error?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-local-variables-and-scope-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q4" value="0" />
+            <span>local makes z read-only and that is not allowed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q4" value="1" />
+            <span>Bash has no local keyword</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q4" value="2" />
+            <span>local must be followed by export</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-local-variables-and-scope-q4" value="3" />
+            <span>local is only valid inside a function body, so at top level bash reports an error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="local-variables-and-scope-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-local-variables-and-scope-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The local builtin only has meaning inside a function, so bash refuses it at top level and sets a non-zero status. The option about read-only variables describes a different attribute, not the reason for this error.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-local-variables-and-scope">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Shell variables are global by default, so a function that assigns a name without local can overwrite a variable used by the caller.</div><div class="takeaways__item">local creates a variable visible inside the function and any function it calls, and it is removed when the function returns.</div><div class="takeaways__item">Bash uses dynamic scope, so a called function sees the locals of its callers, which is useful but must be understood to avoid surprises.</div><div class="takeaways__item">local is an error outside a function, and declare -p name shows the attributes and value of a variable.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Bourne Shell Builtins (local)</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Functions</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-local-variables-and-scope">
@@ -896,6 +1238,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The problem with global variables</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Declaring a local variable</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Dynamic scope and what it means</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">local is only valid inside a function</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Locals, arrays, and declare</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: prove the scope</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-local-variables-and-scope">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-local-variables-and-scope">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-local-variables-and-scope">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1382,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

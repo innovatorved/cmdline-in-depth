@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How the Kernel Checks Permissions — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: How the Kernel Checks Permissions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How the Kernel Checks Permissions — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: How the Kernel Checks Permissions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-the-kernel-checks-permissions/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-checks-permissions.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How the Kernel Checks Permissions — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: How the Kernel Checks Permissions: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-checks-permissions.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How the Kernel Checks Permissions",
-  "description": "System Deep-Dive: How the Kernel Checks Permissions: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-the-kernel-checks-permissions.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-the-kernel-checks-permissions/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-how-the-kernel-checks-permissions" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-how-the-kernel-checks-permissions">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">System Deep-Dive: How the Kernel Checks Permissions</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 5: Users, Permissions & sudo</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every system call that touches a file runs the same permission logic: resolve the path with execute checks on each directory, pick one class of the inode mode bits, and then compare the requested access. The rule is short, but its details explain the errors you meet. This case follows the path of one open call through the kernel, and it shows why each layer of the model exists.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -851,20 +855,71 @@
             
             
             
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-the-kernel-checks-permissions" data-action="quick-jump" data-target="topic-takeaways-case-how-the-kernel-checks-permissions">
+                <span>Key takeaways</span>
+              </a>
+            
           </div>
+          
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
           
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The request starts with a path</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Choosing the class</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Capabilities and the root exception</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Access control lists extend the model</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Why the first matching class wins</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>What to take from the path</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 5: Users, Permissions & sudo.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The request starts with a path</h2><p>When a program opens a file, it calls the openat system call with a path and a set of flags, such as read only or read and write. The kernel first resolves the path one component at a time, starting from the root or from the directory descriptor. For each intermediate directory it checks search permission, which is execute in the mode. If any check fails, the lookup stops and the call returns the error. This is the first place a permission error can come from, and it is the reason deep paths fail in ways that are hard to see from the final file.</p><p>The path resolution also follows symbolic links, and each link target is resolved in the same way. A link does not bypass a check, because the target is walked from its own starting point with its own directory checks.</p><h2 id="topic-sec-2">Choosing the class</h2><p>When the path has been resolved to the inode, the kernel decides which class of mode bits applies. The generic permission function compares the process effective user ID with the inode owner. If they match, the owner bits are used, and the check ends there. If the user does not match, the function checks whether the group ID of the inode is among the process groups. If it is, the group bits are used. Otherwise the others bits apply. The first matching class is the only one consulted.</p><p>Only after this step are the requested rights compared with the chosen bits. Read is compared with the read bit, write with the write bit, and execute with the execute bit. If the requested rights are all present in the chosen class, the call proceeds. If any are missing, the call fails with the permission error unless a capability overrides the check.</p><h2 id="topic-sec-3">Capabilities and the root exception</h2><p>Root bypasses many checks through capabilities. The capability CAP_DAC_OVERRIDE lets a process ignore read, write, and execute checks on files, subject to narrower rules for execute. The capability CAP_DAC_READ_SEARCH covers reads and directory search. These checks are applied after the normal path, so a root process still goes through the same resolution, but the final comparison is granted regardless of the bits. That is why root sees files with mode 000, and why root can be locked out only by removing capabilities from the process.</p><p>The distinction matters in containers and in services. A process that runs as root inside a container may have a reduced set of capabilities, which limits what it can bypass even though its user ID is zero.</p><h2 id="topic-sec-4">Access control lists extend the model</h2><p>Some filesystems store extended access control lists, which give named users and groups rights beyond the three classes. When an ACL exists, the kernel consults it, and the mask in the ACL limits the group class. A file with an ACL can look restricted in ls -l while still granting access to a named user. The string in the listing shows a plus sign when an ACL is present, which is a hint to look further with the getfacl tool, if it is installed.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>An ACL is checked in addition to the mode bits, not instead of them. A named user entry can grant access that the other class would deny, and the mask limits what the group and named entries may grant. Read the ACL before you assume the mode is the whole story.</p></div><h2 id="topic-sec-5">Why the first matching class wins</h2><p>The first-match rule is a design choice that keeps the model simple and predictable. A file that gives others more rights than the owner has is unusual but valid, and the rule means the owner does not gain rights from the others bits. The design also means a user who is not the owner cannot be granted rights by the owner bits, which would be a security problem. The kernel never adds classes, and it never falls through a denied class to the next one.</p><h2 id="topic-sec-6">What to take from the path</h2><p>When you debug a permission problem, follow the same order as the kernel. Check every directory on the path for execute. Find the owner and group of the inode. Determine your effective user and your groups. Choose the class, then compare the rights. If the target is an ACL file, read the ACL. This sequence explains nearly every error you will meet, and it is short enough to remember under pressure.</p><p>You can observe the call in the lab with strace. The trace shows the openat call and its result, which is the decision the kernel made for your process.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+<span class="tok-kw">echo</span> data <span class="tok-op">&gt;</span> observed<span class="tok-op">.</span>txt
+strace <span class="tok-op">-</span>e trace<span class="tok-op">=</span>openat <span class="tok-op">-</span>o open<span class="tok-op">-</span>trace<span class="tok-op">.</span>txt cat observed<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>null
+grep observed open<span class="tok-op">-</span>trace<span class="tok-op">.</span>txt</code></pre></div></div></article>
+        <div class="takeaways" id="topic-takeaways-case-how-the-kernel-checks-permissions">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The kernel checks search permission on every directory in a path before it reaches the inode.</div><div class="takeaways__item">The first matching class of owner, group, or others decides the rights, and the classes are never added together.</div><div class="takeaways__item">Capabilities such as CAP_DAC_OVERRIDE let root bypass the normal checks, so a root process still follows the same path walk.</div><div class="takeaways__item">Access control lists add named entries on top of the mode bits, so read the ACL when the mode seems incomplete.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> path_resolution(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/capabilities.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> capabilities(7) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/chmod.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> chmod(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/sudo.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> sudo(8) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/path_resolution.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> path_resolution(7): how pathnames are resolved</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/capabilities.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> capabilities(7): divide root privileges into distinct units</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-the-kernel-checks-permissions">
@@ -896,6 +951,38 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The request starts with a path</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Choosing the class</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Capabilities and the root exception</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Access control lists extend the model</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Why the first matching class wins</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">What to take from the path</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-how-the-kernel-checks-permissions">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1087,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

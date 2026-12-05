@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Filenames with Spaces, Newlines &amp; Dashes — Command Line In Depth</title>
-  <meta name="description" content="Filenames with Spaces, Newlines &amp; Dashes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A file name is any sequence of bytes except the slash and the NUL byte, so it may contain spaces, tabs, newlines, quotes, and a leading dash.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Filenames with Spaces, Newlines &amp; Dashes — Command Line In Depth">
-  <meta property="og:description" content="Filenames with Spaces, Newlines &amp; Dashes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A file name is any sequence of bytes except the slash and the NUL byte, so it may contain spaces, tabs, newlines, quotes, and a leading dash.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/filenames-with-spaces-and-dashes/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/filenames-with-spaces-and-dashes.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Filenames with Spaces, Newlines &amp; Dashes — Command Line In Depth">
-  <meta name="twitter:description" content="Filenames with Spaces, Newlines &amp; Dashes: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A file name is any sequence of bytes except the slash and the NUL byte, so it may contain spaces, tabs, newlines, quotes, and a leading dash.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/filenames-with-spaces-and-dashes.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Filenames with Spaces, Newlines & Dashes",
-  "description": "Filenames with Spaces, Newlines & Dashes: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A file name is any sequence of bytes except the slash and the NUL byte, so it may contain spaces, tabs, newlines, quotes, and a leading dash.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/filenames-with-spaces-and-dashes.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/filenames-with-spaces-and-dashes/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="filenames-with-spaces-and-dashes" data-draft>
+    <div class="main__content" id="reader" data-prerendered="filenames-with-spaces-and-dashes">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A file name is any sequence of bytes except the slash and the NUL byte, so it may contain spaces, tabs, newlines, quotes, and a leading dash. Shell scripts that treat file names as plain words break on the first unusual name they meet. The fix is a short set of habits: quote every expansion, end option parsing with <code>--</code>, and pass names between programs as NUL-terminated records rather than lines.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,376 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-filenames-with-spaces-and-dashes" data-action="quick-jump" data-target="check-slider-filenames-with-spaces-and-dashes">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-filenames-with-spaces-and-dashes" data-action="quick-jump" data-target="topic-takeaways-filenames-with-spaces-and-dashes">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Why names are harder than they look</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Always quote expansions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Globs are safe, output parsing is not</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Names with newlines</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Moving and copying safely</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Names that begin with a dash in redirections</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>A checklist for scripts</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 8: Expansion, Quoting & Word Splitting.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content">
+<h2 id="topic-sec-1">Why names are harder than they look</h2>
+<p>People think of a file name as a word, but the kernel does not. On Linux, a name is any byte string that does not contain a slash or a NUL byte. The name <code>my notes.txt</code> has a space, <code>report (final).pdf</code> has parentheses, and a name can even contain a newline. A program that splits its input on whitespace will see these names as several names, and a program that reads options will see a name that begins with a dash as an option. Both mistakes come from treating file names as text that the shell has already cleaned up for you.</p>
+<p>Consider the simplest task: remove a file called <code>-draft.txt</code>. Typing <code>rm -draft.txt</code> fails, because <code>rm</code> reads the dash as the start of an option cluster and finds letters it does not know. The reliable answer is the end-of-options marker, a pair of dashes on a line by itself.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">touch <span class="tok-op">--</span> <span class="tok-op">-</span>draft<span class="tok-op">.</span>txt
+rm <span class="tok-op">--</span> <span class="tok-op">-</span>draft<span class="tok-op">.</span>txt</code></pre></div>
+<p>Every standard utility follows the convention that <code>--</code> ends option parsing, so anything after it is a file name, even if it begins with a dash. Use it with <code>rm</code>, <code>mv</code>, <code>cp</code>, <code>touch</code>, <code>ls</code>, and any program that accepts files. A relative alternative is to prefix the name with <code>./</code>, which also prevents the leading dash from being read as an option.</p>
+<h2 id="topic-sec-2">Always quote expansions</h2>
+<p>The main defense against spaces is quoting. An unquoted variable is split at spaces, tabs, and newlines, and each piece becomes an argument. A quoted variable stays one argument. The difference shows up immediately with a name that has a space.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">f<span class="tok-op">=</span><span class="tok-str">&#039;my notes.txt&#039;</span>
+touch <span class="tok-str">&quot;$f&quot;</span>
+ls <span class="tok-op">-</span>l $f
+ls <span class="tok-op">-</span>l <span class="tok-str">&quot;$f&quot;</span></code></pre></div>
+<p>The unquoted <code>ls</code> asks for two files, <code>my</code> and <code>notes.txt</code>, and reports that the first does not exist. The quoted form asks for the one file you meant. Quote every variable and every command substitution that holds a path, and you will avoid most of these failures without thinking about them.</p>
+<h2 id="topic-sec-3">Globs are safe, output parsing is not</h2>
+<p>Filename expansion is not affected by spaces. A pattern such as <code>*.txt</code> expands into a list of names, and each name becomes one argument, even if it contains spaces. That makes <code>for f in *.txt</code> a safe way to loop over the files in the current directory, because the loop variable receives each name whole. The trouble starts when you pipe <code>ls</code> into a loop, because the output of <code>ls</code> is text in which names are separated by newlines. A name that contains a newline breaks the loop into two names, and nothing in the output tells you so.</p>
+<p>For a full listing that must handle any name, do not parse <code>ls</code>. Ask <code>find</code> to print each name followed by a NUL byte, and read those records in a loop. The NUL byte cannot appear in a file name, so it is an unambiguous separator.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">find <span class="tok-op">.</span> <span class="tok-op">-</span>maxdepth <span class="tok-num">1</span> <span class="tok-op">-</span>type f <span class="tok-op">-</span>print0 <span class="tok-op">|</span>
+<span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r <span class="tok-op">-</span>d <span class="tok-str">&#039;&#039;</span> f<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  printf <span class="tok-str">&#039;[%s]\n&#039;</span> <span class="tok-str">&quot;$f&quot;</span>
+<span class="tok-kw">done</span></code></pre></div>
+<p>The pieces of this idiom each do one job. The <code>-print0</code> option makes <code>find</code> emit NUL separators. The <code>-d ''</code> option tells <code>read</code> to stop at a NUL. The empty <code>IFS=</code> preserves leading and trailing spaces, and <code>-r</code> keeps backslashes as they are. Learn the whole pattern once, because it is the right tool whenever the names are not under your control.</p>
+<h2 id="topic-sec-4">Names with newlines</h2>
+<p>A name with a newline is rare, but it appears in downloaded archives, and it is the case that exposes line-based scripts. You can create one with the ANSI-C form, which the quoting lesson introduced. Once the file exists, <code>ls</code> shows a question mark or a visible escape depending on the terminal, and a line-based loop would process two broken names. The NUL-separated loop above handles it correctly, because the newline is just another byte inside the record.</p>
+<div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">touch $<span class="tok-str">&#039;new\nline.txt&#039;</span>
+ls <span class="tok-op">-</span>b</code></pre></div>
+<p>The <code>-b</code> option of <code>ls</code> escapes unprintable characters, so the output shows the newline as a backslash sequence. That display is for humans. Scripts should never use the displayed form as a file name.</p>
+<h2 id="topic-sec-5">Moving and copying safely</h2>
+<p>When you move a file, quote both names and put <code>--</code> before them. Without the marker, a source name that begins with a dash would be read as an option, and a missing quote would split the name. A clean form is <code>mv -- "$src" "$dst"</code>. If the destination might already exist, check first with a test, because <code>mv</code> silently overwrites a regular file by default. The rename script in this module does exactly that check before it moves anything. Keep in mind that a check followed by a move is not atomic. Another process could create the target between the two steps, so a script that must be safe against concurrent writers needs a different tool, such as the no-clobber option of a copy command, or a lock.</p>
+<h2 id="topic-sec-6">Names that begin with a dash in redirections</h2>
+<p>The end-of-options marker is for command arguments. A redirection target is not an option, so <code>echo hi &gt; -notes.txt</code> creates the file without trouble. The problem appears on the next line, when you read it back with <code>cat -notes.txt</code>, which fails because <code>cat</code> reads the dash as an option. The fix is the same as before, either <code>cat -- -notes.txt</code> or the prefix <code>cat ./-notes.txt</code>. Remembering which parts of a command are options and which are operands is what makes these fixes obvious.</p>
+<h2 id="topic-sec-7">A checklist for scripts</h2>
+<p>Read each command that touches a path and ask four questions. Is every expansion quoted? Is there a <code>--</code> before any name that could begin with a dash? Does the loop use NUL-separated records when names are not under your control? Does the command overwrite anything, and is that intended? If you can answer yes to all four, the script will survive most real directories, including the one with a name that nobody expected.</p>
+</div>
+</article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-filenames-with-spaces-and-dashes" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Handle awkward file names</h2>
+            <p class="build-lab-card__desc">Create names that look like options, count files with a NUL-safe loop, and see how quoting changes the arguments.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="filenames-with-spaces-and-dashes" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Create a file whose name begins with a dash</div>
+                <div class="build-lab-step-card__concept">Without the end-of-options marker, touch would read -draft.txt as options and fail. Put the marker before the names. The second name has a space, so quote it. ``<code>bash
+touch -- -draft.txt &#039;my notes.txt&#039;
+</code>`` Run ls -l in /workspace. You should see both names, and the dash name should appear as a regular file.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put -- before the names so touch reads them as file names. Create both -draft.txt and my notes.txt in /workspace.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="filenames-with-spaces-and-dashes" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Count regular files with a NUL-safe loop</div>
+                <div class="build-lab-step-card__concept">The directory names holds three regular files. One has a space and one has a newline in its name. The loop below reads NUL-separated records, so each name stays whole, and it counts them. ``<code>bash
+cd /workspace/names
+n=0
+while IFS= read -r -d &#039;&#039; f; do
+  n=$((n + 1))
+done &lt; &lt;(find . -maxdepth 1 -type f -print0)
+echo &quot;$n&quot; &gt; /workspace/count-names.txt
+</code>`` The file should contain 3.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use find with -print0 and read with -r -d &#039;&#039; inside a while loop. Increment a counter and write it to /workspace/count-names.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="filenames-with-spaces-and-dashes" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-filenames-with-spaces-and-dashes">
+      <section class="check-slider" data-slug="filenames-with-spaces-and-dashes" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Removing a dash-named file" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Quoting a name with a space" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Safe name loop" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why the glob loop is safe" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-filenames-with-spaces-and-dashes-q1" data-type="mcq" data-slug="filenames-with-spaces-and-dashes" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Removing a dash-named file</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command reliably removes a file named -draft.txt in the current directory?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filenames-with-spaces-and-dashes-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q1" value="0" />
+            <span>rm -draft.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q1" value="1" />
+            <span>rm -- -draft.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q1" value="2" />
+            <span>rm &quot;-draft.txt&quot; --force</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q1" value="3" />
+            <span>rm -f -draft.txt</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filenames-with-spaces-and-dashes-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filenames-with-spaces-and-dashes-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The -- marker ends option parsing, so -draft.txt is read as a file name. Without it, rm tries to parse -d and the other letters as options, which is why option A fails. Option D still passes the name as an option cluster.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-filenames-with-spaces-and-dashes-q2" data-type="mcq" data-slug="filenames-with-spaces-and-dashes" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Quoting a name with a space</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With f=&#039;my notes.txt&#039; set, what happens when you run ls -l $f rather than ls -l &quot;$f&quot;?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filenames-with-spaces-and-dashes-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q2" value="0" />
+            <span>It lists the one file my notes.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q2" value="1" />
+            <span>It treats my and notes.txt as two separate arguments</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q2" value="2" />
+            <span>It prints the name with a backslash before the space</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q2" value="3" />
+            <span>It fails only if the file exists</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filenames-with-spaces-and-dashes-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filenames-with-spaces-and-dashes-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The unquoted expansion is split at the space, so ls receives two names. Quoting keeps the value as one argument, which is the file you meant. Option D has the failure condition reversed.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-filenames-with-spaces-and-dashes-q3" data-type="mcq" data-slug="filenames-with-spaces-and-dashes" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Safe name loop</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which loop handles a file whose name contains a newline without splitting it?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filenames-with-spaces-and-dashes-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q3" value="0" />
+            <span>for f in $(ls); do echo &quot;$f&quot;; done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q3" value="1" />
+            <span>ls | while read f; do echo &quot;$f&quot;; done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q3" value="2" />
+            <span>find . -print0 | while IFS= read -r -d &#039;&#039; f; do echo &quot;$f&quot;; done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q3" value="3" />
+            <span>for f in *; do echo &quot;$f&quot;; done | tr -d &#039;\n&#039;</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filenames-with-spaces-and-dashes-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filenames-with-spaces-and-dashes-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Option C reads NUL-separated records, and a NUL cannot appear in a file name, so the newline stays inside the name. Options A and B split on newlines, and option D removes the newline from the output, which corrupts the name for any later use.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-filenames-with-spaces-and-dashes-q4" data-type="mcq" data-slug="filenames-with-spaces-and-dashes" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why the glob loop is safe</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why is for f in *.txt safe for names with spaces, while piping ls into a loop is not?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filenames-with-spaces-and-dashes-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q4" value="0" />
+            <span>The glob returns each name as its own word, but ls prints all names as text separated by newlines</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q4" value="1" />
+            <span>The glob is sorted, and ls is not</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q4" value="2" />
+            <span>The shell ignores spaces in glob results</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filenames-with-spaces-and-dashes-q4" value="3" />
+            <span>ls cannot print files with the .txt extension</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filenames-with-spaces-and-dashes-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filenames-with-spaces-and-dashes-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Filename expansion produces a list of words, one per matching name, and the names are never joined into text first. The output of ls is text in which newlines separate names, so a name that contains a newline is split into two entries. Option B is a true fact about sorting, but it does not explain the safety.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-filenames-with-spaces-and-dashes">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The end-of-options marker -- makes every following argument a file name, even one that begins with a dash.</div><div class="takeaways__item">Quote every variable and substitution that holds a path so that spaces do not split one name into several arguments.</div><div class="takeaways__item">Loop over globs safely, but never parse ls output, because a newline in a name breaks line-based processing.</div><div class="takeaways__item">Use find -print0 with read -r -d '' to handle any file name, including names with newlines.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual: Common options</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX Utility Conventions: Guideline 10 (end of options)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-filenames-with-spaces-and-dashes">
@@ -896,6 +1255,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Why names are harder than they look</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Always quote expansions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Globs are safe, output parsing is not</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Names with newlines</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Moving and copying safely</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Names that begin with a dash in redirections</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">A checklist for scripts</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-filenames-with-spaces-and-dashes">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-filenames-with-spaces-and-dashes">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-filenames-with-spaces-and-dashes">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1403,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

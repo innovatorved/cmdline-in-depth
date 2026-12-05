@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Disk Usage: df &amp; du — Command Line In Depth</title>
-  <meta name="description" content="Disk Usage: df &amp; du: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="Two questions look similar and have different answers. df asks how full a filesystem is, and du asks how much space a directory tree uses.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Disk Usage: df &amp; du — Command Line In Depth">
-  <meta property="og:description" content="Disk Usage: df &amp; du: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="Two questions look similar and have different answers. df asks how full a filesystem is, and du asks how much space a directory tree uses.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/disk-usage-df-du/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/disk-usage-df-du.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Disk Usage: df &amp; du — Command Line In Depth">
-  <meta name="twitter:description" content="Disk Usage: df &amp; du: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="Two questions look similar and have different answers. df asks how full a filesystem is, and du asks how much space a directory tree uses.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/disk-usage-df-du.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Disk Usage: df & du",
-  "description": "Disk Usage: df & du: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "Two questions look similar and have different answers. df asks how full a filesystem is, and du asks how much space a directory tree uses.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/disk-usage-df-du.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/disk-usage-df-du/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="disk-usage-df-du" data-draft>
+    <div class="main__content" id="reader" data-prerendered="disk-usage-df-du">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Two questions look similar and have different answers. <code>df</code> asks how full a filesystem is, and <code>du</code> asks how much space a directory tree uses. The first is a property of the filesystem. The second is a sum you calculate by walking the files. Knowing which question you are asking prevents most confusion about a disk that seems full while the files you can see look small.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,368 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-disk-usage-df-du" data-action="quick-jump" data-target="check-slider-disk-usage-df-du">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-disk-usage-df-du" data-action="quick-jump" data-target="topic-takeaways-disk-usage-df-du">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Two tools, two questions</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Reading df</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading du</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Finding the big things</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Why the numbers disagree</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Mounts and du</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: measure a tree you control</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two tools, two questions</h2><p><code>df</code>, short for disk free, reports the state of each mounted filesystem. It asks the filesystem for its total size, how much is in use, and how much is available to ordinary users. It does not walk your files. <code>du</code>, short for disk usage, walks a directory tree and adds up the space each file occupies. It is a measurement of paths, and it costs time proportional to the number of files.</p><p>The mismatch between the two is normal. A file that was deleted while a program still has it open takes space that <code>du</code> cannot see but <code>df</code> does count. A directory tree that is a mount point is counted by <code>du</code> only if you cross into it. Each tool is right about its own question.</p><h2 id="topic-sec-2">Reading df</h2><p>Pass a path to <code>df</code> and it reports the filesystem that holds that path. The <code>-P</code> flag selects the POSIX output format, which uses one line per filesystem and fixed column order, so it is safe to parse in scripts. The <code>-h</code> flag makes sizes human-readable for people, and it is the format you usually want at a terminal.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">df <span class="tok-op">-</span>P <span class="tok-op">/</span>workspace
+df <span class="tok-op">-</span>h <span class="tok-op">/</span>workspace</code></pre></div><p>The first column is the filesystem source, the second is the total size in 1024-byte blocks, the third is the amount used, the fourth is the amount available, and the last column is the mount point. In the lab, the source is <code>overlay</code> and the mount point is <code>/</code>, because the root overlay holds the workspace. The total and available numbers are small, so the lab is a good place to watch them change.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Use <code>df -i</code> when a disk reports free space but writes still fail with "No space left on device". That message can also mean the filesystem has run out of inodes, the records that describe files, and <code>df -i</code> shows that count separately.</p></div><h2 id="topic-sec-3">Reading du</h2><p><code>du</code> with no options prints the size of every directory under the path it is given. That output is noisy in a large tree, so most people add <code>-s</code> to print a single total and <code>-h</code> for readable units. The <code>--apparent-size</code> flag reports the size of the file data as the program sees it, not the number of blocks the storage uses, and the <code>-b</code> flag is shorthand for bytes with apparent size.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">du <span class="tok-op">-</span>sh <span class="tok-op">/</span>usr<span class="tok-op">/</span>bin
+du <span class="tok-op">-</span>sb <span class="tok-op">--</span>apparent<span class="tok-op">-</span>size <span class="tok-op">/</span>workspace</code></pre></div><p>The difference between blocks and apparent size matters for sparse files. A file can claim a size of one gigabyte while occupying almost no blocks, because most of it is holes that were never written. The block count reflects storage, and the apparent size reflects what a program that reads the file will see. For ordinary files on the lab the two numbers are close.</p><h2 id="topic-sec-4">Finding the big things</h2><p>When a disk is full, the usual pattern is to ask <code>du</code> for the largest entries one level down and then descend into the largest one. Sorting numerically on the first column does the job. The pattern uses only standard tools, so it works on any system.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">du <span class="tok-op">-</span>s <span class="tok-op">/</span>usr<span class="tok-op">/*</span> <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> sort <span class="tok-op">-</span>n <span class="tok-op">|</span> tail <span class="tok-op">-</span><span class="tok-num">3</span></code></pre></div><p>The sort is numeric, so the last three lines are the three largest directories. You can repeat the command on one of them to go deeper. The <code>2&gt;/dev/null</code> part discards permission errors for directories you cannot read, which otherwise clutter the output.</p><h2 id="topic-sec-5">Why the numbers disagree</h2><p>Beginners often expect <code>df</code> and <code>du</code> to agree, and when they do not, they assume one of them is broken. Several ordinary causes explain the gap. Reserved blocks hold back a share of a filesystem for privileged processes, so <code>df</code> can report a disk as full for ordinary users while some space remains. Filesystem metadata, such as the journal and the inode tables, takes space that no file size includes. A file removed while a process still holds it open keeps its blocks until that process closes it.</p><p>Overlay and tmpfs add another layer of interpretation. The space <code>df</code> reports for an overlay is the space of the filesystem underneath it, and a tmpfs reports the limit set by its mount options. A tree that lives on such a filesystem can therefore be far smaller than the free space suggests, or the reverse, depending on which layer you measure.</p><p>The safe habit is to decide the question before you run a command. If you want to know which directory is large, ask <code>du</code>. If you want to know whether a filesystem is about to fail, ask <code>df</code>, and check <code>df -i</code> as well. Both tools are correct about what they measure, and most confusion comes from asking one of them the other tool's question.</p><h2 id="topic-sec-6">Mounts and du</h2><p>By default, <code>du</code> counts everything under the path it is given, including other filesystems mounted inside it. The <code>-x</code> flag stops it at filesystem boundaries, so a tree that includes a mounted disk reports only the files on the filesystem you asked about. This is useful when the answer should describe one device and not the whole tree.</p><h2 id="topic-sec-7">Hands-on: measure a tree you control</h2><p>Build a directory whose size you know, then check it with both tools. The file sizes come from <code>head</code> reading from <code>/dev/zero</code>, which produces an exact number of zero bytes. The directory will contain one megabyte and two kilobytes of data, so its apparent size is at least that many bytes.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">mkdir <span class="tok-op">-</span>p data
+head <span class="tok-op">-</span>c <span class="tok-num">1048576</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>zero <span class="tok-op">&gt;</span> data<span class="tok-op">/</span>one<span class="tok-op">.</span>bin
+head <span class="tok-op">-</span>c <span class="tok-num">2048</span> <span class="tok-op">/</span>dev<span class="tok-op">/</span>zero <span class="tok-op">&gt;</span> data<span class="tok-op">/</span>two<span class="tok-op">.</span>bin
+du <span class="tok-op">-</span>sb <span class="tok-op">--</span>apparent<span class="tok-op">-</span>size data</code></pre></div><p>The output of the last command is at least 1050624, which is the sum of the two files. It can be larger by the size of the directory entry itself, which is the detail that separates a careful reading from a casual one. Compare the apparent size with what <code>df -P</code> reports for the filesystem, and notice that <code>df</code> counts blocks shared by the whole filesystem while <code>du</code> counts only your tree.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-disk-usage-df-du" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Measure space two ways</h2>
+            <p class="build-lab-card__desc">Create a tree of known size, then measure it with df and du.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="disk-usage-df-du" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the filesystem behind /workspace</div>
+                <div class="build-lab-step-card__concept">df -P prints one line per filesystem in a fixed format. The first line is a header, and the second line describes the filesystem. Save the first column of that second line in df-source.txt. ``<code>bash
+df -P /workspace | awk &#039;NR == 2 { print $1 }&#039; &gt; df-source.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use NR == 2 in awk to skip the header, and print field 1, the source.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="disk-usage-df-du" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Create a tree of known size</div>
+                <div class="build-lab-step-card__concept">Create a directory named data with two files of exact sizes. The first is one mebibyte of zero bytes, and the second is 2048 bytes. Use head reading from /dev/zero. ``<code>bash
+mkdir -p data
+head -c 1048576 /dev/zero &gt; data/one.bin
+head -c 2048 /dev/zero &gt; data/two.bin
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>head -c N /dev/zero writes exactly N zero bytes. 1 MiB is 1048576 bytes.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="disk-usage-df-du" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Measure the apparent size</div>
+                <div class="build-lab-step-card__concept">Ask du for the apparent size of data in bytes, with one total and no per-directory lines. Save the number in data-bytes.txt. The total must be at least the sum of the two files. ``<code>bash
+du -sb --apparent-size data | cut -f1 &gt; data-bytes.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>-s gives one total, -b gives bytes, and --apparent-size reports file data. cut -f1 keeps only the number.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="disk-usage-df-du" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-disk-usage-df-du">
+      <section class="check-slider" data-slug="disk-usage-df-du" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Tool for filesystem fullness" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: A script-friendly byte total" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Full disk, small tree" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Finding the three largest directories" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-disk-usage-df-du-q1" data-type="mcq" data-slug="disk-usage-df-du" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Tool for filesystem fullness</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which tool reports the total, used, and available space of a mounted filesystem without walking its files?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-disk-usage-df-du-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q1" value="0" />
+            <span>du</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q1" value="1" />
+            <span>df</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q1" value="2" />
+            <span>ls</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q1" value="3" />
+            <span>stat</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="disk-usage-df-du-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-disk-usage-df-du-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">df asks the filesystem itself for its totals, so it does not need to walk the tree. du adds up the files under a path, which is a different question.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-disk-usage-df-du-q2" data-type="mcq" data-slug="disk-usage-df-du" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">A script-friendly byte total</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script needs the total size of the file data under a directory, in bytes. Which command is the right choice?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-disk-usage-df-du-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q2" value="0" />
+            <span>du -h DIR</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q2" value="1" />
+            <span>du -sb --apparent-size DIR</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q2" value="2" />
+            <span>df -h DIR</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q2" value="3" />
+            <span>du -x DIR</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="disk-usage-df-du-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-disk-usage-df-du-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">du -sb --apparent-size prints one total in bytes that describes the file data. du -h prints a rounded human-readable value, df reports the whole filesystem, and du -x only restricts traversal to one filesystem.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-disk-usage-df-du-q3" data-type="mcq" data-slug="disk-usage-df-du" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Full disk, small tree</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">df reports the filesystem at 100 percent, but du of the directories you can see adds up to much less. Which cause fits best?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-disk-usage-df-du-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q3" value="0" />
+            <span>A file was deleted while a process still has it open</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q3" value="1" />
+            <span>The df command is wrong by default</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q3" value="2" />
+            <span>du has a limit on the number of files it counts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q3" value="3" />
+            <span>The directory is a symbolic link</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="disk-usage-df-du-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-disk-usage-df-du-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A deleted file that a process still holds open keeps its blocks, so df counts them while du cannot see the file. The other options describe tools or links that do not change the space a filesystem uses.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-disk-usage-df-du-q4" data-type="mcq" data-slug="disk-usage-df-du" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Finding the three largest directories</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which pipeline prints the three largest top-level directories under /usr?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-disk-usage-df-du-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q4" value="0" />
+            <span>df /usr | sort -r | tail -3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q4" value="1" />
+            <span>du -s /usr/* | sort -n | head -3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q4" value="2" />
+            <span>du -s /usr/* | sort -n | tail -3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-disk-usage-df-du-q4" value="3" />
+            <span>du -h /usr | wc -l</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="disk-usage-df-du-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-disk-usage-df-du-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">sort -n orders the sizes numerically, so tail -3 keeps the three largest entries. head -3 keeps the smallest, and the df and wc pipelines do not rank directories by size.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-disk-usage-df-du">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">df reports the size and use of a whole filesystem, while du sums the files under a path, so their numbers answer different questions.</div><div class="takeaways__item">df -P gives a stable one-line-per-filesystem format for scripts, and df -i shows inode use when space is reported but writes fail.</div><div class="takeaways__item">du -sh gives a readable total, du -sb --apparent-size gives the size of the data, and du -x stays on one filesystem.</div><div class="takeaways__item">Sort the output of du -s with sort -n to find the largest directories when a disk is full.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/df.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> df(1) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/du.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> du(1) - Linux manual page</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-disk-usage-df-du">
@@ -896,6 +1247,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Two tools, two questions</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Reading df</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading du</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Finding the big things</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Why the numbers disagree</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Mounts and du</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: measure a tree you control</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-disk-usage-df-du">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-disk-usage-df-du">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-disk-usage-df-du">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1395,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

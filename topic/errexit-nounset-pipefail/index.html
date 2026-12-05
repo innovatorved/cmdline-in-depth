@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>set -e, -u &amp; -o pipefail — Command Line In Depth</title>
-  <meta name="description" content="set -e, -u &amp; -o pipefail: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="By default bash keeps going after most failures. A script that copies three files, and where the first copy fails, will still run the other two and report.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="set -e, -u &amp; -o pipefail — Command Line In Depth">
-  <meta property="og:description" content="set -e, -u &amp; -o pipefail: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="By default bash keeps going after most failures. A script that copies three files, and where the first copy fails, will still run the other two and report.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/errexit-nounset-pipefail/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/errexit-nounset-pipefail.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="set -e, -u &amp; -o pipefail — Command Line In Depth">
-  <meta name="twitter:description" content="set -e, -u &amp; -o pipefail: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="By default bash keeps going after most failures. A script that copies three files, and where the first copy fails, will still run the other two and report.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/errexit-nounset-pipefail.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "set -e, -u & -o pipefail",
-  "description": "set -e, -u & -o pipefail: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "By default bash keeps going after most failures. A script that copies three files, and where the first copy fails, will still run the other two and report.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/errexit-nounset-pipefail.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/errexit-nounset-pipefail/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="errexit-nounset-pipefail" data-draft>
+    <div class="main__content" id="reader" data-prerendered="errexit-nounset-pipefail">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">set -e, -u & -o pipefail</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 15: Robust Scripts, Traps & Debugging</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>By default bash keeps going after most failures. A script that copies three files, and where the first copy fails, will still run the other two and report success at the end. The <code>set</code> options <code>-e</code>, <code>-u</code>, and <code>-o pipefail</code> change that default so that errors stop the script at the point where they happen. They do not make a script bug free, but they turn silent damage into a visible stop.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,363 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-errexit-nounset-pipefail" data-action="quick-jump" data-target="check-slider-errexit-nounset-pipefail">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-errexit-nounset-pipefail" data-action="quick-jump" data-target="topic-takeaways-errexit-nounset-pipefail">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Why the default is dangerous</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>set -e: stop on the first failure</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>set -u: catch unset variables</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>set -o pipefail: the status of a whole pipeline</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Putting the three together</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: see each option work</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 15: Robust Scripts, Traps & Debugging.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why the default is dangerous</h2><p>A bash script reads its commands one by one and runs each one, whatever the previous one returned. The exit status of each command is stored in <code>$?</code>, and nothing checks it unless you write the check yourself. That is convenient at the prompt, where you want to see the next command run no matter what. In a script that deploys or deletes things, it means one failed step can be followed by many steps that assume it worked.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>no<span class="tok-op">/</span>such<span class="tok-op">/</span>dir
+rm <span class="tok-op">-</span>rf <span class="tok-op">./</span>build<span class="tok-op">/*</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;cleaned&quot;</span></code></pre></div><p>If the <code>cd</code> fails, the shell stays in the old directory, and the <code>rm</code> runs there. The script then prints cleaned. The three lines look reasonable, but the second line now acts on the wrong place. Each of the three options in this unit prevents one kind of this failure.</p><h2 id="topic-sec-2">set -e: stop on the first failure</h2><p><code>set -e</code>, which is the same as <code>set -o errexit</code>, makes bash exit as soon as a simple command returns a non-zero status. The exit status of the script becomes the status of the command that failed. There are several exceptions, and the next unit covers them, but the basic rule is that a failing command ends the script.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>e
+cd <span class="tok-op">/</span>no<span class="tok-op">/</span>such<span class="tok-op">/</span>dir
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;never printed&quot;</span></code></pre></div><p>The <code>cd</code> fails, and bash exits with a non-zero status before the echo runs. The message from <code>cd</code> is printed to standard error, which tells you what happened. In an interactive terminal, <code>set -e</code> is dangerous, because it would close your shell on the first mistake, so use it in scripts rather than at the prompt.</p><div class="callout callout--warn"><div class="callout__title">Warning</div><p>Running <code>set -e</code> at an interactive prompt can end your terminal session when any command fails. Put it in a script, or run it inside <code>bash -c</code> when you only want to test it.</p></div><h2 id="topic-sec-3">set -u: catch unset variables</h2><p><code>set -u</code>, or <code>set -o nounset</code>, makes any expansion of an unset variable an error. Without it, a typo such as <code>$DESTIONATION</code> expands to nothing, and a command such as <code>rm -rf "$dir"/*</code> with an empty <code>dir</code> becomes <code>rm -rf /*</code>. With it, bash reports the variable name and exits.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>u
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;dir is $dest_dir&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;never printed&quot;</span></code></pre></div><p>Bash prints an error that ends with <code>unbound variable</code> and exits. Use the default forms from the parameter expansion unit when a variable may legitimately be unset, such as <code>${dest_dir:-/tmp}</code>. Bash also allows the common idiom <code>"$@"</code> with no arguments under <code>set -u</code> in recent versions, but check your own edge cases.</p><h2 id="topic-sec-4">set -o pipefail: the status of a whole pipeline</h2><p>Without <code>pipefail</code>, the status of a pipeline is the status of its last command. A failure early in the pipeline is hidden by a successful final stage, so <code>set -e</code> does not see it. Setting <code>pipefail</code> makes the pipeline report the rightmost non-zero status among its stages, or zero if all stages succeed.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">false <span class="tok-op">|</span> cat
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;plain status=$?&quot;</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>o pipefail
+false <span class="tok-op">|</span> cat
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;pipefail status=$?&quot;</span></code></pre></div><p>The first status is zero, because <code>cat</code> succeeded. After <code>pipefail</code> is turned on, the same pipeline reports 1, because <code>false</code> failed. The <code>PIPESTATUS</code> array keeps the status of every stage, which helps when you need to know which stage failed.</p><h2 id="topic-sec-5">Putting the three together</h2><p>Most scripts begin with one line that enables all three: <code>set -euo pipefail</code>. It is a strong default, and the scripts in the later units assume it. Think of the line as a contract that says any unexpected failure or unexpected empty value should stop the run. Code that is meant to tolerate a failure must then say so explicitly, for example with <code>|| true</code>, or with a test in an <code>if</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/usr/bin/env bash</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>euo pipefail
+printf <span class="tok-str">&quot;%s\n&quot;</span> <span class="tok-str">&quot;strict mode on&quot;</span></code></pre></div><h2 id="topic-sec-6">Hands-on: see each option work</h2><p>Run the two blocks below in order. Each one runs a short script in a fresh bash, so your own shell is not affected. The first shows pipefail, and the second shows nounset.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -eo pipefail; false | cat; echo &quot;reached end&quot;&#039;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;set -u; echo &quot;$NOPE&quot;; echo &quot;after&quot;&#039;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The first run does not print <code>reached end</code>, and it reports a status of 1. The second run prints an unbound variable error and never prints <code>after</code>. The lab for this unit asks you to write two scripts that stop in exactly these ways, and it checks the result.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-errexit-nounset-pipefail" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Make scripts stop on errors</h2>
+            <p class="build-lab-card__desc">Write two scripts, one that stops on a failed pipeline and one that stops on an unset variable.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="errexit-nounset-pipefail" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Stop on a failed pipeline</div>
+                <div class="build-lab-step-card__concept">Create strict.sh in /workspace. Turn on errexit and pipefail with set -eo pipefail, run a pipeline whose first stage fails, and print reached end after it: ``<code>bash
+cat &gt; strict.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+set -eo pipefail
+false | cat
+echo &quot;reached end&quot;
+EOF
+</code>`` Then run bash strict.sh and check that the script stops before the last line.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Without set -e the pipeline failure is reported but the script keeps going. Both options are needed to stop before reached end.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="errexit-nounset-pipefail" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Stop on an unset variable</div>
+                <div class="build-lab-step-card__concept">Create unset.sh in /workspace. Turn on nounset with set -u, echo the value of an unset variable named NOPE, and then echo after: ``<code>bash
+cat &gt; unset.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+set -u
+echo &quot;$NOPE&quot;
+echo after
+EOF
+</code>`` Run it and read the error message that bash prints.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The error names the variable and ends with unbound variable. The line with after must not run.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="errexit-nounset-pipefail" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-errexit-nounset-pipefail">
+      <section class="check-slider" data-slug="errexit-nounset-pipefail" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Stopping on the first failure" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Pipeline status with pipefail" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: An unset variable under set -u" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why nounset protects rm" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-errexit-nounset-pipefail-q1" data-type="mcq" data-slug="errexit-nounset-pipefail" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Stopping on the first failure</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which set option makes bash exit when a simple command returns a non-zero status?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-errexit-nounset-pipefail-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q1" value="0" />
+            <span>set -e</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q1" value="1" />
+            <span>set -x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q1" value="2" />
+            <span>set -n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q1" value="3" />
+            <span>set -u</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="errexit-nounset-pipefail-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-errexit-nounset-pipefail-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">set -e, also written set -o errexit, stops the script on a failing simple command. set -u is about unset variables and set -x is tracing, so neither stops on a failed command.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-errexit-nounset-pipefail-q2" data-type="mcq" data-slug="errexit-nounset-pipefail" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Pipeline status with pipefail</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">After set -o pipefail, what does false | true; echo $? print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-errexit-nounset-pipefail-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q2" value="0" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q2" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q2" value="2" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q2" value="3" />
+            <span>127</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="errexit-nounset-pipefail-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-errexit-nounset-pipefail-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">With pipefail, the pipeline reports the rightmost non-zero status among its stages, which is the 1 from false. Without pipefail the status would be 0, the status of true, which is the tempting answer.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-errexit-nounset-pipefail-q3" data-type="mcq" data-slug="errexit-nounset-pipefail" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">An unset variable under set -u</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs set -u, then echo &quot;$HOME_DIR&quot;, then echo done, and HOME_DIR is not set. What happens?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-errexit-nounset-pipefail-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q3" value="0" />
+            <span>It prints an empty line and then done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q3" value="1" />
+            <span>It prints done only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q3" value="2" />
+            <span>It stops with an unbound variable error and does not print done</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q3" value="3" />
+            <span>It prints the text HOME_DIR and then done</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="errexit-nounset-pipefail-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-errexit-nounset-pipefail-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Under set -u, an expansion of an unset variable is an error, so the shell exits before the second echo. Printing an empty line is the behavior without set -u, which is the tempting wrong answer.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-errexit-nounset-pipefail-q4" data-type="mcq" data-slug="errexit-nounset-pipefail" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why nounset protects rm</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script runs rm -rf &quot;$dir&quot;/* where dir was misspelled and is unset. Why is set -u the protection here?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-errexit-nounset-pipefail-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q4" value="0" />
+            <span>It makes the glob expand to nothing and so rm does nothing</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q4" value="1" />
+            <span>It switches rm into interactive mode</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q4" value="2" />
+            <span>It makes rm refuse to delete directories</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-errexit-nounset-pipefail-q4" value="3" />
+            <span>It stops the script with an error before rm runs with an empty directory name</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="errexit-nounset-pipefail-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-errexit-nounset-pipefail-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">With set -u the unset dir is an error, so the script stops before rm sees an empty prefix. Without it, the expansion becomes /* and the command can delete far more than intended.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-errexit-nounset-pipefail">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">set -e stops a script when a simple command returns a non-zero status, which prevents later steps from running after a failure.</div><div class="takeaways__item">set -u makes an expansion of an unset variable an error, which catches typos and empty values before they reach dangerous commands.</div><div class="takeaways__item">set -o pipefail makes a pipeline fail when any stage fails, not just its last command.</div><div class="takeaways__item">Most robust scripts start with set -euo pipefail and add explicit handling wherever a failure is acceptable.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://www.shellcheck.net/wiki/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.shellcheck.net/wiki</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/flock.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> flock(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/mktemp.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mktemp(1) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: The Set Builtin</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): set</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: rm and cd related behavior</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-errexit-nounset-pipefail">
@@ -896,6 +1242,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Why the default is dangerous</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">set -e: stop on the first failure</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">set -u: catch unset variables</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">set -o pipefail: the status of a whole pipeline</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Putting the three together</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: see each option work</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-errexit-nounset-pipefail">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-errexit-nounset-pipefail">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-errexit-nounset-pipefail">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1386,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

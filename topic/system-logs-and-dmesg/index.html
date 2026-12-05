@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Logs &amp; dmesg — Command Line In Depth</title>
-  <meta name="description" content="System Logs &amp; dmesg: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="A system keeps two kinds of records. The kernel writes its own messages into a fixed-size ring buffer, which dmesg prints. Master data structures and.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Logs &amp; dmesg — Command Line In Depth">
-  <meta property="og:description" content="System Logs &amp; dmesg: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="A system keeps two kinds of records. The kernel writes its own messages into a fixed-size ring buffer, which dmesg prints. Master data structures and.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/system-logs-and-dmesg/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/system-logs-and-dmesg.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Logs &amp; dmesg — Command Line In Depth">
-  <meta name="twitter:description" content="System Logs &amp; dmesg: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="A system keeps two kinds of records. The kernel writes its own messages into a fixed-size ring buffer, which dmesg prints. Master data structures and.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/system-logs-and-dmesg.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Logs & dmesg",
-  "description": "System Logs & dmesg: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "A system keeps two kinds of records. The kernel writes its own messages into a fixed-size ring buffer, which dmesg prints. Master data structures and.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/system-logs-and-dmesg.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/system-logs-and-dmesg/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="system-logs-and-dmesg" data-draft>
+    <div class="main__content" id="reader" data-prerendered="system-logs-and-dmesg">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A system keeps two kinds of records. The kernel writes its own messages into a fixed-size ring buffer, which dmesg prints. Services and programs write their messages into log files, usually under /var/log, or into a journal. The kernel messages explain what happened to the hardware and the kernel, and the service logs explain what each program did. Knowing where each one lives is the first step in any investigation that starts with something went wrong.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,334 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-system-logs-and-dmesg" data-action="quick-jump" data-target="check-slider-system-logs-and-dmesg">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-system-logs-and-dmesg" data-action="quick-jump" data-target="topic-takeaways-system-logs-and-dmesg">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The kernel ring buffer</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Log files under /var/log</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Reading a log safely</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Timestamps and time zones</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Where to look first</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: collect the evidence</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The kernel ring buffer</h2><p>The kernel logs its messages with the printk function. The messages go into a ring buffer in memory, which has a fixed size. When the buffer is full, the oldest messages are overwritten. The buffer holds the boot messages, the device probes, the driver warnings, and the errors reported by the kernel. Because it lives in memory, it is cleared at reboot.</p><p>The <code>dmesg</code> command prints the buffer. Each line starts with a time stamp in seconds since boot, shown in square brackets. The time stamps are the most useful part when you correlate a kernel message with an event in a service log.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">dmesg <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">3</span></code></pre></div><p>The first lines are the kernel version and the early boot messages. The exact text depends on the kernel, so the lab only checks that a version line exists. On some systems dmesg is restricted to root, and then it prints a permission error instead of the buffer. The restriction is controlled by a sysctl setting, and reading it is a separate question from reading the log.</p><h2 id="topic-sec-2">Log files under /var/log</h2><p>Services write to log files in <code>/var/log</code>, one file per service or one file for each facility. Some programs write their own files, and others hand their messages to a logging daemon such as syslogd or syslog-ng, which sorts them by facility and priority. The directory is therefore a good first place to look when you know which service failed.</p><p>Many log files grow without limit unless a rotation tool trims them. The logrotate program, which the course does not cover, is the usual tool for that job. When you read a log, start at the end, because the most recent entries describe the current problem.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>var<span class="tok-op">/</span>log</code></pre></div><p>The listing shows the files and their sizes. A file that is very large or that has an old time stamp may be a problem, and the size alone is a useful first signal.</p><h2 id="topic-sec-3">Reading a log safely</h2><p>The tail command prints the last lines of a file, and the -f option follows the file as new lines arrive. The grep command finds lines that match a pattern. Combining the two lets you watch for errors while a service runs. Reading logs is a read-only task, so it is one of the safest things a user can do on a shared machine.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">tail <span class="tok-op">-</span>n <span class="tok-num">5</span> <span class="tok-op">/</span>var<span class="tok-op">/</span>log<span class="tok-op">/</span>apk<span class="tok-op">.</span>log</code></pre></div><p>The apk log records package operations. Even when a log is short, the last lines tell you what was done most recently. A log that is empty is also informative, because it means nothing has been written since the file was created.</p><h2 id="topic-sec-4">Timestamps and time zones</h2><p>Log lines often carry a time stamp, and the time stamp only makes sense with a time zone. Kernel time stamps are relative to boot, so they do not match wall-clock time. Log files usually use local time, and some systems write UTC. When you correlate events from two sources, convert them to the same clock first, and check whether a time zone change happened between the events.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>When two logs disagree about the time of an event, check the boot time in the kernel log first. A clock that was set late at boot often explains a gap in the timestamps.</p></div><p>Logs also need care in what you write down. A log line can contain a user name, an address, a path, or a token that the program printed by mistake. When you copy a log into a bug report or a chat, check it first and remove anything that identifies a person or grants access. The same caution applies to the files you collect for later analysis, which should be stored with the same permissions as the originals.</p><p>Finally, a log is only useful if the service writes to it at the level you need. Many programs have a verbosity setting, and the default often hides the detail that explains a failure. Raise the level for one investigation, reproduce the problem, and then lower it again, so that the logs do not grow without limit or fill the disk during the investigation.</p><h2 id="topic-sec-5">Where to look first</h2><p>A short checklist helps when something is broken. Start with the kernel buffer for hardware and boot errors. Then read the log for the service that failed, from the end. Then check the disk, because a full disk breaks many services at once, and the next units of this module explain how to measure it. Finally, check the time stamps to put the events in order.</p><p>Permissions matter as much as location. A log file that a service writes is often readable only by its owner, and a user may see an empty result from a command that is simply not allowed to read the file. An empty output is therefore not proof that nothing happened. Check the permissions with ls -l before you conclude that a log is quiet, and remember that a permission error from a log reader is itself a useful clue.</p><h2 id="topic-sec-6">Hands-on: collect the evidence</h2><p>Save the first line of the kernel log and the list of log files in two files. The first file shows that the kernel log is readable, and the second shows what the system keeps.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">dmesg <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">1</span> <span class="tok-op">&gt;</span> dmesg<span class="tok-op">-</span>first<span class="tok-op">.</span>txt
+ls <span class="tok-op">/</span>var<span class="tok-op">/</span>log <span class="tok-op">&gt;</span> logs<span class="tok-op">.</span>txt
+cat dmesg<span class="tok-op">-</span>first<span class="tok-op">.</span>txt logs<span class="tok-op">.</span>txt</code></pre></div><p>The first file should contain a time stamp and the words Linux version. The second should list apk.log. You can use the same two commands on any Linux machine to collect a first set of facts about a problem.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-system-logs-and-dmesg" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read the kernel log and the log directory</h2>
+            <p class="build-lab-card__desc">Save the first line of the kernel ring buffer, then list the log directory.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="system-logs-and-dmesg" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Save the first kernel message</div>
+                <div class="build-lab-step-card__concept">The first line of dmesg usually names the kernel version. Save it in dmesg-first.txt. ``<code>bash
+dmesg | head -n 1 &gt; dmesg-first.txt
+</code>`` The line starts with a time stamp in brackets and includes the words Linux version.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Pipe dmesg to head -n 1 and redirect the result.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="system-logs-and-dmesg" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">List the log directory</div>
+                <div class="build-lab-step-card__concept">List /var/log and save the names in logs.txt. The apk log is there on this machine. ``<code>bash
+ls /var/log &gt; logs.txt
+</code>`` Open logs.txt to see the names.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use ls on /var/log and redirect the output.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="system-logs-and-dmesg" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-system-logs-and-dmesg">
+      <section class="check-slider" data-slug="system-logs-and-dmesg" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Kernel message buffer" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Where service logs live" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Kernel time stamps" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Empty output is not proof" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-system-logs-and-dmesg-q1" data-type="mcq" data-slug="system-logs-and-dmesg" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Kernel message buffer</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints the kernel ring buffer that holds the kernel messages?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-logs-and-dmesg-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q1" value="0" />
+            <span>dmesg</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q1" value="1" />
+            <span>lsof</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q1" value="2" />
+            <span>uptime</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q1" value="3" />
+            <span>df</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-logs-and-dmesg-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-logs-and-dmesg-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">dmesg prints the kernel ring buffer. lsof lists open files, uptime shows load and time since boot, and df reports disk space.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-system-logs-and-dmesg-q2" data-type="mcq" data-slug="system-logs-and-dmesg" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where service logs live</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">On a traditional Linux layout, which directory holds most service log files?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-logs-and-dmesg-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q2" value="0" />
+            <span>/etc/log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q2" value="1" />
+            <span>/tmp/log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q2" value="2" />
+            <span>/var/log</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q2" value="3" />
+            <span>/proc/log</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-logs-and-dmesg-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-logs-and-dmesg-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Service logs conventionally go under /var/log. The other paths are not standard log locations, and /proc holds kernel data rather than logs.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-system-logs-and-dmesg-q3" data-type="mcq" data-slug="system-logs-and-dmesg" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Kernel time stamps</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A dmesg line starts with [ 4.123456]. What does the number mean?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-logs-and-dmesg-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q3" value="0" />
+            <span>Four seconds past midnight in UTC</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q3" value="1" />
+            <span>The process ID of the writer</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q3" value="2" />
+            <span>The count of messages so far</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q3" value="3" />
+            <span>Seconds since the kernel booted</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-logs-and-dmesg-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-logs-and-dmesg-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Kernel time stamps count seconds since boot, not wall-clock time. That is why you must convert them before comparing them with a service log.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-system-logs-and-dmesg-q4" data-type="mcq" data-slug="system-logs-and-dmesg" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Empty output is not proof</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Reading a log prints nothing. Why does that not prove that nothing happened?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-system-logs-and-dmesg-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q4" value="0" />
+            <span>Logs are always empty until reboot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q4" value="1" />
+            <span>The reader may lack permission to read the file, so the output can be empty</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q4" value="2" />
+            <span>Empty logs are deleted automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-system-logs-and-dmesg-q4" value="3" />
+            <span>The kernel ring buffer replaces the log file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="system-logs-and-dmesg-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-system-logs-and-dmesg-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A file that you cannot read can give no output, which looks the same as a quiet log. Checking permissions with ls -l tells the two cases apart.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-system-logs-and-dmesg">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The kernel writes its messages to a fixed-size ring buffer that dmesg prints, and the buffer is cleared at reboot.</div><div class="takeaways__item">Services write log files under /var/log or to a journal, and the most recent lines near the end describe the current problem.</div><div class="takeaways__item">Kernel time stamps are relative to boot, so convert all sources to one clock before you correlate events.</div><div class="takeaways__item">Reading logs is read-only, which makes tail, grep, and dmesg safe first steps on a shared machine.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://github.com/util-linux/util-linux" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) - util-linux manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syslog.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syslog(2) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-system-logs-and-dmesg">
@@ -896,6 +1213,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The kernel ring buffer</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Log files under /var/log</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Reading a log safely</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Timestamps and time zones</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Where to look first</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: collect the evidence</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-system-logs-and-dmesg">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-system-logs-and-dmesg">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-system-logs-and-dmesg">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1357,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

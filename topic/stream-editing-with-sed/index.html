@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Stream Editing with sed — Command Line In Depth</title>
-  <meta name="description" content="Stream Editing with sed: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="sed reads a stream one line at a time, applies a list of editing commands to each line, and prints the result. Its power comes from addresses, which choose.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Stream Editing with sed — Command Line In Depth">
-  <meta property="og:description" content="Stream Editing with sed: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="sed reads a stream one line at a time, applies a list of editing commands to each line, and prints the result. Its power comes from addresses, which choose.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/stream-editing-with-sed/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/stream-editing-with-sed.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stream Editing with sed — Command Line In Depth">
-  <meta name="twitter:description" content="Stream Editing with sed: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="sed reads a stream one line at a time, applies a list of editing commands to each line, and prints the result. Its power comes from addresses, which choose.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/stream-editing-with-sed.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Stream Editing with sed",
-  "description": "Stream Editing with sed: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "sed reads a stream one line at a time, applies a list of editing commands to each line, and prints the result. Its power comes from addresses, which choose.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/stream-editing-with-sed.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/stream-editing-with-sed/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="stream-editing-with-sed" data-draft>
+    <div class="main__content" id="reader" data-prerendered="stream-editing-with-sed">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>sed reads a stream one line at a time, applies a list of editing commands to each line, and prints the result. Its power comes from addresses, which choose the lines a command applies to, and from the substitute command, which rewrites matching text. Think of it as a small program that runs once per line of input, not as a text editor that you open and change.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,371 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-stream-editing-with-sed" data-action="quick-jump" data-target="check-slider-stream-editing-with-sed">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-stream-editing-with-sed" data-action="quick-jump" data-target="topic-takeaways-stream-editing-with-sed">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The model: read, apply, print</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The substitute command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Groups and references</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Addresses: choosing lines</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Deleting and inserting lines</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Several commands and the -e option</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>In-place editing, carefully</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 6: Text Processing: grep, sed & awk.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The model: read, apply, print</h2><p>sed keeps a pattern space, which holds the current line. For each input line it reads the line into the pattern space, runs every command whose address matches, and then prints the pattern space unless a command suppressed output. Nothing is changed in the file unless you ask for that explicitly. By default sed writes to standard output, so the original file is safe.</p><p>Because sed works on a stream, it can sit in the middle of a pipeline. It accepts the same input that grep and cut do, and it produces the same kind of output.</p><h2 id="topic-sec-2">The substitute command</h2><p>The command <code>s/old/new/</code> replaces the first match on each line. A trailing <code>g</code> replaces every match on the line. The pattern is a BRE by default, and <code>-E</code> switches to ERE. Inside the replacement, <code>&amp;</code> stands for the whole match, and <code>\1</code>, <code>\2</code> refer to groups in the pattern.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&#039;at cat dog&#039;</span><span class="tok-op">|</span> sed <span class="tok-str">&#039;/cat/bird/&#039;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&#039;at cat dog&#039;</span><span class="tok-op">|</span> sed <span class="tok-str">&#039;/cat/bird/g&#039;</span></code></pre></div><p>The first command prints <code>bird cat dog</code>, because only the first match was replaced. The second prints <code>bird bird dog</code>. Forgetting the <code>g</code> is one of the most common reasons a substitution seems to do nothing on lines that contain more than one match.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Any character can be the delimiter in an s command. When the text contains slashes, as in a path, write <code>s|/usr/bin|/bin|</code> instead of escaping every slash.</p></div><h2 id="topic-sec-3">Groups and references</h2><p>With <code>-E</code> the parentheses form a group, and the replacement refers back to it. This is how you reorder fields. The example swaps a first and last name separated by a space.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&#039;da Lovelace&#039;</span><span class="tok-op">|</span> sed <span class="tok-op">-</span>E <span class="tok-str">&#039;/([A-Za-z]+) ([A-Za-z]+)/\2, \1/&#039;</span></code></pre></div><p>The output is <code>Lovelace, Ada</code>. The first group is <code>Ada</code> and the second is <code>Lovelace</code>, and the replacement prints them in the reverse order with a comma. In BRE the same pattern would need escaped parentheses.</p><h2 id="topic-sec-4">Addresses: choosing lines</h2><p>An address in front of a command selects the lines it applies to. A number selects one line, <code>$</code> selects the last line, and a regular expression between slashes selects the lines that match. Two addresses separated by a comma select a range. The command <code>p</code> prints the pattern space, and <code>-n</code> turns off the automatic printing, so the combination <code>-n</code> with <code>p</code> prints only the selected lines.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;lpha\nbeta\ngamma\ndelta\n&#039;</span><span class="tok-op">&gt;</span> list<span class="tok-op">.</span>txt
+sed <span class="tok-op">-</span>n <span class="tok-str">&#039;,3p&#039;</span>list<span class="tok-op">.</span>txt
+sed <span class="tok-op">-</span>n <span class="tok-str">&#039;gam/p&#039;</span>list<span class="tok-op">.</span>txt</code></pre></div><p>The first command prints <code>beta</code> and <code>gamma</code>, the lines two through three. The second prints <code>gamma</code>, the only line that matches the regex.</p><h2 id="topic-sec-5">Deleting and inserting lines</h2><p>The command <code>d</code> deletes the pattern space and starts the next cycle, so the line is not printed. Combined with an address, it removes lines. A common use is stripping comments and blank lines from a configuration file before reading it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039; note\nkey=1\n\nkey=2\n&#039;</span><span class="tok-op">|</span> sed <span class="tok-str">&#039;^#/d; /^$/d&#039;</span></code></pre></div><p>The output is <code>key=1</code> and <code>key=2</code>. The first address deletes lines that start with a hash, and the second deletes empty lines. Multiple commands are separated by a semicolon.</p><h2 id="topic-sec-6">Several commands and the -e option</h2><p>sed runs every command you give it on each line, in the order given. Commands can be joined with semicolons inside one script, or given one at a time with <code>-e</code>. Both forms produce the same result, and the second is easier to read when the commands are long.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039; name = old  \n&#039;</span><span class="tok-op">|</span> sed <span class="tok-op">-</span>e <span class="tok-str">&#039;/^ *//&#039;</span><span class="tok-op">-</span>e <span class="tok-str">&#039;/ *$//&#039;</span><span class="tok-op">-</span>e <span class="tok-str">&#039;/ = /=/&#039;</span></code></pre></div><p>The output is <code>name=old</code>. The first command removes leading spaces, the second removes trailing spaces, and the third tightens the equals sign. The commands see the result of the previous one, so their order matters. Trimming first and then editing the text is the normal way to write such a chain.</p><p>A command that matches nothing is not an error. sed quietly passes the line through unchanged, so a typo in a pattern produces output that looks almost right. Compare the input and output with diff, or use <code>sed -n</code> with an explicit <code>p</code> to see exactly which lines were selected, before you rely on a script.</p><p>Think of each sed command as a rule with a condition. The address is the condition, and the command is the action. Without an address, the command applies to every line. This makes a scripted edit predictable: you can read a sed script the same way you read the rules of an awk program. When a rule is too broad, narrow its address before you change the command. For example, a substitution that should only touch lines inside a section can use a range such as <code>/^\[server\]/,/^\[/</code> to restrict the match to that block.</p><h2 id="topic-sec-7">In-place editing, carefully</h2><p>The option <code>-i</code> writes the result back into the file instead of to standard output. It is convenient and also dangerous, because the original content is replaced. GNU sed accepts <code>-i.bak</code> to keep a backup named with the given suffix. Test the command without <code>-i</code> first, read the output, and only then edit the file. The same advice applies to every tool in this unit.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sed <span class="tok-str">&#039;/key/setting/&#039;</span>list<span class="tok-op">.</span>txt <span class="tok-op">&gt;</span> list<span class="tok-op">.</span>new
+diff list<span class="tok-op">.</span>txt list<span class="tok-op">.</span>new</code></pre></div><p>This writes the change to a new file and then compares. The comparison shows nothing changed because <code>list.txt</code> has no key on any line. The habit of writing to a new file and diffing is safer than <code>-i</code> while you are learning.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-stream-editing-with-sed" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Edit a stream with sed</h2>
+            <p class="build-lab-card__desc">Print a range, delete lines, and swap fields with sed.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="stream-editing-with-sed" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Print a range of lines</div>
+                <div class="build-lab-step-card__concept">list.txt has four lines. Print only lines two and three, suppressing the automatic output: ``<code>bash
+sed -n &#039;2,3p&#039; list.txt &gt; middle.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>-n turns off automatic printing, and the address 2,3 selects the range.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="stream-editing-with-sed" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Delete comments and blank lines</div>
+                <div class="build-lab-step-card__concept">conf.txt has a comment, a blank line, and two settings. Delete the comment and the blank line: ``<code>bash
+sed &#039;/^#/d; /^$/d&#039; conf.txt &gt; clean.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Put two address-and-command pairs in one script, separated by a semicolon.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="stream-editing-with-sed" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Swap two words with groups</div>
+                <div class="build-lab-step-card__concept">name.txt holds a first and last name. Write the last name first, followed by a comma, using ERE groups: ``<code>bash
+sed -E &#039;s/([A-Za-z]+) ([A-Za-z]+)/\2, \1/&#039; name.txt &gt; swapped.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>The replacement refers to the first group as \1 and the second as \2.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="stream-editing-with-sed" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-stream-editing-with-sed">
+      <section class="check-slider" data-slug="stream-editing-with-sed" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Replacing every match" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Selecting lines by number" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Reordering with groups" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Editing a file into itself" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-stream-editing-with-sed-q1" data-type="mcq" data-slug="stream-editing-with-sed" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Replacing every match</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which sed command replaces every occurrence of cat with dog on each line?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stream-editing-with-sed-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q1" value="0" />
+            <span>s/cat/dog/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q1" value="1" />
+            <span>s/cat/dog/g</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q1" value="2" />
+            <span>y/cat/dog/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q1" value="3" />
+            <span>p/cat/dog/</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stream-editing-with-sed-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stream-editing-with-sed-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The g flag makes the substitution apply to every match on the line. Without it only the first match is replaced, and y is a character-by-character transliteration rather than a text substitution.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-stream-editing-with-sed-q2" data-type="mcq" data-slug="stream-editing-with-sed" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Selecting lines by number</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does printf &#039;alpha\nbeta\ngamma\ndelta\n&#039; | sed -n &#039;2,3p&#039; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stream-editing-with-sed-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q2" value="0" />
+            <span>alpha and beta</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q2" value="1" />
+            <span>gamma and delta</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q2" value="2" />
+            <span>delta only</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q2" value="3" />
+            <span>beta and gamma</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stream-editing-with-sed-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stream-editing-with-sed-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The address 2,3 selects lines two through three, and -n suppresses automatic printing so only the p command output appears. The other options select the wrong lines.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-stream-editing-with-sed-q3" data-type="mcq" data-slug="stream-editing-with-sed" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reordering with groups</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does echo &#039;Ada Lovelace&#039; | sed -E &#039;s/([A-Za-z]+) ([A-Za-z]+)/\2, \1/&#039; print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stream-editing-with-sed-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q3" value="0" />
+            <span>Ada, Lovelace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q3" value="1" />
+            <span>Lovelace, Ada</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q3" value="2" />
+            <span>Ada Lovelace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q3" value="3" />
+            <span>Lovelace Ada</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stream-editing-with-sed-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stream-editing-with-sed-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The first group captures Ada and the second captures Lovelace, and the replacement writes the second group, a comma, and then the first group. The comma is a literal character in the replacement.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-stream-editing-with-sed-q4" data-type="mcq" data-slug="stream-editing-with-sed" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Editing a file into itself</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run sed &#039;s/key/setting/&#039; config &gt; config. Afterwards config is empty. Why?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-stream-editing-with-sed-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q4" value="0" />
+            <span>sed cannot read a file with the same name as its output</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q4" value="1" />
+            <span>The shell truncates config for writing before sed reads it, so sed sees an empty file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q4" value="2" />
+            <span>sed -i is required before any substitution runs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-stream-editing-with-sed-q4" value="3" />
+            <span>sed ignores the s command when its output is a file</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="stream-editing-with-sed-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-stream-editing-with-sed-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The shell opens and truncates config for the redirection before sed starts, so sed reads nothing. Writing to a separate file, or using sed -i after a test, avoids this.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-stream-editing-with-sed">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">sed reads each line into a pattern space, applies commands whose addresses match, and prints the result to standard output.</div><div class="takeaways__item">s/old/new/ replaces the first match on each line, and the g flag replaces all matches; -E enables ERE and \1 refers to groups.</div><div class="takeaways__item">Addresses select lines by number, by $ for the last line, or by a regex, and -n with p prints only selected lines.</div><div class="takeaways__item">Use sed -i only after testing the command, and consider -i.bak to keep a backup.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a><a class="further-reading__link" href="https://www.gnu.org/software/sed/manual/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU sed manual</a><a class="further-reading__link" href="https://www.gnu.org/software/gawk/manual/gawk.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU gawk manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/regex.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> regex(7) man page</a>
+            <a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX sed utility</a><a class="further-reading__link" href="https://www.gnu.org/software/sed/manual/sed.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU sed manual</a><a class="further-reading__link" href="https://www.gnu.org/software/grep/manual/grep.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU grep manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-stream-editing-with-sed">
@@ -896,6 +1250,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The model: read, apply, print</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The substitute command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Groups and references</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Addresses: choosing lines</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Deleting and inserting lines</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Several commands and the -e option</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">In-place editing, carefully</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-stream-editing-with-sed">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-stream-editing-with-sed">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-stream-editing-with-sed">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1398,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

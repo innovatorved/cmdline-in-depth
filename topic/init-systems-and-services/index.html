@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Init Systems &amp; Services — Command Line In Depth</title>
-  <meta name="description" content="Init Systems &amp; Services: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="description" content="The first process the kernel starts is PID 1, and it is responsible for starting everything else. That process is the init system.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Init Systems &amp; Services — Command Line In Depth">
-  <meta property="og:description" content="Init Systems &amp; Services: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta property="og:description" content="The first process the kernel starts is PID 1, and it is responsible for starting everything else. That process is the init system.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/init-systems-and-services/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/init-systems-and-services.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Init Systems &amp; Services — Command Line In Depth">
-  <meta name="twitter:description" content="Init Systems &amp; Services: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.">
+  <meta name="twitter:description" content="The first process the kernel starts is PID 1, and it is responsible for starting everything else. That process is the init system.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/init-systems-and-services.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Init Systems & Services",
-  "description": "Init Systems & Services: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds.",
+  "description": "The first process the kernel starts is PID 1, and it is responsible for starting everything else. That process is the init system.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/init-systems-and-services.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/init-systems-and-services/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="init-systems-and-services" data-draft>
+    <div class="main__content" id="reader" data-prerendered="init-systems-and-services">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>The first process the kernel starts is PID 1, and it is responsible for starting everything else. That process is the init system. It runs the boot scripts, starts the services that should run all the time, restarts them when they fail, and stops them at shutdown. Different distributions use different init systems, but they answer the same questions: what runs at boot, in what order, and who restarts it when it dies.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,328 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-init-systems-and-services" data-action="quick-jump" data-target="check-slider-init-systems-and-services">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-init-systems-and-services" data-action="quick-jump" data-target="topic-takeaways-init-systems-and-services">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>PID 1 and its duties</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>inittab: the table format</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Services and their controls</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Runlevels and boot order</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Restarting and supervision</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: read the boot table</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 11: Packages, Services & Scheduled Jobs.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">PID 1 and its duties</h2><p>The kernel does very little on its own after it starts. It hands control to a single program, which it runs as PID 1. That process must start the rest of the system, and it must also collect the orphaned processes that other programs leave behind, as the process lessons in the previous module explained. The init system does both jobs, and everything else on the machine is a descendant of it.</p><p>Init systems differ in how they describe the work. The oldest design, System V init, reads a table file and runs each line in turn. Modern systems such as systemd describe each service with a unit file and track its processes as a group. Alpine uses OpenRC, which uses small shell scripts that are run by a dependency-aware supervisor. The concepts are the same, and only the file formats differ.</p><h2 id="topic-sec-2">inittab: the table format</h2><p>The inittab format is simple enough to read in full. Each line has four colon-separated fields: an identifier, the run levels it applies to, an action, and the command to run. Actions such as sysinit run once at boot, and respawn runs the command again whenever it exits. Respawn is how a console login program stays available.</p><p>This course machine uses a short inittab. You can read it directly, and it is a useful model of how init works.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>v <span class="tok-str">&quot;^#&quot;</span> <span class="tok-op">/</span>etc<span class="tok-op">/</span>inittab <span class="tok-op">|</span> grep <span class="tok-op">-</span>v <span class="tok-str">&quot;^$&quot;</span> <span class="tok-op">|</span> head <span class="tok-op">-</span>n <span class="tok-num">6</span></code></pre></div><p>The lines show the one-time startup tasks marked sysinit and the commands marked respawn. The first field of each line is empty in many entries, which is normal for the simple form of the table. The fields are easy to recognize once you know their order.</p><h2 id="topic-sec-3">Services and their controls</h2><p>A service is a long-running program that the init system manages. The usual commands to control a service are start, stop, restart, and status. On a systemd machine they are systemctl subcommands. On an OpenRC machine they are rc-service subcommands. Those commands need root, because they change the state of the machine, but the status query is often available to users.</p><p>The important habit is to ask the init system rather than the process table when you want to know whether a service is supposed to run. A process can be running after it was stopped, and a service can be configured but not started. The init system holds the configuration and the intended state.</p><h2 id="topic-sec-4">Runlevels and boot order</h2><p>A runlevel is a named set of services that should be running. Traditional systems had numbered runlevels, such as single-user mode and multi-user mode, and the init table selected the services for each one. Modern init systems often replace runlevels with targets or dependency graphs, but the goal is the same: start the right things in the right order, and skip the rest when booting into a minimal state.</p><p>Order matters because services depend on each other. A network service needs the network. A database needs the disk. The init system uses the dependency declarations to decide what can start in parallel and what must wait.</p><p>Dependencies between services have a practical consequence. When a service that others depend on is stopped, the init system may stop its dependents as well, or it may refuse to stop it until they are stopped first. Read the dependency declarations before you restart a core service on a busy machine, because a restart can take down a chain of other services for a short time. The same care applies at boot, where a service that waits for a disk or a network can delay the rest of the system if its dependency never becomes ready.</p><p>Startup scripts also run with a limited environment, and they often run before the disks you expect are mounted. A script that assumes a home directory or a writable log path can fail at boot even though it works when you run it by hand. Good startup scripts check their prerequisites, write a clear message when a prerequisite is missing, and exit with a status the init system can report. The logs described in the next unit are where those messages end up.</p><h2 id="topic-sec-5">Restarting and supervision</h2><p>A supervised service is restarted when it exits, and the init system keeps track of how often that happens. A respawn rule in inittab is the simplest form of supervision. Modern init systems add limits on restart rates, so that a service that crashes at once does not keep the machine busy. The process supervisor you built in the previous module applies the same idea at small scale.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>This lab machine has no service manager that you can control. The inittab file is read-only to a user, and no OpenRC or systemd is running. The lessons describe the commands you would use on a real Alpine or Debian system, and the lab shows the files that define the boot behavior.</p></div><h2 id="topic-sec-6">Hands-on: read the boot table</h2><p>Save the startup entries of the boot table in a file, and count the respawn entries. The file tells you which programs the system keeps running and how the table is organized.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>n <span class="tok-str">&quot;sysinit&quot;</span> <span class="tok-op">/</span>etc<span class="tok-op">/</span>inittab <span class="tok-op">&gt;</span> sysinit<span class="tok-op">.</span>txt
+grep <span class="tok-op">-</span>c <span class="tok-str">&quot;respawn&quot;</span> <span class="tok-op">/</span>etc<span class="tok-op">/</span>inittab <span class="tok-op">&gt;</span> respawn<span class="tok-op">.</span>txt
+cat sysinit<span class="tok-op">.</span>txt</code></pre></div><p>The first file lists the line numbers and text of the one-time startup entries. The second holds the number of respawn entries. Compare the two files with the description above, and note which entry is a respawn for a console.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-init-systems-and-services" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read the boot table</h2>
+            <p class="build-lab-card__desc">Find the sysinit entries in inittab and count its respawn entries.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="init-systems-and-services" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the sysinit entries</div>
+                <div class="build-lab-step-card__concept">The sysinit action runs a command once at boot. grep -n finds those lines in /etc/inittab and prints their line numbers. Save the output in sysinit.txt. ``<code>bash
+grep -n &quot;sysinit&quot; /etc/inittab &gt; sysinit.txt
+</code>`` Each line in the file should contain the word sysinit.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use grep -n with the word sysinit, and redirect to sysinit.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="init-systems-and-services" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Count the respawn entries</div>
+                <div class="build-lab-step-card__concept">The respawn action restarts a command when it exits. Count the matching lines in inittab and save the number in respawn.txt. ``<code>bash
+grep -c &quot;respawn&quot; /etc/inittab &gt; respawn.txt
+</code>`` The file holds one number, and it should be at least 1 on this machine.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use grep -c with the word respawn.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="init-systems-and-services" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-init-systems-and-services">
+      <section class="check-slider" data-slug="init-systems-and-services" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The init process" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Meaning of respawn" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Where to check intent" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Dependents after a restart" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-init-systems-and-services-q1" data-type="mcq" data-slug="init-systems-and-services" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The init process</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which process ID belongs to the init system, which starts the rest of the system?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-init-systems-and-services-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q1" value="0" />
+            <span>PID 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q1" value="1" />
+            <span>PID 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q1" value="2" />
+            <span>The shell&#039;s PID</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q1" value="3" />
+            <span>The terminal emulator&#039;s PID</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="init-systems-and-services-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-init-systems-and-services-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The kernel starts the init system as PID 1, and it is the ancestor of every other process. PID 0 is the kernel&#039;s idle task, not a user-space program.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-init-systems-and-services-q2" data-type="mcq" data-slug="init-systems-and-services" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Meaning of respawn</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">In an inittab entry, what does the action respawn mean?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-init-systems-and-services-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q2" value="0" />
+            <span>Run once at boot</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q2" value="1" />
+            <span>Run only at shutdown</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q2" value="2" />
+            <span>Run the command again each time it exits</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q2" value="3" />
+            <span>Run inside a separate kernel</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="init-systems-and-services-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-init-systems-and-services-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">respawn restarts the command whenever it exits, which is how a console login stays available. sysinit is the action that runs once at boot.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-init-systems-and-services-q3" data-type="mcq" data-slug="init-systems-and-services" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where to check intent</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why should you ask the init system rather than only the process table whether a service should be running?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-init-systems-and-services-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q3" value="0" />
+            <span>The process table never lists services</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q3" value="1" />
+            <span>Services only exist inside inittab</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q3" value="2" />
+            <span>ps cannot display services</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q3" value="3" />
+            <span>The init system holds the configured intent, while a process can still run after it was stopped</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="init-systems-and-services-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-init-systems-and-services-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The init system records what should run, and the process table shows what is running right now. The two can disagree, and the intended state is the one held by the init system.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-init-systems-and-services-q4" data-type="mcq" data-slug="init-systems-and-services" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Dependents after a restart</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A core service is restarted on a busy machine, and several services that depend on it fail. What is the most likely explanation?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-init-systems-and-services-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q4" value="0" />
+            <span>The dependency order means the restart stopped or stalled the services that rely on it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q4" value="1" />
+            <span>PID 1 reaped the core service by mistake</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q4" value="2" />
+            <span>The kernel ring buffer overflowed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-init-systems-and-services-q4" value="3" />
+            <span>The shell PATH was changed by the restart</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="init-systems-and-services-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-init-systems-and-services-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Services are ordered by dependencies, so restarting a core service can affect those that rely on it. The other explanations do not describe how init systems or the ring buffer behave.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-init-systems-and-services">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">PID 1 is the init system, which starts the boot tasks, runs the services, and collects orphaned processes.</div><div class="takeaways__item">In the inittab format, sysinit runs once at boot and respawn restarts a program each time it exits.</div><div class="takeaways__item">Service management commands need root, but the intended state is held by the init system, so ask it rather than the process table.</div><div class="takeaways__item">Dependency order decides what starts in parallel, and restart limits stop a crashing service from taking the machine.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> wiki.alpinelinux.org/wiki/Alpine_Package_Keeper</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/ld.so.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ld.so(8) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> crontab(5) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/dmesg.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dmesg(1) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/init.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> init(8) - Linux manual page</a><a class="further-reading__link" href="https://systemd.io/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> systemd documentation</a><a class="further-reading__link" href="https://wiki.alpinelinux.org/wiki/OpenRC" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Alpine Linux OpenRC documentation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-init-systems-and-services">
@@ -896,6 +1207,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">PID 1 and its duties</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">inittab: the table format</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Services and their controls</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Runlevels and boot order</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Restarting and supervision</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: read the boot table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-init-systems-and-services">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-init-systems-and-services">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-init-systems-and-services">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1351,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

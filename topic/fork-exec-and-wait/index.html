@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>fork, exec &amp; wait — Command Line In Depth</title>
-  <meta name="description" content="fork, exec &amp; wait: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="Starting a program on Unix is two steps, not one. A process first copies itself with fork , and then the copy replaces its program with exec .">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="fork, exec &amp; wait — Command Line In Depth">
-  <meta property="og:description" content="fork, exec &amp; wait: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="Starting a program on Unix is two steps, not one. A process first copies itself with fork , and then the copy replaces its program with exec .">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/fork-exec-and-wait/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/fork-exec-and-wait.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="fork, exec &amp; wait — Command Line In Depth">
-  <meta name="twitter:description" content="fork, exec &amp; wait: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="Starting a program on Unix is two steps, not one. A process first copies itself with fork , and then the copy replaces its program with exec .">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/fork-exec-and-wait.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "fork, exec & wait",
-  "description": "fork, exec & wait: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "Starting a program on Unix is two steps, not one. A process first copies itself with fork , and then the copy replaces its program with exec .",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/fork-exec-and-wait.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/fork-exec-and-wait/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="fork-exec-and-wait" data-draft>
+    <div class="main__content" id="reader" data-prerendered="fork-exec-and-wait">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Starting a program on Unix is two steps, not one. A process first copies itself with <code>fork</code>, and then the copy replaces its program with <code>exec</code>. The parent waits for the copy to finish and reads its exit status. Almost every command you run goes through this sequence, so it explains the parent and child relationships you saw in the previous unit and why a shell can survive running a program that crashes.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,337 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-fork-exec-and-wait" data-action="quick-jump" data-target="check-slider-fork-exec-and-wait">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-fork-exec-and-wait" data-action="quick-jump" data-target="topic-takeaways-fork-exec-and-wait">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Two system calls, one new process</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Watching the sequence with strace</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>wait and the exit status</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>exec without a fork</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Why the design works</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: connect the pieces</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Two system calls, one new process</h2><p>The <code>fork</code> system call creates a new process that is a copy of the caller. The copy gets a new PID, and its PPID is the PID of the caller. Both processes continue from the same point in the code, and the only difference the call reports is its return value: the parent receives the child PID, and the child receives zero. The child keeps the open file descriptors of the parent, which is how a child inherits its terminal, its pipes, and its redirections.</p><p>The <code>execve</code> system call replaces the memory of the calling process with a new program loaded from a file. The PID does not change, the open file descriptors that are not marked close-on-exec stay open, and the parent relationship remains. Only the program image changes. If <code>execve</code> succeeds, it never returns to the old program. If it fails, it returns an error, which is how a shell learns that a file was not found or not executable.</p><p>Put the two together and you get the usual sequence for running a command. The shell forks. The child sets up its file descriptors, and then calls execve with the path of the program. The parent calls wait and blocks until the child ends.</p><h2 id="topic-sec-2">Watching the sequence with strace</h2><p>The <code>strace</code> program prints the system calls a process makes. Filtering the output to the process-creation calls shows the sequence without the noise of the program itself. The lab has strace installed, and it writes its report to standard error.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">strace <span class="tok-op">-</span>f <span class="tok-op">-</span>e trace<span class="tok-op">=</span>clone<span class="tok-op">,</span>clone3<span class="tok-op">,</span>execve<span class="tok-op">,</span>wait4 bash <span class="tok-op">-</span>c <span class="tok-str">&quot;true&quot;</span> <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span> <span class="tok-op">|</span> tail <span class="tok-op">-</span>n <span class="tok-num">5</span></code></pre></div><p>The exact list depends on the C library and the kernel, so the names may differ on your machine. Look for an execve call that names the program you asked for, and for a process-creation call that comes before it. The <code>-f</code> option follows the children, which is how the trace shows the new process as well as the parent. On many systems the creation call is <code>clone</code> or <code>clone3</code>, because fork is implemented with clone.</p><h2 id="topic-sec-3">wait and the exit status</h2><p>A parent that forks should wait for its child. The <code>wait4</code> and <code>waitpid</code> system calls block until a child exits, and they return the child exit status. The shell does this for every foreground command, and it stores the status in <code>$?</code>. If the parent does not wait, the child stays in the process table as a zombie, which is the subject of a later unit.</p><p>The <code>wait</code> builtin does the same job for background jobs. Run a short program in the background, then wait for its PID and read the status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">1</span> <span class="tok-op">&amp;</span> pid<span class="tok-op">=</span>$<span class="tok-op">!</span>
+wait <span class="tok-str">&quot;$pid&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status=$?&quot;</span></code></pre></div><p>The variable <code>$!</code> holds the PID of the most recent background job, and <code>wait</code> with that PID returns when the job ends. The status printed is zero, because <code>sleep 1</code> succeeded. If the job had failed, the same pattern would report its failure.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A command substitution such as <code>$(sleep 1)</code> also forks. The shell creates a child that writes its output into a pipe, reads that pipe, and waits for the child, which is why a substitution works like a small subshell.</p></div><h2 id="topic-sec-4">exec without a fork</h2><p>The <code>exec</code> builtin runs execve in the shell process itself, with no fork. When you use it with a program name, the shell is replaced by that program and the shell never comes back. This is common at the end of a wrapper script, where the wrapper sets up the environment and then hands control to the real program. The process keeps its PID, so a process manager that watches that PID sees the real program directly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sh <span class="tok-op">-</span>c <span class="tok-str">&quot;exec sleep 1; echo never printed&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;after: $?&quot;</span></code></pre></div><p>The <code>echo</code> inside the quotes never runs, because <code>exec</code> replaced the shell with <code>sleep</code>. The outer shell prints the status of the whole command. The message is missing because the program that would have printed it was never started.</p><h2 id="topic-sec-5">Why the design works</h2><p>Forking before exec is useful because the child can change its environment between the two steps. It can redirect standard output to a file, close descriptors it does not want the program to see, or change its working directory. None of those changes affect the parent. The parent shell keeps its own directory, its own variables, and its own descriptors, and it is still running when the child finishes. This separation is why you can run a crashing program and still have a shell to type the next command in.</p><p>A later lesson in this module shows what a child receives from the parent during this copy, and how signals travel to the children after the fork.</p><h2 id="topic-sec-6">Hands-on: connect the pieces</h2><p>Run these commands in order. The first starts a child process that prints its parent PID. The second runs a background job and waits for it. The third replaces a shell with a program, so the trailing message never appears.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>c <span class="tok-str">&#039;echo child $$ has parent $PPID&#039;</span>
+sleep <span class="tok-num">1</span> <span class="tok-op">&amp;</span> wait $<span class="tok-op">!;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;done $?&quot;</span>
+sh <span class="tok-op">-</span>c <span class="tok-str">&quot;exec true&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status $?&quot;</span></code></pre></div><p>In the first command the child reports its own PID and its parent, which is the bash process that started it. The second command shows the pattern of fork followed by wait in a single line. The third shows that exec gives the shell the exit status of the program that replaced it, and that the outer shell is still there to print it.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-fork-exec-and-wait" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Wait for a child and see exec replace a shell</h2>
+            <p class="build-lab-card__desc">Record the exit status of a background child, then show that exec replaces the shell.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="fork-exec-and-wait" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Wait for a background job and record its status</div>
+                <div class="build-lab-step-card__concept">Start sleep in the background, keep its PID in a variable, then wait for that PID. The status of wait is the status of the child. Save the value in wait.txt in the form status=N. ``<code>bash
+sleep 1 &amp; pid=$!
+wait &quot;$pid&quot;; echo &quot;status=$?&quot; &gt; wait.txt
+</code>`` The sleep succeeds, so the file holds status=0.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Store $! in a variable, then call wait with that variable. The line echo &quot;status=$?&quot; must run right after wait.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="fork-exec-and-wait" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Show that exec replaces the program</div>
+                <div class="build-lab-step-card__concept">Run a shell that replaces itself with sleep. The text after exec never runs, so the output file gets nothing from the inner shell. The outer shell then records the status. ``<code>bash
+sh -c &#039;exec sleep 1; echo never&#039; &gt; exec.txt 2&gt;&amp;1
+echo &quot;status=$?&quot; &gt;&gt; exec.txt
+</code>`` exec.txt should contain one line: status=0. The word never must not appear.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Put exec in front of sleep inside the sh command. Redirect both output streams to exec.txt, then append the status line.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="fork-exec-and-wait" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-fork-exec-and-wait">
+      <section class="check-slider" data-slug="fork-exec-and-wait" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Creating a copy of a process" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: exec inside a shell" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: What execve keeps" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Why a redirection does not stick" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-fork-exec-and-wait-q1" data-type="mcq" data-slug="fork-exec-and-wait" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Creating a copy of a process</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which system call creates a new process that is a copy of the caller?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-fork-exec-and-wait-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q1" value="0" />
+            <span>execve</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q1" value="1" />
+            <span>fork</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q1" value="2" />
+            <span>wait4</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q1" value="3" />
+            <span>_exit</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="fork-exec-and-wait-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-fork-exec-and-wait-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">fork makes a child process that copies the caller with a new PID. execve replaces a process program, wait4 collects a child status, and _exit ends the calling process.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-fork-exec-and-wait-q2" data-type="mcq" data-slug="fork-exec-and-wait" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">exec inside a shell</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A terminal runs: sh -c &quot;exec true&quot;; echo &quot;status $?&quot;. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-fork-exec-and-wait-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q2" value="0" />
+            <span>status 0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q2" value="1" />
+            <span>status 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q2" value="2" />
+            <span>true</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q2" value="3" />
+            <span>Nothing is printed</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="fork-exec-and-wait-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-fork-exec-and-wait-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The exec replaces the inner sh with true, which exits 0. The outer shell is not replaced, so its echo runs and prints status 0.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-fork-exec-and-wait-q3" data-type="mcq" data-slug="fork-exec-and-wait" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What execve keeps</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">When execve succeeds, which property of the process stays the same?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-fork-exec-and-wait-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q3" value="0" />
+            <span>The program image</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q3" value="1" />
+            <span>The PID</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q3" value="2" />
+            <span>The memory contents</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q3" value="3" />
+            <span>The command line arguments</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="fork-exec-and-wait-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-fork-exec-and-wait-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">execve replaces the program image, memory contents, and arguments, but it keeps the PID and the parent relationship. That is why a process manager that watches a PID sees the new program.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-fork-exec-and-wait-q4" data-type="mcq" data-slug="fork-exec-and-wait" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Why a redirection does not stick</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A shell runs ls &gt; out.txt. Why is the shell standard output still the terminal afterward?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-fork-exec-and-wait-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q4" value="0" />
+            <span>The redirection was applied in the forked child, which is separate from the shell</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q4" value="1" />
+            <span>The kernel restores file descriptor 1 after every write</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q4" value="2" />
+            <span>ls wrote to file descriptor 9 instead of 1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-fork-exec-and-wait-q4" value="3" />
+            <span>The shell never opens out.txt at all</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="fork-exec-and-wait-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-fork-exec-and-wait-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The child sets up its descriptors between fork and exec, so the shell itself never changes. Descriptor 9 and a kernel restore are not how redirection works.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-fork-exec-and-wait">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">fork creates a child that is a copy of the caller with a new PID, and execve replaces the child program without changing its PID.</div><div class="takeaways__item">The child inherits open file descriptors from its parent, which is how redirections and pipes are set up before exec.</div><div class="takeaways__item">A parent calls wait to collect the child exit status, and the shell stores it in $?.</div><div class="takeaways__item">The exec builtin replaces the shell itself with a program, so the rest of the script does not run.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/execve.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> execve(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/strace.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> strace(1) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-fork-exec-and-wait">
@@ -896,6 +1216,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Two system calls, one new process</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Watching the sequence with strace</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">wait and the exit status</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">exec without a fork</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Why the design works</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: connect the pieces</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-fork-exec-and-wait">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-fork-exec-and-wait">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-fork-exec-and-wait">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1360,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

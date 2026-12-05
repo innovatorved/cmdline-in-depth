@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Filesystems &amp; mount — Command Line In Depth</title>
-  <meta name="description" content="Filesystems &amp; mount: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="description" content="A filesystem is a structure written onto a device, and mounting is the act of attaching that structure to a directory in your single tree of files.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Filesystems &amp; mount — Command Line In Depth">
-  <meta property="og:description" content="Filesystems &amp; mount: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta property="og:description" content="A filesystem is a structure written onto a device, and mounting is the act of attaching that structure to a directory in your single tree of files.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/filesystems-and-mount/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/filesystems-and-mount.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Filesystems &amp; mount — Command Line In Depth">
-  <meta name="twitter:description" content="Filesystems &amp; mount: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.">
+  <meta name="twitter:description" content="A filesystem is a structure written onto a device, and mounting is the act of attaching that structure to a directory in your single tree of files.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/filesystems-and-mount.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Filesystems & mount",
-  "description": "Filesystems & mount: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity bounds, and.",
+  "description": "A filesystem is a structure written onto a device, and mounting is the act of attaching that structure to a directory in your single tree of files.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/filesystems-and-mount.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/filesystems-and-mount/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="filesystems-and-mount" data-draft>
+    <div class="main__content" id="reader" data-prerendered="filesystems-and-mount">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A filesystem is a structure written onto a device, and mounting is the act of attaching that structure to a directory in your single tree of files. Once you know that <code>/</code> is only one mount among many, the output of <code>df</code>, the contents of <code>/proc/mounts</code>, and the odd behavior of a directory that seems to be empty all start to make sense.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,369 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-filesystems-and-mount" data-action="quick-jump" data-target="check-slider-filesystems-and-mount">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-filesystems-and-mount" data-action="quick-jump" data-target="topic-takeaways-filesystems-and-mount">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>One tree, many filesystems</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>The mount table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Finding the filesystem for a path</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Options that change behavior</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Mounts that come from configuration</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Filesystems are not the same as disks</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: read the mount table</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 12: Disks, Mounts & Archives.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">One tree, many filesystems</h2><p>Unix presents every file under one root directory, <code>/</code>. Nothing in the path tells you where the bytes actually live. A file under <code>/home</code> may be on a disk partition, <code>/tmp</code> may be in RAM, and <code>/proc</code> may not be stored anywhere at all. The system stitches these together with mounts. A mount attaches a filesystem, which is a tree of files and directories, at an existing directory called the mount point.</p><p>After a mount, the directory at the mount point shows the contents of the mounted filesystem. The files that were in that directory before the mount are hidden, not deleted, and they reappear when the filesystem is unmounted. This is why a directory that seems empty can still hold data, and why you should check the mount table when a path behaves strangely.</p><h2 id="topic-sec-2">The mount table</h2><p>The kernel records the mounts that are active in <code>/proc/mounts</code>. Each line has six fields: the source device or name, the mount point, the filesystem type, the mount options, and two legacy fields used by dump and fsck. The file is read-only and always current, which makes it more reliable than the older <code>/etc/mtab</code> that some systems keep for compatibility.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039;$2 == &quot;/&quot; || $2 == &quot;/tmp&quot; { print $2, $3 }&#039;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>mounts</code></pre></div><p>The command prints the mount point and the filesystem type for the root directory and for <code>/tmp</code>. In the lab, <code>/</code> is an overlay filesystem and <code>/tmp</code> is a tmpfs. The next lesson explains both. The field you usually need is the third one, the type, because the type tells you the behavior: whether data survives a reboot, whether writes are allowed, and whether the filesystem is backed by a real disk at all.</p><h2 id="topic-sec-3">Finding the filesystem for a path</h2><p>Given any path, you can ask which filesystem holds it. The <code>findmnt</code> tool from util-linux does this directly. With <code>-T</code> it walks up from the path to the nearest mount point, and with <code>-n</code> and <code>-o</code> it prints only the columns you choose.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">findmnt <span class="tok-op">-</span>n <span class="tok-op">-</span>o TARGET<span class="tok-op">,</span>SOURCE<span class="tok-op">,</span>FSTYPE <span class="tok-op">-</span>T <span class="tok-op">/</span>workspace</code></pre></div><p>In the lab the answer for <code>/workspace</code> is the root mount, because the home directory is not a separate mount. This is an important point. A directory is not a mount just because it is in your home. Only entries in the mount table are mounts.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab has no <code>mount</code> permission for your user. Read the table and learn the commands, but do not try to attach a filesystem yourself. Attaching a filesystem needs root, and on a real system the same mount table is changed by the init system or by <code>/etc/fstab</code> at boot.</p></div><h2 id="topic-sec-4">Options that change behavior</h2><p>The options field controls how a mounted filesystem behaves. The most common are <code>ro</code> for read-only, <code>rw</code> for read-write, <code>noexec</code> to forbid running programs from it, and <code>nosuid</code> to ignore set-user-ID bits. A read-only option applies even to root. If a filesystem is mounted <code>ro</code>, no write system call succeeds on it until it is remounted, regardless of the file permission bits.</p><p>You can read the options of the root mount with one short pipeline. The output is long, because overlay options list directory paths, so the lesson shows only the field count.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">awk <span class="tok-str">&#039;$2 == &quot;/&quot; { print NF, $4 }&#039;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>mounts <span class="tok-op">|</span> cut <span class="tok-op">-</span>c1<span class="tok-op">-</span><span class="tok-num">80</span></code></pre></div><h2 id="topic-sec-5">Mounts that come from configuration</h2><p>Most mounts made at boot come from a file named <code>/etc/fstab</code>. Each line describes one mount: the device or label, the mount point, the filesystem type, the options, and the order in which checks run. The init system reads the file and performs each mount, so the table you see after boot reflects both the file and any mounts someone made by hand since then.</p><p>Editing that file is a privileged change with real consequences. A wrong entry can stop a machine from booting, and a wrong option can make a filesystem read-only with no warning in the programs that use it. Reading the file is harmless, and it tells you what the machine intends to have mounted. Comparing it with the live table is the fastest way to find a mount that failed or was never attempted.</p><p>A mount listed in the file but absent from the table means the mount failed or did not run. A mount present in the table but absent from the file was made by hand, or by a program that calls mount itself. Both cases are easy to see with two read-only commands whose output you can compare.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">/</span>etc<span class="tok-op">/</span>fstab <span class="tok-num">2</span><span class="tok-op">&gt;/</span>dev<span class="tok-op">/</span>null <span class="tok-op">|</span> head <span class="tok-op">-</span><span class="tok-num">5</span>
+wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>mounts</code></pre></div><p>The first command prints the start of the file if it exists, and the second counts the live mounts. Neither one changes anything, which is the kind of inspection you should always do before a change.</p><h2 id="topic-sec-6">Filesystems are not the same as disks</h2><p>The source column in the mount table is not always a device. For tmpfs the source is the word <code>tmpfs</code>, and for overlay it is the word <code>overlay</code>. Both are filesystems implemented in software. A tmpfs keeps its files in memory and a filesystem like ext4 keeps them on a block device, but both are mounted and checked in the same way. When you see a filesystem type, read it as a description of how the data is stored and how the kernel handles requests for it.</p><h2 id="topic-sec-7">Hands-on: read the mount table</h2><p>Use the mount table to answer two questions: what filesystem holds the root, and what filesystem holds <code>/tmp</code>. Compare the answer with what <code>findmnt</code> reports for the same paths. Two independent sources agreeing is the habit that catches mistakes.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">findmnt <span class="tok-op">-</span>n <span class="tok-op">-</span>o TARGET<span class="tok-op">,</span>FSTYPE <span class="tok-op">/</span> <span class="tok-op">/</span>tmp
+awk <span class="tok-str">&#039;$2 == &quot;/tmp&quot; { print $3 }&#039;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>mounts</code></pre></div><p>The root line shows <code>overlay</code> and the <code>/tmp</code> line shows <code>tmpfs</code>. The two commands read different sources, the mount table through the kernel and the findmnt library, and they agree because they describe the same kernel state.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-filesystems-and-mount" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Read the mount table</h2>
+            <p class="build-lab-card__desc">Find the filesystem types of the root and /tmp, then write a small mount report.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="filesystems-and-mount" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the type of the root mount</div>
+                <div class="build-lab-step-card__concept">The mount table is /proc/mounts. Each line has the source, the mount point, the type, and the options. Print the type of the line whose mount point is /, and save it in root-fs.txt. ``<code>bash
+awk &#039;$2 == &quot;/&quot; { print $3 }&#039; /proc/mounts &gt; root-fs.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The mount point is field 2 and the type is field 3. Match field 2 against /.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="filesystems-and-mount" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Find the type of /tmp</div>
+                <div class="build-lab-step-card__concept">Do the same for /tmp. Use findmnt this time, which reads the same kernel data through a different tool. Save the type in tmp-fs.txt. ``<code>bash
+findmnt -n -o FSTYPE /tmp &gt; tmp-fs.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>findmnt -n -o FSTYPE prints only the filesystem type column.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="filesystems-and-mount" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a mount report script</div>
+                <div class="build-lab-step-card__concept">Write a script named mounts.sh that prints the mount point and type of every mount whose type is tmpfs or overlay, one per line, with a space between the two fields. Make it run with bash. ``<code>bash
+cat &gt; mounts.sh &lt;&lt;&#039;EOF&#039;
+#!/bin/bash
+awk &#039;$3 == &quot;tmpfs&quot; || $3 == &quot;overlay&quot; { print $2, $3 }&#039; /proc/mounts
+EOF
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>Filter on field 3 and print fields 2 and 3. The script must print only those two kinds of type.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="filesystems-and-mount" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-filesystems-and-mount">
+      <section class="check-slider" data-slug="filesystems-and-mount" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Where active mounts are listed" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Files under a mount point" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Finding the type of a path" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Missing files after a mount" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-filesystems-and-mount-q1" data-type="mcq" data-slug="filesystems-and-mount" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Where active mounts are listed</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which file lists every active mount with its source, mount point, filesystem type, and options?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filesystems-and-mount-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q1" value="0" />
+            <span>/etc/fstab</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q1" value="1" />
+            <span>/proc/mounts</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q1" value="2" />
+            <span>/sys/block</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q1" value="3" />
+            <span>/etc/passwd</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filesystems-and-mount-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filesystems-and-mount-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">/proc/mounts is the kernel&#039;s live record of active mounts. /etc/fstab lists mounts the system is configured to make, which may differ from what is active now.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-filesystems-and-mount-q2" data-type="mcq" data-slug="filesystems-and-mount" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Files under a mount point</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A filesystem is mounted on a directory that already contained files. What happens to those files while the mount is active?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filesystems-and-mount-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q2" value="0" />
+            <span>They are deleted by the mount operation</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q2" value="1" />
+            <span>They are copied into the new filesystem automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q2" value="2" />
+            <span>They are hidden, and they reappear after the filesystem is unmounted</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q2" value="3" />
+            <span>They are moved to /tmp</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filesystems-and-mount-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filesystems-and-mount-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A mount covers the directory, so the original contents are not visible while it stays mounted. They are not deleted, and nothing is copied or moved by the mount operation.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-filesystems-and-mount-q3" data-type="mcq" data-slug="filesystems-and-mount" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Finding the type of a path</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command prints only the filesystem type of the filesystem that holds /workspace in the lab?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filesystems-and-mount-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q3" value="0" />
+            <span>findmnt -n -o FSTYPE -T /workspace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q3" value="1" />
+            <span>ls -l /workspace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q3" value="2" />
+            <span>du -sh /workspace</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q3" value="3" />
+            <span>cat /sys/block/wda/ro</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filesystems-and-mount-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filesystems-and-mount-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">findmnt with -T walks up to the mount that holds the path, and -n -o FSTYPE prints only the type column. The other commands show file listings, sizes, or device flags rather than the filesystem type.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-filesystems-and-mount-q4" data-type="mcq" data-slug="filesystems-and-mount" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Missing files after a mount</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">The directory /srv/data shows no files, but files you saved there earlier still exist on the disk. What is the most likely explanation?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-filesystems-and-mount-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q4" value="0" />
+            <span>The mount command deleted the files</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q4" value="1" />
+            <span>A filesystem is mounted over /srv/data, which hides the original directory contents</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q4" value="2" />
+            <span>The directory has become a symbolic link to /tmp</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-filesystems-and-mount-q4" value="3" />
+            <span>The kernel moved the files into the page cache</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="filesystems-and-mount-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-filesystems-and-mount-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A mount on top of a directory hides its earlier contents until the mount is removed, and the files are still on the underlying filesystem. The mount does not delete anything, and a symbolic link would show the target&#039;s contents rather than an empty directory.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-filesystems-and-mount">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A mount attaches a filesystem to an existing directory, and the files that were under that directory are hidden, not deleted, until unmount.</div><div class="takeaways__item">/proc/mounts lists every active mount with its source, mount point, filesystem type, and options, and it is always current.</div><div class="takeaways__item">findmnt -T PATH reports the filesystem that holds any path by walking up to the nearest mount point.</div><div class="takeaways__item">Filesystem types such as tmpfs and overlay describe behavior, and they are not always backed by a block device.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) man page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/overlayfs.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Linux kernel docs: filesystems/overlayfs</a><a class="further-reading__link" href="https://www.gnu.org/software/tar/manual/tar.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU tar manual</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man8/mount.8.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mount(8) - Linux manual page</a><a class="further-reading__link" href="https://docs.kernel.org/filesystems/index.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> The Linux kernel documentation: filesystems</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/syscalls.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> syscalls(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-filesystems-and-mount">
@@ -896,6 +1248,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">One tree, many filesystems</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">The mount table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Finding the filesystem for a path</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Options that change behavior</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Mounts that come from configuration</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Filesystems are not the same as disks</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: read the mount table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-filesystems-and-mount">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-filesystems-and-mount">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-filesystems-and-mount">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1396,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

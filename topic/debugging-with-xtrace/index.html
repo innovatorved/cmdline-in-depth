@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Debugging with set -x and PS4 — Command Line In Depth</title>
-  <meta name="description" content="Debugging with set -x and PS4: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="When a script misbehaves, the fastest way to see what happened is to watch it run. The -x option, also called xtrace, prints each command after expansion.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Debugging with set -x and PS4 — Command Line In Depth">
-  <meta property="og:description" content="Debugging with set -x and PS4: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="When a script misbehaves, the fastest way to see what happened is to watch it run. The -x option, also called xtrace, prints each command after expansion.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/debugging-with-xtrace/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/debugging-with-xtrace.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Debugging with set -x and PS4 — Command Line In Depth">
-  <meta name="twitter:description" content="Debugging with set -x and PS4: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="When a script misbehaves, the fastest way to see what happened is to watch it run. The -x option, also called xtrace, prints each command after expansion.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/debugging-with-xtrace.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Debugging with set -x and PS4",
-  "description": "Debugging with set -x and PS4: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "When a script misbehaves, the fastest way to see what happened is to watch it run. The -x option, also called xtrace, prints each command after expansion.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/debugging-with-xtrace.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/debugging-with-xtrace/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="debugging-with-xtrace" data-draft>
+    <div class="main__content" id="reader" data-prerendered="debugging-with-xtrace">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Debugging with set -x and PS4</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 15: Robust Scripts, Traps & Debugging</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>When a script misbehaves, the fastest way to see what happened is to watch it run. The <code>-x</code> option, also called xtrace, prints each command after expansion, just before it runs, with a prefix that you can customize. You see the real arguments, the real values of variables, and the real order of execution, which is exactly what you need when the code looks right but behaves wrong.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,352 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-debugging-with-xtrace" data-action="quick-jump" data-target="check-slider-debugging-with-xtrace">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-debugging-with-xtrace" data-action="quick-jump" data-target="topic-takeaways-debugging-with-xtrace">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Turning tracing on and off</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Tracing one command</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Customizing PS4 with line numbers</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Reading a trace</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Keeping the trace out of the way</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: trace a quoting bug</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 15: Robust Scripts, Traps & Debugging.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Turning tracing on and off</h2><p><code>set -x</code> turns xtrace on for the rest of the script, and <code>set +x</code> turns it off again. The trace goes to standard error, so it does not mix with the normal output of the script. Each traced line begins with the prefix in the variable <code>PS4</code>, which defaults to a plus sign and a space.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">set</span> <span class="tok-op">-</span>x
+name<span class="tok-op">=</span><span class="tok-str">&quot;Ada&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;hello $name&quot;</span>
+<span class="tok-kw">set</span> <span class="tok-op">+</span>x</code></pre></div><p>The trace shows <code>+ name=Ada</code>, then <code>+ echo hello Ada</code>, and the output line <code>hello Ada</code> follows. The trace shows the words after expansion, so the quoted argument has become the separate words that echo received. The last command, <code>set +x</code>, is itself traced once before tracing stops.</p><h2 id="topic-sec-2">Tracing one command</h2><p>You do not have to change the script to trace it. Running <code>bash -x script.sh</code> traces every command from the start. For a single command, <code>bash -x -c</code> works the same way, which is useful for checking a pipeline or a quoted expression without editing a file.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>x <span class="tok-op">-</span>c <span class="tok-str">&#039;a=5; echo &quot;value $a&quot;&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span></code></pre></div><p>The trace includes <code>+ a=5</code> and then <code>+ echo value 5</code>, followed by the output <code>value 5</code>. The redirection merges the trace into the same stream as the output so that you see the lines in order.</p><h2 id="topic-sec-3">Customizing PS4 with line numbers</h2><p>The default prefix tells you nothing about where a line came from. The variable <code>PS4</code> is expanded for every traced line, so you can put <code>LINENO</code> in it, the current line number, and <code>BASH_SOURCE</code> for the file name. Use single quotes around the value so that the expansion happens at trace time, not when you set the variable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">6 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">PS4<span class="tok-op">=</span><span class="tok-str">&#039;+ line ${LINENO}: &#039;</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>x
+x<span class="tok-op">=</span><span class="tok-num">1</span>
+y<span class="tok-op">=</span>$((x <span class="tok-op">+</span> <span class="tok-num">1</span>))
+<span class="tok-kw">set</span> <span class="tok-op">+</span>x
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;y=$y&quot;</span></code></pre></div><p>The trace lines now read <code>+ line 4: x=1</code> and <code>+ line 5: y=...</code>, with the line numbers of the script. The line numbers make a long trace easy to match with the source. Because the trace depends on the variable being set before <code>set -x</code>, define PS4 first.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>A common PS4 for scripts is <code>+ ${BASH_SOURCE[0]}:${LINENO}: ${FUNCNAME[0]:-main}: </code>, which shows the file, line, and function. Keep it in your debugging wrapper rather than in production scripts, because the extra output is noisy.</p></div><h2 id="topic-sec-4">Reading a trace</h2><p>A trace shows the commands after expansion, so the first question to ask is whether the arguments are the ones you meant. Check quoting first, then values, then the order. Variables that were unset in your head often show up as empty words in the trace, and a word that should be one argument but appears as two points to a missing quote.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">v<span class="tok-op">=</span><span class="tok-str">&quot;two words&quot;</span>
+<span class="tok-kw">set</span> <span class="tok-op">-</span>x
+printf <span class="tok-str">&quot;%s\n&quot;</span> $v
+<span class="tok-kw">set</span> <span class="tok-op">+</span>x</code></pre></div><p>The trace shows <code>+ printf %s\n two words</code>, which reveals that the unquoted variable was split into two arguments. The printf then printed two lines. Quoting the variable would have kept the value together.</p><h2 id="topic-sec-5">Keeping the trace out of the way</h2><p>Trace output can be long. Two habits help. First, enable xtrace only around the code you are investigating, with <code>set -x</code> and <code>set +x</code> placed tightly. Second, send the trace to a file by redirecting the whole script with <code>bash -x script.sh 2&gt; trace.log</code>, which keeps the terminal readable. The trace is still written to standard error, so this redirection captures it.</p><h2 id="topic-sec-6">Hands-on: trace a quoting bug</h2><p>Run the block below. It prints a value that contains a space, once unquoted and once quoted. Read the trace before you read the output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">bash <span class="tok-op">-</span>x <span class="tok-op">-</span>c <span class="tok-str">&#039;v=&quot;a  b&quot;; printf &quot;[%s]\n&quot; $v; printf &quot;[%s]\n&quot; &quot;$v&quot;&#039;</span> <span class="tok-num">2</span><span class="tok-op">&gt;&amp;</span><span class="tok-num">1</span></code></pre></div><p>The trace shows the unquoted call with two words, and the quoted call with one. The lab for this unit asks you to capture a trace in a file and to set a PS4 that shows line numbers.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-debugging-with-xtrace" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Trace a script with PS4 line numbers</h2>
+            <p class="build-lab-card__desc">Write a script that traces itself with line numbers, then record a one-line trace in a file.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="debugging-with-xtrace" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Trace with line numbers</div>
+                <div class="build-lab-step-card__concept">Create trace.sh in /workspace. Set PS4 to a prefix that includes LINENO, turn on tracing, run an assignment and an echo, and turn tracing off: ``<code>bash
+cat &gt; trace.sh &lt;&lt;&#039;EOF&#039;
+PS4=&#039;+ line ${LINENO}: &#039;
+set -x
+x=1
+echo &quot;x=$x&quot;
+set +x
+EOF
+</code>`` Run it with its trace sent to a file: bash trace.sh 2&gt; trace.log.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The trace is written to standard error, so redirect standard error to trace.log. The prefix must come from PS4.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="debugging-with-xtrace" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Trace a single command</div>
+                <div class="build-lab-step-card__concept">Run one command with tracing and send its trace to xtrace.log in /workspace. The command runs a shell that assigns a and echoes it: ``<code>bash
+bash -x -c &#039;a=5; echo $a&#039; 2&gt; xtrace.log
+</code>`` Open xtrace.log and find the line that shows the assignment.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The -x option belongs to the bash command, and the trace goes to standard error.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="debugging-with-xtrace" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-debugging-with-xtrace">
+      <section class="check-slider" data-slug="debugging-with-xtrace" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Which option traces commands" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Trace of an unquoted variable" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: PS4 with line numbers" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: What a trace adds to output" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-debugging-with-xtrace-q1" data-type="mcq" data-slug="debugging-with-xtrace" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Which option traces commands</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which set option prints each command after expansion to standard error?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-debugging-with-xtrace-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q1" value="0" />
+            <span>set -x</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q1" value="1" />
+            <span>set -n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q1" value="2" />
+            <span>set -o nounset</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q1" value="3" />
+            <span>set -e</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="debugging-with-xtrace-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-debugging-with-xtrace-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">set -x, also called xtrace, prints each command after expansion with the PS4 prefix. set -n only parses the script, and the other two options control errors and unset variables.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-debugging-with-xtrace-q2" data-type="mcq" data-slug="debugging-with-xtrace" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Trace of an unquoted variable</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With v set to a  b (two spaces), the line set -x then printf &quot;%s\n&quot; $v is run. What does the trace show for the printf line?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-debugging-with-xtrace-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q2" value="0" />
+            <span>printf %s\n &#039;a  b&#039;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q2" value="1" />
+            <span>printf %s\n a b</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q2" value="2" />
+            <span>printf $v</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q2" value="3" />
+            <span>printf %s\n a  b</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="debugging-with-xtrace-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-debugging-with-xtrace-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The trace shows the words after word splitting, so the unquoted variable appears as two separate words, a and b. The quoted form would show one word with both spaces, which is why the trace reveals quoting bugs.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-debugging-with-xtrace-q3" data-type="mcq" data-slug="debugging-with-xtrace" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">PS4 with line numbers</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">PS4 is set to &#039;+ line ${LINENO}: &#039; and then set -x is run. What prefix does the trace of the assignment x=1 on line 3 of the script show?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-debugging-with-xtrace-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q3" value="0" />
+            <span>+ line ${LINENO}: </span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q3" value="1" />
+            <span>line 3: +</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q3" value="2" />
+            <span>+ line 3: </span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q3" value="3" />
+            <span>+ 3: </span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="debugging-with-xtrace-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-debugging-with-xtrace-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">PS4 is expanded for each traced line, so LINENO becomes the current line number, which is 3 here. The unexpanded text and the other formats are not what bash prints.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-debugging-with-xtrace-q4" data-type="mcq" data-slug="debugging-with-xtrace" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What a trace adds to output</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script prints correct results, but a later command receives the wrong arguments. What does xtrace show that normal output does not?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-debugging-with-xtrace-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q4" value="0" />
+            <span>The file permissions of each program</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q4" value="1" />
+            <span>Only the process IDs of child programs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q4" value="2" />
+            <span>The script exit code</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-debugging-with-xtrace-q4" value="3" />
+            <span>The words each command received after expansion, in order</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="debugging-with-xtrace-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-debugging-with-xtrace-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Xtrace shows the exact words each command got after expansion and in execution order, which is what reveals a wrong argument. Normal output shows only what the commands printed, and an exit code is a single number.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-debugging-with-xtrace">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">set -x prints each command after expansion to standard error, which shows the real arguments and the order of execution.</div><div class="takeaways__item">bash -x runs a whole script or bash -x -c runs one command with tracing, which avoids editing the file.</div><div class="takeaways__item">PS4 controls the trace prefix, and placing LINENO in it with single quotes adds line numbers to every traced line.</div><div class="takeaways__item">Read a trace for quoting problems first: an unquoted value that appears as several words shows where word splitting happened.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://www.shellcheck.net/wiki/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> www.shellcheck.net/wiki</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/flock.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> flock(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/mktemp.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> mktemp(1) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: The Set Builtin (xtrace)</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Variables (PS4)</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX): Shell Execution Environment</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-debugging-with-xtrace">
@@ -896,6 +1231,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Turning tracing on and off</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Tracing one command</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Customizing PS4 with line numbers</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Reading a trace</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Keeping the trace out of the way</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: trace a quoting bug</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-debugging-with-xtrace">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-debugging-with-xtrace">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-debugging-with-xtrace">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1375,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

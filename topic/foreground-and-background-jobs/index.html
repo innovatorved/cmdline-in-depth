@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Foreground, Background &amp; Job Control — Command Line In Depth</title>
-  <meta name="description" content="Foreground, Background &amp; Job Control: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A terminal has one foreground job at a time, the job that receives your keyboard. Job control lets the shell move work between the foreground and the.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Foreground, Background &amp; Job Control — Command Line In Depth">
-  <meta property="og:description" content="Foreground, Background &amp; Job Control: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A terminal has one foreground job at a time, the job that receives your keyboard. Job control lets the shell move work between the foreground and the.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/foreground-and-background-jobs/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/foreground-and-background-jobs.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Foreground, Background &amp; Job Control — Command Line In Depth">
-  <meta name="twitter:description" content="Foreground, Background &amp; Job Control: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A terminal has one foreground job at a time, the job that receives your keyboard. Job control lets the shell move work between the foreground and the.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/foreground-and-background-jobs.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Foreground, Background & Job Control",
-  "description": "Foreground, Background & Job Control: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A terminal has one foreground job at a time, the job that receives your keyboard. Job control lets the shell move work between the foreground and the.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/foreground-and-background-jobs.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/foreground-and-background-jobs/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="foreground-and-background-jobs" data-draft>
+    <div class="main__content" id="reader" data-prerendered="foreground-and-background-jobs">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A terminal has one foreground job at a time, the job that receives your keyboard. Job control lets the shell move work between the foreground and the background, pause it, and resume it, without starting a new terminal. The <code>&amp;</code> operator, the <code>jobs</code>, <code>fg</code>, and <code>bg</code> builtins, and Ctrl-Z all use the same mechanism: process groups tied to the terminal.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,346 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-foreground-and-background-jobs" data-action="quick-jump" data-target="check-slider-foreground-and-background-jobs">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-foreground-and-background-jobs" data-action="quick-jump" data-target="topic-takeaways-foreground-and-background-jobs">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Process groups and the terminal</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Starting a job in the background</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Moving jobs with fg and bg</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>wait for background jobs</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Jobs and the terminal close</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Hands-on: start, stop, and collect a job</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Process groups and the terminal</h2><p>Every process belongs to a process group, and related processes are grouped together. A pipeline such as <code>ls | sort</code> is one group, and a shell job with several processes is one group. Each terminal has one foreground process group. Only that group receives the keyboard input and the terminal signals such as SIGINT and SIGTSTP. Any other group that tries to read from the terminal is stopped by the kernel with SIGTTIN, and one that writes with the right setting is stopped with SIGTTOU.</p><p>The shell uses process groups to implement job control. It puts each job in its own group, gives that group the terminal when the job is in the foreground, and takes the terminal back when the job is done or stopped.</p><h2 id="topic-sec-2">Starting a job in the background</h2><p>An ampersand at the end of a command starts it in the background, and the shell returns the prompt at once. The shell prints a job number in brackets and the PID of the job. The <code>jobs</code> builtin lists the jobs of the current shell, with their state and their command line.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span>
+jobs</code></pre></div><p>The output shows the job as <code>Running</code>, with a number such as <code>[1]+</code>. The plus sign marks the current job, which is the default target of <code>fg</code> and <code>bg</code>. A job that is still running keeps writing to the terminal unless you redirect its output, which is why long background jobs usually redirect to a file.</p><h2 id="topic-sec-3">Moving jobs with fg and bg</h2><p>The <code>fg</code> builtin brings a job to the foreground and gives it the terminal. The <code>bg</code> builtin resumes a stopped job in the background. Both take a job spec such as <code>%1</code>, which means job number 1, and <code>%%</code> or <code>%+</code> means the current job. <code>%-</code> means the previous job, and <code>%sleep</code> matches the job whose command starts with that word.</p><p>Ctrl-Z is the usual way to stop a foreground job. The shell reports that the job is stopped, and the job keeps its place in the job table. You can then resume it in the foreground with <code>fg</code> or in the background with <code>bg</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">200</span>
+<span class="tok-comment"># press Ctrl-Z, then:</span>
+jobs
+bg <span class="tok-op">%</span><span class="tok-num">1</span>
+fg <span class="tok-op">%</span><span class="tok-num">1</span></code></pre></div><p>Pressing Ctrl-Z stops the sleep, which then shows as <code>Stopped</code> in <code>jobs</code>. The <code>bg</code> command resumes it in the background, and <code>fg</code> brings it back. The comment line is there to remind you where the key press belongs, because a script cannot press a key.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>Job control is a feature of interactive shells. A non-interactive bash, such as one that runs a script, does not print job messages unless you turn on monitor mode with <code>set -m</code>. The job commands still exist, but the scripts you run in the lab work without them.</p></div><h2 id="topic-sec-4">wait for background jobs</h2><p>The <code>wait</code> builtin is the script-friendly way to join background work. With no arguments it waits for every background child of the current shell. With a PID or a job spec it waits for that one job and returns its status. This is the same wait that the previous unit described at the system call level.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">1</span> <span class="tok-op">&amp;</span>
+sleep <span class="tok-num">2</span> <span class="tok-op">&amp;</span>
+wait
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;all done&quot;</span></code></pre></div><p>The final message appears only after both sleeps finish, because <code>wait</code> with no arguments blocks until all background children have exited. The total time is about two seconds, not three, because the two sleeps overlap.</p><h2 id="topic-sec-5">Jobs and the terminal close</h2><p>A job runs under the shell that started it. When that shell exits, the job may be left running with the shell as its parent, or it may receive a SIGHUP, depending on how the shell was set up. The next unit covers the tools for keeping a job alive after you close the terminal, including <code>nohup</code> and <code>disown</code>.</p><p>Job control also changes how you should think about output. A job in the background that writes to the terminal interrupts whatever you are typing, so long jobs should write to a file. A job that tries to read from the terminal while it is in the background is stopped by the kernel, which is why a background command that expects input appears to hang. Redirect its input from a file or from /dev/null, and redirect its output to a log, and the job can run without holding the terminal at all.</p><p>The job table is local to one shell. A job started in one terminal is invisible to the shell in another terminal, even when both shells run as the same user. If you close the shell that owns a job, the job is no longer in any job table, and only ps can find it. Remember the PID of anything you start in the background, and write it to a file if you expect to come back to it later.</p><h2 id="topic-sec-6">Hands-on: start, stop, and collect a job</h2><p>In the lab, start a background sleep, record its PID, and confirm with <code>ps</code> that it is running. Then wait for it to finish, which here means sending it SIGTERM and collecting its status.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span> <span class="tok-kw">echo</span> $<span class="tok-op">!</span> <span class="tok-op">&gt;</span> job<span class="tok-op">.</span>pid
+ps <span class="tok-op">-</span>o pid<span class="tok-op">,</span>stat<span class="tok-op">,</span>args <span class="tok-op">-</span>p <span class="tok-str">&quot;$(cat job.pid)&quot;</span>
+kill <span class="tok-str">&quot;$(cat job.pid)&quot;</span>
+wait <span class="tok-str">&quot;$(cat job.pid)&quot;</span><span class="tok-op">;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status $?&quot;</span></code></pre></div><p>The <code>ps</code> line shows the state <code>S</code> and the command <code>sleep 300</code>. After the kill, the status is 143. The job went through the same states that the foreground jobs go through, but it started in the background and was never stopped by a key.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-foreground-and-background-jobs" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Start background jobs and join them</h2>
+            <p class="build-lab-card__desc">Start a background job and record its PID, then wait for two jobs at once.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="foreground-and-background-jobs" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Start a sleep in the background</div>
+                <div class="build-lab-step-card__concept">Add an ampersand to start sleep 300 in the background, then save its PID in job.pid. The process keeps running while you type other commands. ``<code>bash
+sleep 300 &amp; echo $! &gt; job.pid
+</code>`` You can confirm it with ps -o args= -p &quot;$(cat job.pid)&quot;, which prints the sleep command.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use an ampersand after sleep 300, then echo $! into job.pid.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="foreground-and-background-jobs" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Wait for two background jobs</div>
+                <div class="build-lab-step-card__concept">Start two one-second sleeps, keep each PID in its own variable, and call wait with both PIDs. When wait returns, write joined followed by the status of wait into joined.txt. ``<code>bash
+sleep 1 &amp; p1=$!
+sleep 1 &amp; p2=$!
+wait $p1 $p2
+echo &quot;joined $?&quot; &gt; joined.txt
+</code>`` The file should contain: joined 0</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Store each PID with $! right after starting its job. Pass both variables to a single wait.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="foreground-and-background-jobs" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-foreground-and-background-jobs">
+      <section class="check-slider" data-slug="foreground-and-background-jobs" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Listing jobs" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Resuming a stopped job" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Two background sleeps" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Background job reads the terminal" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-foreground-and-background-jobs-q1" data-type="mcq" data-slug="foreground-and-background-jobs" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Listing jobs</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which builtin lists the jobs of the current shell with their states?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-foreground-and-background-jobs-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q1" value="0" />
+            <span>fg</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q1" value="1" />
+            <span>jobs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q1" value="2" />
+            <span>bg</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q1" value="3" />
+            <span>wait</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="foreground-and-background-jobs-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-foreground-and-background-jobs-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">jobs prints the job table. fg and bg move jobs between foreground and background, and wait blocks until jobs finish without listing them.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-foreground-and-background-jobs-q2" data-type="mcq" data-slug="foreground-and-background-jobs" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Resuming a stopped job</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You press Ctrl-Z while sleep 200 runs in the foreground. Which command resumes it in the background?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-foreground-and-background-jobs-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q2" value="0" />
+            <span>fg %1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q2" value="1" />
+            <span>kill -STOP %1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q2" value="2" />
+            <span>wait %1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q2" value="3" />
+            <span>bg %1</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="foreground-and-background-jobs-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-foreground-and-background-jobs-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">bg resumes a stopped job in the background. fg resumes it in the foreground, and sending STOP or waiting does not resume a stopped job.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-foreground-and-background-jobs-q3" data-type="mcq" data-slug="foreground-and-background-jobs" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Two background sleeps</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A terminal runs sleep 1 &amp; sleep 2 &amp;, then wait, then echo done. When does done print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-foreground-and-background-jobs-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q3" value="0" />
+            <span>Immediately</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q3" value="1" />
+            <span>After about one second</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q3" value="2" />
+            <span>After about two seconds</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q3" value="3" />
+            <span>After about three seconds</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="foreground-and-background-jobs-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-foreground-and-background-jobs-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The two sleeps run at the same time, and wait returns only after both finish. The total is about the longer of the two, which is two seconds.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-foreground-and-background-jobs-q4" data-type="mcq" data-slug="foreground-and-background-jobs" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Background job reads the terminal</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A background job tries to read from the terminal. What does the kernel do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-foreground-and-background-jobs-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q4" value="0" />
+            <span>It sends SIGKILL to the job</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q4" value="1" />
+            <span>It sends SIGTTIN, which stops the job</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q4" value="2" />
+            <span>It closes the terminal for every job</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-foreground-and-background-jobs-q4" value="3" />
+            <span>It lets the job read normally</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="foreground-and-background-jobs-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-foreground-and-background-jobs-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Only the foreground process group may read the terminal, so a background read triggers SIGTTIN, which stops the job. The job can then be brought to the foreground with fg.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-foreground-and-background-jobs">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">Each terminal has one foreground process group, which receives keyboard input and terminal signals such as SIGINT and SIGTSTP.</div><div class="takeaways__item">An ampersand starts a job in the background, jobs lists them, and fg and bg move a job between the foreground and the background.</div><div class="takeaways__item">Ctrl-Z stops the foreground job, and fg or bg resumes it, so a stopped job keeps its place in the job table.</div><div class="takeaways__item">wait joins background jobs in a script, and job control messages appear only in interactive shells or after set -m.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Job Control</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man3/termios.3.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> termios(3) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-foreground-and-background-jobs">
@@ -896,6 +1225,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Process groups and the terminal</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Starting a job in the background</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Moving jobs with fg and bg</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">wait for background jobs</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Jobs and the terminal close</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Hands-on: start, stop, and collect a job</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-foreground-and-background-jobs">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-foreground-and-background-jobs">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-foreground-and-background-jobs">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1369,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

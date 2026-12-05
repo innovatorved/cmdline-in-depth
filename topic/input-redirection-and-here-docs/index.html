@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Input Redirection, Here-Docs &amp; Here-Strings — Command Line In Depth</title>
-  <meta name="description" content="Input Redirection, Here-Docs &amp; Here-Strings: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="Input redirection points standard input at a file, so a program reads the file as if someone had typed it. Here-documents and here-strings go one step.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Input Redirection, Here-Docs &amp; Here-Strings — Command Line In Depth">
-  <meta property="og:description" content="Input Redirection, Here-Docs &amp; Here-Strings: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="Input redirection points standard input at a file, so a program reads the file as if someone had typed it. Here-documents and here-strings go one step.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/input-redirection-and-here-docs/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/input-redirection-and-here-docs.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Input Redirection, Here-Docs &amp; Here-Strings — Command Line In Depth">
-  <meta name="twitter:description" content="Input Redirection, Here-Docs &amp; Here-Strings: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="Input redirection points standard input at a file, so a program reads the file as if someone had typed it. Here-documents and here-strings go one step.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/input-redirection-and-here-docs.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Input Redirection, Here-Docs & Here-Strings",
-  "description": "Input Redirection, Here-Docs & Here-Strings: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "Input redirection points standard input at a file, so a program reads the file as if someone had typed it. Here-documents and here-strings go one step.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/input-redirection-and-here-docs.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/input-redirection-and-here-docs/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="input-redirection-and-here-docs" data-draft>
+    <div class="main__content" id="reader" data-prerendered="input-redirection-and-here-docs">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Input redirection points standard input at a file, so a program reads the file as if someone had typed it. Here-documents and here-strings go one step further and let a script supply a block of text directly, without a separate file. Together they let you feed a command exactly the input it expects, in the place where the command appears.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,392 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-input-redirection-and-here-docs" data-action="quick-jump" data-target="check-slider-input-redirection-and-here-docs">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-input-redirection-and-here-docs" data-action="quick-jump" data-target="topic-takeaways-input-redirection-and-here-docs">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Reading from a file with &lt;</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Here-documents</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Expansion inside a here-document</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Here-strings</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Reading a file once, one line at a time</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Feeding a program that reads a prompt</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Hands-on: write a template</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 7: Streams, Redirection & Pipes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Reading from a file with &lt;</h2><p>The operator <code>&lt;</code> connects a file to standard input. The command does not see a file name, only a stream of bytes from slot 0. Many programs accept a file argument as well, but programs that only read standard input, such as <code>tr</code> and <code>wc</code> in its default form, need redirection to read a file at all.</p><p>Redirecting input is the cleanest way to read a file without the program knowing its name. The count below is the same whether <code>wc</code> is given the name or the content through slot 0. The difference is only that the second form leaves no file name in the output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;a\nb\nc\n&#039;</span> <span class="tok-op">&gt;</span> letters<span class="tok-op">.</span>txt
+wc <span class="tok-op">-</span>l <span class="tok-op">&lt;</span> letters<span class="tok-op">.</span>txt
+wc <span class="tok-op">-</span>l letters<span class="tok-op">.</span>txt</code></pre></div><p>The first command prints a bare <code>3</code>, because <code>wc</code> received only the number of lines and had no name to print. The second prints <code>3 letters.txt</code>, because it was given the file name. Scripts often use the bare form, since it is easier to capture.</p><h2 id="topic-sec-2">Here-documents</h2><p>A here-document is a block of text that becomes standard input for a command. It starts with <code>&lt;&lt;</code> followed by a delimiter word, and it ends at a line that holds only that word. Everything between is passed to the command. Here-documents make a script self-contained, because a configuration template or a SQL snippet can live next to the code that uses it.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&lt;&lt;</span>EOF
+hello from a here<span class="tok-op">-</span>doc
+the second line
+EOF</code></pre></div><p>The output is the two lines between the markers, printed by <code>cat</code>. The text is written out exactly as typed, but with one important caveat: unless the delimiter is quoted, the shell expands variables and command substitutions inside the block before the command sees them.</p><h2 id="topic-sec-3">Expansion inside a here-document</h2><p>Unquoted delimiters allow expansion, and quoted delimiters turn it off. Quoting can be done by writing the delimiter in single quotes, double quotes, or with a backslash in front. This choice changes the meaning of every <code>$</code> inside the block.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">7 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash">name<span class="tok-op">=</span>Ada
+cat <span class="tok-op">&lt;&lt;</span>EOF
+hi $name
+EOF
+cat <span class="tok-op">&lt;&lt;</span><span class="tok-str">&#039;EOF&#039;</span>
+hi $name
+EOF</code></pre></div><p>The first block prints <code>hi Ada</code>, because <code>$name</code> was expanded. The second prints <code>hi $name</code> literally, because the delimiter was quoted. Use the quoted form when the text contains shell syntax you want to keep intact, such as a template with dollar signs for another tool.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>With <code>&lt;&lt;-</code>, bash removes leading tab characters from each line of the block, so you can indent a here-document inside a function. The delimiter line may also be indented with tabs. Spaces are not removed.</p></div><h2 id="topic-sec-4">Here-strings</h2><p>A here-string is a shorter form for a single line of input. The operator <code>&lt;&lt;&lt;</code> takes one word, expands it, and feeds it to standard input with a newline added at the end. It is the right choice when the input is a value you already have in a variable.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">read <span class="tok-op">-</span>r first rest <span class="tok-op">&lt;&lt;&lt;</span> <span class="tok-str">&quot;alpha beta gamma&quot;</span>
+<span class="tok-kw">echo</span> <span class="tok-str">&quot;$first|$rest&quot;</span></code></pre></div><p>The output is <code>alpha|beta gamma</code>. The <code>read</code> builtin read one line from standard input, split it on whitespace, and stored the first word in <code>first</code> and the remainder in <code>rest</code>. A here-string avoided writing a temporary file.</p><h2 id="topic-sec-5">Reading a file once, one line at a time</h2><p>A file used as standard input has one offset, and every reader shares it. When a loop reads a file line by line, each read consumes the next line and the offset advances. When the loop finishes, the offset is at the end, and a second loop over the same redirection reads nothing unless you reopen the file. Reopening is the simple fix: each redirection opens the file again from the beginning.</p><p>This also explains why a command given a redirection in a loop body behaves differently from one given it once. The redirection on the loop applies to all iterations together, while a redirection inside the body applies to each iteration. Choose the placement deliberately, because a misplaced redirection is one of the more confusing bugs to track down.</p><pre><code class=&quot;language-bash&quot;>printf &#39;x\ny\n&#39; &gt; two.txt
+while read -r a; do echo &quot;first: $a&quot;; done &lt; two.txt
+while read -r b; do echo &quot;second: $b&quot;; done &lt; two.txt</code></pre><p>Both loops print both lines, because each redirection opens <code>two.txt</code> from the start.</p><h2 id="topic-sec-6">Feeding a program that reads a prompt</h2><p>Here-documents are also a clean way to answer a program that normally reads a line at a time from a terminal. The program reads each line from slot 0 exactly as if you had typed it, so you can script an interactive session in a repeatable way. This works for tools that read standard input without checking whether it is a terminal.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">while</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;got: $line&quot;</span><span class="tok-op">;</span> <span class="tok-kw">done</span> <span class="tok-op">&lt;&lt;</span>EOF
+first
+second
+EOF</code></pre></div><p>The loop prints <code>got: first</code> and <code>got: second</code>. The here-document is attached to the whole <code>while</code> loop, so every <code>read</code> inside the loop consumes the next line of the block.</p><h2 id="topic-sec-7">Hands-on: write a template</h2><p>Create a small configuration file with a here-document, using a quoted delimiter so that the placeholder stays literal. Then check the file with cat.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">5 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cat <span class="tok-op">&gt;</span> settings<span class="tok-op">.</span>conf <span class="tok-op">&lt;&lt;</span><span class="tok-str">&#039;END&#039;</span>
+host<span class="tok-op">=</span>${HOST}
+port<span class="tok-op">=</span><span class="tok-num">8080</span>
+END
+cat settings<span class="tok-op">.</span>conf</code></pre></div><p>The file contains the literal line <code>host=${HOST}</code>, because the delimiter was quoted. Notice that the redirection to <code>settings.conf</code> and the here-document both belong to the same command, <code>cat</code>.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-input-redirection-and-here-docs" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 3 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Feed a command from a block</h2>
+            <p class="build-lab-card__desc">Write a config with a here-document, read a here-string, and count with input redirection.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="input-redirection-and-here-docs" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Write a template with a quoted delimiter</div>
+                <div class="build-lab-step-card__concept">Create config.txt with two lines. Quote the delimiter so that the placeholder stays literal: ``<code>bash
+cat &gt; config.txt &lt;&lt;&#039;END&#039;
+host=${HOST}
+port=8080
+END
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>The quotes around END stop the shell from expanding the dollar sign.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="input-redirection-and-here-docs" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Split a value with a here-string</div>
+                <div class="build-lab-step-card__concept">Read the words of a string into two variables with a here-string, then save the first word: ``<code>bash
+read -r first rest &lt;&lt;&lt; &quot;alpha beta gamma&quot;
+echo &quot;$first&quot; &gt; first.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>read with two names stores the first word in the first name and the rest in the second.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="input-redirection-and-here-docs" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">03</span>
+                </div>
+                <div class="build-lab-step-card__title">Count lines without the file name</div>
+                <div class="build-lab-step-card__concept">letters.txt has three lines. Count them with input redirection and save only the number: ``<code>bash
+wc -l &lt; letters.txt &gt; count.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 3</summary>
+                    <pre><code>With &lt; the file name never reaches wc, so the output is just the number.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 3 of 3 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="input-redirection-and-here-docs" data-mode="guided" data-step-index="2">
+                  Start step 3 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-input-redirection-and-here-docs">
+      <section class="check-slider" data-slug="input-redirection-and-here-docs" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: What a here-string does" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Quoted delimiter" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Counting with a redirected input" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Making a here-document expand" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-input-redirection-and-here-docs-q1" data-type="mcq" data-slug="input-redirection-and-here-docs" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">What a here-string does</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">What does the operator &lt;&lt;&lt; do?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-input-redirection-and-here-docs-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q1" value="0" />
+            <span>Appends standard input to a file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q1" value="1" />
+            <span>Feeds one expanded word to standard input, with a newline added</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q1" value="2" />
+            <span>Reads a file into a shell variable</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q1" value="3" />
+            <span>Redirects standard error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="input-redirection-and-here-docs-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-input-redirection-and-here-docs-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A here-string takes one word, expands it, and supplies it as standard input with a trailing newline. It does not read a file or redirect standard error.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-input-redirection-and-here-docs-q2" data-type="mcq" data-slug="input-redirection-and-here-docs" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Quoted delimiter</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">With name=Ada set, what does cat &lt;&lt;&#039;EOF&#039; print for the block hi $name then EOF?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-input-redirection-and-here-docs-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q2" value="0" />
+            <span>hi Ada</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q2" value="1" />
+            <span>hi $name</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q2" value="2" />
+            <span>hi</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q2" value="3" />
+            <span>An error, because the delimiter is quoted</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="input-redirection-and-here-docs-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-input-redirection-and-here-docs-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A quoted delimiter turns off expansion inside the here-document, so the text is printed literally. An unquoted EOF would have printed hi Ada.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-input-redirection-and-here-docs-q3" data-type="mcq" data-slug="input-redirection-and-here-docs" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Counting with a redirected input</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">letters.txt has three lines. What does wc -l &lt; letters.txt print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-input-redirection-and-here-docs-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q3" value="0" />
+            <span>3 letters.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q3" value="1" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q3" value="2" />
+            <span>letters.txt</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q3" value="3" />
+            <span>0</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="input-redirection-and-here-docs-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-input-redirection-and-here-docs-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">With input redirection wc reads standard input and receives no file name, so it prints only the count. Passing the file name as an argument would add it to the output.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-input-redirection-and-here-docs-q4" data-type="mcq" data-slug="input-redirection-and-here-docs" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Making a here-document expand</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A script needs a here-document that expands $HOME inside the block. Which change to the delimiter line achieves that?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-input-redirection-and-here-docs-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q4" value="0" />
+            <span>Quote the delimiter with single quotes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q4" value="1" />
+            <span>Use &lt;&lt;- instead of &lt;&lt;</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q4" value="2" />
+            <span>Use an unquoted delimiter such as EOF</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-input-redirection-and-here-docs-q4" value="3" />
+            <span>Put a backslash in front of the first line</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="input-redirection-and-here-docs-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-input-redirection-and-here-docs-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">An unquoted delimiter allows parameter expansion inside the block. Quoting the delimiter does the opposite, and &lt;&lt;- only removes leading tabs.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-input-redirection-and-here-docs">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A < redirection makes a file the standard input of a command, so the program reads bytes without knowing the file name.</div><div class="takeaways__item">A here-document supplies a block of text as standard input, and it ends at a line that matches the delimiter.</div><div class="takeaways__item">An unquoted delimiter allows $ expansion inside the block, and a quoted delimiter keeps the text literal.</div><div class="takeaways__item">A here-string with <<< feeds one expanded word to standard input and adds a newline.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Here Documents</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Here Strings</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: wc invocation</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-input-redirection-and-here-docs">
@@ -896,6 +1271,50 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Reading from a file with &lt;</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Here-documents</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Expansion inside a here-document</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Here-strings</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Reading a file once, one line at a time</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Feeding a program that reads a prompt</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Hands-on: write a template</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-input-redirection-and-here-docs">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-input-redirection-and-here-docs">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-input-redirection-and-here-docs">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1419,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

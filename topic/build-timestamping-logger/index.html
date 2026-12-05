@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Build: A Timestamping Logger — Command Line In Depth</title>
-  <meta name="description" content="Build: A Timestamping Logger: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="description" content="In this build you will write a small filter that reads lines from standard input and writes each one back with a timestamp in front.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Build: A Timestamping Logger — Command Line In Depth">
-  <meta property="og:description" content="Build: A Timestamping Logger: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta property="og:description" content="In this build you will write a small filter that reads lines from standard input and writes each one back with a timestamp in front.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/build-timestamping-logger/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-timestamping-logger.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build: A Timestamping Logger — Command Line In Depth">
-  <meta name="twitter:description" content="Build: A Timestamping Logger: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics, complexity.">
+  <meta name="twitter:description" content="In this build you will write a small filter that reads lines from standard input and writes each one back with a timestamp in front.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/build-timestamping-logger.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Build: A Timestamping Logger",
-  "description": "Build: A Timestamping Logger: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics, complexity.",
+  "description": "In this build you will write a small filter that reads lines from standard input and writes each one back with a timestamp in front.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/build-timestamping-logger.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/build-timestamping-logger/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="build-timestamping-logger" data-draft>
+    <div class="main__content" id="reader" data-prerendered="build-timestamping-logger">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">Build: A Timestamping Logger</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 7: Streams, Redirection & Pipes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>In this build you will write a small filter that reads lines from standard input and writes each one back with a timestamp in front. It is short, but it exercises everything in this module: standard input, standard output, standard error, redirection, and pipelines. The filter can sit at the end of any command, which makes it a useful tool to keep in your personal toolbox.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,338 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-build-timestamping-logger" data-action="quick-jump" data-target="check-slider-build-timestamping-logger">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-build-timestamping-logger" data-action="quick-jump" data-target="topic-takeaways-build-timestamping-logger">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>What you will build</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Test cases</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Design notes</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Handling standard input and a file argument</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>A reference solution</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Checking your work</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 7: Streams, Redirection & Pipes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">What you will build</h2><p>Write a script named <code>stamp.sh</code> in your lab home directory. It reads standard input one line at a time. For each line it writes the current time in the form <code>HH:MM:SS</code>, a space, and then the line itself, all to standard output. The script must keep the line exactly as it was, including leading spaces and backslashes, so it does not split or trim the text.</p><p>The script should accept an optional file name. When a file is given, it reads that file instead of standard input. If the file cannot be read, it prints an error to standard error and exits with status 1. With no argument and nothing on standard input, it exits with status 0 and prints nothing.</p><h2 id="topic-sec-2">Test cases</h2><p>A good logger is defined by its edge cases, so write the tests before the script. The first test is a normal three-line input, where each output line should begin with a timestamp followed by the original text. The second test is a line with leading spaces, which must keep them after the timestamp. The third test is a missing file, where the status must be 1 and the error must go to standard error, not to the output.</p><p>Run each test in a pipeline and check the result. Use <code>printf</code> to generate the input, because it gives exact control over every byte, including tabs and newlines.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">printf <span class="tok-str">&#039;first\n  indented\nlast\n&#039;</span> <span class="tok-op">|</span> bash stamp<span class="tok-op">.</span>sh</code></pre></div><p>A correct run prints three lines, each starting with a time such as <code>10:04:05</code>. The second line still begins with two spaces after the timestamp, which proves that the script did not trim the input.</p><h2 id="topic-sec-3">Design notes</h2><p>The core of the script is a loop that reads lines. Use <code>while IFS= read -r line</code>. The empty <code>IFS</code> keeps leading and trailing spaces, and <code>-r</code> stops read from treating backslashes as escapes. Without these two details the logger silently changes the data it is supposed to record.</p><p>For the timestamp, use <code>date +%H:%M:%S</code>. Call date once per line, which is simple and fast enough for a learning build. Print the line with <code>printf</code> rather than <code>echo</code>, because echo handles backslashes differently across shells, and printf with an explicit format is predictable.</p><div class="callout callout--tip"><div class="callout__title">Tip</div><p>Send the usage and file errors to standard error with <code>&gt;&amp;2</code>. The data stream must stay clean, because the logger may be placed in the middle of a pipeline.</p></div><h2 id="topic-sec-4">Handling standard input and a file argument</h2><p>The logger has two sources of data, standard input and an optional file. The cleanest design chooses the source once, at the top of the script, and then runs one loop that reads from it. Using the path /dev/stdin as the default source keeps the loop identical in both cases, because the redirection at the end of the loop works for a file name as well.</p><p>Keep the argument check simple. Test that the file is readable before the loop starts, so a bad name fails with a clear message and status 1 rather than producing half an output stream. A pipeline that reads from the logger expects complete lines, and a partial run would be worse than none.</p><h2 id="topic-sec-5">A reference solution</h2><p>The reference below is one correct version. Try your own before reading it, and compare the output on the three test cases.</p><div class="code-block code-block--collapsible code-block--collapsed"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">12 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="false" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Expand</span>
+      <span class="code-block__chevron">▼</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-comment">#!/bin/bash</span>
+<span class="tok-kw">in</span><span class="tok-op">=/</span>dev<span class="tok-op">/</span>stdin
+<span class="tok-kw">if</span> [ $<span class="tok-comment"># -ge 1 ]; then</span>
+  <span class="tok-kw">if</span> [ <span class="tok-op">!</span> <span class="tok-op">-</span>r <span class="tok-str">&quot;$1&quot;</span> ]<span class="tok-op">;</span> <span class="tok-kw">then</span>
+    <span class="tok-kw">echo</span> <span class="tok-str">&quot;cannot read $1&quot;</span> <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span>
+    <span class="tok-kw">exit</span> <span class="tok-num">1</span>
+  <span class="tok-kw">fi</span>
+  <span class="tok-kw">in</span><span class="tok-op">=</span>$<span class="tok-num">1</span>
+<span class="tok-kw">fi</span>
+<span class="tok-kw">while</span> IFS<span class="tok-op">=</span> read <span class="tok-op">-</span>r line<span class="tok-op">;</span> <span class="tok-kw">do</span>
+  printf <span class="tok-str">&#039;%s %s\n&#039;</span> <span class="tok-str">&quot;$(date +%H:%M:%S)&quot;</span> <span class="tok-str">&quot;$line&quot;</span>
+<span class="tok-kw">done</span> <span class="tok-op">&lt;</span> <span class="tok-str">&quot;$in&quot;</span></code></pre></div><p>The script defaults to standard input, checks the file when one is given, and reads through the chosen source with a redirection at the end of the loop. The printf format keeps the line intact, and the timestamp comes from date. Errors go to standard error and set the status.</p><h2 id="topic-sec-6">Checking your work</h2><p>Run the three tests and note the exit status of each one with <code>echo $?</code>. Confirm that the error case writes nothing to standard output by sending standard output to a file and checking its size. Finally, put the logger in a pipeline after a command that produces output, such as <code>ls</code>, and watch the timestamps appear. A logger that passes three tests and handles a pipe is ready to use.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-build-timestamping-logger" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Build the logger</h2>
+            <p class="build-lab-card__desc">Write stamp.sh, then check how it handles a missing file.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="build-timestamping-logger" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Write stamp.sh</div>
+                <div class="build-lab-step-card__concept">Write stamp.sh so that it prefixes each line of standard input with the current time in HH:MM:SS. It also accepts an optional file name to read instead of standard input, and exits with status 1 with a message on standard error if that file cannot be read. Keep each line exact, then run it on three lines, one of which is indented: ``<code>bash
+printf &#039;first\n  indented\nlast\n&#039; | bash stamp.sh &gt; stamped.txt
+</code>`` The output must have three lines, and the indented line must keep its two leading spaces after the time.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Use while IFS= read -r line to keep each line exact, and printf with a format to print the time and the line.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-timestamping-logger" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Check the missing-file path</div>
+                <div class="build-lab-step-card__concept">Run the logger on a file that does not exist. Save its standard output, its standard error, and its status: ``<code>bash
+bash stamp.sh nope.txt &gt; m.out 2&gt; m.err
+echo $? &gt; m.status
+</code>`` The status should be 1, the standard output should be empty, and the error should be on standard error.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Check that the file is readable before the loop starts.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="build-timestamping-logger" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-build-timestamping-logger">
+      <section class="check-slider" data-slug="build-timestamping-logger" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Read option for literal lines" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Keeping leading spaces" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Status for an unreadable file" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: printf over echo" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-build-timestamping-logger-q1" data-type="mcq" data-slug="build-timestamping-logger" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Read option for literal lines</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which option to the read builtin stops backslashes from being treated as escape characters?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-timestamping-logger-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q1" value="0" />
+            <span>-n</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q1" value="1" />
+            <span>-r</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q1" value="2" />
+            <span>-s</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q1" value="3" />
+            <span>-e</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-timestamping-logger-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-timestamping-logger-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">-r makes read treat backslashes literally. Combined with IFS= it preserves each line exactly, which a logger needs.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-timestamping-logger-q2" data-type="mcq" data-slug="build-timestamping-logger" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Keeping leading spaces</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run IFS= read -r line &lt;&lt;&lt; &#039;  pad&#039; and then echo &quot;[$line]&quot;. What is printed?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-timestamping-logger-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q2" value="0" />
+            <span>[pad]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q2" value="1" />
+            <span>[  pad]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q2" value="2" />
+            <span>[]</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q2" value="3" />
+            <span>An error</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-timestamping-logger-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-timestamping-logger-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">With IFS empty, read keeps the leading spaces, so the variable holds two spaces and pad. Leaving IFS at its default would strip them.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-timestamping-logger-q3" data-type="mcq" data-slug="build-timestamping-logger" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Status for an unreadable file</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">According to the build spec, which exit status should the logger return when the named input file cannot be read?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-timestamping-logger-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q3" value="0" />
+            <span>0</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q3" value="1" />
+            <span>1</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q3" value="2" />
+            <span>2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q3" value="3" />
+            <span>127</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-timestamping-logger-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-timestamping-logger-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The spec asks for status 1 on an unreadable file, with the error sent to standard error. Status 127 means a command was not found.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-build-timestamping-logger-q4" data-type="mcq" data-slug="build-timestamping-logger" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">printf over echo</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does the reference logger print each line with printf rather than echo?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-build-timestamping-logger-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q4" value="0" />
+            <span>echo cannot print spaces</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q4" value="1" />
+            <span>printf takes an explicit format, so the bytes of each line come out predictably</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q4" value="2" />
+            <span>echo is slower than printf</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-build-timestamping-logger-q4" value="3" />
+            <span>printf writes to standard error by default</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="build-timestamping-logger-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-build-timestamping-logger-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">echo&#039;s handling of backslashes and options varies between shells, while printf with a fixed format string behaves the same way everywhere. The other options are not true.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-build-timestamping-logger">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A filter reads standard input line by line, and while IFS= read -r keeps each line intact.</div><div class="takeaways__item">Put errors on standard error and keep standard output for data, so the filter works in any pipeline.</div><div class="takeaways__item">Use printf with an explicit format rather than echo when the exact bytes of a line matter.</div><div class="takeaways__item">Test with inputs that have leading spaces, backslashes, and a missing file before you trust a filter.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup(2) man page</a>
+            <a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Bash Reference Manual: Shell Builtin Commands (read)</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU Coreutils Manual: date invocation</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Shell Command Language (POSIX)</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-build-timestamping-logger">
@@ -896,6 +1217,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">What you will build</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Test cases</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Design notes</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Handling standard input and a file argument</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">A reference solution</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Checking your work</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-build-timestamping-logger">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-build-timestamping-logger">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-build-timestamping-logger">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1361,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

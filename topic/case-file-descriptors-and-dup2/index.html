@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: File Descriptors &amp; dup2 — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: File Descriptors &amp; dup2: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="Every redirection you have used in this module is a system call in disguise. The shell asks the kernel to duplicate or open file descriptors, and the child.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: File Descriptors &amp; dup2 — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: File Descriptors &amp; dup2: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="Every redirection you have used in this module is a system call in disguise. The shell asks the kernel to duplicate or open file descriptors, and the child.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-file-descriptors-and-dup2/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-file-descriptors-and-dup2.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: File Descriptors &amp; dup2 — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: File Descriptors &amp; dup2: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="Every redirection you have used in this module is a system call in disguise. The shell asks the kernel to duplicate or open file descriptors, and the child.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-file-descriptors-and-dup2.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: File Descriptors & dup2",
-  "description": "System Deep-Dive: File Descriptors & dup2: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "Every redirection you have used in this module is a system call in disguise. The shell asks the kernel to duplicate or open file descriptors, and the child.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-file-descriptors-and-dup2.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-file-descriptors-and-dup2/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-file-descriptors-and-dup2" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-file-descriptors-and-dup2">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">System Deep-Dive: File Descriptors & dup2</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 7: Streams, Redirection & Pipes</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Every redirection you have used in this module is a system call in disguise. The shell asks the kernel to duplicate or open file descriptors, and the child process inherits the result. This case study follows one redirection from the shell syntax down to the dup2 call, and shows why descriptors are the right abstraction for pipes, files, and terminals alike.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,264 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-file-descriptors-and-dup2" data-action="quick-jump" data-target="check-slider-case-file-descriptors-and-dup2">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-file-descriptors-and-dup2" data-action="quick-jump" data-target="topic-takeaways-case-file-descriptors-and-dup2">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (6)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The descriptor table</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>What the shell does for a redirection</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Duplicating with &gt;&amp;</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Why pipes work the same way</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Closing descriptors</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>What to take from it</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 7: Streams, Redirection & Pipes.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The descriptor table</h2><p>The kernel keeps a table of open files for each process. An entry in the table is a file description, which records the file, the current offset, and the access mode. A file descriptor is the small integer index that names one entry in this table. Programs use the index in every read and write call, and the kernel does the lookup.</p><p>Descriptors are inherited. When a process calls fork, the child gets a copy of the table, and the entries refer to the same open files. That inheritance is how a child can use the standard streams the shell arranged for it, without any further setup by the program.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>fd</code></pre></div><p>Each entry is a symbolic link. Its name is the descriptor number and its target is the file it refers to. This is a direct view of the table the kernel keeps for the shell, and you can use the same view for any process whose number you know.</p><h2 id="topic-sec-2">What the shell does for a redirection</h2><p>When the shell processes <code>cmd &gt; out.txt</code>, it forks a child. In the child, before calling execve, it opens <code>out.txt</code> for writing with truncation, which returns the lowest free descriptor. It then makes descriptor 1 refer to the same file description. The shell uses dup2 for this, because dup2 copies one descriptor onto a chosen number and closes the old target if necessary.</p><p>The sequence is simple, and it explains the ordering rules from the previous lessons. Each redirection is a dup2 that runs in the order written, so a later one copies whatever the earlier one left in place.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">4 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">exec <span class="tok-num">3</span><span class="tok-op">&gt;</span>trace<span class="tok-op">.</span>txt
+<span class="tok-kw">echo</span> via<span class="tok-op">-</span>fd3 <span class="tok-op">&gt;&amp;</span><span class="tok-num">3</span>
+exec <span class="tok-num">3</span><span class="tok-op">&gt;&amp;-</span>
+cat trace<span class="tok-op">.</span>txt</code></pre></div><p>The first line opens <code>trace.txt</code> as descriptor 3 in the current shell. The second writes into it through the descriptor. The third closes descriptor 3, and the final cat prints <code>via-fd3</code>. The <code>exec</code> builtin with no command changes the shell own descriptors, which is the same mechanism the child uses.</p><h2 id="topic-sec-3">Duplicating with &gt;&amp;</h2><p>The syntax <code>&gt;&amp;n</code> asks the shell to call dup2 so that the target descriptor refers to descriptor n. The example below uses that to send a message to standard error, which is descriptor 2, from a shell that otherwise prints to standard output.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> diagnostic <span class="tok-op">&gt;&amp;</span><span class="tok-num">2</span> <span class="tok-num">2</span><span class="tok-op">&gt;</span> problems<span class="tok-op">.</span>txt
+cat problems<span class="tok-op">.</span>txt</code></pre></div><p>The message is written to descriptor 2, which the redirection <code>2&gt; problems.txt</code> had already pointed at the file. The shell processed the redirections in order, so the echo wrote to the file. Reading the descriptor table after each step is the easiest way to verify your understanding.</p><h2 id="topic-sec-4">Why pipes work the same way</h2><p>A pipe is created with the pipe system call, which returns two descriptors, one for the read end and one for the write end. The shell forks each command in the pipeline, and in each child it uses dup2 to put the appropriate pipe end on descriptor 0 or 1. The programs then read and write their standard streams exactly as before. They do not know a pipe is involved.</p><p>This is the reason the abstraction is powerful. The same read and write calls work for a terminal, a regular file, a socket, or a pipe, because the program only sees a descriptor. Redirection and pipelines are simply different ways of choosing what sits behind slots 0, 1, and 2.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The lab shows descriptor 255 for the shell. Bash moves its own working copy of the terminal to a high number so that it can restore the standard slots for each command. Programs do not normally see that descriptor.</p></div><h2 id="topic-sec-5">Closing descriptors</h2><p>A child inherits every open descriptor unless it is closed. Leaking a descriptor into a long-running program can keep a file or a pipe open longer than intended, and a reader may then never see end of file. Bash closes descriptors it opened for a redirection after the command finishes, which is why the cleanup usually happens without thought. The <code>&gt;&amp;-</code> syntax closes a descriptor explicitly.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">exec <span class="tok-num">4</span><span class="tok-op">&gt;&amp;-</span>
+ls <span class="tok-op">-</span>l <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>fd <span class="tok-op">|</span> grep <span class="tok-op">-</span>c <span class="tok-str">&quot; 4 -&gt;&quot;</span></code></pre></div><p>The count is <code>0</code>, because descriptor 4 was never opened in this shell. Closing a descriptor that is not open is harmless, which is a useful property when writing cleanup code.</p><h2 id="topic-sec-6">What to take from it</h2><p>Redirection, pipes, and here-documents all reduce to the same kernel operations: open a file or create a pipe, duplicate a descriptor onto a standard slot, then execute the program. The shell syntax is a readable front end. When something unexpected happens in a pipeline, asking which descriptor points where, and in what order the copies happened, will almost always give you the answer.</p></div></article><div id="check-slider-case-file-descriptors-and-dup2">
+      <section class="check-slider" data-slug="case-file-descriptors-and-dup2" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: The copy system call" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Descriptor 3 in the shell" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Inspecting descriptors" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Leaked pipe ends" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-file-descriptors-and-dup2-q1" data-type="mcq" data-slug="case-file-descriptors-and-dup2" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">The copy system call</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which system call does the shell use to make one file descriptor refer to the same file as another?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-file-descriptors-and-dup2-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q1" value="0" />
+            <span>open</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q1" value="1" />
+            <span>dup2</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q1" value="2" />
+            <span>fork</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q1" value="3" />
+            <span>pipe</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-file-descriptors-and-dup2-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-file-descriptors-and-dup2-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">dup2 copies a descriptor onto a chosen number, closing the old target if needed. open creates a new descriptor, fork creates a process, and pipe creates a pair of ends.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-file-descriptors-and-dup2-q2" data-type="mcq" data-slug="case-file-descriptors-and-dup2" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Descriptor 3 in the shell</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">You run exec 3&gt;trace.txt; echo hi &gt;&amp;3; exec 3&gt;&amp;-; cat trace.txt. What does cat print?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-file-descriptors-and-dup2-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q2" value="0" />
+            <span>hi</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q2" value="1" />
+            <span>3</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q2" value="2" />
+            <span>An empty output</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q2" value="3" />
+            <span>An error about descriptor 3</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-file-descriptors-and-dup2-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-file-descriptors-and-dup2-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">exec opens trace.txt as descriptor 3 in the current shell, echo writes through it, and the final exec closes it. The file then holds hi.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-file-descriptors-and-dup2-q3" data-type="mcq" data-slug="case-file-descriptors-and-dup2" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Inspecting descriptors</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which command lists the open descriptors of the current shell process?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-file-descriptors-and-dup2-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q3" value="0" />
+            <span>ls -l /proc/$$/fd</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q3" value="1" />
+            <span>cat /etc/fd</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q3" value="2" />
+            <span>fd --list</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q3" value="3" />
+            <span>echo $FD</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-file-descriptors-and-dup2-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-file-descriptors-and-dup2-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">$$ expands to the shell PID, and /proc/PID/fd holds one link per open descriptor. The other commands do not exist or do not report descriptors.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-file-descriptors-and-dup2-q4" data-type="mcq" data-slug="case-file-descriptors-and-dup2" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Leaked pipe ends</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why can a leaked open write end of a pipe cause a reader to hang?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-file-descriptors-and-dup2-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q4" value="0" />
+            <span>It fills the disk</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q4" value="1" />
+            <span>The reader sees end of file only after every write end is closed, so an extra open copy keeps it waiting</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q4" value="2" />
+            <span>It changes the PATH variable</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-file-descriptors-and-dup2-q4" value="3" />
+            <span>It stops the shell from starting</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-file-descriptors-and-dup2-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-file-descriptors-and-dup2-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">End of file on a pipe requires all write ends to be closed. A forgotten copy in a background child keeps the pipe open, so the reader waits.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-file-descriptors-and-dup2">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A file descriptor is an index into a per-process table of open file descriptions, and children inherit that table across fork.</div><div class="takeaways__item">A redirection is an open followed by dup2 onto descriptors 0, 1, or 2 in the child, applied in the order written.</div><div class="takeaways__item">Pipes use the same mechanism: the shell duplicates a pipe end onto standard input or output, so programs need no special code.</div><div class="takeaways__item">Descriptors can be inspected through /proc/PID/fd, and closing one that is not open is harmless.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/open.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> open(2) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a><a class="further-reading__link" href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> POSIX: Shell Command Language</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(7) man page</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/dup2.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> dup2(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/pipe.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> pipe(2) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-file-descriptors-and-dup2">
@@ -896,6 +1143,42 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The descriptor table</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">What the shell does for a redirection</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Duplicating with &gt;&amp;</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Why pipes work the same way</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Closing descriptors</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">What to take from it</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-file-descriptors-and-dup2">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-file-descriptors-and-dup2">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1283,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

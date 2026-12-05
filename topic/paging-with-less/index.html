@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Paging with less: Search, Marks &amp; Follow Mode — Command Line In Depth</title>
-  <meta name="description" content="Paging with less: Search, Marks &amp; Follow Mode: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="less is a pager. It shows a file one screen at a time and lets you move, search, and mark places without loading everything into a screen buffer.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Paging with less: Search, Marks &amp; Follow Mode — Command Line In Depth">
-  <meta property="og:description" content="Paging with less: Search, Marks &amp; Follow Mode: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="less is a pager. It shows a file one screen at a time and lets you move, search, and mark places without loading everything into a screen buffer.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/paging-with-less/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/paging-with-less.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Paging with less: Search, Marks &amp; Follow Mode — Command Line In Depth">
-  <meta name="twitter:description" content="Paging with less: Search, Marks &amp; Follow Mode: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="less is a pager. It shows a file one screen at a time and lets you move, search, and mark places without loading everything into a screen buffer.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/paging-with-less.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Paging with less: Search, Marks & Follow Mode",
-  "description": "Paging with less: Search, Marks & Follow Mode: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "less is a pager. It shows a file one screen at a time and lets you move, search, and mark places without loading everything into a screen buffer.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/paging-with-less.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/paging-with-less/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="paging-with-less" data-draft>
+    <div class="main__content" id="reader" data-prerendered="paging-with-less">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p><code>less</code> is a pager. It shows a file one screen at a time and lets you move, search, and mark places without loading everything into a screen buffer. Its name is a joke on the older tool <code>more</code>, which could only move forward. Learning a few keys turns <code>less</code> from a page viewer into a practical way to explore logs, output, and documentation in a terminal.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,335 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-paging-with-less" data-action="quick-jump" data-target="check-slider-paging-with-less">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-paging-with-less" data-action="quick-jump" data-target="topic-takeaways-paging-with-less">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (8)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>Why a pager exists</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Moving around</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Searching</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Marks: remembering places</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Follow mode</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Useful options</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>Reading long help text in a pager</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-8" data-action="quick-jump" data-target="topic-sec-8">
+                <span class="topic-quick-jump__sec-num">08</span>
+                <span>Practice in the lab</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 3: Viewing Files & Text.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">Why a pager exists</h2><p>A terminal shows a fixed number of rows, and a file can have millions. A pager solves the problem by reading the input on demand and showing one screenful at a time. It keeps only what it needs in memory, and it can jump to any part of a file by seeking, when the input is a regular file. That is why <code>less</code> opens a huge file at once, while a program that reads the whole file first would make you wait.</p><p>When the output of a command is sent to a pipe, <code>less</code> reads from the pipe, and it caches what it has read so that you can scroll backward. It cannot seek in a pipe, so jumping to the end of a long stream means reading all of it first. This difference is the reason some operations are instant on a file and slow on a stream.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">cd <span class="tok-op">/</span>workspace
+seq <span class="tok-num">1</span> <span class="tok-num">500</span> <span class="tok-op">&gt;</span> long<span class="tok-op">.</span>txt
+less long<span class="tok-op">.</span>txt</code></pre></div><p>Inside the pager, press <code>q</code> to quit. Space moves one page forward, and <code>b</code> moves one page back. The lab has no mouse, so the keys are the way to move.</p><h2 id="topic-sec-2">Moving around</h2><p>The arrow keys and the Page Up and Page Down keys work, but the letter keys are faster once you know them. The key <code>g</code> goes to the first line and <code>G</code> goes to the last. A count before a motion repeats it, so <code>50j</code> moves down fifty lines. A colon followed by a number, such as <code>:100</code> or the older form of a number followed by g, jumps to that line. Percent moves to a point in the file by position, which is useful for a long file where you only know roughly where you want to be.</p><h2 id="topic-sec-3">Searching</h2><p>Type a slash and a pattern to search forward, or a question mark to search backward. The pattern is a regular expression, so <code>/error[0-9]</code> finds the word error followed by a digit. The keys <code>n</code> and <code>N</code> repeat the search in the same or the opposite direction. The matches are highlighted when the terminal supports it, and pressing Escape followed by u clears the highlight without changing the search.</p><p>Searching is incremental in the sense that less reads more of the file as needed. A search through a huge file on a regular file is fast because the pager can seek, but a search through a slow stream may pause while the input is read.</p><h2 id="topic-sec-4">Marks: remembering places</h2><p>Press <code>m</code> followed by a letter to set a mark at the current top line. Press an apostrophe followed by the same letter to return to that line. Marks are a small convenience, and they make it easy to compare two distant parts of a long file. Lowercase letters are per session, and they disappear when you quit.</p><h2 id="topic-sec-5">Follow mode</h2><p>Press <code>F</code> to enter follow mode. It works like <code>tail -f</code>: less waits for new output at the end of the file and displays it as it appears. Press Ctrl-C to stop following and return to normal paging, and press <code>q</code> to leave less. Follow mode is the reason many people use less for logs, because they can scroll back to read context and then follow again.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A pager is interactive, so it needs a terminal on standard output. When standard output is not a terminal, less behaves like cat and copies the input through. That behavior is useful in scripts, and it explains why a command that works in the terminal can print the whole file when you redirect it.</p></div><h2 id="topic-sec-6">Useful options</h2><p>The option <code>-N</code> numbers the lines in the display, <code>-S</code> chops long lines instead of wrapping them, and <code>-X</code> leaves the screen contents visible after you quit. The option <code>-F</code> quits at once if the whole file fits on one screen. You can set these in the environment variable <code>LESS</code> so they apply to every invocation, which is a common setup in a shell profile.</p><p>To read the version of the pager in the lab, use the <code>--version</code> option. It prints one line starting with the word less and the release number. This is a quick way to see which features are available, since older versions lack some of them.</p><h2 id="topic-sec-7">Reading long help text in a pager</h2><p>Many programs print long help text to standard output, and a pager is the right place to read it. Pipe the output into less, as in <code>ls --help | less</code>, and search the text with a slash. This works with any command that prints help, including the shell builtins that bash provides through its help command. The pager does not need a file, because it reads from the pipe as the program writes.</p><p>Piping help into a pager is a practical substitute for a manual on a system that lacks man pages. It gives you the same search and navigation as a manual, and the text is the version that the installed program actually uses. Check the version first if the output seems to describe options you do not have.</p><p>If you set the variable LESS in your shell profile, every invocation of less uses those options. A common choice is to add -R so that color codes are shown, and -F so that short output is printed without starting the pager. Choose options that make short output behave like cat, because scripts and pipelines should not stop at a prompt.</p><h2 id="topic-sec-8">Practice in the lab</h2><p>The lab cannot drive an interactive pager, so it asks you to use less in the ways that finish without a keyboard. You will read its version, and you will run it on a file whose output is redirected. Notice that the output is the same as the input, because a pager that is not attached to a terminal copies its input.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-paging-with-less" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Use less without a keyboard</h2>
+            <p class="build-lab-card__desc">Read the pager version, and run less on a pipe-safe file so its output can be captured.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="paging-with-less" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the pager version</div>
+                <div class="build-lab-step-card__concept">Save the first line of the version output of less: ``<code>bash
+less --version | head -n 1 &gt; less-version.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>less --version prints a line that starts with the word less.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="paging-with-less" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Run less with output redirected</div>
+                <div class="build-lab-step-card__concept">less copies its input when its output is not a terminal. Run it on small.txt with the output saved: ``<code>bash
+less small.txt &gt; piped.txt
+</code>``</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>The output is redirected, so less does not start its interactive screen.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="paging-with-less" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-paging-with-less">
+      <section class="check-slider" data-slug="paging-with-less" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Searching forward" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Follow mode key" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Paging command output" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Jump to the end on a pipe" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-paging-with-less-q1" data-type="mcq" data-slug="paging-with-less" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Searching forward</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which key starts a forward search in less?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-paging-with-less-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q1" value="0" />
+            <span>/</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q1" value="1" />
+            <span>?</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q1" value="2" />
+            <span>F</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q1" value="3" />
+            <span>m</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="paging-with-less-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-paging-with-less-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A slash starts a forward search, and a question mark starts a backward search. F enters follow mode, and m sets a mark.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-paging-with-less-q2" data-type="mcq" data-slug="paging-with-less" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Follow mode key</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which key puts less into follow mode, so that it shows new lines as a file grows?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-paging-with-less-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q2" value="0" />
+            <span>f</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q2" value="1" />
+            <span>F</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q2" value="2" />
+            <span>Ctrl-F</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q2" value="3" />
+            <span>g</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="paging-with-less-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-paging-with-less-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Capital F starts follow mode. Lowercase f and Ctrl-F page forward, and g goes to the first line.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-paging-with-less-q3" data-type="mcq" data-slug="paging-with-less" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Paging command output</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why is ls --help | less useful?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-paging-with-less-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q3" value="0" />
+            <span>It searches the help text automatically</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q3" value="1" />
+            <span>It pages output that arrives from a pipe, so you can scroll and search it</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q3" value="2" />
+            <span>It runs ls with root privileges</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q3" value="3" />
+            <span>It installs a man page for ls</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="paging-with-less-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-paging-with-less-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">less reads its input from the pipe as it arrives and displays it one screen at a time. It does not search automatically, run anything as root, or install documentation.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-paging-with-less-q4" data-type="mcq" data-slug="paging-with-less" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Jump to the end on a pipe</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Why does less jump to the end of a regular file almost at once, but take longer to reach the end of a long pipe?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-paging-with-less-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q4" value="0" />
+            <span>A regular file can be sought, but a pipe must be read from its start to reach the end</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q4" value="1" />
+            <span>Pipes are always compressed</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q4" value="2" />
+            <span>less refuses to read pipes</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-paging-with-less-q4" value="3" />
+            <span>The end of a pipe is always cached in advance</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="paging-with-less-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-paging-with-less-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">A regular file has a size and supports seeking, so less can move to the end directly. A pipe has no position to set, so less must read the stream to reach its end.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-paging-with-less">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">less reads its input on demand, so it can open a huge file quickly, though it cannot seek within a pipe.</div><div class="takeaways__item">Press / to search with a regular expression, and use n and N to repeat it.</div><div class="takeaways__item">Press m followed by a letter to set a mark, and an apostrophe followed by the letter to return to it.</div><div class="takeaways__item">Press F to follow a file as it grows, and Ctrl-C to stop following and return to paging.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/less.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> less(1) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/utf-8.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> utf-8(7) man page</a><a class="further-reading__link" href="https://vimhelp.org/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> vimhelp.org</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man1/less.1.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> less manual page on man7.org</a><a class="further-reading__link" href="https://www.gnu.org/software/coreutils/manual/coreutils.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU coreutils manual</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-paging-with-less">
@@ -896,6 +1214,54 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">Why a pager exists</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Moving around</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Searching</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Marks: remembering places</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Follow mode</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Useful options</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">Reading long help text in a pager</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-8">Practice in the lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-paging-with-less">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-paging-with-less">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-paging-with-less">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1366,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

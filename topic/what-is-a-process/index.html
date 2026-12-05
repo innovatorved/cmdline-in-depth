@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>What Is a Process: PID, PPID &amp; State — Command Line In Depth</title>
-  <meta name="description" content="What Is a Process: PID, PPID &amp; State: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="description" content="A program is a file on disk. A process is that program running, with its own memory, open files, and a number the kernel uses to track it.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="What Is a Process: PID, PPID &amp; State — Command Line In Depth">
-  <meta property="og:description" content="What Is a Process: PID, PPID &amp; State: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta property="og:description" content="A program is a file on disk. A process is that program running, with its own memory, open files, and a number the kernel uses to track it.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/what-is-a-process/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/what-is-a-process.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What Is a Process: PID, PPID &amp; State — Command Line In Depth">
-  <meta name="twitter:description" content="What Is a Process: PID, PPID &amp; State: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache mechanics.">
+  <meta name="twitter:description" content="A program is a file on disk. A process is that program running, with its own memory, open files, and a number the kernel uses to track it.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/what-is-a-process.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "What Is a Process: PID, PPID & State",
-  "description": "What Is a Process: PID, PPID & State: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache mechanics.",
+  "description": "A program is a file on disk. A process is that program running, with its own memory, open files, and a number the kernel uses to track it.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/what-is-a-process.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/what-is-a-process/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="what-is-a-process" data-draft>
+    <div class="main__content" id="reader" data-prerendered="what-is-a-process">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -821,7 +821,7 @@
         <h1 class="lesson-header__title">What Is a Process: PID, PPID & State</h1>
         
         <div class="lesson-header__meta">
-          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 min read</span>
+          <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min read</span>
           <span class="lesson-header__meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Module 10: Processes, Signals & Job Control</span>
           <span class="lesson-header__meta-item" title="Content curriculum review date"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Updated Dec 5, 2026</span>
         </div>
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>A program is a file on disk. A process is that program running, with its own memory, open files, and a number the kernel uses to track it. Every command you type creates at least one process, and every process has a parent. Once you can read a process ID, its parent, and its state, most questions about a stuck or missing program become simple lookups instead of guesses.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,328 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-what-is-a-process" data-action="quick-jump" data-target="check-slider-what-is-a-process">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-what-is-a-process" data-action="quick-jump" data-target="topic-takeaways-what-is-a-process">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (5)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>A program is not a process</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>PID, PPID and the process tree</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Process states</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Looking at your own shell</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Hands-on: read your process tree</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">A program is not a process</h2><p>A program is a file that contains machine code and data, such as <code>/bin/sleep</code>. Nothing happens when the file sits on disk. The kernel creates a process when something asks it to run that file. The process gets its own virtual memory, its own table of open file descriptors, a current directory, a set of credentials, and a unique number called the process ID, or PID.</p><p>The same program can run many times at once. Two terminals that each run <code>sleep 100</code> create two processes from one file. They share the code pages of the program in memory, but each process has separate variables, separate file descriptors, and separate state. Killing one of them does not affect the other.</p><h2 id="topic-sec-2">PID, PPID and the process tree</h2><p>Every process except the very first one has a parent. The parent process ID, or PPID, is the PID of the process that created it. Processes started from your shell have your shell as their parent. Your shell was started by the terminal emulator or the login program, and the first process in the system, PID 1, is started by the kernel itself.</p><p>Because each process records its parent, the whole system forms a tree. Look at any process and you can walk up the tree to find where it came from. Look at a process you want to stop and you can find the shell or service that started it. The tree is also why a parent can clean up after its children, a point the later units in this module return to when they describe fork, wait, and zombies.</p><h2 id="topic-sec-3">Process states</h2><p>At any moment the kernel records a state for each process. The most common states are shown in the <code>STAT</code> column of <code>ps</code>, with one letter each:</p><ul><li><strong>R</strong> means running or runnable: the process is on a CPU or waiting in line for one.</li><li><strong>S</strong> means interruptible sleep: the process is waiting for an event, such as keyboard input or a timer. Most shells and idle programs are in this state.</li><li><strong>D</strong> means uninterruptible sleep, usually waiting for disk I/O. A process in D state cannot be killed until the I/O finishes.</li><li><strong>T</strong> means stopped, for example by Ctrl-Z or SIGSTOP.</li><li><strong>Z</strong> means zombie: the process has exited, but its parent has not yet collected its exit status.</li></ul><p>Extra letters follow the main one. A lowercase <code>s</code> means the process is a session leader, and a <code>+</code> means it is in the foreground process group of its terminal. A typical interactive shell shows <code>Ss</code>, which means a sleeping session leader.</p><p>Keep the difference between a process and its state in mind when you read the table. The process is the thing, and its state is a snapshot of what the kernel is doing with it at that instant. A shell that is waiting for your next key and a shell that is running a long pipeline are the same process in two different states. A single reading is therefore a sample, and a single sample can mislead you. When you need to know whether something is stuck or merely busy, take two or three readings a second apart and compare them.</p><p>PIDs are also reused. When a process ends, the kernel eventually gives its number to a new process, so a PID you wrote down earlier may now belong to something else. Scripts that save a PID to a file should check the command name as well as the number before they send a signal. The later lessons in this module use that check whenever they stop a job.</p><p>Keep the difference between a process and its state in mind when you read the table. The process is the thing, and its state is a snapshot of what the kernel is doing with it at that instant. A shell that is waiting for your next key and a shell that is running a long pipeline are the same process in two different states. A single reading is therefore a sample, and a single sample can mislead you. When you need to know whether something is stuck or merely busy, take two or three readings a second apart and compare them.</p><p>PIDs are also reused. When a process ends, the kernel eventually gives its number to a new process, so a PID you wrote down earlier may now belong to something else. Scripts that save a PID to a file should check the command name as well as the number before they send a signal. The later lessons in this module use that check whenever they stop a job.</p><h2 id="topic-sec-4">Looking at your own shell</h2><p>The shell variable <code>$$</code> expands to the PID of the current shell. It is the quickest way to get a PID you know is alive, because the shell is running the line you are typing. The next command shows the PID, the parent, the state, and the command name for that one process.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">2 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> $$
+ps <span class="tok-op">-</span>o pid<span class="tok-op">,</span>ppid<span class="tok-op">,</span>stat<span class="tok-op">,</span>comm <span class="tok-op">-</span>p $$</code></pre></div><p>The <code>-p</code> option restricts the output to the PIDs listed after it. The <code>-o</code> option chooses the columns. The <code>comm</code> column is the short command name, usually the file name of the program, and it is limited to 15 characters. The <code>args</code> column shows the full command line instead.</p><p>The kernel exposes the same facts through the <code>/proc</code> file system. Each process has a directory named after its PID, and the file <code>status</code> in that directory holds a readable summary. The next command selects three of its fields from the shell itself.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>E <span class="tok-str">&quot;^(Name|State|PPid)&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status</code></pre></div><p>The <code>Name</code> line gives the command name, <code>State</code> gives the state with a description in parentheses, and <code>PPid</code> gives the parent. The values match what <code>ps</code> printed, because both tools read the same kernel data.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>The state changes from moment to moment. A shell that shows <code>S</code> is not idle in a hidden way. It is sleeping in a read call, waiting for your next keystroke, and the kernel wakes it when the key arrives.</p></div><h2 id="topic-sec-5">Hands-on: read your process tree</h2><p>Run the commands below in the lab. The first prints the PID of your shell. The second prints the same shell with its parent and state. The third prints the state from <code>/proc</code>, which you can compare with the <code>STAT</code> column.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash"><span class="tok-kw">echo</span> <span class="tok-str">&quot;shell pid is $$&quot;</span>
+ps <span class="tok-op">-</span>o pid<span class="tok-op">,</span>ppid<span class="tok-op">,</span>stat<span class="tok-op">,</span>comm <span class="tok-op">-</span>p $$
+grep State <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status</code></pre></div><p>The PID numbers differ from run to run, so do not memorize them. The pattern is what matters. The <code>PPID</code> of your shell is the PID of whatever started it, and the state column for an idle shell shows <code>S</code>. In the next unit you will list every process on the system and find these same relationships among the others.</p></div></article>
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-what-is-a-process" aria-label="Terminal lab">
+        <div class="build-lab-card__top">
+          <div class="build-lab-card__intro">
+            <div class="build-lab-card__eyebrow">
+              <span>Terminal lab · 2 steps · real Linux in your browser</span>
+              <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand lab steps">
+                <span class="build-lab-card__collapse-text">Collapse Steps</span>
+                <span class="build-lab-card__collapse-chevron">▲</span>
+              </button>
+            </div>
+            <h2 class="build-lab-card__title">Find a process and its parent</h2>
+            <p class="build-lab-card__desc">Start a background subshell, save its PID, and read its parent and state from ps.</p>
+          </div>
+          <div class="build-lab-card__cta-col">
+            <button type="button" class="btn btn--primary build-lab-card__launch-btn" data-action="open-topic-codelab" data-slug="what-is-a-process" data-mode="guided">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Open the terminal</span>
+            </button>
+          </div>
+        </div>
+        <div class="build-lab-steps-grid">
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">01</span>
+                </div>
+                <div class="build-lab-step-card__title">Start a background subshell</div>
+                <div class="build-lab-step-card__concept">A subshell is a bash process that has not replaced itself with another program. Parentheses create one. The trailing true keeps bash from replacing itself with sleep, so the subshell stays a bash process. ``<code>bash
+( sleep 300; true ) &amp;
+echo $! &gt; sub.pid
+</code>`` After you run these two lines, the file sub.pid holds the PID of the subshell. The ampersand starts it in the background, and $! is the PID of the most recent background job.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 1</summary>
+                    <pre><code>Put an ampersand after the closing parenthesis, then send $! into sub.pid. Run both lines in /workspace.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 1 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="what-is-a-process" data-mode="guided" data-step-index="0">
+                  Start step 1 →
+                </button>
+              </div>
+            </div>
+          
+            <div class="build-lab-step-card">
+              <div class="build-lab-step-card__body">
+                <div class="build-lab-step-card__header">
+                  <span class="build-lab-step-card__num">02</span>
+                </div>
+                <div class="build-lab-step-card__title">Read the parent and state of the subshell</div>
+                <div class="build-lab-step-card__concept">Ask ps for the PPID and the STAT of the subshell, with the header turned off, and save the line in sub-info.txt. The PPID is the process that started the subshell. The state should start with S, because the subshell is asleep while sleep runs. ``<code>bash
+ps -o ppid=,stat= -p &quot;$(cat sub.pid)&quot; &gt; sub-info.txt
+</code>`` Open the file with cat sub-info.txt to see the two values.</div>
+                
+                  <details class="quiz-hint-details">
+                    <summary>Show hint for step 2</summary>
+                    <pre><code>Use -o ppid=,stat= so ps prints only the two columns with no header. Redirect the output to sub-info.txt.</code></pre>
+                  </details>
+                
+              </div>
+              <div class="build-lab-step-card__footer">
+                <span>Step 2 of 2 · checked by a script</span>
+                <button type="button" class="btn btn--sm btn--outline" data-action="open-topic-codelab" data-slug="what-is-a-process" data-mode="guided" data-step-index="1">
+                  Start step 2 →
+                </button>
+              </div>
+            </div>
+          
+        </div>
+      </section>
+    <div id="check-slider-what-is-a-process">
+      <section class="check-slider" data-slug="what-is-a-process" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Waiting for disk I/O" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Finding what started the shell" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Reading the STAT column" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Two sleeps from one program" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-what-is-a-process-q1" data-type="mcq" data-slug="what-is-a-process" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Waiting for disk I/O</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which STAT letter in ps output marks a process in uninterruptible sleep, usually waiting for disk I/O?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-is-a-process-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q1" value="0" />
+            <span>S</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q1" value="1" />
+            <span>D</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q1" value="2" />
+            <span>T</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q1" value="3" />
+            <span>Z</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-is-a-process-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-is-a-process-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">D is uninterruptible sleep, and the process cannot be killed until its I/O completes. S is ordinary interruptible sleep, which is why most idle shells show it.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-what-is-a-process-q2" data-type="mcq" data-slug="what-is-a-process" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Finding what started the shell</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Inside an interactive bash, which expression gives the PID of the process that started this shell?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-is-a-process-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q2" value="0" />
+            <span>echo $$</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q2" value="1" />
+            <span>echo $PPID</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q2" value="2" />
+            <span>echo $!</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q2" value="3" />
+            <span>echo $?</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-is-a-process-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-is-a-process-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">$PPID is the parent PID of the shell, which is the process that started it. $$ is the shell own PID, $! is the PID of the last background job, and $? is an exit status.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-what-is-a-process-q3" data-type="mcq" data-slug="what-is-a-process" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Reading the STAT column</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">An interactive shell shows Ss in the STAT column of ps. What does the lowercase s mean?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-is-a-process-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q3" value="0" />
+            <span>The process is stopped</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q3" value="1" />
+            <span>The process is a session leader</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q3" value="2" />
+            <span>The process is a zombie</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q3" value="3" />
+            <span>The process has one thread</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-is-a-process-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-is-a-process-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The lowercase s marks a session leader, which an interactive shell usually is. Stopped processes show T and zombies show Z, so the other options describe other letters.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-what-is-a-process-q4" data-type="mcq" data-slug="what-is-a-process" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Two sleeps from one program</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Two terminals each run sleep 100. Which statement describes them correctly?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-what-is-a-process-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q4" value="0" />
+            <span>They are one process with two PIDs</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q4" value="1" />
+            <span>They are separate processes with separate PIDs and memory, although they run the same program file</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q4" value="2" />
+            <span>Killing one of them also kills the other, because they share a PID</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-what-is-a-process-q4" value="3" />
+            <span>Only the first one has a PID, and the second one is a thread</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="what-is-a-process-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-what-is-a-process-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Each run creates its own process with its own PID, memory, and descriptors, even though both come from one file on disk. The option that says they share a PID is wrong, because PIDs are unique among running processes.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-what-is-a-process">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">A program is a file, and a process is a running instance of it with its own PID, memory, and file descriptors.</div><div class="takeaways__item">Every process records its parent PID, so the processes on a system form a tree that starts at PID 1.</div><div class="takeaways__item">The STAT column shows the state: R running, S sleeping, D waiting for disk, T stopped, and Z zombie.</div><div class="takeaways__item">The shell variable $$ gives your shell PID, and ps -p or /proc/PID/status show its state and parent.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) - Linux manual page</a><a class="further-reading__link" href="https://gitlab.com/procps-ng/procps" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ps(1) - procps manual</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-what-is-a-process">
@@ -896,6 +1207,42 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">A program is not a process</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">PID, PPID and the process tree</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Process states</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Looking at your own shell</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Hands-on: read your process tree</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#guided-coding-practice-what-is-a-process">Terminal Lab</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-what-is-a-process">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-what-is-a-process">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1347,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>

@@ -5,21 +5,21 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>System Deep-Dive: How Ctrl+C Reaches a Process — Command Line In Depth</title>
-  <meta name="description" content="System Deep-Dive: How CtrlC Reaches a Process: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="description" content="Ctrl-C looks like one key with one effect, but the path it takes is a chain of kernel and shell decisions. The emulator sends a byte, the line discipline.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f7f5">
   
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="System Deep-Dive: How Ctrl+C Reaches a Process — Command Line In Depth">
-  <meta property="og:description" content="System Deep-Dive: How CtrlC Reaches a Process: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta property="og:description" content="Ctrl-C looks like one key with one effect, but the path it takes is a chain of kernel and shell decisions. The emulator sends a byte, the line discipline.">
   <meta property="og:url" content="https://cmdline-in-depth.vedgupta.in/topic/case-how-ctrl-c-reaches-a-process/">
   <meta property="og:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-ctrl-c-reaches-a-process.png">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="System Deep-Dive: How Ctrl+C Reaches a Process — Command Line In Depth">
-  <meta name="twitter:description" content="System Deep-Dive: How CtrlC Reaches a Process: in-depth in-depth algorithms &amp; data structures guide covering mathematical invariants, hardware cache.">
+  <meta name="twitter:description" content="Ctrl-C looks like one key with one effect, but the path it takes is a chain of kernel and shell decisions. The emulator sends a byte, the line discipline.">
   <meta name="twitter:image" content="https://cmdline-in-depth.vedgupta.in/assets/og/case-how-ctrl-c-reaches-a-process.png">
   
   <!-- Canonical -->
@@ -42,14 +42,14 @@
 
   <!-- Core scripts: head initializer & asset manifest -->
   <script src="js/init.js?v=1a622dcea2"></script>
-  <script src="js/manifest.js?v=590765d759"></script>
+  <script src="js/manifest.js?v=e26ec922b0"></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "System Deep-Dive: How Ctrl+C Reaches a Process",
-  "description": "System Deep-Dive: How CtrlC Reaches a Process: in-depth in-depth algorithms & data structures guide covering mathematical invariants, hardware cache.",
+  "description": "Ctrl-C looks like one key with one effect, but the path it takes is a chain of kernel and shell decisions. The emulator sends a byte, the line discipline.",
   "image": "https://cmdline-in-depth.vedgupta.in/assets/og/case-how-ctrl-c-reaches-a-process.png",
   "url": "https://cmdline-in-depth.vedgupta.in/topic/case-how-ctrl-c-reaches-a-process/",
   "author": {
@@ -801,7 +801,7 @@
     <button type="button" class="sidebar-reopen-btn" id="sidebar-expand-btn" title="Expand sidebar ( [ )" aria-label="Expand sidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <div class="main__content" id="reader" data-prerendered="case-how-ctrl-c-reaches-a-process" data-draft>
+    <div class="main__content" id="reader" data-prerendered="case-how-ctrl-c-reaches-a-process">
 
       <div class="ds-lesson-shell ds-lesson-shell--with-toc">
         <div class="ds-lesson-article">
@@ -841,6 +841,10 @@
           </button>
         </div>
       </div>
+        <aside class="intuition">
+          <h2 class="intuition__title" id="sec-why-it-matters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Intuition First</h2>
+          <div class="intuition__body"><p><p>Ctrl-C looks like one key with one effect, but the path it takes is a chain of kernel and shell decisions. The emulator sends a byte, the line discipline turns that byte into a signal, the kernel delivers the signal to a process group, and each process chooses what to do. This case follows that chain from the keyboard to the exit status, and it shows where a program can change the outcome.</p></p></div>
+        </aside>
       <nav class="topic-quick-jump" aria-label="Jump to section">
         <div class="topic-quick-jump__bar">
           <div class="topic-quick-jump__pills">
@@ -850,21 +854,263 @@
             </a>
             
             
+              <a class="topic-quick-jump__pill" href="#check-slider-case-how-ctrl-c-reaches-a-process" data-action="quick-jump" data-target="check-slider-case-how-ctrl-c-reaches-a-process">
+                <span>Concept check</span>
+              </a>
+            
+            
+              <a class="topic-quick-jump__pill" href="#topic-takeaways-case-how-ctrl-c-reaches-a-process" data-action="quick-jump" data-target="topic-takeaways-case-how-ctrl-c-reaches-a-process">
+                <span>Key takeaways</span>
+              </a>
             
           </div>
           
+            <button type="button" class="topic-quick-jump__toggle" data-action="toggle-quick-jump" aria-expanded="true" title="Show or hide article sections">
+              <span class="topic-quick-jump__toggle-text">Sections (7)</span>
+              <span class="topic-quick-jump__toggle-chevron">▲</span>
+            </button>
+          
         </div>
         
+          <div class="topic-quick-jump__sections">
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-1" data-action="quick-jump" data-target="topic-sec-1">
+                <span class="topic-quick-jump__sec-num">01</span>
+                <span>The problem</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-2" data-action="quick-jump" data-target="topic-sec-2">
+                <span class="topic-quick-jump__sec-num">02</span>
+                <span>Step one: the emulator sends a byte</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-3" data-action="quick-jump" data-target="topic-sec-3">
+                <span class="topic-quick-jump__sec-num">03</span>
+                <span>Step two: the line discipline decides</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-4" data-action="quick-jump" data-target="topic-sec-4">
+                <span class="topic-quick-jump__sec-num">04</span>
+                <span>Step three: the kernel delivers the signal</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-5" data-action="quick-jump" data-target="topic-sec-5">
+                <span class="topic-quick-jump__sec-num">05</span>
+                <span>Step four: the status the shell reports</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-6" data-action="quick-jump" data-target="topic-sec-6">
+                <span class="topic-quick-jump__sec-num">06</span>
+                <span>Where the outcome can change</span>
+              </a>
+            
+              <a class="topic-quick-jump__sec-link" href="#topic-sec-7" data-action="quick-jump" data-target="topic-sec-7">
+                <span class="topic-quick-jump__sec-num">07</span>
+                <span>What to check when Ctrl-C does nothing</span>
+              </a>
+            
+          </div>
+        
       </nav>
-    <article class="prose">
-      <div class="callout callout--note">
-        <div class="callout__title">Content Loading</div>
-        <p>Detailed content for this topic is being prepared. In the meantime, explore the module overview and related topics in Module 10: Processes, Signals & Job Control.</p>
-      </div></article>
+    <article class="prose"><div class="lesson-content"><h2 id="topic-sec-1">The problem</h2><p>A user runs a long command, presses Ctrl-C, and expects the command to stop. Most of the time it does. Sometimes it does not, sometimes the shell keeps running, and sometimes a program prints a message and then keeps going. To explain those cases, you need to know exactly which component decides what Ctrl-C means. This case study traces the path one key press takes through the system, and then it looks at the three places where the result can differ.</p><h2 id="topic-sec-2">Step one: the emulator sends a byte</h2><p>The terminal emulator does not know what Ctrl-C means. It reads the key press and writes the byte 0x03 to the master side of the pseudo-terminal. The same byte is produced for every program, because the emulator is only a front end. The byte travels through the kernel to the slave side, which is the input that bash and the program read from.</p><h2 id="topic-sec-3">Step two: the line discipline decides</h2><p>The line discipline is kernel code between the two ends of the pseudo-terminal. It checks the byte against the control characters in the terminal settings. The <code>stty -a</code> command prints those settings, and the <code>intr</code> entry is the byte that means interrupt. In the lab that byte is <code>^C</code>.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">stty <span class="tok-op">-</span>a <span class="tok-op">|</span> grep <span class="tok-op">-</span>o <span class="tok-str">&quot;intr = [^;]*&quot;</span></code></pre></div><p>When the line discipline sees the interrupt byte and the signal generation flag is on, it does not pass the byte to the reader. Instead it sends SIGINT to the foreground process group of the terminal. This decision is made in the kernel, which is why a program that is blocked, or that ignores its input, still receives the interrupt.</p><h2 id="topic-sec-4">Step three: the kernel delivers the signal</h2><p>SIGINT is delivered to every process in the foreground group. Each process has a signal disposition for SIGINT. The default action is to terminate, so a program that does nothing special exits at once, and the kernel records the signal as the reason for the exit. A process can instead install a handler, which runs when the signal arrives, or it can ignore SIGINT entirely.</p><p>The shell is a special case. Interactive bash ignores SIGINT while it waits for you, so that Ctrl-C at the prompt only cancels the current line. When bash starts a foreground job, it restores the default action for the child, so the child receives the interrupt and stops.</p><h2 id="topic-sec-5">Step four: the status the shell reports</h2><p>When the child is killed by SIGINT, the shell does not see an ordinary exit code. It reports 128 plus 2, which is 130, in the special parameter <code>$?</code>. A script can test for that value to tell an interrupted run apart from a normal failure.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">3 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">sleep <span class="tok-num">300</span> <span class="tok-op">&amp;</span>
+kill <span class="tok-op">-</span>INT $<span class="tok-op">!</span>
+wait $<span class="tok-op">!;</span> <span class="tok-kw">echo</span> <span class="tok-str">&quot;status $?&quot;</span></code></pre></div><p>The command sends SIGINT to a background sleep directly, which is the same signal Ctrl-C sends to the foreground group. The status printed is 130. The number follows the convention described in the signals lesson, and the value tells the caller that the job ended by a signal.</p><h2 id="topic-sec-6">Where the outcome can change</h2><p>The path has three places where the result can differ from what you expect. The first is the terminal state. A full-screen program such as vim switches the tty to raw mode, which turns off signal generation. Ctrl-C then arrives as an ordinary byte, and the program decides what to do. That is why Ctrl-C can cancel a pending command in vim without ending the editor.</p><p>The second is the program itself. A program can install a handler for SIGINT, which lets it finish a write, remove a temporary file, or ask the user to confirm. A program that catches SIGINT and keeps running does not stop when you press Ctrl-C a single time. Pressing it again usually works only if the program was written to handle a second press.</p><p>The third is the process group. The signal goes to the foreground group only. A background job started with an ampersand is in a different group, so Ctrl-C does not reach it. A pipeline is one group, so Ctrl-C stops every stage of the pipeline together.</p><div class="callout callout--note"><div class="callout__title">Note</div><p>A script started with bash in the foreground can ignore SIGINT with <code>trap "" INT</code>. Such a script continues to run after Ctrl-C, which surprises people who expect every script to stop when they press the key.</p></div><h2 id="topic-sec-7">What to check when Ctrl-C does nothing</h2><p>The steps above give a checklist. First, confirm the interrupt byte with <code>stty -a</code>. Then look at the program state with <code>ps</code>, because a process in state D cannot be interrupted until its I/O completes. Finally, check whether the program has a handler, which you can read from the <code>SigCgt</code> and <code>SigIgn</code> lines in <code>/proc/PID/status</code>. Each line is a bit mask of the signals with that disposition.</p><div class="code-block code-block--collapsible"><div class="code-block__header" data-action="toggle-code-header"><div style="display:flex;align-items:center;gap:8px;"><span class="code-block__lang">BASH</span><span class="code-block__lines-chip">1 lines</span></div><div style="display:flex;align-items:center;gap:6px;"><button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="bash" title="Run this in a real Linux terminal"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in Terminal</span></button><button type="button" class="code-block__copy" data-action="copy-code" title="Copy code to clipboard">Copy</button><button type="button" class="code-block__copy code-block__toggle-btn" data-action="toggle-code" aria-expanded="true" title="Expand or collapse code block">
+      <span class="code-block__toggle-text">Collapse</span>
+      <span class="code-block__chevron">▲</span>
+    </button></div></div><pre><code class="language-bash">grep <span class="tok-op">-</span>E <span class="tok-str">&quot;Sig(Cgt|Ign)&quot;</span> <span class="tok-op">/</span>proc<span class="tok-op">/</span>$$<span class="tok-op">/</span>status</code></pre></div><p>The output shows the caught and ignored masks for your shell. Each one is a hexadecimal number in which each bit stands for one signal. A process that ignores or catches SIGINT has the matching bit set in one of those lines, which explains why it did not stop when you pressed the key.</p></div></article><div id="check-slider-case-how-ctrl-c-reaches-a-process">
+      <section class="check-slider" data-slug="case-how-ctrl-c-reaches-a-process" data-total="4" aria-label="Check yourself">
+        <div class="check-slider__head">
+          <span class="check-slider__label">Check yourself</span>
+          <span class="check-slider__count">Question <b>1</b> of 4</span>
+          
+          <span class="check-slider__dots"><button type="button" class="check-slider__dot is-mcq is-current" data-slide-index="0" title="1. Concept: Byte for Ctrl-C" aria-label="Go to question 1"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="1" title="2. Concept: Who turns the byte into a signal" aria-label="Go to question 2"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="2" title="3. Concept: Background job and Ctrl-C" aria-label="Go to question 3"></button><button type="button" class="check-slider__dot is-mcq" data-slide-index="3" title="4. Concept: Ctrl-C in vim" aria-label="Go to question 4"></button></span>
+        </div>
+        <div class="check-slider__track">
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ctrl-c-reaches-a-process-q1" data-type="mcq" data-slug="case-how-ctrl-c-reaches-a-process" data-index="0">
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Byte for Ctrl-C</span>
+          <span class="check-slider__level">recall</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which byte does the terminal emulator send to the pty master when you press Ctrl-C?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ctrl-c-reaches-a-process-q1">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q1" value="0" />
+            <span>0x1a</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q1" value="1" />
+            <span>0x04</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q1" value="2" />
+            <span>0x03</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q1" value="3" />
+            <span>0x1c</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ctrl-c-reaches-a-process-q1">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="1">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ctrl-c-reaches-a-process-q1" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Ctrl-C produces the byte 0x03, which is the ETX control character. The other bytes are Ctrl-Z, Ctrl-D, and Ctrl-backslash, which map to different keys.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ctrl-c-reaches-a-process-q2" data-type="mcq" data-slug="case-how-ctrl-c-reaches-a-process" data-index="1" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Who turns the byte into a signal</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Which component turns the interrupt byte into SIGINT for the foreground process group?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ctrl-c-reaches-a-process-q2">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q2" value="0" />
+            <span>The terminal emulator</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q2" value="1" />
+            <span>The line discipline in the kernel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q2" value="2" />
+            <span>The program that is running</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q2" value="3" />
+            <span>The printf builtin in bash</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="0">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ctrl-c-reaches-a-process-q2">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="2">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ctrl-c-reaches-a-process-q2" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">The line discipline compares input bytes with the terminal control characters and generates the signal when signal generation is on. The emulator only sends the byte, and the program receives the signal, not the decision.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ctrl-c-reaches-a-process-q3" data-type="mcq" data-slug="case-how-ctrl-c-reaches-a-process" data-index="2" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Background job and Ctrl-C</span>
+          <span class="check-slider__level">apply</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">A job was started in the background with an ampersand. What happens when you press Ctrl-C at the terminal?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ctrl-c-reaches-a-process-q3">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q3" value="0" />
+            <span>It receives SIGINT</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q3" value="1" />
+            <span>It is unaffected, because Ctrl-C goes to the foreground group</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q3" value="2" />
+            <span>It is restarted</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q3" value="3" />
+            <span>It receives SIGHUP</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="1">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ctrl-c-reaches-a-process-q3">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>Next question →</button>
+          <button type="button" class="btn btn--sm btn--ghost check-slider__skip" data-target-index="3">Skip →</button>
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ctrl-c-reaches-a-process-q3" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Ctrl-C sends SIGINT only to the foreground process group, and a background job is in a different group. The job keeps running until it is brought to the foreground or killed.</div>
+        </div>
+      </div>
+      <div class="quiz-card check-slider__slide" id="quiz-case-how-ctrl-c-reaches-a-process-q4" data-type="mcq" data-slug="case-how-ctrl-c-reaches-a-process" data-index="3" hidden>
+        <div class="check-slider__meta">
+          <span class="check-slider__type-badge is-mcq">Concept Check</span>
+          <span class="check-slider__title">Ctrl-C in vim</span>
+          <span class="check-slider__level">analyze</span>
+        </div>
+        
+        
+        <p class="check-slider__prompt">Ctrl-C does not end vim, but it does end a plain cat. Which explanation is correct?</p>
+        <div class="quiz-options check-slider__options" id="quiz-options-case-how-ctrl-c-reaches-a-process-q4">
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q4" value="0" />
+            <span>vim runs under a different kernel</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q4" value="1" />
+            <span>The emulator blocks Ctrl-C while vim is open</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q4" value="2" />
+            <span>vim has set SIGINT to kill the editor</span>
+          </label>
+        
+          <label class="exercise-option quiz-option-label">
+            <input type="radio" name="quiz-case-how-ctrl-c-reaches-a-process-q4" value="3" />
+            <span>vim has put the tty in raw mode, so the byte reaches vim as an ordinary key</span>
+          </label>
+        </div>
+        <div class="check-slider__actions">
+          <button type="button" class="btn btn--sm btn--ghost check-slider__prev" data-target-index="2">← Prev</button>
+          <button type="button" class="btn btn--sm btn--primary quiz-submit-btn" data-qid="case-how-ctrl-c-reaches-a-process-q4">Check answer</button>
+          <button type="button" class="btn btn--sm btn--primary check-slider__next" hidden>See score</button>
+          
+        </div>
+        <div class="exercise-feedback quiz-feedback check-slider__feedback" id="feedback-case-how-ctrl-c-reaches-a-process-q4" style="display: none;">
+          <div class="feedback-msg"></div>
+          <div class="feedback-exp">Raw mode turns off signal generation, so vim receives the byte and decides what to do. The other explanations are wrong, because vim runs under the same kernel and the emulator does not block keys.</div>
+        </div>
+      </div></div>
+        <div class="check-slider__done" hidden>
+          <p class="check-slider__score"></p>
+          <button type="button" class="btn btn--sm btn--outline check-slider__retry">Try again</button>
+        </div>
+      </section></div>
+        <div class="takeaways" id="topic-takeaways-case-how-ctrl-c-reaches-a-process">
+          <h2 class="takeaways__title">Recap &amp; Key Takeaways</h2>
+          <div class="takeaways__list">
+            <div class="takeaways__item">The emulator sends the byte 0x03, and the line discipline turns it into SIGINT for the foreground process group when signal generation is on.</div><div class="takeaways__item">Each process chooses the result: the default action ends it, a handler can run code, and an ignore setting makes the signal do nothing.</div><div class="takeaways__item">A program killed by SIGINT reports 130 in $?, which is 128 plus 2.</div><div class="takeaways__item">Raw mode, a handler, and a background job in a different process group are the three common reasons that Ctrl-C seems to do nothing.</div>
+          </div>
+        </div>
         <div class="further-reading">
-          <h2 class="further-reading__title">Primary Sources</h2>
+          <h2 class="further-reading__title">Primary Sources &amp; Further Reading</h2>
           <div class="further-reading__list">
-            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man3/termios.3.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> termios(3) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/credentials.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> credentials(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> fork(2) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) man page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man5/proc.5.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> proc(5) man page</a><a class="further-reading__link" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> GNU bash manual</a>
+            <a class="further-reading__link" href="https://man7.org/linux/man-pages/man3/termios.3.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> termios(3) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> signal(7) - Linux manual page</a><a class="further-reading__link" href="https://man7.org/linux/man-pages/man4/tty.4.html" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> tty(4) - Linux manual page</a>
           </div>
         </div>
       <div class="lesson-feedback" id="lesson-feedback-case-how-ctrl-c-reaches-a-process">
@@ -896,6 +1142,46 @@
       <aside class="ds-toc" aria-label="On this page">
         <div class="ds-toc__heading">On this page</div>
         <ul class="ds-toc__list">
+          
+            <li>
+              <a class="ds-toc__link is-active" href="#sec-why-it-matters">Intuition First</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-1">The problem</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-2">Step one: the emulator sends a byte</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-3">Step two: the line discipline decides</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-4">Step three: the kernel delivers the signal</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-5">Step four: the status the shell reports</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-6">Where the outcome can change</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-sec-7">What to check when Ctrl-C does nothing</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#check-slider-case-how-ctrl-c-reaches-a-process">Self-Check Quiz</a>
+            </li>
+          
+            <li>
+              <a class="ds-toc__link" href="#topic-takeaways-case-how-ctrl-c-reaches-a-process">Recap &amp; Takeaways</a>
+            </li>
           
         </ul>
         <div class="ds-toc__progress-card">
@@ -1000,7 +1286,7 @@
   <script type="text/plain" data-defer src="data/srs-cards.js?v=a13b2385ca"></script>
   <script type="text/plain" data-defer src="data/topic_guided_labs.js?v=c63e11ae30"></script>
   <script type="text/plain" data-defer src="data/projects.js?v=125940f3e7"></script>
-  <script type="text/plain" data-defer src="data/glossary.js?v=0353f95309"></script>
+  <script type="text/plain" data-defer src="data/glossary.js?v=b3cf89e981"></script>
 
   <!-- App Scripts -->
   <script type="text/plain" data-defer src="js/lazy.js?v=7275ff46e4"></script>
